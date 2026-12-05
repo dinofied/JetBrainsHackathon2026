@@ -39,7 +39,9 @@ DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, 
 - `start-booth.cmd` (repo root, CRLF): checks Node ≥ 20 (else a message with the nodejs.org link), if the server
   already answers just opens the TV, else `start "Edge Case server" … cmd /k node src\index.js` (window stays open on a
   crash so the error is visible), polls `http://127.0.0.1:PORT/api/health` for 30 s (127.0.0.1, not localhost: the
-  localhost check timed out via IPv6), then opens `http://localhost:PORT/tv`. Honors `PORT`.
+  localhost check timed out via IPv6), then opens `http://localhost:PORT/tv` fullscreen: Edge, else Chrome, as an `--app` window with
+  `--start-fullscreen` in its own profile (`%LOCALAPPDATA%\EdgeCaseTV`, so it works when the browser is already open);
+  no kiosk mode, so F11/Alt+F4 leave. No Edge/Chrome → default browser + "Press F11 for fullscreen". Honors `PORT`.
 
 Decisions (round 2)
 - `totals.playing` counts the same games as `live` (playing, active in the last 2 min), not abandoned ones.
@@ -49,7 +51,7 @@ Decisions (round 2)
   be lost; a game then just resumes one step earlier. Result lines are written immediately.
 
 Next
-- Wait for review/merge (Coordinator). The Worker tests `/tv` against this branch: `WEB_DIR=E:\slipstream-worker\web PORT=8090 npm start`.
+- Wait for review/merge (Coordinator). The Worker tests `/tv` against this branch from the server folder: `WEB_DIR=<path to the worker's web folder> PORT=<free port> npm start`.
 - Suggest to the Coordinator: `.gitattributes` with `*.cmd text eol=crlf` (outside /server).
 
 ## Status (2026-12-05, round 1)

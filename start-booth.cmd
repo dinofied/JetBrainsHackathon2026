@@ -32,7 +32,21 @@ timeout /t 1 /nobreak >nul
 goto wait
 
 :open
-echo Opening %URL%/tv
+rem The TV opens fullscreen as an app window in its own browser profile, so the flags work even when the browser
+rem is already open. Not kiosk mode: booth staff can leave with F11 or close it with Alt+F4.
+set "BROWSER="
+if exist "%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe" set "BROWSER=%ProgramFiles(x86)%\Microsoft\Edge\Application\msedge.exe"
+if not defined BROWSER if exist "%ProgramFiles%\Microsoft\Edge\Application\msedge.exe" set "BROWSER=%ProgramFiles%\Microsoft\Edge\Application\msedge.exe"
+if not defined BROWSER if exist "%ProgramFiles%\Google\Chrome\Application\chrome.exe" set "BROWSER=%ProgramFiles%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER if exist "%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe" set "BROWSER=%ProgramFiles(x86)%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER if exist "%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe" set "BROWSER=%LOCALAPPDATA%\Google\Chrome\Application\chrome.exe"
+if not defined BROWSER goto opendefault
+echo Opening %URL%/tv fullscreen. F11 leaves fullscreen, Alt+F4 closes the TV window.
+start "" "%BROWSER%" --user-data-dir="%LOCALAPPDATA%\EdgeCaseTV" --no-first-run --no-default-browser-check --start-fullscreen --app=%URL%/tv
+exit /b 0
+
+:opendefault
+echo Opening %URL%/tv in the default browser. Press F11 for fullscreen.
 start "" "%URL%/tv"
 exit /b 0
 
