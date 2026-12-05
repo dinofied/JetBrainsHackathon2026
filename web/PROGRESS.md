@@ -55,6 +55,11 @@ real data was untouched): `/api/info` → 3 LAN candidates, QR + "address 1 of 3
 2 live games at 1920×1080 and 1280×720; phone via Chrome DevTools protocol: `name_taken` message + focus,
 `playerId` saved, end screen "You’re #13 on the board!", same player can reuse their own name; TV with the server
 stopped for ~25 s keeps the board and shows the dot, clears it after restart, board (13 games) survived the restart.
+**PR #10 review (2026-12-05):** merged current `main` (#7, #9, #13, #15) into this branch with no conflicts left; only
+`/web` and `logs/worker.md` differ from `main`. Asset versions stay ahead of `main` (`?v=10`, `tv.css?v=3`, `tv.js?v=5`
+vs 8/1/2; #14 bumps again after this). Checked against the merged server (port 8090, scratch `DATA_DIR`): 44/44 server
+tests pass; `/`, `/tv/` and `/tv/?live=1` load in headless Chrome with no console errors, CSP violations or failed
+requests under #13's CSP; a played game reaches the board with `rank`, and `name_taken` / same-player reuse behave as specified.
 Note: `POST /api/game` answers 201 (the phone checks `res.ok`, fine). The server's `version` restarts at 1 after a
 server restart, so the TV redraws when version **or content** changes (key = version + entries/totals/live JSON).
 

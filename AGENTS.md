@@ -81,7 +81,7 @@ powershell -ExecutionPolicy Bypass -File questions/build.ps1   # rebuild questio
 Requires Node 20+. Nothing else to install. The server reloads `questions.json` without a restart.
 
 ### The live server (manual deploy from `main`)
-The live game runs on the host laptop from a **separate, deploy-only clone** (default `~/edge-case-live`). It is updated
+The live game runs on the host laptop (dinofied's) from a **separate, deploy-only clone** (default `~/edge-case-live`). It is updated
 **only by hand**, when the host decides, because a server restart ends every game in progress (games live in memory):
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/deploy-live.ps1 -Status   # what would change, active games
@@ -121,6 +121,7 @@ unmatched-answers log is in the same folder.
 | "Running now" strip on `/tv`: keep or drop after seeing the prototype | user | after round 2 |
 | Operator page: reset button, event name, stats (replaces the reset endpoint for non-technical staff) | Architect + Worker | backlog |
 | Public address: free tunnel (ngrok fixed domain / Cloudflare Tunnel) via `PUBLIC_URL`, or hosting. Vercel would need a hosted DB for games and the board | Coordinator | backlog |
+| Graceful stop in `tools/deploy-live.ps1` (today `Stop-Process -Force` skips the final save, so up to 1 s of game changes can be lost) | Coordinator + Architect | backlog |
 | "Recent wins" ticker on `/tv` | Architect + Worker | replaced by the live leaderboard |
 | Live-event triage of the unmatched-answers log | Thinker | during the event |
 | Enable Mellum later (`JUDGE=mellum`, Mellum2.1-Instruct recommended) | Architect | deferred |

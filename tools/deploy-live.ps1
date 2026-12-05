@@ -48,6 +48,18 @@ function Get-ServerProcess {
 function Get-Health {
   try { Invoke-RestMethod "http://localhost:$Port/api/health" -TimeoutSec 3 } catch { $null }
 }
+# Number of games in progress. The public health check no longer reports it, so ask the admin health check with the
+# live clone's token (header only). Falls back to the old public field; $null means "unknown".
+function Get-ActiveGames {
+  $tokenFile = Join-Path $dataDir 'admin-token.txt'
+  if (Test-Path $tokenFile) {
+    $t = ([System.IO.File]::ReadAllText($tokenFile)).Trim()
+    try { return (Invoke-RestMethod "http://localhost:$Port/api/admin/health" -Headers @{ 'x-admin-token' = $t } -TimeoutSec 3).activeGames } catch { }
+  }
+  $h = Get-Health
+  if ($h -and $null -ne $h.activeGames) { return $h.activeGames }
+  return $null
+}
 function Stop-Server {
   $p = Get-ServerProcess
   if ($p) { Write-Log "Stopping server (pid $($p.Id))"; Stop-Process -Id $p.Id -Force; Start-Sleep -Seconds 1 }
@@ -76,20 +88,20 @@ $remote = git -C $LiveDir rev-parse origin/main
 $changed = @()
 if ($local -ne $remote) { $changed = @(git -C $LiveDir diff --name-only $local $remote) }
 $needsRestart = $Restart -or [bool]($changed | Where-Object { $_ -like 'server/*' }) -or -not (Get-ServerProcess)
-$health = Get-Health
-$active = if ($health) { $health.activeGames } else { 0 }
+$active = Get-ActiveGames
+$activeText = if ($null -eq $active) { "unknown" } else { $active }
 
 Write-Log "Live: $(git -C $LiveDir log --oneline -1 $local)"
 Write-Log "Main: $(git -C $LiveDir log --oneline -1 $remote)"
 if ($changed.Count) { Write-Log "$($changed.Count) files change:"; $changed | ForEach-Object { Write-Host "    $_" } }
 else { Write-Log 'Already up to date.' }
-Write-Log ("Restart needed: {0}. Active games right now: {1}" -f $(if ($needsRestart) { 'YES (ends those games)' } else { 'no' }), $active)
+Write-Log ("Restart needed: {0}. Active games right now: {1}" -f $(if ($needsRestart) { 'YES (ends those games)' } else { 'no' }), $activeText)
 
 if ($Status) { return }
 if (-not $changed.Count -and -not $needsRestart) { return }
 
-if ($needsRestart -and $active -gt 0 -and -not $Yes) {
-  $a = Read-Host "Restart now and end $active game(s) in progress? (y/N)"
+if ($needsRestart -and ($null -eq $active -or $active -gt 0) -and -not $Yes) {
+  $a = Read-Host "Restart now and end $activeText game(s) in progress? (y/N)"
   if ($a -notmatch '^[yY]') { Write-Log 'Cancelled. Nothing changed.'; return }
 }
 

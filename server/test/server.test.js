@@ -240,8 +240,9 @@ test('game: the text of rejected answers never reaches the log or the turn histo
   assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).retry, true);
   now.t = q.deadline; // the countdown-end POST of a rejected answer ends the turn as a timeout
   assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).verdict, 'timeout');
-  assert.ok(lines.some((l) => l.includes('[rejected answer hidden]')));
+  assert.ok(lines.some((l) => l.includes('timeout')), 'the turn is still logged');
   assert.ok(!lines.some((l) => l.includes('offensiveword')), 'rejected text is not logged');
+  assert.ok(!lines.some((l) => l.includes('"Lo"') || l.includes(' Lo ')), 'player names are not logged');
   assert.ok(!JSON.stringify(games.get(g.id).history).includes('offensiveword'), 'nor kept in history');
 });
 
@@ -309,7 +310,8 @@ test('admin token: env wins, then file, else generated and written (path logged,
   const generated = ensureAdminToken(file, { envToken: '', log });
   assert.ok(generated.length >= 20);
   assert.equal(fs.readFileSync(file, 'utf8').trim(), generated);
-  assert.ok(lines.some((l) => l.includes(file)), 'path is logged');
+  assert.ok(lines.some((l) => l.includes('admin-token.txt')), 'file name is logged');
+  assert.ok(!lines.some((l) => l.includes(dir)), 'but not the full path (home folder)');
   assert.ok(!lines.some((l) => l.includes(generated)), 'value is never logged');
   assert.equal(ensureAdminToken(file, { envToken: '', log }), generated, 'existing file is reused');
 });
@@ -323,9 +325,9 @@ test('HTTP API end to end', async () => {
   const server = createApp({ games, judge, questions: games.questions, config, log: quiet });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const call = async (method, p, body) => {
-    const res = await fetch(base + p, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
-    return [res.status, await res.json().catch(() => null)];
+  const call = async (method, p, body, headers = {}) => {
+    const res = await fetch(base + p, { method, headers: { 'content-type': 'application/json', ...headers }, body: body && JSON.stringify(body) });
+    return [res.status, await res.json().catch(() => null), res.headers];
   };
   try {
     let [s, b] = await call('POST', '/api/game', { name: 'Ana' });
@@ -353,13 +355,15 @@ test('HTTP API end to end', async () => {
     assert.equal(s, 200, 'placeholder page when no web build exists');
     [s] = await call('GET', '/api/admin/unmatched');
     assert.equal(s, 401);
-    [s] = await call('GET', '/api/admin/unmatched?token=wrong');
+    [s] = await call('GET', '/api/admin/unmatched', null, { 'x-admin-token': 'wrong' });
     assert.equal(s, 401);
-    [s, b] = await call('GET', '/api/admin/unmatched?token=s3cret');
+    [s] = await call('GET', '/api/admin/unmatched?token=s3cret');
+    assert.equal(s, 401, 'token in the query string is no longer accepted');
+    [s, b] = await call('GET', '/api/admin/unmatched', null, { 'x-admin-token': 's3cret' });
     assert.equal(s, 200);
     assert.deepEqual(b, { count: 0, entries: [] });
     config.adminToken = '';
-    [s] = await call('GET', '/api/admin/unmatched?token=s3cret');
+    [s] = await call('GET', '/api/admin/unmatched', null, { 'x-admin-token': 's3cret' });
     assert.equal(s, 404, 'disabled without ADMIN_TOKEN');
   } finally {
     server.close();
