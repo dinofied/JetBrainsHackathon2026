@@ -47,12 +47,14 @@ Mellum is deferred: during the event these lists are the only scoring reference,
 1. The server logs every answer that matched nothing. Read the log with
    `powershell -ExecutionPolicy Bypass -File questions\triage.ps1` (optional: `-QuestionId <id>`, `-Min 2`).
    The script calls `GET http://localhost:8080/api/admin/unmatched` and reads the admin token at runtime from
-   `server/data/admin-token.txt`. **Never copy the token into `/questions` or any committed file.**
+   `~/edge-case-live/server/data/admin-token.txt` (the live deploy clone), falling back to this checkout's `server/data/admin-token.txt`;
+   override with `-TokenFile <path>`. **Never copy the token into `/questions` or any committed file (the repo is public).**
    Entries are `{questionId, answer (normalized), count, firstSeen, lastSeen}`, sorted by count. Inappropriate and empty answers are already filtered out.
 2. For each entry: if it is a **correct** answer, add it to the right `batches/batch-NN.json` question with a rarity from
    the table above, or add it as an alias if it is a misspelling or variant of an existing answer. Wrong answers are ignored.
    Answers that many players type are by definition not rare, so treat the count as a hint toward a lower rarity.
-3. Run `build.ps1`. The server hot-reloads `questions.json`, so the next player is scored with the new list.
+3. Run `build.ps1`. The live server runs from a deploy-only clone that auto-updates from GitHub `main`, so changes go live
+   only after they are committed and pushed (~30 s later). On the shared machine, ask the Coordinator to commit.
 4. Note what you added in `PROGRESS.md`.
 
 ## Review process

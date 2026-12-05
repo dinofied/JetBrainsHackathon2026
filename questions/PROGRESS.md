@@ -3,14 +3,14 @@
 Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
 
 ## Quick start (new Thinker)
-- State: 50 questions, all `reviewed: true`, live in `questions.json` (the server hot-reloads it). Mellum is NOT used:
+- State: 50 questions, all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live and auto-updates from GitHub main ~30 s after a push, so edits go live only once committed and pushed. Mellum is NOT used:
   the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
 - Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
   ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
   `powershell -ExecutionPolicy Bypass -File questions\apply-ops.ps1 -Batch questions\batches\batch-01.json -Ops my-ops.txt`.
   The ops for one run must only name questions in that batch file (see the Status table for which batch holds which id).
 - During the event: `triage.ps1` lists unmatched player answers (needs the server running; it reads the admin token at
-  runtime from `server/data/admin-token.txt`). NEVER copy the token into any tracked file (the repo is public).
+  runtime from ~/edge-case-live/server/data/admin-token.txt, else this checkout's server/data/; or pass -TokenFile). NEVER copy the token into any tracked file (the repo is public).
 - Shared checkout on the original machine: do not checkout, switch branches, commit or push; the Coordinator commits.
 
 ## How it works
@@ -50,7 +50,7 @@ Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd)
    web-htmltag (137), web-cssprop (202), data-sqlkw (177), cloud-aws (192). Ops files kept in questions/ops/ for reference.
    Possible next: same pass on open-ended questions, if the Coordinator asks; otherwise live-event triage.
 3. DONE: messaged Coordinator (Gupta) after the completeness pass.
-4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build (server hot-reloads).
+4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build → ask the Coordinator to commit + push (live clone pulls main within ~30 s).
 
 ## Tools
 - ops/: the ops files used for the batch 04-05 merges and the completeness pass (history; safe to re-read, do not re-apply blindly).
