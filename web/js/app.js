@@ -18,7 +18,7 @@
     hudName: $('hud-name'), hudTurn: $('hud-turn'), hudGap: $('hud-gap'),
     mmKodee: $('mm-kodee'), mmBug: $('mm-bug'), mmDanger: $('mm-danger'),
     sceneHost: $('scene'),
-    aForm: $('answer-form'), qText: $('q-text'), aInput: $('answer-input'), aGo: $('answer-go'),
+    aForm: $('answer-form'), qText: $('q-text'), aInput: $('answer-input'), aGo: $('answer-go'), aFeedback: $('a-feedback'),
     timer: $('timer'), timerFg: $('timer-fg'), timerText: $('timer-text'),
     result: $('result'), rVerdict: $('r-verdict'), rAnswer: $('r-answer'), rRarity: $('r-rarity'), rPips: $('r-pips'),
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
@@ -112,6 +112,7 @@
     game.question = q; game.answering = false; game.timedOut = false;
     ui.qText.textContent = q.text;
     ui.aInput.value = ''; ui.aInput.disabled = false; ui.aGo.disabled = false;
+    ui.aFeedback.hidden = true; ui.aFeedback.textContent = '';
     panel('question');
     updateHud(game.state, true);
     api.syncDeadline(q.deadline, fresh);
@@ -148,12 +149,17 @@
 
   function submit() {
     if (game.answering || !game.question) return;
-    game.answering = true;
-    ui.aInput.disabled = true; ui.aGo.disabled = true;
-    ui.aInput.blur();
     var answer = ui.aInput.value.trim();
+    if (!answer && !game.timedOut) { ui.aInput.focus({ preventScroll: true }); return; } // nothing typed yet
+    game.answering = true;
+    // Keep the input enabled while judging: disabling it would close the phone keyboard before a retry.
+    ui.aGo.disabled = true;
+    if (game.timedOut) ui.aInput.disabled = true;
     var q = game.question;
     api.answer(game.id, q.questionId, answer).then(function (res) {
+      if (res.retry) { tryAgain(q, answer, res); return; }
+      ui.aInput.disabled = true;
+      ui.aInput.blur();
       stopTimer();
       game.question = null;
       showResult(res);
@@ -168,6 +174,26 @@
       }
       handleError(function () { loadQuestion(false); })(e);
     });
+  }
+
+  // Wrong or rejected answer before the deadline: the turn stays open, the player types another one.
+  function tryAgain(q, answer, res) {
+    game.answering = false;
+    if (game.question !== q) return;
+    if (game.timedOut || api.serverNow() >= q.deadline) {
+      // The countdown ended while this answer was being judged: ask the server for the timeout result.
+      game.timedOut = true;
+      setTimeout(function () { if (game.question === q) submit(); }, 250);
+      return;
+    }
+    ui.aFeedback.textContent = res.verdict === 'rejected'
+      ? 'That answer doesn’t count. Try again!'
+      : '“' + answer + '” is wrong. Try again!';
+    ui.aFeedback.hidden = false;
+    if (ui.aInput.value.trim() === answer) ui.aInput.value = '';
+    ui.aGo.disabled = false;
+    ui.aInput.focus({ preventScroll: true });
+    gsap.fromTo(ui.aForm, { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1,0.3)' });
   }
 
   // ---------- result ----------
