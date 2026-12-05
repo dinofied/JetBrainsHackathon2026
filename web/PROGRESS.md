@@ -24,20 +24,20 @@ Last updated: 2026-12-05
 | `assets/kodee/` | Official Kodee files (unmodified copies). |
 | `vendor/` | `gsap.min.js` (3.15.1), `qrcode.js` (qrcode-generator 2.0.4). |
 
-To make the no-limb fallback the default (if the mascot guidelines forbid posing limbs): in `js/scene.js` change
-`var LIMBS = … !== "whole";` to `var LIMBS = false;` and bump `?v=`.
+Limb rig is the default (approved by the user). `?rig=whole` stays as an optional mode (whole-SVG motion only);
+to force it globally, set `var LIMBS = false;` in `js/scene.js` and bump `?v=`.
 
 ## Third-party assets & licenses
 - Kodee: official Kotlin mascot artwork by JetBrains, from the public Kotlin brand assets
-  (kotlinlang.org/docs/kotlin-brand-assets.html, `kotlin_mascot_2.zip`). Usage terms in the mascot guidelines are
-  not yet reviewed — see Open questions.
+  (kotlinlang.org/docs/kotlin-brand-assets.html, `kotlin_mascot_2.zip`). Publishing these files in the public repo was
+  approved by the user (recorded in AGENTS.md).
 - GSAP 3.15.1: GreenSock standard no-charge license (`vendor/GSAP-README.md`).
 - qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
 - Bug, Kotlin Island world, UI: original work for this project.
 
 ## Current directive (from the user via the Coordinator, 2026-12-05)
-- Core is done. **No new polish work.** Stay idle until the Coordinator sends phone-test feedback or the
-  mascot-limb decision, then fix only what they require.
+- Core is done. **No new polish work.** Stay idle until the Coordinator sends real-phone feedback, then fix
+  only what it requires. (Mascot decisions are resolved; the user confirmed the app works on their phone.)
 - The server is final and ships **without Mellum** (fallback judge). No frontend impact.
 
 ## Status
@@ -68,8 +68,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - Portrait framing: viewBox keeps >= 620 world units across (~7.5 steps) so Kodee and the bug (5-step start gap)
   are both visible on a 360px phone; extra height shows sky (bottom-anchored). Screen-fixed moon + flapping seagulls
   fill the sky.
-- `?rig=whole` fallback: the official Kodee SVG moves only as one piece (hop, squash, lean, flip, shake); no limb
-  rotation. For use if the mascot guidelines forbid posing limbs (Coordinator asked the user).
+- `?rig=whole` option: the official Kodee SVG moves only as one piece (hop, squash, lean, flip, shake); no limb
+  rotation. Optional only: the user approved the limb rig as default.
 - Tested in iframes at 360x640/700, 412x760/820 and 430x380 (keyboard-open simulation): no console errors.
 
 ### Booth TV screen — `/tv` (done)
@@ -87,8 +87,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 
 ### In progress / next steps
 1. (done) Win path.
-2. Test on a real phone over LAN (`http://<LAN-IP>:8080`). Not possible from this session (no device);
-   needs a human. Check: keyboard does not cover timer/input, animation smoothness.
+2. Real phone: the user confirmed the app works on their phone. Detailed feedback, if any, comes via the
+   Coordinator; fix only what it requires.
 3. (done) `prefers-reduced-motion`: no tremble/shake, no ambient gulls/flag/beam, no confetti or end-screen wobble;
    gameplay run/crawl still animate (they show the result). Remaining polish idea: verify idle CPU on hidden tabs.
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
@@ -130,6 +130,6 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - No framework; classic scripts (work from file:// too). Total JS ≈ 120 KB unminified incl. GSAP.
 
 ## Open questions
-- Kotlin Mascot Guidelines PDF (88 MB) not reviewed in detail (no PDF renderer available here). Rigging/animating
-  limbs of the official art is assumed OK for a JetBrains booth; flag if the guidelines forbid altering poses.
+- (resolved) Animating Kodee's limbs separately: allowed by the user. Limb rig stays default; `?rig=whole` optional.
+- (resolved) Publishing the official Kodee files in the public repo: allowed by the user. Both recorded in AGENTS.md.
 - (resolved) Caching: server now sends no-cache+ETag for /web files; `?v=` assets are immutable.
