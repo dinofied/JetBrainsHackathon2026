@@ -6,6 +6,7 @@
  */
 function normalize(s) {
   return String(s ?? '')
+    .replace(/[µμΜ]/g, 'u') // micro sign and Greek mu: "µm" → "um"
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()

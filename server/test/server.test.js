@@ -91,6 +91,36 @@ test('moderation', () => {
   assert.equal(checkName('fuckface').ok, false);
 });
 
+test('moderation: innocent words with a banned substring pass, including plurals and typos (issue #12)', () => {
+  for (const ok of ['smartwatch', 'smartwatches', 'Smart watch', 'wristwatch', 'wristwatches', 'Sweetwater', 'sexy prime',
+    'sextillion', 'sextilion', 'sextillions', 'sexdecillion', 'sexdecilion', 'TypeDoc', 'TypeDocs', 'tipedocs', 'BaseX',
+    'IANAL', 'pedology', 'pedologist', 'Golomb Dickman constant', 'Golomb-Dickman', 'Fukuoka', 'Fukoka', 'Fukuoke',
+    'Pedersen', 'picket', 'pickup', 'debilitate', 'Crnjanski', 'kurs', 'kurir', 'govor', 'Jovan', 'Đorđe', 'Ђорђе',
+    'Miloš', 'Милош', 'šišanje', 'Nightwatch', 'stopwatch', 'IndexOutOfBoundsException', 'InvalidClassException', 'sexpr',
+    'Igor Kurchatov'])
+    assert.ok(!isInappropriate(ok), ok);
+  // Typos of an allowed word only clear the banned part the allowed word itself contains.
+  for (const bad of ['fuckuoka', 'twat', 'sex', 'dick', 'pedo', 'dickhead', 'sexsex', 'fuk'])
+    assert.ok(isInappropriate(bad), bad);
+});
+
+test('moderation: Serbian profanity and slurs in Latin, Cyrillic, with and without diacritics', () => {
+  for (const bad of ['jebem ti', 'jebote', 'jebiga', 'kurac', 'kurčina', 'kurcina', 'pička', 'picka', 'pizda', 'pizdo',
+    'govno', 'sranje', 'kurva', 'drolja', 'šupak', 'supak', 'drkadžija', 'peder', 'pederu', 'šiptar', 'siptar',
+    'balija', 'cigani', 'ustaša', 'četnik', 'crnja', 'kreten', 'debil', 'p1zd4', 'k u r a c',
+    'јебем', 'Јебем ти', 'курац', 'пичка', 'пизда', 'говно', 'курва', 'педер', 'шиптар', 'усташа', 'четник', 'шупак'])
+    assert.ok(isInappropriate(bad), bad);
+  assert.equal(checkName('Пичка').ok, false);
+  assert.equal(checkName('Marko Kurac').ok, false);
+  assert.equal(checkName('Marko Marković').ok, true);
+});
+
+test('normalize maps micro sign and Greek mu to u', () => {
+  assert.equal(normalize('µm'), 'um');
+  assert.equal(normalize('μm'), 'um');
+  assert.equal(normalize('µs'), 'us');
+});
+
 test('bug speed schedule', () => {
   assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 20].map(bugSpeed), [2, 2, 2, 3, 3, 3, 4, 4, 4]);
 });

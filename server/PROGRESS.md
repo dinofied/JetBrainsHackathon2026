@@ -202,3 +202,16 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
   `[rejected answer hidden]` (review point 3 on PR #7).
 - Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
+
+## Change 2026-12-06: moderation fixes + Serbian (issue #12, branch architect/moderation-fixes)
+- False positives fixed: ALLOW now has smartwatch, wristwatch, sweetwater, sextillion, sexdecillion, sexy, dickman,
+  typedoc, basex, ianal, fukuoka, pedology/pedolog, plus twatch (nightwatch, stopwatch), sexception (…BoundsException),
+  sexp, kurchatov, pedersen. A word within 1–2 edits of an allowed word (plurals, typos: smartwatches, sextilion,
+  tipedocs, Fukoka) is cleared too, but only of banned parts the allowed word itself contains ("fuckuoka" stays rejected).
+- Serbian: Cyrillic is transliterated to Latin, diacritics folded (č ć→c, š→s, ž→z, đ→dj and d, both checked).
+  Serbian roots added to SUBSTRING (jeb*, kurac/kurc, pizd, govn, sranj, kurv, drolj, supak, drka, peder, siptar, balij,
+  cigan) and WHOLE_WORD (picka…, sise, kreten, debil, crnja…, ustasa…, cetnik…) so picket/pickup/debilitate/Crnjanski pass.
+- `normalize()` maps µ (U+00B5) and μ/Μ to "u", so "µm" matches the alias "um".
+- Still flagged in questions.json (exact answers skip the filter, so only typos of them are hit): Brainfuck, Bitchat,
+  8008 (leet "boob"), "galaxy a55" (leet "ass"). Left as is on purpose.
+- 47 tests passing.
