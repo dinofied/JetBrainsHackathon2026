@@ -387,3 +387,233 @@ Your two Kodee decisions are now marked resolved in `web/PROGRESS.md`, and I've 
 - **Real phone:** you confirmed the app works on your phone. If you have more detailed feedback, I'll fix only what it raises.
 
 Nothing else is open on `/web`. I'm waiting for any further phone feedback.
+
+
+---
+
+## 2026-12-05 — session `a49eaf67` — Tara
+
+_2026-12-05T17:54:31.516Z → 2026-12-05T18:09:14.912Z_
+
+**User:**
+
+> You are the Worker for Edge Case, round 2. Work only in E:\slipstream-worker on branch worker/tv-leaderboard. Read AGENTS.md, COORDINATION.md (especially "Leaderboard, saved games and join URL" and "Brief: Worker, round 2") and web/PROGRESS.md, then implement that brief. Only edit /web. Build against a TV mock until the Architect's branch is pushed, then test against the real server. Commit and push only your branch: never push to main, never merge. Send contract questions to the Coordinator session jetbrains-hakaton-slipstream-a9, and message it when your branch is ready for review. Update web/PROGRESS.md after every meaningful step.
+
+_tool: Bash — Check worker worktree state_  
+_tool: Bash — Read coordination doc and worker progress_  
+_tool: Read — ~\.claude\projects\E--jetbrains-hakaton-slipstream\a49eaf67-2e4a-40b2-ab93-b2b545fa0b0a\_  
+_tool: Bash — Read TV files and API client_  
+_tool: Bash — Check styles, end screen code, architect branch_
+
+**Agent:**
+
+Reading done; the Architect's branch isn't pushed yet, so I'm building the TV against a mock first.
+
+_tool: Bash — Inspect scene framing and end screen_  
+_tool: Write — E:\slipstream-worker\web\tv\index.html_  
+_tool: Read — E:\slipstream-worker\web\tv\index.html_  
+_tool: Read — E:\slipstream-worker\web\tv\tv.css_  
+_tool: Read — E:\slipstream-worker\web\tv\tv.js_  
+_tool: Write — E:\slipstream-worker\web\tv\index.html_  
+_tool: Write — E:\slipstream-worker\web\tv\tv.css_  
+_tool: Bash — Merge updated contract branch and show diff_
+
+**Sent to `jetbrains-hakaton-slipstream-a9`:**
+
+> Worker here (E:\slipstream-worker, worker/tv-leaderboard). Merged e983fb9, read "Players and names" and item 6. TV layout in progress against a mock; phone playerId/name_taken next. Will message when the branch is pushed.
+
+**Agent:**
+
+Merged the updated contract; now writing the TV script (QR from /api/info, Top 10 polling, mock).
+
+_tool: Write — E:\slipstream-worker\web\tv\tv.js_  
+_tool: Bash — Fix mock init order, find node and browser_  
+_tool: Bash — Write a tiny static server for testing_  
+_tool: Bash — Run static server for /web on port 8091_  
+_tool: Bash — Take headless screenshots of TV at two sizes_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_
+
+**Agent:**
+
+TV layout renders well with the mock at both sizes. Checking a full 10-row board, the empty state and the flaky/reconnecting state next.
+
+_tool: Bash — Fill mock board, shrink QR, retake screenshots_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Bash — Retry /api/info sooner until it answers; tighten rows_  
+_tool: Bash — Check nothing was changed by the failed command_  
+_tool: Read — E:\slipstream-worker\web\tv\tv.js_  
+_tool: Read — E:\slipstream-worker\web\tv\tv.css_  
+_tool: Edit — E:\slipstream-worker\web\tv\tv.css_
+
+**Agent:**
+
+TV is done against the mock; now doing the phone side (playerId + `name_taken`).
+
+_tool: Bash — Read phone app flow and mock_  
+_tool: Bash — Read rest of app.js and name screen markup_
+
+**Agent:**
+
+Now the edits: api.js, app.js, mock.js.
+
+_tool: Edit — E:\slipstream-worker\web\js\api.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Read — E:\slipstream-worker\web\js\api.js_  
+_tool: Read — E:\slipstream-worker\web\js\app.js_  
+_tool: Read — E:\slipstream-worker\web\js\mock.js_  
+_tool: Read — E:\slipstream-worker\web\index.html_  
+_tool: Read — E:\slipstream-worker\web\css\style.css_  
+_tool: Edit — E:\slipstream-worker\web\js\api.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_  
+_tool: Edit — E:\slipstream-worker\web\js\app.js_
+
+**Agent:**
+
+Phone name flow done; adding the mock side (playerId, `name_taken`, `rank`) and the end-screen rank line.
+
+_tool: Bash — Add mock playerId/name_taken/rank and end-screen rank_  
+_tool: Bash — Check line endings and diff state_  
+_tool: Bash — Apply mock, end-rank and version bump edits_  
+_tool: Bash — Syntax-check JS and exercise the mock in Node_
+
+**Agent:**
+
+Mock behaves per contract. Checking whether the Architect's branch is pushed yet.
+
+_tool: Bash — Look for the Architect's pushed branch_
+
+**Agent:**
+
+Architect's worktree has the endpoints committed locally (not pushed yet). I'll commit my work and update PROGRESS.md first, then test against their server.
+
+_tool: Bash — List PROGRESS.md sections_  
+_tool: Read — E:\slipstream-worker\web\PROGRESS.md_
+
+**Agent:**
+
+Updating PROGRESS.md with the round 2 state.
+
+_tool: Bash — Update PROGRESS.md and commit web changes_
+
+**Agent:**
+
+Committed. Now testing against the Architect's server from their worktree.
+
+_tool: Bash — Find server env vars (data dir, port, web dir)_  
+_tool: Bash — Run Architect's server with my web dir and scratch data_  
+_tool: Bash — Probe real server endpoints_
+
+**Agent:**
+
+Real server answers per contract (playerId already in). Seeding a few games via a script to populate the board.
+
+_tool: Bash — Seed real server with finished and running games_
+
+**Agent:**
+
+POST /api/game returns 201 (my seed script assumed 200; the phone uses `res.ok`, so fine). Restarting the test server with clean data and reseeding.
+
+_tool: ToolSearch — select:TaskStop_  
+_tool: TaskStop_  
+_tool: Bash — Wipe scratch server data and fix seed script_  
+_tool: Bash — Restart Architect's server on clean scratch data_  
+_tool: Bash — Seed games and read the real leaderboard_
+
+**Agent:**
+
+Leaderboard data is correct, but `version` is still 1 after 12 games — if it doesn't change, the TV never redraws. Checking the server code.
+
+_tool: Bash — Inspect how leaderboard version is computed_  
+_tool: Read — E:\slipstream-worker\web\tv\tv.js_  
+_tool: Bash — Find version comparison lines_  
+_tool: Edit — E:\slipstream-worker\web\tv\tv.js_  
+_tool: Edit — E:\slipstream-worker\web\tv\tv.js_
+
+**Agent:**
+
+Now screenshots of the TV and phone against the real server.
+
+_tool: Bash — Screenshot TV served by the real server_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_
+
+**Agent:**
+
+TV works against the real server at both sizes. Now a scripted phone check (name_taken message + end-screen rank) via Chrome DevTools protocol.
+
+_tool: Bash — Drive the phone UI against the real server via CDP_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Read — ~/AppData/Local/Temp/claude/E--jetbrains-hakaton-slipstream/a49eaf67-2e4a-40b2-ab93-b2b5_  
+_tool: Bash — Write TV outage test script_  
+_tool: Bash — Run TV outage test in background_  
+_tool: Bash — Wait for TV to load the board_  
+_tool: TaskStop_
+
+**Agent:**
+
+Server stopped mid-poll to check the TV's offline behavior; restarting it in ~12 s.
+
+_tool: Bash — Observe TV while server is down_  
+_tool: Bash — Restart Architect's server on same data_  
+_tool: Bash — Confirm TV recovers after restart_
+
+**Agent:**
+
+TV verified: board stayed on screen through the outage, dot showed and cleared, and the board survived the restart. Wrapping up: stop the test server, update PROGRESS, commit, push.
+
+_tool: TaskStop_  
+_tool: TaskStop_  
+_tool: Bash — Update progress, commit, push worker branch_
+
+**Sent to `jetbrains-hakaton-slipstream-a9`:**
+
+> Worker: branch worker/tv-leaderboard is pushed and ready for review (2 commits on top of e983fb9, only /web changed). Brief items 1–4, 6, 7 and 8 are done. Details and test notes are in web/PROGRESS.md under "Round 2 status".
+> - TV: QR from ?url= / /api/info (refreshed every 60 s, or every 5 s until it first answers; click cycles through candidates and the choice is saved), Top 10 with trophies and turns, footer, empty board message, reconnecting dot, ?live=1 "Running now", plus ?mock=1|empty|flaky.
+> - Phone: sends and saves playerId; 409 name_taken shows the message and focuses the field; the end screen shows "You're #N on the board!".
+> - I tested against the Architect's worktree server (e379a37 + their uncommitted playerId work). I gave it scratch DATA_DIR and token files, so their data wasn't touched. Checked at 1920×1080 and 1280×720; also stopped and restarted the server while the TV was open, and the board survived.
+> Two things for the Architect, neither needs a contract change: (1) POST /api/game returns 201, not 200. Fine for the phone. (2) The leaderboard `version` restarts at 1 when the server restarts, so a client could skip a redraw. The TV now also compares the content, so this is handled. Seeding the version from the start time would make the contract's "version changes whenever anything changes" hold across restarts.
+> Session log: logs/ is your folder and I was told to edit only /web. Should I export to logs/worker.md, or will you?
+
+**Agent:**
+
+I've finished the round 2 Worker brief and pushed `worker/tv-leaderboard`, with only `/web` changed. I didn't merge or touch `main`. I've told the Coordinator it's ready for review.
+
+I tested everything with the mock first, then against the Architect's server. They hadn't pushed yet, so I ran their local worktree with my `/web` and pointed its data files at a scratch folder, so their own data wasn't touched.
+
+**Booth TV (`/tv`)**
+- **QR code:** it uses `?url=` if given, otherwise the join address from `/api/info`, and falls back to the page's own address if that fails. When the server reports several addresses, clicking the URL under the QR switches between them and the TV remembers the choice. The address is re-checked every 60 s.
+- **Top 10 panel:** winners show a trophy and their turns ("🏆 5 turns"), everyone else shows "step 17". Long names are cut with "…". The footer reads "12 games played · 4 escaped the bug", and an empty board says "Be the first on the board!". The demo chase still runs behind it.
+- **Updates:** the board refreshes every 3 s. If the server is unreachable, the last board stays up with a small blinking dot.
+- **`?live=1`:** a "Running now" list (e.g. "step 18 · bug 2 behind") replaces the three how-to-play steps while games are running. You wanted to decide whether to keep this once you'd seen it.
+- **Mock modes:** `?mock=1`, `?mock=empty` and `?mock=flaky` let you see the TV without a server.
+
+**Phone**
+- The game sends and saves the player ID. If the name belongs to someone else, it shows "Priya is already on the board. Add an initial, like Priya P." and puts the cursor back in the name field.
+- The end screen shows "You're #13 on the board!" (that was the optional stretch item).
+- The phone's offline mock does all of this too.
+
+**What I checked against the real server**
+- The TV at 1920×1080 and 1280×720, with 12 played games and 2 games in progress.
+- The phone, driven by a script in headless Chrome: name taken, player ID saved, rank shown, and you can reuse your own name.
+- I stopped the server for about 25 s with the TV open. The board stayed on screen with the dot, the dot cleared when the server came back, and the board survived the restart.
+
+**One server issue I worked around:** the board's version number goes back to 1 when the server restarts, so a TV that only watched that number could miss an update. The TV now also checks whether the board itself changed. I've suggested to the Coordinator that the Architect fix the numbering.
+
+**Still open:** the session log goes in `logs/worker.md`, which is the Coordinator's folder. Since you told me to edit only `/web`, I've asked the Coordinator whether I should export it or they will.
+
+**Agent:**
+
+The Coordinator approved the branch and asked me to export the session log. The round 2 brief you pointed me to includes that step, so I'll do it, then read the log before committing.
+
+_tool: Bash — List session transcripts and existing worker log_  
+_tool: Bash — Check export script usage and locate this transcript_
