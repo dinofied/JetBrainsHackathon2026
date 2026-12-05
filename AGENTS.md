@@ -77,6 +77,18 @@ powershell -ExecutionPolicy Bypass -File questions/build.ps1   # rebuild questio
 ```
 Requires Node 20+. Nothing else to install. The server reloads `questions.json` without a restart.
 
+### The live server (auto-deploy from `main`)
+The live game runs on the host laptop from a **separate, deploy-only clone** (default `~/edge-case-live`), started with:
+```powershell
+powershell -ExecutionPolicy Bypass -File tools/live-server.ps1
+```
+It checks GitHub every 30 s. When `main` moves, it pulls. If `server/` changed it restarts the server (games in progress
+are lost); `web/` and `questions/` changes go live without a restart. **So anything merged into `main` goes live within ~30 s.**
+Only merge working code. GitHub Actions (`.github/workflows/test.yml`) runs the server tests and validates `questions.json`
+on every push and PR. Check it's green before merging.
+Never edit files in the live clone. Its admin token is `~/edge-case-live/server/data/admin-token.txt`, and its
+unmatched-answers log is in the same folder.
+
 ## Decisions so far (2026-12-05)
 
 - **Ship without Mellum.** Answers are judged by list matching (exact, alias, variant, typo), and the Thinker's rarity is the final rarity.

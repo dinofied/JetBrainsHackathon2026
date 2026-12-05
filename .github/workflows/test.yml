@@ -1,0 +1,37 @@
+name: Server tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+      - name: Run server tests
+        working-directory: server
+        env:
+          JUDGE: fallback
+        run: npm test
+      - name: Validate questions.json
+        run: |
+          node -e '
+            const q = require("./questions/questions.json").questions;
+            const ids = new Set(); let bad = 0;
+            for (const x of q) {
+              if (ids.has(x.id)) { console.error("duplicate id", x.id); bad++; }
+              ids.add(x.id);
+              for (const a of x.answers) if (!Number.isInteger(a.rarity) || a.rarity < 1 || a.rarity > 6) { console.error("bad rarity", x.id, a.text); bad++; }
+            }
+            const reviewed = q.filter(x => x.reviewed).length;
+            console.log(q.length, "questions,", reviewed, "reviewed");
+            if (bad || reviewed === 0) process.exit(1);
+          '
