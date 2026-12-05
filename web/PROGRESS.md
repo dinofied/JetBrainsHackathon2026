@@ -5,10 +5,9 @@ Last updated: 2026-12-05
 ## Start here (new owner of /web)
 - Repo: github.com/dinofied/JetBrainsHackathon2026 (public). Roles, ownership and git workflow: `AGENTS.md` at the
   repo root; game rules + API contract: `COORDINATION.md`. Only edit `/web`.
-- Contacts: the Coordinator owns contracts and git (round 2: session `jetbrains-hakaton-slipstream-a9`).
-  Round 2 runs in separate worktrees: the Worker works in `E:slipstream-worker` on `worker/tv-leaderboard`,
-  commits and pushes only that branch, never pushes to `main`, never merges. Do not add the Kodee guidelines PDF or
-  the mascot zip to the repo.
+- Contacts: the Coordinator (see AGENTS.md) owns contracts and git. Work on a `worker/<topic>` branch (in its own
+  git worktree when other agents share the machine), commit and push only that branch, never push to `main`, never merge.
+  Do not add the Kodee guidelines PDF or the mascot zip to the repo.
 - Quick start: run the server (`cd server && npm start`), open `http://localhost:8080/` (game), `/?mock=1`
   (offline mock), `/tv` (booth screen). No build step, no npm install for `/web`.
 

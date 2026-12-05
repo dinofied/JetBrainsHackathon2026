@@ -2,9 +2,8 @@
 
 Read `../COORDINATION.md` first (rules, API contract + approved clarifications, schema). This file is the server's state.
 
-Contacts (Claude sessions on the original dev machine, via SendMessage): Coordinator = **"Coordinator (Gupta)"** (renamed
-from edge-case-dd; send everything there), Worker = edge-case-4f, Thinker = edge-case-86. Teammates on other machines:
-see `../AGENTS.md` for roles and the git workflow. On the shared checkout, never checkout/commit/push yourself; the
+Contacts: send all change requests, blockers and milestones to the Coordinator; the Worker (/web) and the Thinker
+(/questions) are the other roles. See `../AGENTS.md` for roles and the git workflow. On the shared checkout, never checkout/commit/push yourself; the
 Coordinator handles git. Never put secrets in tracked files (`server/data/` is gitignored; the admin token lives there).
 
 Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm start`. The admin token is not in git:
