@@ -1,6 +1,17 @@
 # /questions — Progress (Thinker)
 
-Read `../COORDINATION.md` first (schema + brief), then this file.
+Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
+
+## Quick start (new Thinker)
+- State: 50 questions, all `reviewed: true`, live in `questions.json` (the server hot-reloads it). Mellum is NOT used:
+  the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
+- Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
+  ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
+  `powershell -ExecutionPolicy Bypass -File questions\apply-ops.ps1 -Batch questions\batches\batch-01.json -Ops my-ops.txt`.
+  The ops for one run must only name questions in that batch file (see the Status table for which batch holds which id).
+- During the event: `triage.ps1` lists unmatched player answers (needs the server running; it reads the admin token at
+  runtime from `server/data/admin-token.txt`). NEVER copy the token into any tracked file (the repo is public).
+- Shared checkout on the original machine: do not checkout, switch branches, commit or push; the Coordinator commits.
 
 ## How it works
 - Source of truth: `batches/batch-NN.json` (10 questions each, same question schema as COORDINATION.md, wrapped in `{ "questions": [...] }`).
@@ -17,7 +28,7 @@ Read `../COORDINATION.md` first (schema + brief), then this file.
 - Lenses: A = rarity calibration + wrong/ambiguous answers; B = missing answers + aliases/typos; C = player's-eye (would a
   student under 30s say this? wording; expected wrong answers).
 - Merge rules: adopt a rarity change when 2+ reviewers agree (or 1 with a convincing reason); add valid missing answers;
-  DROP answers that are wrong for the wording (borderline left to Mellum / runtime); SPLIT aliases that are really a
+  DROP answers that are wrong for the wording; SPLIT aliases that are really a
   different thing into their own answer; remove aliases equal to the canonical text or too generic. Then `reviewed: true`.
 
 ## Status
@@ -42,23 +53,24 @@ Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd)
 4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build (server hot-reloads).
 
 ## Tools
+- ops/: the ops files used for the batch 04-05 merges and the completeness pass (history; safe to re-read, do not re-apply blindly).
 - build.ps1: validate + generate questions.json.
 - apply-ops.ps1: apply a plain-text ops file to a batch (Q/WORDING/REVIEWED/RARITY/DROP/RENAME/RMALIAS/ALIAS/SPLIT/ADD);
   skips colliding answers/aliases and logs them. Used to merge reviews for batches 04-05.
 - triage.ps1: list unmatched player answers from the running server.
+
 ## Decisions
 - Batches 04-05 merged via apply-ops.ps1: reviewers A+C decisions applied by hand, lens B additions applied in bulk, then
   scanned and cleaned (dropped product names in ML/CPU questions, terminals from shells, junk text, risky short aliases).
 - Without Mellum (no runtime judge) borderline-but-defensible answers are now INCLUDED at a fitting rarity rather than left out.
   Still excluded: HTML/CSS as programming languages, products as ML model types / CPU architectures, package managers as build tools.
-- Many answers per question (40-120) because the list is the reference for Mellum AND the only acceptance list if Mellum
-  is absent (Architect may ship without Mellum: download too slow). Unlisted = incorrect in that mode, so completeness matters.
+- Many answers per question (33-388): the game ships without Mellum, so the list is the only acceptance list.
 - Batches 04-05 favour closed-set questions where an exhaustive list is realistic.
 - Rewordings: jb-product-001 → "Name a JetBrains product (IDE, tool or language)." (Kotlin accepted r2);
   tools-gitcmd-001 → "Name a Git subcommand (git ___)."; data-dbms-001 → "Name a specific database management system (DBMS).";
   lang-kotlinkw-001 → "Name a Kotlin keyword."; data-format-001 → "Name a format for storing or exchanging structured data.";
   devops-container-001 → "Name a container or container-orchestration tool."; py-library-001 → "... (standard library counts)."
-- Deliberately NOT listed (borderline; runtime judge decides): Node.js as JS framework, Swift as GC language, Android Studio
+- Deliberately NOT listed in batches 01-03 (decided while Mellum was planned; they now score 0, revisit via triage if players type them): Node.js as JS framework, Swift as GC language, Android Studio
   as JetBrains product, Docker/Ansible as CI/CD, Postman/Storybook as test frameworks, Deno as package manager,
   Dynamic programming as paradigm, GraphQL/Markdown as data formats, CRC32/xxHash as crypto, Jupyter as Python library,
   Argo CD/Istio/Linkerd/Kubeflow as container tools, Memcached as DBMS, Topological sort as sorting algorithm.
