@@ -126,7 +126,7 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 
 **Saved data.** Everything lives in `server/data/` (gitignored) and survives restarts:
 - `results.jsonl` is the current board. The server appends one JSON line when a game ends (won or eaten):
-  `{ "v": 1, "gameId": "…", "name": "Ana", "status": "won", "step": 30, "turns": 9, "startedAt": 1764936000000, "finishedAt": 1764936300000 }`.
+  `{ "v": 1, "gameId": "…", "playerId": "…", "name": "Ana", "status": "won", "step": 30, "turns": 9, "startedAt": 1764936000000, "finishedAt": 1764936300000 }`.
   `step` is Kodee's final step, capped at 30. Lines that don't parse (a half-written line after a crash) are skipped.
   A `gameId` that appears twice counts once.
 - `games.json` holds every game in memory. It is rewritten atomically (temp file + rename) at most 1 s after each
@@ -140,7 +140,17 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 - A question that was being judged when the server stopped is open again (no stuck `already_answering`).
 - Phones need no change: their retry loop resends the answer once the server is back.
 
-**Ranking.** One entry per player name (its best run). Names are compared trimmed and case-insensitive.
+**Players and names.** A player is a phone, not a name.
+- `POST /api/game` takes an optional `playerId`: `{ "name": "Ana", "playerId": "…" }`. If it is missing or invalid
+  (anything other than 16–64 characters of `A–Z a–z 0–9 _ -`), the server makes a new one. The response always includes
+  it: `{ "gameId", "playerId", "state" }`. The phone saves it in localStorage and sends it with every new game.
+- A name belongs to one player per board. Names are compared trimmed, case-insensitive, with runs of spaces collapsed.
+  If the name is already on the current board, or in a game still playing, under a *different* `playerId`, the server
+  answers 409 `name_taken` (+ `name`). The same player can reuse their own name. A reset frees all names.
+- Known limits, accepted for a booth: another phone or a private window counts as a new player.
+
+**Ranking.** One entry per player (`playerId`), showing their best run and the name from that run.
+Old results without a `playerId` count as their own player (use the `gameId`).
 1. Winners first, fewer turns first.
 2. Then everyone else, higher `step` first.
 3. Ties: earlier `finishedAt` first.
@@ -158,8 +168,7 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
   ```
   `version` changes whenever anything in the response changes, so a client can skip redrawing when it hasn't.
   `live` lists up to 5 games still playing, most recently active first; games idle for over 2 minutes are left out.
-- `GET /api/game/:id` also returns `"rank"` once the game is over: the position of that player's name on the current
-  board, or `null`.
+- `GET /api/game/:id` also returns `"rank"` once the game is over: that player's position on the current board, or `null`.
 - `GET /api/info` →
   `{ "joinUrl": "http://192.168.1.23:8080/", "candidates": ["http://192.168.1.23:8080/", "http://172.29.80.1:8080/"], "source": "public_url" }`.
   `joinUrl` is the address phones should open (the QR code). The server picks it in this order:
@@ -252,11 +261,12 @@ types an IP address. This covers the judging points "crashes and restarts withou
 2. **Leaderboard** kept in memory: rebuilt from `results.jsonl` at startup, updated on every game end. Ranking as in the contract.
 3. **Save and restore games** (`used` Set → array; restore rules as in the contract). The 2 h sweep still applies.
 4. **Endpoints:** `GET /api/leaderboard`, `GET /api/info`, `POST /api/admin/leaderboard/reset`, `rank` on
-   `GET /api/game/:id`. Add board totals to `/api/health`.
+   `GET /api/game/:id`, `playerId` and 409 `name_taken` on `POST /api/game`. Add board totals to `/api/health`.
 5. **`start-booth.cmd`** at the repo root (you own this one file this round). Double-click to run: checks Node is
    installed (if not, a plain message with the nodejs.org link), starts the server in its own window titled
    "Edge Case server", waits until `/api/health` answers, then opens `http://localhost:8080/tv` in the default browser.
-6. **Tests** (`node --test`): ranking, ties and best-run-per-name; restart round trip (a new GameManager on the same
+6. **Tests** (`node --test`): ranking, ties and best-run-per-player; `playerId` issued when missing or invalid;
+   `name_taken` for another player's name (on the board and in a game still playing), but not for the same player; restart round trip (a new GameManager on the same
    data continues a game with a new deadline); a broken last line is skipped; a duplicate `gameId` counts once;
    reset archives; `/api/info` order incl. `PUBLIC_URL` and the request address. Existing tests stay green.
 7. Update `server/PROGRESS.md`.
@@ -277,8 +287,12 @@ Done when: tests pass; by hand, a game survives stopping and restarting the serv
 4. **"Running now" prototype**, only with `?live=1`: up to 5 rows from `live`, e.g. "Marko · step 18 · bug 2 behind".
    The user decides after seeing it.
 5. **Not this round:** the highlight animation for a new top-10 entry (backlog).
-6. **Stretch, only when 1–4 are done:** the phone end screen shows "You're #4 on the board!" from `rank`.
-7. Until the Architect's endpoints exist, use a TV mock (`/tv?mock=1`) with the contract's shapes. Then test against
+6. **Phone name screen** (`js/app.js`, `js/api.js`, `js/mock.js`): send the saved `playerId` with `POST /api/game`
+   and save the one the server returns (localStorage in try/catch; if storage fails, keep it for this page load).
+   On 409 `name_taken` show "Alex is already on the board. Add an initial, like Alex P." and keep the name field
+   focused. The mock implements `name_taken` too.
+7. **Stretch, only when 1–4 and 6 are done:** the phone end screen shows "You're #4 on the board!" from `rank`.
+8. Until the Architect's endpoints exist, use a TV mock (`/tv?mock=1`) with the contract's shapes. Then test against
    the real server: from the Architect's worktree run the server with `WEB_DIR=E:\slipstream-worker\web` and a free
    `PORT`. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
 
