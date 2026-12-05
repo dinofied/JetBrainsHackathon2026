@@ -37,6 +37,9 @@
   ];
   // Only for local testing: a word that the mock "rejects", so the rejected path can be exercised.
   var BLOCKED = ['badword'];
+  // Only for local testing: a name that is always "taken by another player", so name_taken can be exercised.
+  var TAKEN = ['alex'];
+  var PLAYER_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
   // Persist across page reloads so the refresh/reconnect path can be tested against the mock.
   var games = {};
@@ -50,9 +53,30 @@
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function latency() { return wait(150 + Math.random() * 450); }
 
-  function err(status, code, state) {
-    // Same shape as the real server: status + {"error": code, state?}
-    var e = new Error(code); e.status = status; e.data = { error: code }; if (state) e.data.state = clone(state); return e;
+  function err(status, code, state, extra) {
+    // Same shape as the real server: status + {"error": code, state?, ...extra}
+    var e = new Error(code); e.status = status; e.data = { error: code }; if (state) e.data.state = clone(state);
+    if (extra) for (var k in extra) e.data[k] = extra[k];
+    return e;
+  }
+
+  // Board as in COORDINATION.md "Ranking": best finished run per player, winners first (fewer turns), then higher step.
+  function board() {
+    var best = {};
+    Object.keys(games).forEach(function (id) {
+      var g = games[id], s = g.state;
+      if (s.status === 'playing') return;
+      var r = { playerId: g.playerId || id, won: s.status === 'won', turns: s.turn, step: Math.min(GOAL, s.player), at: g.finishedAt || 0 };
+      var b = best[r.playerId];
+      if (!b || better(r, b)) best[r.playerId] = r;
+    });
+    return Object.keys(best).map(function (k) { return best[k]; }).sort(function (a, b) { return better(a, b) ? -1 : 1; });
+  }
+  function better(a, b) {
+    if (a.won !== b.won) return a.won;
+    if (a.won && a.turns !== b.turns) return a.turns < b.turns;
+    if (a.step !== b.step) return a.step > b.step;
+    return a.at < b.at;
   }
 
   function nextQuestion(g) {
@@ -81,14 +105,24 @@
       var name = String((body && body.name) || '').trim();
       if (!name) throw err(400, 'name_required');
       if (BLOCKED.some(function (b) { return norm(name).indexOf(b) >= 0; })) throw err(400, 'name_rejected');
+      var playerId = PLAYER_ID.test(body.playerId || '') ? body.playerId : uid() + uid() + uid();
+      var taken = TAKEN.indexOf(norm(name)) >= 0 || Object.keys(games).some(function (k) {
+        return norm(games[k].name) === norm(name) && games[k].playerId !== playerId;
+      });
+      if (taken) throw err(409, 'name_taken', null, { name: name });
       var id = uid();
-      games[id] = { name: name, used: [], current: null,
+      games[id] = { name: name, playerId: playerId, used: [], current: null,
         state: { player: START_PLAYER, bug: START_BUG, turn: 0, status: 'playing' } };
-      return { gameId: id, state: clone(games[id].state) };
+      return { gameId: id, playerId: playerId, state: clone(games[id].state) };
     },
     getGame: function (id) {
       var g = games[id]; if (!g) throw err(404, 'game_not_found');
       var out = { state: clone(g.state), name: g.name, lastResult: g.lastResult || null };
+      if (g.state.status !== 'playing') {
+        var pid = g.playerId || id, rank = null;
+        board().forEach(function (r, i) { if (r.playerId === pid) rank = i + 1; });
+        out.rank = rank;
+      }
       if (g.current && g.state.status === "playing") out.question = { questionId: g.current.questionId, text: g.current.q.text, deadline: g.current.deadline };
       return out;
     },
@@ -124,6 +158,7 @@
       }
       s.turn += 1;
       g.current = null;
+      if (s.status !== 'playing') g.finishedAt = Date.now();
       g.lastResult = {
         verdict: r.verdict, matched: r.verdict === "correct" ? r.matched : null, rarity: r.verdict === "correct" ? r.rarity : 0,
         playerMoved: playerMoved, bugMoved: bugMoved, state: clone(s)

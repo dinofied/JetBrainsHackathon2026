@@ -6,7 +6,7 @@
 
   var api = window.EdgeApi;
   var GOAL = 30, MIN = -5, NERVOUS_GAP = 4;
-  var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name';
+  var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name', LS_PLAYER = 'edgecase.playerId';
   var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
   var VERDICT = { correct: 'Correct!', incorrect: 'Not quite', rejected: 'Rejected', timeout: "Time's up!" };
@@ -23,12 +23,16 @@
     result: $('result'), rVerdict: $('r-verdict'), rAnswer: $('r-answer'), rRarity: $('r-rarity'), rPips: $('r-pips'),
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
     panelMsg: $('panel-msg'),
-    endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), againGo: $('again-go'), confetti: $('confetti'),
+    endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), againGo: $('again-go'), confetti: $('confetti'),
     toast: $('toast')
   };
 
   var game = { id: null, name: '', state: null, question: null, answering: false, timerRaf: 0, timedOut: false };
   var scene = null;
+  // A player is this phone: the server issues a playerId with the first game and we send it with every new game,
+  // so the name stays ours on the board. If storage fails (private mode), it lasts for this page load.
+  var playerId = null;
+  try { playerId = localStorage.getItem(LS_PLAYER); } catch (e) { /* no storage */ }
 
   // ---------- helpers ----------
   function show(screen) {
@@ -78,7 +82,11 @@
     var name = ui.nameInput.value.trim();
     if (!name) { ui.nameInput.focus(); return; }
     ui.nameGo.disabled = true; ui.nameErr.hidden = true;
-    api.createGame(name).then(function (res) {
+    api.createGame(name, playerId).then(function (res) {
+      if (res.playerId) {
+        playerId = res.playerId;
+        try { localStorage.setItem(LS_PLAYER, playerId); } catch (e) { /* keep it in memory */ }
+      }
       game.id = res.gameId; game.name = name; game.state = res.state;
       localStorage.setItem(LS_GAME, res.gameId);
       localStorage.setItem(LS_NAME, name);
@@ -87,11 +95,13 @@
     }).catch(function (e) {
       ui.nameGo.disabled = false;
       var c = code(e);
-      ui.nameErr.textContent = c === 'name_rejected' ? 'That name isn’t allowed. Please pick another one.'
+      ui.nameErr.textContent = c === 'name_taken' ? name + ' is already on the board. Add an initial, like ' + name + ' P.'
+        : c === 'name_rejected' ? 'That name isn’t allowed. Please pick another one.'
         : isNetwork(e) ? 'Can’t reach the game server. Check the Wi-Fi and try again.'
         : c === 'no_questions' ? 'No questions are loaded on the server yet. Ask the booth staff.'
         : 'Something went wrong (' + c + '). Try again.';
       ui.nameErr.hidden = false;
+      if (c === 'name_taken') ui.nameInput.focus();
     });
   });
 
@@ -261,11 +271,24 @@
     ui.endText.textContent = won
       ? 'Kodee reached the lighthouse in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Nice edge cases!'
       : 'Kodee got to step ' + state.player + ' of 30 in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
+    showRank(game.id);
     show(ui.sEnd);
     gsap.fromTo('.end-card > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' });
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (won && !reduced) confetti();
     else if (reduced) { /* static end screen */ } else gsap.fromTo(ui.endImg, { rotation: -6 }, { rotation: 6, duration: 0.12, repeat: 7, yoyo: true, ease: 'sine.inOut', onComplete: function () { gsap.set(ui.endImg, { rotation: 0 }); } });
+  }
+
+  // "You're #4 on the board!": the server adds `rank` to GET /api/game/:id once the game is over.
+  function showRank(id) {
+    ui.endRank.hidden = true;
+    if (!id) return;
+    api.getGame(id).then(function (res) {
+      if (!res || !res.rank || game.id !== id) return;
+      ui.endRank.textContent = 'You’re #' + res.rank + ' on the board!';
+      ui.endRank.hidden = false;
+      gsap.fromTo(ui.endRank, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' });
+    }).catch(function () { /* no rank, no line */ });
   }
 
   function confetti() {
