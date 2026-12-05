@@ -40,6 +40,14 @@ module.exports = {
   playerStart: 0,
   bugStart: -5,
   gameTtlMs: int('GAME_TTL_MS', 2 * 60 * 60 * 1000),
+  // Board and saved games (results.jsonl, games.json, board.json, archive/). Gitignored.
+  dataDir: process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(SERVER_DIR, 'data'),
+  // games.json is written at most this long after a change.
+  saveDelayMs: int('SAVE_DELAY_MS', 1_000),
+  // Games with no activity for this long drop out of the TV's "running now" list and the `playing` total.
+  liveIdleMs: 2 * 60 * 1000,
+  // Address phones should open, when the server is behind a tunnel or hosted (GET /api/info).
+  publicUrl: process.env.PUBLIC_URL || '',
 
   // Judge: "fallback" (list matching only; the default, decided by the user to ship without Mellum for now)
   // or "mellum" (Mellum via Ollama, which falls back automatically when Ollama is down).

@@ -23,14 +23,102 @@ function bugSpeed(turn) {
  * state.turn = number of turns completed (0 before the first answer). The turn being played is turn + 1.
  */
 class GameManager {
-  constructor({ questions, judge, config, log = console, now = () => Date.now(), random = Math.random }) {
+  constructor({ questions, judge, config, log = console, now = () => Date.now(), random = Math.random,
+    storage = null, leaderboard = null }) {
     this.questions = questions;
     this.judge = judge;
     this.config = config;
     this.log = log;
     this.now = now;
     this.random = random;
+    this.storage = storage;
+    this.leaderboard = leaderboard;
     this.games = new Map();
+    this.saveTimer = null;
+  }
+
+  /** Restores saved games after a restart. An open question gets a fresh deadline so nobody loses a turn to downtime. */
+  restore(saved) {
+    const t = this.now();
+    for (const s of saved || []) {
+      if (!s?.id || this.games.has(s.id)) continue;
+      const game = { ...s, used: new Set(s.used || []), history: s.history || [] };
+      if (game.current) {
+        // Not `resolving`: a question that was being judged when the server stopped is open again.
+        game.current = {
+          questionId: s.current.questionId, text: s.current.text,
+          deadline: Math.max(s.current.deadline, t + this.config.answerWindowMs), resolving: false,
+        };
+      }
+      this.games.set(game.id, game);
+      // A game that ended but whose result line was lost (crash between the two writes) still reaches the board.
+      if (game.status !== 'playing' && !game.recorded) this.record(game);
+    }
+    this.sweep();
+    return this.games.size;
+  }
+
+  serialize(game) {
+    const { current, used, ...rest } = game;
+    return {
+      ...rest,
+      used: [...used],
+      current: current && { questionId: current.questionId, text: current.text, deadline: current.deadline },
+    };
+  }
+
+  /** Something changed: write games.json at most `saveDelayMs` (1 s) later. */
+  changed() {
+    if (!this.storage || this.saveTimer) return;
+    this.saveTimer = setTimeout(() => this.flush(), this.config.saveDelayMs ?? 1000);
+    this.saveTimer.unref?.();
+  }
+
+  /** Writes all games now (also on shutdown). */
+  flush() {
+    clearTimeout(this.saveTimer);
+    this.saveTimer = null;
+    if (!this.storage) return;
+    const onError = (e) => this.log.error?.(`[game] could not save games: ${e.stack || e}`);
+    try {
+      Promise.resolve(this.storage.saveGames([...this.games.values()].map((g) => this.serialize(g)))).catch(onError);
+    } catch (e) {
+      onError(e);
+    }
+  }
+
+  /** Puts a finished game on the board (once per game). */
+  record(game) {
+    const result = {
+      v: 1, gameId: game.id, name: game.name, status: game.status,
+      step: Math.min(game.player, this.config.winStep), turns: game.turn,
+      startedAt: game.createdAt, finishedAt: game.updatedAt,
+    };
+    game.recorded = true;
+    if (this.leaderboard && !this.leaderboard.add(result)) return; // already on the board
+    if (!this.storage) return;
+    const onError = (e) => this.log.error?.(`[game] could not save result of ${game.id}: ${e.stack || e}`);
+    try {
+      Promise.resolve(this.storage.appendResult(result)).catch(onError);
+    } catch (e) {
+      onError(e);
+    }
+  }
+
+  /** Games still playing and active in the last `liveIdleMs` (2 min), most recently active first. */
+  live(limit = 5) {
+    const since = this.now() - (this.config.liveIdleMs ?? 120_000);
+    return [...this.games.values()]
+      .filter((g) => g.status === 'playing' && g.updatedAt >= since)
+      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .slice(0, limit)
+      .map((g) => ({ name: g.name, player: g.player, bug: g.bug, turn: g.turn }));
+  }
+
+  /** Position of this game's player on the current board once the game is over, else undefined. */
+  rank(game) {
+    if (game.status === 'playing' || !this.leaderboard) return undefined;
+    return this.leaderboard.rankOf({ gameId: game.id, name: game.name });
   }
 
   create(name) {
@@ -51,6 +139,7 @@ class GameManager {
       updatedAt: t,
     };
     this.games.set(id, game);
+    this.changed();
     this.log.info?.(`[game] ${id} created for "${name}"`);
     return game;
   }
@@ -90,6 +179,7 @@ class GameManager {
     const q = fresh[Math.floor(this.random() * fresh.length)];
     game.used.add(q.id);
     game.updatedAt = this.now();
+    this.changed();
     return { questionId: q.id, text: q.text, deadline: this.now() + this.config.answerWindowMs, resolving: false };
   }
 
@@ -173,6 +263,8 @@ class GameManager {
     };
     game.lastResult = result;
     game.history.push(result);
+    if (game.status !== 'playing') this.record(game);
+    this.changed();
     this.log.info?.(`[game] ${game.id} turn ${turn}: "${result.answer}" → ${result.verdict} r${result.rarity} ` +
       `(${result.source}, ${result.judgeMs}ms) player ${game.player} bug ${game.bug} ${game.status}`);
     return result;
@@ -180,7 +272,14 @@ class GameManager {
 
   sweep() {
     const cutoff = this.now() - this.config.gameTtlMs;
-    for (const [id, g] of this.games) if (g.updatedAt < cutoff) this.games.delete(id);
+    let removed = 0;
+    for (const [id, g] of this.games) {
+      if (g.updatedAt < cutoff) {
+        this.games.delete(id);
+        removed++;
+      }
+    }
+    if (removed) this.changed();
   }
 }
 
