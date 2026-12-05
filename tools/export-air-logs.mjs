@@ -53,8 +53,24 @@ for (const p of ['server/data/admin-token.txt']) {
 }
 if (process.env.ADMIN_TOKEN) secrets.push(process.env.ADMIN_TOKEN);
 
+// The real home directory and username, in every form they appear in transcripts (handles spaces in names).
+const home = os.homedir();
+const homeForms = [...new Set([
+  home,
+  home.replace(/\\/g, '/'),                                                              // C:/Users/First Last
+  home.replace(/^([A-Za-z]):/, (_, d) => '/' + d.toLowerCase()).replace(/\\/g, '/'),     // /c/Users/First Last
+  home.replace(/[:\\/ ]/g, '-'),                                                         // C--Users-First-Last (project slug)
+])].sort((a, b) => b.length - a.length);
+const escapeRe = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const homeRe = new RegExp(homeForms.map(escapeRe).join('|'), 'gi');
+let userName = '';
+try { userName = os.userInfo().username; } catch { /* not available */ }
+const userRe = userName.length >= 3 ? new RegExp(`\\b${escapeRe(userName)}\\b`, 'gi') : null;
+
 function redact(s) {
   for (const v of secrets) s = s.split(v).join('[REDACTED-TOKEN]');
+  s = s.replace(homeRe, '~');
+  if (userRe) s = s.replace(userRe, '[user]');
   return s
     .replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g, '[REDACTED-EMAIL]')
     .replace(/\b(gh[opsur]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9_-]{20,}|xox[abp]-[A-Za-z0-9-]{10,}|AKIA[0-9A-Z]{16})\b/g, '[REDACTED-KEY]')
@@ -140,6 +156,11 @@ fs.mkdirSync(path.dirname(logPath), { recursive: true });
 const sessionId = path.basename(file, '.jsonl').slice(0, 8);
 const section = `\n\n---\n\n## ${(first || '').slice(0, 10)} — session \`${sessionId}\`${author ? ` — ${redact(author)}` : ''}\n\n_${first || '?'} → ${last || '?'}_\n\n` + collapsed.map(redact).join('\n\n') + '\n';
 const rel = path.relative(repoRoot, logPath);
+const leaks = homeForms.filter((f) => section.toLowerCase().includes(f.toLowerCase()));
+if (leaks.length || (userRe && userRe.test(section))) {
+  console.error('Refusing to write: the home path or username is still in the output. Please report this.');
+  process.exit(1);
+}
 if (!fs.existsSync(logPath)) {
   const header = `# ${role[0].toUpperCase() + role.slice(1)} log\n\nAppend-only. Each section is one agent session, exported with \`tools/export-air-logs.mjs\`.\nAdd yours at the bottom; never rewrite other people's sections.\n`;
   fs.writeFileSync(logPath, header + section);
