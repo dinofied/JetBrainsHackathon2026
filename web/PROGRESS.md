@@ -2,9 +2,38 @@
 
 Last updated: 2026-12-05
 
-## Contacts
-- Coordinator session is now named **"Coordinator (Gupta)"** (renamed from edge-case-dd on 2026-12-05; same session).
-  Send API questions, blockers and milestones there.
+## Start here (new owner of /web)
+- Repo: github.com/dinofied/JetBrainsHackathon2026 (public). Roles, ownership and git workflow: `AGENTS.md` at the
+  repo root; game rules + API contract: `COORDINATION.md`. Only edit `/web`.
+- Contacts: the Coordinator (session "Coordinator (Gupta)", formerly edge-case-dd) owns contracts and git. On the
+  original machine all agents share one checkout: **do not checkout/switch branches, commit or push**; ask the
+  Coordinator to commit. Do not add the Kodee guidelines PDF or the mascot zip to the repo.
+- Quick start: run the server (`cd server && npm start`), open `http://localhost:8080/` (game), `/?mock=1`
+  (offline mock), `/tv` (booth screen). No build step, no npm install for `/web`.
+
+## File map (where to change what)
+| File | What |
+|---|---|
+| `index.html` | All phone screens (markup). Asset URLs carry `?v=N` — bump on every JS/CSS change. |
+| `css/style.css` | Phone styles; `.compact` = short viewport / keyboard open. |
+| `js/app.js` | Screen flow, countdown, submit, error codes, reconnect, keyboard fit (`fitViewport`). |
+| `js/api.js` | HTTP client; `?mock=1`, `?api=` switches; server clock offset. |
+| `js/mock.js` | In-browser mock server (same contract). |
+| `js/scene.js` | World art, Kodee rig, bug, all animations (`runKodee`, `crawlBug`, `setNervous`, `eat`, `celebrate`). Palette in `C`. |
+| `tv/*` | Booth TV attract screen + QR. |
+| `assets/kodee/` | Official Kodee files (unmodified copies). |
+| `vendor/` | `gsap.min.js` (3.15.1), `qrcode.js` (qrcode-generator 2.0.4). |
+
+To make the no-limb fallback the default (if the mascot guidelines forbid posing limbs): in `js/scene.js` change
+`var LIMBS = … !== "whole";` to `var LIMBS = false;` and bump `?v=`.
+
+## Third-party assets & licenses
+- Kodee: official Kotlin mascot artwork by JetBrains, from the public Kotlin brand assets
+  (kotlinlang.org/docs/kotlin-brand-assets.html, `kotlin_mascot_2.zip`). Usage terms in the mascot guidelines are
+  not yet reviewed — see Open questions.
+- GSAP 3.15.1: GreenSock standard no-charge license (`vendor/GSAP-README.md`).
+- qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
+- Bug, Kotlin Island world, UI: original work for this project.
 
 ## Current directive (from the user via the Coordinator, 2026-12-05)
 - Core is done. **No new polish work.** Stay idle until the Coordinator sends phone-test feedback or the
@@ -58,7 +87,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 
 ### In progress / next steps
 1. (done) Win path.
-2. Test on a real phone over LAN (`http://192.168.15.225:8080`). Not possible from this session (no device);
+2. Test on a real phone over LAN (`http://<LAN-IP>:8080`). Not possible from this session (no device);
    needs a human. Check: keyboard does not cover timer/input, animation smoothness.
 3. (done) `prefers-reduced-motion`: no tremble/shake, no ambient gulls/flag/beam, no confetti or end-screen wobble;
    gameplay run/crawl still animate (they show the result). Remaining polish idea: verify idle CPU on hidden tabs.
@@ -71,8 +100,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
 - Offline / without server: serve `/web` with anything static and open `/?mock=1`, or open `index.html` directly
-  from disk (file:// auto-uses the mock). Node is **not** installed in this Windows user's PATH for the worker
-  session; the Architect's server runs separately.
+  from disk (file:// auto-uses the mock). (On the original machine Node was not on the worker session's PATH;
+  the server ran in the Architect's session.)
 - Reset a stuck game: `localStorage.clear()` in the console.
 
 ## Decisions (and why)
