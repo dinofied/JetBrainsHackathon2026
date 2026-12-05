@@ -3,8 +3,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const crypto = require('node:crypto');
-const { HttpError, publicResult } = require('./game');
+const { HttpError, publicResult, playerIdOrNew } = require('./game');
 const { checkName } = require('./moderation');
+const { joinInfo } = require('./info');
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
@@ -16,14 +17,27 @@ const MIME = {
   '.lottie': 'application/zip',
 };
 
-function createApp({ games, judge, questions, config, log = console }) {
+function createApp({ games, judge, questions, config, log = console, leaderboard = null, storage = null }) {
+  // GET /api/leaderboard `version`: bumped whenever the response for a given limit differs from the last one served.
+  // Starts at the process start time, so a TV never sees a version from before a restart again.
+  let boardVersion = Date.now();
+  const lastBoard = new Map(); // limit -> { json, version }
+
+  function boardTotals() {
+    return {
+      games: leaderboard ? leaderboard.games : 0,
+      wins: leaderboard ? leaderboard.wins : 0,
+      playing: games.live(Infinity).length,
+    };
+  }
+
   const routes = [
     ['POST', /^\/api\/game\/?$/, async (req) => {
       const body = await readJson(req);
       const check = checkName(body.name);
       if (!check.ok) throw new HttpError(400, 'name_rejected', { verdict: 'rejected', reason: check.reason });
-      const game = games.create(check.name);
-      return [201, { gameId: game.id, state: games.state(game) }];
+      const game = games.create(check.name, playerIdOrNew(body.playerId));
+      return [201, { gameId: game.id, playerId: game.playerId, state: games.state(game) }];
     }],
     ['GET', /^\/api\/game\/([\w-]+)\/question\/?$/, async (_req, [id]) => [200, games.question(id)]],
     ['POST', /^\/api\/game\/([\w-]+)\/answer\/?$/, async (req, [id]) => {
@@ -39,7 +53,41 @@ function createApp({ games, judge, questions, config, log = console }) {
       // (refresh, timeout resolved server-side) can still show what happened.
       if (game.lastResult) out.lastResult = publicResult(game.lastResult, game, games);
       if (game.current) out.question = { questionId: game.current.questionId, text: game.current.text, deadline: game.current.deadline };
+      const rank = games.rank(game);
+      if (rank !== undefined) out.rank = rank;
       return [200, out];
+    }],
+    ['GET', /^\/api\/leaderboard\/?$/, async (req) => {
+      const raw = Number.parseInt(new URL(req.url, 'http://x').searchParams.get('limit') ?? '', 10);
+      const limit = Number.isFinite(raw) ? Math.min(50, Math.max(1, raw)) : 10;
+      const body = {
+        boardStartedAt: leaderboard ? leaderboard.startedAt : null,
+        totals: boardTotals(),
+        entries: leaderboard ? leaderboard.entries(limit) : [],
+        live: games.live(5),
+      };
+      const json = JSON.stringify(body);
+      let memo = lastBoard.get(limit);
+      if (!memo || memo.json !== json) {
+        memo = { json, version: ++boardVersion };
+        lastBoard.set(limit, memo);
+      }
+      return [200, { version: memo.version, ...body }];
+    }],
+    ['GET', /^\/api\/info\/?$/, async (req) => [200, joinInfo({
+      publicUrl: config.publicUrl,
+      hostHeader: req.headers.host,
+      proto: String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim() || 'http',
+      port: config.port,
+    })]],
+    ['POST', /^\/api\/admin\/leaderboard\/reset\/?$/, async (req) => {
+      requireAdmin(req, config);
+      if (!storage || !leaderboard) throw new HttpError(503, 'no_storage');
+      const now = Date.now();
+      const archived = await storage.archiveResults(now);
+      leaderboard.reset(now);
+      log.info?.(`[board] reset; old board archived to ${archived}`);
+      return [200, { archived }];
     }],
     ['GET', /^\/api\/admin\/unmatched\/?$/, async (req) => {
       requireAdmin(req, config);
@@ -57,6 +105,8 @@ function createApp({ games, judge, questions, config, log = console }) {
       questionsFile: questions.file,
       questionsError: questions.lastError,
       activeGames: games.games.size,
+      board: { ...boardTotals(), players: leaderboard ? leaderboard.best.size : 0, boardStartedAt: leaderboard?.startedAt ?? null },
+      dataDir: storage?.dir ?? null,
       webDir: config.webDir,
       now: Date.now(),
     }]],
