@@ -101,6 +101,9 @@ unmatched-answers log is in the same folder.
 - Inappropriate answers and names are rejected by a server-side blocklist (`server/src/moderation.js`).
 - Art: Kotlin Island at dusk, flat Kurzgesagt-like style. Kodee is the official artwork from kotlinlang.org brand assets.
 - Token budget: keep agents lean. Finish the core before polishing.
+- **Round 2 (leaderboard, saved games, live TV):** the board and all games in progress are saved as JSON in
+  `server/data/` and survive restarts. The TV shows the QR code and a live top 10, and the QR address comes from the
+  server (`GET /api/info`), so nobody types an IP. Contract and briefs: `COORDINATION.md`.
 
 ## Open items (pick these up)
 
@@ -111,6 +114,12 @@ unmatched-answers log is in the same folder.
 | Mascot guidelines: may the official Kodee files in `web/assets/kodee/` be published in a public repo? | user | **yes** |
 | Completeness pass on closed-set questions (HTTP codes, git, Linux, JetBrains, protocols, keywords) | Thinker | done |
 | Same completeness pass on the open-ended questions | Thinker | optional, not started |
-| "Recent wins" ticker on `/tv` (needs `GET /api/recent-wins`) | Architect + Worker | optional, not decided |
+| Leaderboard, saved games, `/api/info`, one-click `start-booth.cmd` | Architect | round 2, in progress |
+| TV: QR from `/api/info`, live top 10, "running now" prototype (`?live=1`) | Worker | round 2, in progress |
+| Highlight animation for a new top-10 entry on `/tv` | Worker | backlog |
+| "Running now" strip on `/tv`: keep or drop after seeing the prototype | user | after round 2 |
+| Operator page: reset button, event name, stats (replaces the reset endpoint for non-technical staff) | Architect + Worker | backlog |
+| Public address: free tunnel (ngrok fixed domain / Cloudflare Tunnel) via `PUBLIC_URL`, or hosting. Vercel would need a hosted DB for games and the board | Coordinator | backlog |
+| "Recent wins" ticker on `/tv` | Architect + Worker | replaced by the live leaderboard |
 | Live-event triage of the unmatched-answers log | Thinker | during the event |
 | Enable Mellum later (`JUDGE=mellum`, Mellum2.1-Instruct recommended) | Architect | deferred |
