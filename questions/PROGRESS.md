@@ -92,7 +92,7 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - For the Architect: moderation.js substring 'twat' blocks typo'd "smartwatch"/"wristwatch"/"Sweetwater", 'fuk'
   blocks "Fukuoka", 'boob' blocks "haboob", 'pedo' blocks "pedology". Exact matches are unaffected (moderation only runs
   when the match is not exact), so it only hits misspellings. Suggest adding these to ALLOW.
-- Next: push and open the PR when the user says so; apply review feedback with apply-ops.ps1. Do not merge.
+- Pushed to PR #11 (shared with the win-at-step-23 change; needs Architect, Worker, Coordinator and Thinker approval). CI green. Next: apply review feedback with apply-ops.ps1. Do not merge until approved and the user says so.
 
 ## Done (merged as PR #2): expansion to 200 questions (branch thinker/more-questions, draft PR #2)
 - User request (2026-12-05): add questions to every category, both really easy and harder ones; max 200 questions in total
