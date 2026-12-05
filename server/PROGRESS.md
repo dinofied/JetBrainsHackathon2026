@@ -59,6 +59,15 @@ NEXT
    `node scripts/eval-mellum.js --style chat` (and `--style completion --model mellum-4b`), report to the Coordinator,
    start with `JUDGE=mellum`.
 
+## Live booth server (auto-deploy, set up by the Coordinator)
+- `tools/live-server.ps1` (repo root) runs the server from a deploy-only clone at `~/edge-case-live` on port 8080.
+  Every 30 s it fetches `origin/main` and fast-forwards. It restarts the server only when `server/` changed, and also when it dies.
+  So **server changes go live once they're pushed to main**: no manual restart.
+- The live admin token and unmatched log are in `~/edge-case-live/server/data/` (not in this checkout's `server/data/`).
+- **Never start another server on 8080** on the booth machine. For local testing: `PORT=8099 npm start`.
+- CI: `.github/workflows/test.yml` runs `npm test` plus a questions.json check on every push/PR.
+- The server logs uncaught exceptions instead of dying, and exits with a clear message (code 1) if the port is taken.
+
 ## How to run
 Requires Node ≥ 20 (Node 26 installed via winget; in a fresh PowerShell the PATH may need a restart). No npm dependencies.
 ```

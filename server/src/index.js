@@ -14,6 +14,12 @@ const server = createApp({ games, judge, questions, config, log });
 
 setInterval(() => games.sweep(), 60_000).unref();
 
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') log.error(`[server] port ${config.port} is already in use: another server instance is running?`);
+  else log.error(`[server] listen error: ${e.stack || e}`);
+  process.exit(1);
+});
+
 server.listen(config.port, config.host, () => {
   log.info(`[server] Edge Case listening on port ${config.port}`);
   log.info(`[server] questions: ${questions.file} (${questions.questions.length} reviewed)`);
@@ -45,4 +51,8 @@ function lanUrls(port) {
   return out.length ? out : [`http://localhost:${port}/`];
 }
 
-for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { server.close(); process.exit(0); });
+for (const sig of ['SIGINT', 'SIGTERM']) process.on(sig, () => { log.info(`[server] ${sig}, shutting down`); server.close(); process.exit(0); });
+// Keep serving the booth if a request handler throws somewhere unexpected; log it so it can be fixed.
+process.on('uncaughtException', (e) => log.error(`[server] uncaughtException: ${e.stack || e}`));
+process.on('unhandledRejection', (e) => log.error(`[server] unhandledRejection: ${e?.stack || e}`));
+process.on('exit', (code) => log.info(`[server] exit code ${code}`));
