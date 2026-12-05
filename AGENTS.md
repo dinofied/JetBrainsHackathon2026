@@ -80,7 +80,7 @@ powershell -ExecutionPolicy Bypass -File questions/build.ps1   # rebuild questio
 Requires Node 20+. Nothing else to install. The server reloads `questions.json` without a restart.
 
 ### The live server (manual deploy from `main`)
-The live game runs on the host laptop from a **separate, deploy-only clone** (default `~/edge-case-live`). It is updated
+The live game runs on the host laptop (dinofied's) from a **separate, deploy-only clone** (default `~/edge-case-live`). It is updated
 **only by hand**, when the host decides, because a server restart ends every game in progress (games live in memory):
 ```powershell
 powershell -ExecutionPolicy Bypass -File tools/deploy-live.ps1 -Status   # what would change, active games
