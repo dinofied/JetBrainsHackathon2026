@@ -3,7 +3,7 @@
 Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
 
 ## Quick start (new Thinker)
-- State: 50 questions, all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
+- State: 200 questions (batches 01-20), all `reviewed: true`, in `questions.json`. Batches 06-20 (150 questions) are on branch thinker/more-questions, PR #2, until it is merged. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
   the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
 - Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
   ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
@@ -39,10 +39,25 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
 | 03 | lang-kotlinkw-001, os-distro-001, web-browser-001, se-paradigm-001, data-sqlkw-001, data-format-001, devops-container-001, algo-graph-001, sec-crypto-001, py-library-001 | YES |
 | 04 | net-port-001, web-httpheader-001, lang-compiled-001, web-jsarray-001, kotlin-stdlib-001, tools-editor-001, sec-webvuln-001, hw-cpuarch-001, ai-mlalgo-001, gamedev-engine-001 | YES |
 | 05 | cloud-provider-001, tools-buildtool-001, os-wincmd-001, lang-any-001, tools-shell-001, data-imgformat-001, apache-project-001, sec-tool-001, ai-llm-001, lang-jvm-001 | YES |
+| 06 | hw-component-001, hw-peripheral-001, tech-company-001, web-site-001, web-socialmedia-001, tools-messaging-001, web-searchengine-001, hw-console-001, data-fileext-001, hw-keyboardkey-001 | PR #2 (human review) |
+| 07 | lang-datatype-001, se-jobrole-001, hw-port-001, hw-storage-001, net-wireless-001, tools-office-001, tools-videocall-001, tools-design-001, cloud-storage-001, tech-person-001 | PR #2 (human review) |
+| 08 | web-cssunit-001, web-csscolor-001, web-httpmethod-001, web-cms-001, web-server-001, web-jsruntime-001, web-cssfw-001, web-domevent-001, web-htmlattr-001, web-jsstring-001 | PR #2 (human review) |
+| 09 | lang-pythonkw-001, lang-jskw-001, lang-ckw-001, lang-cskw-001, lang-gokw-001, lang-rustkw-001, py-exception-001, py-strmethod-001, py-dunder-001, lang-functional-001 | PR #2 (human review) |
+| 10 | java-class-001, java-exception-001, java-annotation-001, java-framework-001, kotlin-lib-001, kotlin-coroutines-001, jb-refactoring-001, jb-toolwindow-001, java-collection-001, kotlin-type-001 | PR #2 (human review) |
+| 11 | os-concept-001, os-filesystem-001, os-linuxdir-001, os-signal-001, os-version-001, tools-terminal-001, tools-vim-001, os-schedalgo-001, os-windowsapp-001, os-macapp-001 | PR #2 (human review) |
+| 12 | tools-vcs-001, tools-githost-001, tools-linter-001, tools-debugger-001, tools-pm-001, tools-docs-001, devops-dockercmd-001, devops-k8s-001, devops-iac-001, devops-monitoring-001 | PR #2 (human review) |
+| 13 | devops-virt-001, devops-mq-001, cloud-gcp-001, cloud-azure-001, cloud-concept-001, web-bundler-001, tools-apitool-001, sec-passwordmgr-001, web-apistyle-001, web-nodemodule-001 | PR #2 (human review) |
+| 14 | data-sqlfunc-001, data-dbconcept-001, data-viz-001, data-compression-001, data-mediaformat-001, data-encoding-001, data-orm-001, data-nosql-001, data-unit-001, data-spreadsheetfunc-001 | PR #2 (human review) |
+| 15 | hw-laptopbrand-001, hw-gadget-001, hw-smarthome-001, hw-wearable-001, hw-phonemodel-001, hw-chipline-001, hw-audiobrand-001, hw-camerabrand-001, tech-ev-001, tech-streaming-001 | PR #2 (human review) |
+| 16 | math-prime-001, math-square-001, math-shape-001, math-solid-001, math-constant-001, math-mathematician-001, math-branch-001, math-theorem-001, math-numbertype-001, math-bignumber-001 | PR #2 (human review) |
+| 17 | sci-element-001, phys-unit-001, phys-physicist-001, sci-solarsystem-001, phys-quantity-001, phys-particle-001, sci-energysource-001, phys-law-001, tech-invention-001, phys-siprefix-001 | PR #2 (human review) |
+| 18 | sec-malware-001, sec-auth-001, sec-famoushack-001, ai-chatbot-001, ai-company-001, ai-concept-001, ai-imagegen-001, ai-framework-001, tech-robot-001, sec-habit-001 | PR #2 (human review) |
+| 19 | net-tld-001, net-telecom-001, net-concept-001, net-device-001, net-tool-001, algo-famous-001, algo-problem-001, tech-acronym-001, tech-email-001, tech-payment-001 | PR #2 (human review) |
+| 20 | game-famous-001, game-genre-001, game-character-001, game-platform-001, gamedev-term-001, gamedev-graphicsapi-001, se-methodology-001, se-testingtype-001, se-license-001, se-principle-001 | PR #2 (human review) |
 
 Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent). Next message: when completeness pass is done.
 
-## Next steps (priorities from Coordinator: lean, no new batches beyond 50)
+## Next steps (from the Coordinator: lean, no new batches beyond 50; overridden by the user, see the expansion section below)
 1. DONE: 50 reviewed (batches 01-05).
 2. DONE: completeness pass on closed sets. Long tail added (mostly rarity 5-6) to: web-httpstatus (80 answers), tools-gitcmd (138),
    os-linuxcmd (388), jb-product (65), net-protocol (138), lang-javakw (71, incl. contextual keywords), py-builtin (75),
@@ -51,7 +66,7 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 3. DONE: messaged the Coordinator after the completeness pass.
 4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build → commit on a branch + PR → after merge the host runs tools/deploy-live.ps1.
 
-## In progress: expansion to up to 200 questions (branch thinker/more-questions, draft PR)
+## Done, awaiting review: expansion to 200 questions (branch thinker/more-questions, draft PR #2)
 - User request (2026-12-05): add questions to every category, both really easy and harder ones; max 200 questions in total
   (so up to 150 new); as many answers as possible, each with a rarity. Overrides the Coordinator's earlier "no new
   batches beyond 50".
@@ -62,9 +77,17 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
   short words, abbreviations and alternative names.
 - Difficulty: no schema field; "easy" = everyday tech most visitors can answer, "hard" = specialist closed sets.
   The server picks questions at random, so players get a mix.
-- Status: batches 06-14 committed (140 questions). User asked (2026-12-05) to swap some programming topics for broader
-  tech, brands, hardware, gadgets and easy math and physics. Remaining plan: 15 gadgets+brands+hardware, 16 easy math,
-  17 easy physics+science, 18 security+AI, 19 networking+algorithms, 20 gamedev+software engineering.
+- Status: DONE. Batches 06-20 committed: 200 questions, about 20,300 answers. Midway the user asked (2026-12-05) to swap
+  some programming topics for broader tech, so batches 15-20 cover gadgets and brands (15), easy math (16), easy physics
+  and science (17), security and AI with everyday habits and robots (18), networking with acronyms, email and payments
+  (19), and games with software engineering (20). New categories: general, math, science.
+- Also cleaned: 86 reviewer notes that had been left inside batch-05 aliases (e.g. "flyio (already present)").
+- Rarity: written by hand for rarity 1-3; long rarity-4 tails were spread over 4/5/6 in listing order (first 25 stay 4,
+  next 30 become 5, the rest 6), so the most familiar names come first in each source list.
+- Checked against the real matcher (server/src/judge/match.js) with sample answers per question. Server limits found
+  (Architect's side, listed in PR #2): `www.`/`https://` is not stripped (websites have www aliases instead), and pure
+  symbols or non-Latin characters normalize to nothing (`%`, `π`), so those need word answers ("percent", "pi").
+- Next: wait for the PR review; apply reviewer feedback with apply-ops.ps1 on this branch. Do not merge until told.
   Source texts for new-batch.ps1 are not kept in the repo; edit batches via apply-ops.ps1 from now on.
 
 ## Tools
