@@ -112,4 +112,6 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - A wrong answer received after the deadline (inside the 1.5s grace, i.e. the frontend's countdown-end POST) resolves
   as `timeout` (`source: deadline_incorrect|deadline_rejected`). Correct answers in the grace period still count.
 - Turn history records `wrongTries`. Unmatched-answer logging is unchanged (every wrong try is still logged by the judge).
-- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`.
+- The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
+  `[rejected answer hidden]` (review point 3 on PR #7).
+- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`., `text of rejected answers never reaches the log`.

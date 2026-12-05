@@ -142,7 +142,7 @@ class GameManager {
         cur.attempts = (cur.attempts || 0) + 1;
         game.updatedAt = this.now();
         this.log.info?.(`[game] ${game.id} turn ${game.turn + 1} try ${cur.attempts}: ` +
-          `"${String(answerText ?? '').slice(0, 100)}" → ${judged.verdict} (${judged.source}), try again`);
+          `"${shownAnswer(answerText, judged.verdict)}" → ${judged.verdict} (${judged.source}), try again`);
         return {
           verdict: judged.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
           retry: true, deadline: cur.deadline, state: this.state(game),
@@ -177,7 +177,7 @@ class GameManager {
     game.updatedAt = this.now();
     const result = {
       questionId: cur.questionId,
-      answer: String(answerText ?? '').slice(0, 100),
+      answer: shownAnswer(answerText, judged.source === 'deadline_rejected' ? 'rejected' : judged.verdict),
       verdict: judged.verdict,
       matched: judged.matched ?? null,
       rarity: judged.verdict === 'correct' ? judged.rarity : 0,
@@ -198,6 +198,11 @@ class GameManager {
     const cutoff = this.now() - this.config.gameTtlMs;
     for (const [id, g] of this.games) if (g.updatedAt < cutoff) this.games.delete(id);
   }
+}
+
+/** Answer text for logs and history: capped at 100 characters, but never the text of a rejected (inappropriate) answer. */
+function shownAnswer(text, verdict) {
+  return verdict === 'rejected' ? '[rejected answer hidden]' : String(text ?? '').slice(0, 100);
 }
 
 function publicResult(r, game, mgr) {

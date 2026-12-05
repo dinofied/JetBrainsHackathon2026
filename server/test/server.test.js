@@ -229,6 +229,22 @@ test('game: rejected answers also get another try', async () => {
   assert.equal(r2.playerMoved, 4);
 });
 
+test('game: the text of rejected answers never reaches the log or the turn history', async () => {
+  const now = { t: 0 };
+  const lines = [];
+  const log = { info: (m) => lines.push(m), warn: (m) => lines.push(m), error: (m) => lines.push(m) };
+  const games = new GameManager({ questions: store(), config: baseConfig, log, now: () => now.t,
+    judge: { judge: async () => ({ verdict: 'rejected', matched: null, rarity: 0, source: 't' }) } });
+  const g = games.create('Lo');
+  const q = games.question(g.id);
+  assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).retry, true);
+  now.t = q.deadline; // the countdown-end POST of a rejected answer ends the turn as a timeout
+  assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).verdict, 'timeout');
+  assert.ok(lines.some((l) => l.includes('[rejected answer hidden]')));
+  assert.ok(!lines.some((l) => l.includes('offensiveword')), 'rejected text is not logged');
+  assert.ok(!JSON.stringify(games.get(g.id).history).includes('offensiveword'), 'nor kept in history');
+});
+
 test('game: timeouts get you eaten, bug schedule applied', async () => {
   const now = { t: 0 };
   const games = makeGames(now, async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }));
