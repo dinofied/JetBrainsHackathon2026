@@ -84,6 +84,11 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - Also cleaned: 86 reviewer notes that had been left inside batch-05 aliases (e.g. "flyio (already present)").
 - Rarity: written by hand for rarity 1-3; long rarity-4 tails were spread over 4/5/6 in listing order (first 25 stay 4,
   next 30 become 5, the rest 6), so the most familiar names come first in each source list.
+  After the Coordinator's review, a spot-check of all long lists (incl. os-linuxcmd, web-cssprop, cloud-aws from batches
+  01-02) lowered 1,730 well-known answers that had landed on 5/6 (e.g. less/df/awk, box-sizing, Aurora, SimCity, XP/DPS,
+  TCP/DHCP, Time dilation) by one or two steps. Only lowered, never raised. Distribution now 2/5/16/24/30/22 % for 1-6.
+- Scope (Coordinator asked): the broader topics in batches 15-17 and the robots question were the user's explicit request
+  (2026-12-05), so they stay.
 - Checked against the real matcher (server/src/judge/match.js) with sample answers per question. Server limits found
   (Architect's side, listed in PR #2): `www.`/`https://` is not stripped (websites have www aliases instead), and pure
   symbols or non-Latin characters normalize to nothing (`%`, `π`), so those need word answers ("percent", "pi").
