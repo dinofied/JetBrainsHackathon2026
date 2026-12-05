@@ -251,11 +251,13 @@ types an IP address. This covers the judging points "crashes and restarts withou
 "one-click start". The contract is "Leaderboard, saved games and join URL" under Shared contracts.
 
 **How this round runs**
-- The Coordinator is the session `jetbrains-hakaton-slipstream-a9`. Message it for contract questions or reviews.
-  Don't change `COORDINATION.md` yourself.
-- Each role works in its own git worktree on its own branch, both created from `coordinator/leaderboard-contract`:
-  Architect in `E:\slipstream-architect` on `architect/leaderboard`, Worker in `E:\slipstream-worker` on `worker/tv-leaderboard`.
-  Commit and push only your branch. Never push to `main` and never merge: the user merges PRs after review.
+- Where it runs: the live game is hosted on dinofied's laptop (the host laptop in `AGENTS.md`), started with
+  `start-booth.cmd` or updated with `tools/deploy-live.ps1`. Development machines only run the server briefly to test,
+  and stop it afterwards.
+- The Coordinator answers contract questions and reviews branches. Don't change `COORDINATION.md` yourself.
+- Each role works on its own branch, both created from `coordinator/leaderboard-contract`: the Architect on
+  `architect/leaderboard`, the Worker on `worker/tv-leaderboard`. If several agents share one machine, give each its
+  own git worktree. Commit and push only your branch. Never push to `main` and never merge: the user merges PRs after review.
 - Merge order: contract PR → Architect PR → Worker PR.
 - When done, push, tell the Coordinator, and export your session log to `logs/<role>.md` (see README).
 
@@ -299,7 +301,7 @@ Done when: tests pass; by hand, a game survives stopping and restarting the serv
    focused. The mock implements `name_taken` too.
 7. **Stretch, only when 1–4 and 6 are done:** the phone end screen shows "You're #4 on the board!" from `rank`.
 8. Until the Architect's endpoints exist, use a TV mock (`/tv?mock=1`) with the contract's shapes. Then test against
-   the real server: from the Architect's worktree run the server with `WEB_DIR=E:\slipstream-worker\web` and a free
+   the real server: from the Architect's checkout run the server with `WEB_DIR=<path to your /web>` and a free
    `PORT`. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
 
 Done when: the TV looks right at 1920×1080 and 1280×720, both mocked and against the Architect's server.
