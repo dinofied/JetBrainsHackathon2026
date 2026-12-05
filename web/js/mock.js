@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var START_PLAYER = 0, START_BUG = -5, GOAL = 30, ANSWER_MS = 30000;
+  var START_PLAYER = 0, START_BUG = -5, GOAL = 23, ANSWER_MS = 30000;
 
   var QUESTIONS = [
     { id: 'm-gc', text: 'Name a programming language with garbage collection.', answers: [
