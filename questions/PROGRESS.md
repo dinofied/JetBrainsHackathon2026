@@ -3,7 +3,7 @@
 Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
 
 ## Quick start (new Thinker)
-- State: 200 questions (batches 01-08, 11-25; 09 and 10 were removed), all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
+- State: 200 questions (batches 01-08, 11-26; 09 and 10 were removed), all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
   the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
 - Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
   ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
@@ -55,8 +55,9 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
 | 21 | tech-phoneapp-001, hw-phonebrand-001, tech-emoji-001, tech-badpassword-001, tech-slang-001, tech-online-001, tech-smart-001, tech-retro-001, hw-computertype-001, hw-appliance-001, tech-phonefeature-001 | thinker/easy-questions (human review) |
 | 22 | tech-uielement-001, tech-menuaction-001, tech-problem-001, tech-doubleword-001, tech-mascot-001, tech-google-001, tech-apple-001, tech-microsoft-001, tech-amazon-001, web-shopping-001 | thinker/easy-questions (human review) |
 | 23 | tech-travelapp-001, web-sitetype-001, web-learning-001, web-socialfeature-001, tech-product-001, tech-opensource-001, tech-movie-001, tech-city-001, prog-concept-001, web-webtech-001 | thinker/easy-questions (human review) |
-| 24 | game-mobile-001, game-board-001, game-item-001, tech-gesture-001, web-devsite-001, ai-use-001, sci-scientist-001, sci-space-001, sci-weather-001, sci-lab-001 | thinker/easy-questions (human review) |
-| 25 | sci-body-001, sci-spaceobject-001, sci-branch-001, sci-color-001, math-operation-001, math-time-001, math-measure-001, tech-ware-001, tech-food-001 | thinker/easy-questions (human review) |
+| 24 | game-mobile-001, game-board-001, game-item-001, tech-gesture-001, web-devsite-001, ai-use-001, sci-scientist-001, sci-space-001, sci-lab-001 | thinker/easy-questions (human review) |
+| 25 | sci-spaceobject-001, sci-branch-001, math-operation-001, math-time-001, math-measure-001, tech-ware-001, tech-food-001 | thinker/easy-questions (human review) |
+| 26 | kotlin-keyword-001, kotlin-type-001, jb-intellij-001 | thinker/easy-questions (human review) |
 
 Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent). Next message: when completeness pass is done.
 
@@ -92,7 +93,16 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - For the Architect: moderation.js substring 'twat' blocks typo'd "smartwatch"/"wristwatch"/"Sweetwater", 'fuk'
   blocks "Fukuoka", 'boob' blocks "haboob", 'pedo' blocks "pedology". Exact matches are unaffected (moderation only runs
   when the match is not exact), so it only hits misspellings. Suggest adding these to ALLOW.
-- Pushed to PR #11 (shared with the win-at-step-23 change; needs Architect, Worker, Coordinator and Thinker approval). CI green. Next: apply review feedback with apply-ops.ps1. Do not merge until approved and the user says so.
+- Pushed to PR #11 (shared with the win-at-step-23 change; needs Architect, Worker, Coordinator and Thinker approval). CI green. Do not merge until approved and the user says so.
+- Review feedback applied (2026-12-05): 16 added to math-square; sci-solarsystem reworded to "something in our Solar
+  System" (Sun fits) plus belts/Oort cloud/Halley's Comet; µ aliases dropped from phys-unit (the server strips µ, so
+  `µm` still scores as Meter: needs a server-side µ→u mapping, Architect) and ASCII um/ug added; misspelling aliases for
+  4-letter SI prefixes (mili, terra...); Kodee accepted as a tech mascot; the 9 new questions over 70 chars shortened.
+- Kotlin at the booth (user decision): batch 26 adds 3 easy questions (Kotlin keyword, Kotlin type, something in
+  IntelliJ IDEA) and replaces 3 non-tech ones (sci-body, sci-color, sci-weather). Total stays 200. Generic types like
+  `Map<String, Int>` normalize to `mapstring int`, so those forms are aliases written without the comma.
+- Still open, not Thinker's: moderation ALLOW additions (Architect); rebase onto #8/#9/#10 once they merge (step 30 →
+  23 in COORDINATION.md, tv.js demo data, round2.test.js, leaderboard reset at deploy).
 
 ## Done (merged as PR #2): expansion to 200 questions (branch thinker/more-questions, draft PR #2)
 - User request (2026-12-05): add questions to every category, both really easy and harder ones; max 200 questions in total
