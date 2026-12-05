@@ -192,20 +192,72 @@ test('game: full flow, win at 30, never repeats', async () => {
   assert.throws(() => games.question(g.id), /game_over/);
 });
 
-test('game: wrong answers get you eaten, bug schedule applied', async () => {
+test('game: wrong answers before the deadline let you try again; only time running out ends the turn', async () => {
   const now = { t: 0 };
   const games = makeGames(now, async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }));
   const g = games.create('Bo');
   const q = games.question(g.id);
   const r1 = await games.answer(g.id, q.questionId, 'nope');
-  assert.deepEqual(r1, { verdict: 'incorrect', matched: null, rarity: 0, playerMoved: 0, bugMoved: 2,
+  assert.deepEqual(r1, { verdict: 'incorrect', matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
+    retry: true, deadline: q.deadline, state: { player: 0, bug: -5, turn: 0, status: 'playing' } });
+  assert.deepEqual(games.question(g.id), q, 'same question stays open');
+  now.t += 10_000;
+  assert.equal((await games.answer(g.id, q.questionId, 'still nope')).retry, true);
+  // The countdown ran out: the frontend POSTs what is typed, inside the grace period → the turn ends as a timeout.
+  now.t = q.deadline + 500;
+  const r2 = await games.answer(g.id, q.questionId, 'nope again');
+  assert.deepEqual(r2, { verdict: 'timeout', matched: null, rarity: 0, playerMoved: 0, bugMoved: 2,
     state: { player: 0, bug: -3, turn: 1, status: 'playing' } });
-  const q2 = games.question(g.id);
-  await games.answer(g.id, q2.questionId, 'nope');
-  const q3 = games.question(g.id);
-  const r3 = await games.answer(g.id, q3.questionId, 'nope');
-  assert.equal(r3.state.bug, 1);
-  assert.equal(r3.state.status, 'eaten');
+  assert.equal(games.get(g.id).lastResult.wrongTries, 2);
+});
+
+test('game: rejected answers also get another try', async () => {
+  const now = { t: 0 };
+  let next = 'rejected';
+  const games = makeGames(now, async () => (next === 'rejected'
+    ? { verdict: 'rejected', matched: null, rarity: 0, source: 't' }
+    : { verdict: 'correct', matched: 'X', rarity: 4, source: 't' }));
+  const g = games.create('Ru');
+  const q = games.question(g.id);
+  const r1 = await games.answer(g.id, q.questionId, 'bad word');
+  assert.equal(r1.verdict, 'rejected');
+  assert.equal(r1.retry, true);
+  next = 'correct';
+  const r2 = await games.answer(g.id, q.questionId, 'good');
+  assert.equal(r2.verdict, 'correct');
+  assert.equal(r2.retry, undefined);
+  assert.equal(r2.playerMoved, 4);
+});
+
+test('game: the text of rejected answers never reaches the log or the turn history', async () => {
+  const now = { t: 0 };
+  const lines = [];
+  const log = { info: (m) => lines.push(m), warn: (m) => lines.push(m), error: (m) => lines.push(m) };
+  const games = new GameManager({ questions: store(), config: baseConfig, log, now: () => now.t,
+    judge: { judge: async () => ({ verdict: 'rejected', matched: null, rarity: 0, source: 't' }) } });
+  const g = games.create('Lo');
+  const q = games.question(g.id);
+  assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).retry, true);
+  now.t = q.deadline; // the countdown-end POST of a rejected answer ends the turn as a timeout
+  assert.equal((await games.answer(g.id, q.questionId, 'offensiveword')).verdict, 'timeout');
+  assert.ok(lines.some((l) => l.includes('[rejected answer hidden]')));
+  assert.ok(!lines.some((l) => l.includes('offensiveword')), 'rejected text is not logged');
+  assert.ok(!JSON.stringify(games.get(g.id).history).includes('offensiveword'), 'nor kept in history');
+});
+
+test('game: timeouts get you eaten, bug schedule applied', async () => {
+  const now = { t: 0 };
+  const games = makeGames(now, async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }));
+  const g = games.create('Bo');
+  let r;
+  for (let i = 0; i < 3; i++) {
+    const q = games.question(g.id);
+    now.t = q.deadline;
+    r = await games.answer(g.id, q.questionId, 'nope');
+    assert.equal(r.verdict, 'timeout');
+  }
+  assert.equal(r.state.bug, 1);
+  assert.equal(r.state.status, 'eaten');
 });
 
 test('game: late answer is a timeout; unanswered question expires on next poll', async () => {
@@ -231,16 +283,17 @@ test('game: late answer is a timeout; unanswered question expires on next poll',
   assert.equal((await games.answer(g.id, q3.questionId, 'x')).verdict, 'timeout');
 });
 
-test('empty answer: incorrect before the deadline, timeout after it (never a 400)', async () => {
+test('empty answer: incorrect (try again) before the deadline, timeout after it (never a 400)', async () => {
   const now = { t: 0 };
   const realJudge = new AnswerJudge({ log: quiet });
   const games = makeGames(now, (q, a) => realJudge.judge(q, a));
   const g = games.create('Di');
   const q1 = games.question(g.id);
-  assert.equal((await games.answer(g.id, q1.questionId, '')).verdict, 'incorrect');
-  const q2 = games.question(g.id);
+  const r1 = await games.answer(g.id, q1.questionId, '');
+  assert.equal(r1.verdict, 'incorrect');
+  assert.equal(r1.retry, true);
   now.t += 31_600;
-  assert.equal((await games.answer(g.id, q2.questionId, '')).verdict, 'timeout');
+  assert.equal((await games.answer(g.id, q1.questionId, '')).verdict, 'timeout');
 });
 
 test('admin token: env wins, then file, else generated and written (path logged, value not)', () => {

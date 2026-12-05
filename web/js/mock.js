@@ -105,6 +105,14 @@
       if (!c || !body || body.questionId !== c.questionId) throw err(409, 'stale_question', g.state);
       var r = Date.now() > c.deadline + 500 /* grace for network */ ? { verdict: 'timeout' } : judge(c.q, body.answer);
       var s = g.state;
+      if (r.verdict !== 'correct' && r.verdict !== 'timeout') {
+        // Same rule as the server: before the deadline a wrong answer means "try again"; after it, a timeout.
+        if (Date.now() < c.deadline) {
+          return { verdict: r.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
+            retry: true, deadline: c.deadline, state: clone(s) };
+        }
+        r = { verdict: 'timeout' };
+      }
       var playerMoved = r.verdict === 'correct' ? r.rarity : 0;
       var bugMoved = 0;
       s.player += playerMoved;

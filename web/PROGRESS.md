@@ -133,3 +133,13 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - (resolved) Animating Kodee's limbs separately: allowed by the user. Limb rig stays default; `?rig=whole` optional.
 - (resolved) Publishing the official Kodee files in the public repo: allowed by the user. Both recorded in AGENTS.md.
 - (resolved) Caching: server now sends no-cache+ETag for /web files; `?v=` assets are immutable.
+
+## Change 2026-12-05: wrong answers get another try (PR from thinker/retry-wrong-answers, user's request)
+- `app.js submit()`: a response with `retry: true` calls `tryAgain()`: shows "“X” is wrong. Try again!" (or
+  "That answer doesn't count. Try again!" for `rejected`) in `#a-feedback`, clears the input, keeps the timer running
+  and the keyboard open (the input is no longer disabled while judging, only the Go button).
+- If the countdown ends while a wrong answer is being judged, `tryAgain()` re-POSTs to get the `timeout` result.
+- Pressing Go with an empty input before the deadline does nothing (no request).
+- `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
+- Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
+  5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
