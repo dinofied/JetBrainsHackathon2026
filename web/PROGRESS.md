@@ -141,3 +141,5 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - If the countdown ends while a wrong answer is being judged, `tryAgain()` re-POSTs to get the `timeout` result.
 - Pressing Go with an empty input before the deadline does nothing (no request).
 - `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
+- Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
+  5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).

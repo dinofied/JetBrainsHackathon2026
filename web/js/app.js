@@ -7,7 +7,7 @@
   var api = window.EdgeApi;
   var GOAL = 30, MIN = -5, NERVOUS_GAP = 4;
   var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name';
-  var RARITY = ['', 'Common', 'Uncommon', 'Rare', 'Epic', 'Legendary', 'Mythic'];
+  var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
   var VERDICT = { correct: 'Correct!', incorrect: 'Not quite', rejected: 'Rejected', timeout: "Time's up!" };
 
