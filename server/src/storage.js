@@ -48,7 +48,7 @@ class JsonFileStorage {
         skipped++; // half-written line after a crash
       }
     }
-    if (skipped) this.log.warn?.(`[storage] skipped ${skipped} unreadable line(s) in ${this.resultsFile}`);
+    if (skipped) this.log.warn?.(`[storage] skipped ${skipped} unreadable line(s) in ${path.basename(this.resultsFile)}`);
     return out;
   }
 
@@ -97,7 +97,8 @@ class JsonFileStorage {
     try {
       data = JSON.parse(fs.readFileSync(this.gamesFile, 'utf8'));
     } catch (e) {
-      if (e.code !== 'ENOENT') this.log.warn?.(`[storage] could not read ${this.gamesFile}: ${e.message}`);
+      // File name and error code only: the full path and fs messages contain the home folder.
+      if (e.code !== 'ENOENT') this.log.warn?.(`[storage] could not read ${path.basename(this.gamesFile)}: ${e.code || 'invalid JSON'}`);
       return [];
     }
     return Array.isArray(data?.games) ? data.games : [];

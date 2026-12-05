@@ -1,4 +1,5 @@
 'use strict';
+const path = require('node:path');
 const config = require('./config');
 const { QuestionStore } = require('./questions');
 const { createJudge } = require('./judge');
@@ -27,7 +28,7 @@ async function start() {
   leaderboard.reset(meta.startedAt);
   for (const r of await storage.loadResults()) leaderboard.add(r);
   const restored = games.restore(await storage.loadGames());
-  log.info(`[server] data: ${config.dataDir} (board: ${leaderboard.games} games, ${leaderboard.best.size} players; ` +
+  log.info(`[server] data: ${rel(config.dataDir)} (board: ${leaderboard.games} games, ${leaderboard.best.size} players; ` +
     `restored ${restored} games, ${games.live(Infinity).length} active)`);
   server.listen(config.port, config.host, onListening);
 }
@@ -40,8 +41,9 @@ server.on('error', (e) => {
 
 function onListening() {
   log.info(`[server] Edge Case listening on port ${config.port}`);
-  log.info(`[server] questions: ${questions.file} (${questions.questions.length} reviewed)`);
-  log.info(`[server] web root: ${config.webDir}`);
+  // Logs show repo-relative paths only, never the home folder.
+  log.info(`[server] questions: ${rel(questions.file)} (${questions.questions.length} reviewed)`);
+  log.info(`[server] web root: ${rel(config.webDir)}`);
   log.info(`[server] judge: ${judge.mode}`);
   const urls = lanUrls(config.port);
   for (const url of urls.length ? urls : [`http://localhost:${config.port}/`]) log.info(`[server] open on phones: ${url}`);
@@ -66,6 +68,11 @@ async function warmUp() {
     judge.backendHealthy = false;
     log.warn(`[judge] Mellum warm-up failed (${e.message}); answers use the fallback until it responds`);
   }
+}
+
+/** Repo-relative path for logs (never the home folder). */
+function rel(p) {
+  return p ? path.relative(config.REPO_DIR, p).split(path.sep).join('/') : p;
 }
 
 // SIGHUP: the console window was closed (Windows); SIGBREAK: Ctrl+Break.

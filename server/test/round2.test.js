@@ -287,8 +287,8 @@ test('HTTP: /api/leaderboard, /api/info, rank, reset, health', async () => {
   const server = createApp({ games, judge, questions: games.questions, config: cfg, log: quiet, leaderboard, storage });
   await new Promise((r) => server.listen(0, '127.0.0.1', r));
   const base = `http://127.0.0.1:${server.address().port}`;
-  const call = async (method, p, body) => {
-    const res = await fetch(base + p, { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) });
+  const call = async (method, p, body, headers = {}) => {
+    const res = await fetch(base + p, { method, headers: { 'content-type': 'application/json', ...headers }, body: body && JSON.stringify(body) });
     return [res.status, await res.json().catch(() => null)];
   };
   try {
@@ -351,7 +351,9 @@ test('HTTP: /api/leaderboard, /api/info, rank, reset, health', async () => {
 
     [s] = await call('POST', '/api/admin/leaderboard/reset');
     assert.equal(s, 401);
-    [s, b] = await call('POST', '/api/admin/leaderboard/reset?token=s3cret');
+    [s] = await call('POST', '/api/admin/leaderboard/reset?token=s3cret');
+    assert.equal(s, 401, 'the token is only accepted as a header');
+    [s, b] = await call('POST', '/api/admin/leaderboard/reset', null, { 'x-admin-token': 's3cret' });
     assert.equal(s, 200);
     assert.match(b.archived, /^archive\/results-.*\.jsonl$/);
     assert.equal(fs.readFileSync(path.join(dir, b.archived), 'utf8').trim().split('\n').length, 1);

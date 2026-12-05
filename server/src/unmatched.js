@@ -9,7 +9,10 @@ const { compact, normalize } = require('./text');
  * count from the next player on. Persisted to data/unmatched.json; read via GET /api/admin/unmatched.
  */
 class UnmatchedLog {
-  constructor(file, { log = console } = {}) {
+  constructor(file, { log = console, maxEntries = 5_000, maxJsonlBytes = 10 * 1024 * 1024 } = {}) {
+    this.maxEntries = maxEntries;
+    this.maxJsonlBytes = maxJsonlBytes;
+    this.jsonlFull = false;
     this.file = file;
     this.jsonlFile = file ? file.replace(/\.json$/, '') + '.jsonl' : null;
     this.log = log;
@@ -25,15 +28,24 @@ class UnmatchedLog {
     if (!norm) return;
     const key = `${question.id}|${compact(norm)}`;
     const now = new Date().toISOString();
+    // Bounded memory and disk: new answers are ignored once the caps are reached (existing ones still count).
+    if (!this.entries.has(key) && this.entries.size >= this.maxEntries) return;
     const e = this.entries.get(key) || { questionId: question.id, answer: norm, count: 0, firstSeen: now };
     e.count++;
     e.lastSeen = now;
     this.entries.set(key, e);
     this.saveSoon();
     // Append-only event stream for the Thinker's triage script: one JSON object per line.
-    if (this.jsonlFile) {
+    if (this.jsonlFile && !this.jsonlFull) {
       try {
         fs.mkdirSync(path.dirname(this.jsonlFile), { recursive: true });
+        let size = 0;
+        try { size = fs.statSync(this.jsonlFile).size; } catch { /* new file */ }
+        if (size >= this.maxJsonlBytes) {
+          this.jsonlFull = true;
+          this.log.warn?.('[unmatched] unmatched.jsonl reached its size cap; no longer appending');
+          return;
+        }
         fs.appendFileSync(this.jsonlFile, JSON.stringify({ questionId: question.id, normalized: norm, verdict, ts: now }) + '\n');
       } catch (err) {
         this.log.warn?.(`[unmatched] append failed: ${err.message}`);
