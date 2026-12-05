@@ -53,8 +53,9 @@ Mellum is deferred: during the event these lists are the only scoring reference,
 2. For each entry: if it is a **correct** answer, add it to the right `batches/batch-NN.json` question with a rarity from
    the table above, or add it as an alias if it is a misspelling or variant of an existing answer. Wrong answers are ignored.
    Answers that many players type are by definition not rare, so treat the count as a hint toward a lower rarity.
-3. Run `build.ps1`. The live server runs from a deploy-only clone that auto-updates from GitHub `main`, so changes go live
-   only after they are committed and pushed (~30 s later). On the shared machine, ask the Coordinator to commit.
+3. Run `build.ps1`, commit on a `thinker/<topic>` branch and open a PR. Changes reach the live game only after the PR is
+   merged into `main` and the host runs `tools/deploy-live.ps1` (question changes need no server restart). On the shared
+   host machine, ask the Coordinator to commit.
 4. Note what you added in `PROGRESS.md`.
 
 ## Review process

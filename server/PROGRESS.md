@@ -2,9 +2,8 @@
 
 Read `../COORDINATION.md` first (rules, API contract + approved clarifications, schema). This file is the server's state.
 
-Contacts (Claude sessions on the original dev machine, via SendMessage): Coordinator = **"Coordinator (Gupta)"** (renamed
-from edge-case-dd; send everything there), Worker = edge-case-4f, Thinker = edge-case-86. Teammates on other machines:
-see `../AGENTS.md` for roles and the git workflow. On the shared checkout, never checkout/commit/push yourself; the
+Contacts: send all change requests, blockers and milestones to the Coordinator; the Worker (/web) and the Thinker
+(/questions) are the other roles. See `../AGENTS.md` for roles and the git workflow. On the shared checkout, never checkout/commit/push yourself; the
 Coordinator handles git. Never put secrets in tracked files (`server/data/` is gitignored; the admin token lives there).
 
 Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm start`. The admin token is not in git:
@@ -151,3 +150,13 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 
 ## Open questions
 - Thinker's answer on unlisted answers (see IN PROGRESS).
+
+## Change 2026-12-05: wrong answers get another try (PR from thinker/retry-wrong-answers, user's request)
+- `GameManager.answer`: an `incorrect` or `rejected` verdict received **before** the deadline no longer resolves the turn.
+  It returns `{ …, retry: true, deadline, state }` (state unchanged, question still open) and counts `current.attempts`.
+- A wrong answer received after the deadline (inside the 1.5s grace, i.e. the frontend's countdown-end POST) resolves
+  as `timeout` (`source: deadline_incorrect|deadline_rejected`). Correct answers in the grace period still count.
+- Turn history records `wrongTries`. Unmatched-answer logging is unchanged (every wrong try is still logged by the judge).
+- The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
+  `[rejected answer hidden]` (review point 3 on PR #7).
+- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
