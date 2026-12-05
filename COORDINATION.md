@@ -108,7 +108,7 @@ All JSON. Base path `/api`.
 - `GET …/question` returns the same open question until it is answered, so a refresh is safe. After the deadline
   (30s + 1.5s grace), a POST for that question returns the `timeout` result. A GET resolves the timeout and issues the next question.
 - Added fields: `GET /api/game/:id` also returns `name`, `lastResult` (same shape as the answer response) and `question`
-  if one is open. `GET /api/health` exists for debugging.
+  if one is open. `GET /api/health` is public and returns counts only: `{ ok, questions, board: { games, wins, playing, players, boardStartedAt }, now }`. Judge stats, paths and active games are in `GET /api/admin/health` (admin token in the `x-admin-token` header only; `?token=` is not accepted).
 
 ### DECISION 2026-12-05: ship without Mellum (downloads stopped; the booth needs only Node)
 Token budget: keep lean. The Thinker reviews the remaining questions to reach 50, then does a completeness pass on
