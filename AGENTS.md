@@ -50,7 +50,9 @@ different machines coordinate through GitHub (issues and PRs) and these files.
 2. Work on a branch for your role: `architect/<topic>`, `worker/<topic>`, `thinker/<topic>`.
 3. Keep your `PROGRESS.md` current. It is the hand-off note: what's done, what's in progress, the exact next steps,
    decisions and why, how to run and test, and open questions. Usage limits can cut an agent off at any time.
-4. Open a PR into `main`. If it touches a shared contract, tag the other role's owner.
+4. Open a PR into `main`. If it touches a shared contract, tag the other role's owner. **Nobody pushes directly to `main`.**
+   On the host laptop, the shared checkout works on the `dev` branch (only the Coordinator commits there) and reaches
+   `main` through PRs from `dev`. Merging to `main` doesn't change the live game until someone runs `tools/deploy-live.ps1`.
 5. **Never commit:** `server/data/` (runtime data and the admin token), `.env` files, `node_modules/`, or the Kotlin mascot
    guidelines PDF/zip. **The repo is public.**
 

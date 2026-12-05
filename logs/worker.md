@@ -8,7 +8,7 @@ Add yours at the bottom; never rewrite earlier sections.
 
 ## 2026-12-05 — session `7d1d67df`
 
-_2026-12-05T14:58:21.266Z → 2026-12-05T15:34:44.917Z_
+_2026-12-05T14:58:21.266Z → 2026-12-05T15:50:40.420Z_
 
 **User:**
 
@@ -334,3 +334,56 @@ I've stopped polish work and am waiting. The coordinator relayed your instructio
 - **Your decision on moving Kodee's arms and legs.** If the answer is no, the fallback already exists (`?rig=whole`, which moves Kodee only as one piece), and making it the default is a one-line change.
 
 The server will ship without Mellum, so answers are checked by the simpler fallback matcher. That doesn't change anything in the phone game. `web/PROGRESS.md` records the instruction to hold.
+
+**Agent:**
+
+The repo is public, so I'll check `/web` for anything that shouldn't be published.
+
+_tool: Bash — Scan web folder for private details and git status_  
+_tool: Read — ~\WebstormProjects\edge case\web\PROGRESS.md_  
+_tool: Bash — Make PROGRESS.md handover-ready for strangers_  
+_tool: Bash — Correct unverified license claim_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Worker: web/PROGRESS.md is ready to commit. It only changes documentation, for handover to someone new.
+> - Added: a "Start here" section (points to AGENTS.md and COORDINATION.md, the git rules, and quick-start URLs), a file map of what to change where, the one-line change that makes the no-limb fallback the default, and a third-party assets and licenses section.
+> - Removed the hard-coded LAN IP from the doc.
+> One thing to flag because the repo is public: web/assets/kodee/ contains the official JetBrains Kodee files (8 unmodified files copied from the public brand-assets zip). They're needed at runtime, and the zip and PDF are not in the repo. The mascot guidelines' redistribution terms haven't been reviewed yet, so please include that in the question you put to the user about limb animation.
+
+**Agent:**
+
+The project is now in a public GitHub repo, so I rewrote `web/PROGRESS.md` for a teammate taking over `/web` on another machine. I didn't run any git commands; the coordinator handles commits and has the changes.
+
+**What the handover doc now covers:**
+- **Start here:** where to find the team roles and the game rules (`AGENTS.md`, `COORDINATION.md`), the git rules for this shared machine, and the three URLs: the game, offline demo mode (`?mock=1`) and the booth TV screen (`/tv`).
+- **File map:** which file to change for what.
+- **Fallback switch:** the one-line change that stops Kodee's arms and legs moving, if that's the answer on the mascot question.
+- **Third-party assets and licenses:** Kodee, GSAP and the QR library.
+- **Cleanup:** I removed the hard-coded LAN IP address, since the repo is public.
+
+**Decision for you:** the public repo contains 8 unmodified official Kodee images in `web/assets/kodee/`. The game needs them to run. The original JetBrains zip and the guidelines PDF are not in the repo. Nobody has checked whether the mascot guidelines allow republishing these files. I asked the coordinator to put this to you together with the arm-and-leg question.
+
+I'm idle again until phone-test feedback or the mascot decision comes in.
+
+_tool: Bash — Mark mascot decisions resolved in PROGRESS.md_  
+_tool: Bash — Show current directive section_  
+_tool: Edit — ~\WebstormProjects\edge case\web\PROGRESS.md_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Worker: web/PROGRESS.md is ready to commit. It's a documentation-only change; no code changed.
+> - Both Kodee decisions are marked resolved in Open questions: limb animation is allowed, and the official files may be published in the public repo. Each points to AGENTS.md.
+> - The limb rig is documented as the default; ?rig=whole is now described as an optional mode, no longer a fallback.
+> - The real-phone item now says the user confirmed the app works, and detailed feedback, if any, comes via you.
+> I'm idle until real-phone feedback arrives.
+
+**Agent:**
+
+Your two Kodee decisions are now marked resolved in `web/PROGRESS.md`, and I've told the coordinator the file is ready to commit. No code needed to change: arm-and-leg animation is already the default.
+
+- **Animating Kodee's arms and legs:** allowed. `?rig=whole`, which moves Kodee only as one piece, stays as an optional mode.
+- **Official Kodee files in the public repo:** allowed. Both decisions point to `AGENTS.md`, where the coordinator recorded them.
+- **Real phone:** you confirmed the app works on your phone. If you have more detailed feedback, I'll fix only what it raises.
+
+Nothing else is open on `/web`. I'm waiting for any further phone feedback.
