@@ -11,7 +11,48 @@ Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm
 on startup the server uses `ADMIN_TOKEN`, else `server/data/admin-token.txt` (override with `ADMIN_TOKEN_FILE`), else it
 generates a random token into that file and logs the path, never the value (`src/admin-token.js`).
 
-## Status (2026-12-05)
+## Round 2: leaderboard, saved games, join URL (2026-12-05, branch `architect/leaderboard`)
+Contract: COORDINATION.md "Leaderboard, saved games and join URL" (incl. the playerId change, commit e983fb9).
+
+DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, new deadline; board survives restarts)
+- `src/storage.js` JsonFileStorage, the only code that touches files: `loadResults/appendResult/loadBoardMeta/
+  archiveResults/loadGames/saveGames` (callers await them, so Redis etc. can replace it). Files in `DATA_DIR`
+  (default `server/data/`): `results.jsonl` (appendFileSync; broken lines skipped; a new line after a half-written
+  one starts on a fresh line), `board.json` (`startedAt` of the board), `games.json` (temp + rename, one retry on
+  EPERM/EBUSY/EACCES), `archive/results-<ISO time>.jsonl`.
+- `src/leaderboard.js`: in-memory board. `identityOf(result)` = `playerId || gameId` is the ONE place that decides
+  who a result belongs to; `nameKey()` = trimmed, lowercase, spaces collapsed; `compareResults` = contract ranking;
+  duplicate gameId counts once (first line wins). `nameOwner(name)`: first player to use a name on this board owns it
+  (any of their runs, not only the best one).
+- GameManager: `storage` + `leaderboard` deps (both optional; old tests run without them). `changed()` debounces
+  `flush()` (games.json) to ≤ `SAVE_DELAY_MS` (1 s); `flush()` also on SIGINT/SIGTERM/SIGHUP/SIGBREAK.
+  `restore(saved)`: `used` array → Set, open question gets `max(old deadline, now + 30 s)` and `resolving: false`;
+  a finished game with `recorded: false` (crash between the two writes) is added to the board once. `record()` on game
+  end appends the result line. `live()` and `rank()` for the API. `create(name, playerId)` → 409 `name_taken` if the
+  name is on the board or in a game still playing under another playerId.
+- `src/info.js` `joinInfo()`: PUBLIC_URL → Host header (not localhost/127.x/::1/0.0.0.0; honours `x-forwarded-proto`)
+  → LAN IPv4 (Wi-Fi/Ethernet names first, other, then virtual: vEthernet/WSL/Hyper-V/VirtualBox/VMware/Docker/
+  Tailscale…, then 169.254.x) → `http://localhost:PORT/` with `source: "localhost"` only if nothing else exists.
+- Endpoints: `GET /api/leaderboard?limit=` (version = counter bumped when the JSON for that limit changes),
+  `GET /api/info`, `POST /api/admin/leaderboard/reset`, `rank` on `GET /api/game/:id` (only once over),
+  `POST /api/game` takes/returns `playerId` (16–64 of `[A-Za-z0-9_-]`, else a new 22-char one), `/api/health` has `board`.
+- `start-booth.cmd` (repo root, CRLF): checks Node ≥ 20 (else a message with the nodejs.org link), if the server
+  already answers just opens the TV, else `start "Edge Case server" … cmd /k node src\index.js` (window stays open on a
+  crash so the error is visible), polls `http://127.0.0.1:PORT/api/health` for 30 s (127.0.0.1, not localhost: the
+  localhost check timed out via IPv6), then opens `http://localhost:PORT/tv`. Honors `PORT`.
+
+Decisions (round 2)
+- `totals.playing` counts the same games as `live` (playing, active in the last 2 min), not abandoned ones.
+- "Active" = `updatedAt`, which changes on create, question issue and answer. Reads don't save anything.
+- Finished games stay in games.json until the 2 h sweep, so `rank` works after a restart.
+- The live deploy script stops the server with `Stop-Process -Force` (no shutdown hook), so up to 1 s of changes can
+  be lost; a game then just resumes one step earlier. Result lines are written immediately.
+
+Next
+- Wait for review/merge (Coordinator). The Worker tests `/tv` against this branch: `WEB_DIR=E:\slipstream-worker\web PORT=8090 npm start`.
+- Suggest to the Coordinator: `.gitattributes` with `*.cmd text eol=crlf` (outside /server).
+
+## Status (2026-12-05, round 1)
 **Decision (user): ship WITHOUT Mellum for now.** The default judge is the list-matching fallback. Mellum stays implemented
 behind the same interface (`JUDGE=mellum`) and may be enabled later.
 
@@ -39,7 +80,7 @@ DONE
 - Mellum backends (not default): `MellumChatBackend` (Mellum2.1-12B-A2.5B-Instruct, /api/chat + JSON schema, also flags
   inappropriate) and `MellumBackend` (Mellum-4b-base, code-completion prompt). `scripts/eval-mellum.js` has ~110 labelled
   cases on the real questions (valid, invalid, typo, borderline, offensive) and reports accuracy and latency.
-- 16 tests passing (`npm test`).
+- 16 tests passing in round 1 (`npm test`); 27 after round 2 (`test/round2.test.js`).
 
 - Thinker agreed (A: exhaustive closed-set lists at rarity 6, B: extra "hunter" reviewer, D: shared dictionaries
   inlined at build time, so no schema change). For C they read `data/unmatched.jsonl` (one
@@ -60,10 +101,10 @@ NEXT
    `node scripts/eval-mellum.js --style chat` (and `--style completion --model mellum-4b`), report to the Coordinator,
    start with `JUDGE=mellum`.
 
-## Live booth server (auto-deploy, set up by the Coordinator)
-- `tools/live-server.ps1` (repo root) runs the server from a deploy-only clone at `~/edge-case-live` on port 8080.
-  Every 30 s it fetches `origin/main` and fast-forwards. It restarts the server only when `server/` changed, and also when it dies.
-  So **server changes go live once they're pushed to main**: no manual restart.
+## Live booth server (manual deploy, set up by the Coordinator)
+- `tools/deploy-live.ps1` (repo root) deploys `origin/main` to a deploy-only clone at `~/edge-case-live` (port 8080),
+  only when the host runs it. It restarts the server only when `server/` changed. Since round 2, games and the board
+  survive that restart (`~/edge-case-live/server/data/`).
 - The live admin token and unmatched log are in `~/edge-case-live/server/data/` (not in this checkout's `server/data/`).
 - **Never start another server on 8080** on the booth machine. For local testing: `PORT=8099 npm start`.
 - CI: `.github/workflows/test.yml` runs `npm test` plus a questions.json check on every push/PR.
@@ -79,13 +120,15 @@ npm test
 ```
 Env vars: PORT (8080), HOST (0.0.0.0), QUESTIONS_FILE, WEB_DIR, JUDGE (fallback|mellum), ADMIN_TOKEN, UNMATCHED_FILE,
 MELLUM_STYLE (chat|completion), MELLUM_MODEL (mellum-instruct|mellum-4b), OLLAMA_URL, MELLUM_TIMEOUT_MS (8000),
-ANSWER_WINDOW_MS (30000), DEADLINE_GRACE_MS (1500), VERDICT_CACHE_FILE.
+ANSWER_WINDOW_MS (30000), DEADLINE_GRACE_MS (1500), VERDICT_CACHE_FILE, DATA_DIR (server/data), SAVE_DELAY_MS (1000),
+PUBLIC_URL (join address for a tunnel/hosting). One-click booth start: double-click `start-booth.cmd` at the repo root.
 The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows judge mode, stats, question count/file.
 
 ## Layout
 - `src/index.js` startup, Mellum warm-up (only with JUDGE=mellum), LAN URLs
 - `src/app.js` routes, JSON, CORS, admin auth, static files (`/web/dist` if it has index.html, else `/web`; SPA fallback)
-- `src/game.js` GameManager: rules, turns, deadline, no repeats
+- `src/game.js` GameManager: rules, turns, deadline, no repeats, save/restore, results, name_taken
+- `src/storage.js` JSON files (swappable); `src/leaderboard.js` ranking/identity; `src/info.js` join URL
 - `src/questions.js` QuestionStore with fallback file list and hot reload
 - `src/judge/index.js` AnswerJudge: the single judging interface, verdict cache, unmatched logging
 - `src/judge/match.js` matching rules; `src/judge/mellum.js` Ollama backends + prompts

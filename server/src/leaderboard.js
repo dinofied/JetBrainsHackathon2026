@@ -1,11 +1,16 @@
 'use strict';
 
 /**
- * Which player a result belongs to. The board keeps one entry (the best run) per identity.
- * The only place that decides this, so the identity can change (e.g. a phone-generated playerId) in one spot.
+ * Which player a result belongs to: the phone's playerId. The board keeps one entry (the best run) per player.
+ * Old results without a playerId count as their own player (their gameId). The only place that decides this.
  */
 function identityOf(result) {
-  return String(result.name ?? '').trim().toLowerCase();
+  return result.playerId || result.gameId;
+}
+
+/** Names are compared trimmed, case-insensitive, with runs of spaces collapsed. */
+function nameKey(name) {
+  return String(name ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
 /**
@@ -32,6 +37,7 @@ class Leaderboard {
     this.startedAt = startedAt;
     this.gameIds = new Set();
     this.best = new Map(); // identity -> best result
+    this.names = new Map(); // nameKey -> identity that used it first on this board
     this.games = 0;
     this.wins = 0;
     this.sorted = null;
@@ -44,6 +50,8 @@ class Leaderboard {
     this.games++;
     if (result.status === 'won') this.wins++;
     const id = this.identity(result);
+    const key = nameKey(result.name);
+    if (key && !this.names.has(key)) this.names.set(key, id);
     const prev = this.best.get(id);
     if (!prev || compareResults(result, prev) < 0) {
       this.best.set(id, result);
@@ -63,6 +71,11 @@ class Leaderboard {
     }));
   }
 
+  /** The player who owns this name on the current board, or undefined. */
+  nameOwner(name) {
+    return this.names.get(nameKey(name));
+  }
+
   /** Position (1-based) of this player's best run on the board, or null. */
   rankOf(result) {
     const id = this.identity(result);
@@ -71,4 +84,4 @@ class Leaderboard {
   }
 }
 
-module.exports = { Leaderboard, compareResults, identityOf };
+module.exports = { Leaderboard, compareResults, identityOf, nameKey };

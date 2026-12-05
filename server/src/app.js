@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const crypto = require('node:crypto');
-const { HttpError, publicResult } = require('./game');
+const { HttpError, publicResult, playerIdOrNew } = require('./game');
 const { checkName } = require('./moderation');
 const { joinInfo } = require('./info');
 
@@ -35,8 +35,8 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
       const body = await readJson(req);
       const check = checkName(body.name);
       if (!check.ok) throw new HttpError(400, 'name_rejected', { verdict: 'rejected', reason: check.reason });
-      const game = games.create(check.name);
-      return [201, { gameId: game.id, state: games.state(game) }];
+      const game = games.create(check.name, playerIdOrNew(body.playerId));
+      return [201, { gameId: game.id, playerId: game.playerId, state: games.state(game) }];
     }],
     ['GET', /^\/api\/game\/([\w-]+)\/question\/?$/, async (_req, [id]) => [200, games.question(id)]],
     ['POST', /^\/api\/game\/([\w-]+)\/answer\/?$/, async (req, [id]) => {

@@ -47,19 +47,46 @@ test('ranking: winners by fewer turns, then by step, ties by earlier finish', ()
   assert.deepEqual(Object.keys(b.entries()[0]).sort(), ['finishedAt', 'name', 'rank', 'status', 'step', 'turns']);
 });
 
-test('ranking: one entry per player (best run), names compared trimmed and case-insensitive', () => {
+test('ranking: one entry per player (best run, with that run’s name); old lines without playerId count alone', () => {
   const b = new Leaderboard({ startedAt: 0 });
-  b.add(result('Ana', 'eaten', 10, 4, 100));
-  b.add(result(' ana ', 'eaten', 20, 6, 200));
-  b.add(result('ANA', 'eaten', 15, 5, 300));
-  b.add(result('Bo', 'eaten', 18, 6, 50));
+  b.add({ ...result('Ana', 'eaten', 10, 4, 100), playerId: 'phone-aaaaaaaaaaaaa' });
+  b.add({ ...result('Ana B', 'eaten', 20, 6, 200), playerId: 'phone-aaaaaaaaaaaaa' });
+  b.add({ ...result('Ana', 'eaten', 15, 5, 300), playerId: 'phone-aaaaaaaaaaaaa' });
+  b.add({ ...result('Bo', 'eaten', 18, 6, 50), playerId: 'phone-bbbbbbbbbbbbb' });
+  b.add(result('Legacy', 'eaten', 5, 2, 10));
+  b.add(result('Legacy', 'eaten', 4, 2, 20));
   const e = b.entries();
-  assert.equal(e.length, 2);
-  assert.deepEqual([e[0].name, e[0].step], [' ana ', 20]);
-  assert.equal(b.rankOf({ name: 'Ana' }), 1);
-  assert.equal(b.rankOf({ name: 'bo' }), 2);
-  assert.equal(b.rankOf({ name: 'Nobody' }), null);
-  assert.deepEqual([b.games, b.wins], [4, 0]);
+  assert.deepEqual(e.map((x) => [x.name, x.step]), [['Ana B', 20], ['Bo', 18], ['Legacy', 5], ['Legacy', 4]]);
+  assert.equal(b.rankOf({ playerId: 'phone-aaaaaaaaaaaaa' }), 1);
+  assert.equal(b.rankOf({ playerId: 'phone-bbbbbbbbbbbbb' }), 2);
+  assert.equal(b.rankOf({ playerId: 'phone-nobody0000000' }), null);
+  assert.deepEqual([b.games, b.wins], [6, 0]);
+  // Names: trimmed, case-insensitive, runs of spaces collapsed; the first player to use one owns it.
+  assert.equal(b.nameOwner('  ana   b '), 'phone-aaaaaaaaaaaaa');
+  assert.equal(b.nameOwner('BO'), 'phone-bbbbbbbbbbbbb');
+  assert.equal(b.nameOwner('Cy'), undefined);
+});
+
+test('names: name_taken for another player (board or game still playing), not for the same player; reset frees names', async () => {
+  const now = { t: 0 };
+  const leaderboard = new Leaderboard({ startedAt: 0 });
+  leaderboard.add({ ...result('Ana', 'eaten', 9, 4, 100), playerId: 'phone-aaaaaaaaaaaaa' });
+  const games = manager({ now, leaderboard });
+  assert.throws(() => games.create('ANA', 'phone-bbbbbbbbbbbbb'),
+    (e) => e.status === 409 && e.code === 'name_taken' && e.extra.name === 'ANA');
+  assert.ok(games.create(' ana ', 'phone-aaaaaaaaaaaaa'), 'same player reuses their name');
+
+  const marko = games.create('Marko', 'phone-mmmmmmmmmmmmm');
+  assert.throws(() => games.create('marko', 'phone-bbbbbbbbbbbbb'), /name_taken/, 'name in a game still playing');
+  assert.ok(games.create('Marko', 'phone-mmmmmmmmmmmmm'), 'same player, new game');
+  for (const g of games.games.values()) if (g.name === 'Marko') g.status = 'eaten';
+  assert.ok(games.create('Marko', 'phone-bbbbbbbbbbbbb'), 'finished game not on the board frees the name');
+  assert.ok(marko);
+
+  leaderboard.reset(1);
+  assert.throws(() => games.create('Ana', 'phone-ccccccccccccc'), /name_taken/, 'phone-aaa still plays as " ana "');
+  for (const g of games.games.values()) g.status = 'eaten';
+  assert.ok(games.create('Ana', 'phone-ccccccccccccc'), 'a reset frees all names on the board');
 });
 
 test('results.jsonl: broken last line skipped, duplicate gameId counts once', () => {
@@ -122,7 +149,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const storage = new JsonFileStorage(dir, { log: quiet });
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, storage, leaderboard });
-  const g = games.create('Ana');
+  const g = games.create('Ana', 'phone-aaaaaaaaaaaaa');
   for (let i = 0; i < 5; i++) {
     await games.answer(g.id, games.question(g.id).questionId, 'x');
     now.t += 1000;
@@ -131,7 +158,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const lines = storage.loadResults();
   assert.equal(lines.length, 1);
   assert.deepEqual({ ...lines[0], startedAt: 0, finishedAt: 0 },
-    { v: 1, gameId: g.id, name: 'Ana', status: 'won', step: 30, turns: 5, startedAt: 0, finishedAt: 0 });
+    { v: 1, gameId: g.id, playerId: 'phone-aaaaaaaaaaaaa', name: 'Ana', status: 'won', step: 30, turns: 5, startedAt: 0, finishedAt: 0 });
   assert.equal(games.rank(g), 1);
 
   // Restored finished game that never reached results.jsonl (crash between writes) is added once.
@@ -232,8 +259,23 @@ test('HTTP: /api/leaderboard, /api/info, rank, reset, health', async () => {
     const v1 = b.version;
     assert.equal((await call('GET', '/api/leaderboard'))[1].version, v1, 'unchanged board keeps its version');
 
-    [, b] = await call('POST', '/api/game', { name: 'Marko' });
+    [s, b] = await call('POST', '/api/game', { name: 'Marko' });
+    assert.equal(s, 201);
+    assert.match(b.playerId, /^[A-Za-z0-9_-]{16,64}$/, 'playerId issued when missing');
     const id = b.gameId;
+    const pid = b.playerId;
+    [, b] = await call('POST', '/api/game', { name: 'Zed', playerId: 'short' });
+    assert.ok(b.playerId !== 'short' && /^[A-Za-z0-9_-]{16,64}$/.test(b.playerId), 'invalid playerId replaced');
+    [, b] = await call('POST', '/api/game', { name: 'Zed2', playerId: 'bad id with spaces!!' });
+    assert.notEqual(b.playerId, 'bad id with spaces!!');
+    [, b] = await call('POST', '/api/game', { name: 'Kept', playerId: 'my-phone_0123456789' });
+    assert.equal(b.playerId, 'my-phone_0123456789', 'valid playerId kept');
+    for (const g of games.games.values()) if (g.id !== id) games.games.delete(g.id);
+    [s, b] = await call('POST', '/api/game', { name: ' marko ', playerId: 'other-phone-0123456' });
+    assert.deepEqual([s, b], [409, { error: 'name_taken', name: 'marko' }]);
+    [s, b] = await call('POST', '/api/game', { name: 'Marko', playerId: pid });
+    assert.equal(s, 201, 'same player may reuse the name');
+    games.games.delete(b.gameId);
     [, b] = await call('GET', '/api/game/' + id);
     assert.ok(!('rank' in b), 'no rank while playing');
     [, b] = await call('GET', `/api/game/${id}/question`);

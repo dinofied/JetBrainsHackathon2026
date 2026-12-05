@@ -1,5 +1,13 @@
 'use strict';
 const crypto = require('node:crypto');
+const { nameKey } = require('./leaderboard');
+
+const PLAYER_ID = /^[A-Za-z0-9_-]{16,64}$/;
+
+/** The phone's playerId if it is valid, else a new one. */
+function playerIdOrNew(playerId) {
+  return typeof playerId === 'string' && PLAYER_ID.test(playerId) ? playerId : crypto.randomBytes(16).toString('base64url');
+}
 
 class HttpError extends Error {
   constructor(status, code, extra = {}) {
@@ -42,7 +50,7 @@ class GameManager {
     const t = this.now();
     for (const s of saved || []) {
       if (!s?.id || this.games.has(s.id)) continue;
-      const game = { ...s, used: new Set(s.used || []), history: s.history || [] };
+      const game = { ...s, playerId: s.playerId || s.id, used: new Set(s.used || []), history: s.history || [] };
       if (game.current) {
         // Not `resolving`: a question that was being judged when the server stopped is open again.
         game.current = {
@@ -90,7 +98,7 @@ class GameManager {
   /** Puts a finished game on the board (once per game). */
   record(game) {
     const result = {
-      v: 1, gameId: game.id, name: game.name, status: game.status,
+      v: 1, gameId: game.id, playerId: game.playerId, name: game.name, status: game.status,
       step: Math.min(game.player, this.config.winStep), turns: game.turn,
       startedAt: game.createdAt, finishedAt: game.updatedAt,
     };
@@ -118,15 +126,25 @@ class GameManager {
   /** Position of this game's player on the current board once the game is over, else undefined. */
   rank(game) {
     if (game.status === 'playing' || !this.leaderboard) return undefined;
-    return this.leaderboard.rankOf({ gameId: game.id, name: game.name });
+    return this.leaderboard.rankOf({ gameId: game.id, playerId: game.playerId });
   }
 
-  create(name) {
+  /** 409 name_taken if another player has this name on the current board or in a game still playing. */
+  checkNameFree(name, playerId) {
+    const owner = this.leaderboard?.nameOwner(name);
+    const key = nameKey(name);
+    const playing = [...this.games.values()].some((g) =>
+      g.status === 'playing' && g.playerId !== playerId && nameKey(g.name) === key);
+    if ((owner !== undefined && owner !== playerId) || playing) throw new HttpError(409, 'name_taken', { name });
+  }
+
+  create(name, playerId = playerIdOrNew()) {
+    this.checkNameFree(name, playerId);
     this.questions.refresh(true);
     const id = crypto.randomBytes(9).toString('base64url');
     const t = this.now();
     const game = {
-      id, name,
+      id, playerId, name,
       player: this.config.playerStart,
       bug: this.config.bugStart,
       turn: 0,
@@ -294,4 +312,4 @@ function publicResult(r, game, mgr) {
   };
 }
 
-module.exports = { GameManager, HttpError, bugSpeed, publicResult };
+module.exports = { GameManager, HttpError, bugSpeed, publicResult, playerIdOrNew };
