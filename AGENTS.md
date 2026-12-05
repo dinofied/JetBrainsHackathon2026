@@ -120,6 +120,7 @@ unmatched-answers log is in the same folder.
 | "Running now" strip on `/tv`: keep or drop after seeing the prototype | user | after round 2 |
 | Operator page: reset button, event name, stats (replaces the reset endpoint for non-technical staff) | Architect + Worker | backlog |
 | Public address: free tunnel (ngrok fixed domain / Cloudflare Tunnel) via `PUBLIC_URL`, or hosting. Vercel would need a hosted DB for games and the board | Coordinator | backlog |
+| Graceful stop in `tools/deploy-live.ps1` (today `Stop-Process -Force` skips the final save, so up to 1 s of game changes can be lost) | Coordinator + Architect | backlog |
 | "Recent wins" ticker on `/tv` | Architect + Worker | replaced by the live leaderboard |
 | Live-event triage of the unmatched-answers log | Thinker | during the event |
 | Enable Mellum later (`JUDGE=mellum`, Mellum2.1-Instruct recommended) | Architect | deferred |
