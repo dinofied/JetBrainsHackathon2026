@@ -1,7 +1,17 @@
 /* Booth TV (landscape, read from metres away). Sizes in vh/vw so it scales to any TV.
  * Layout at 16:9: title top-left, QR card + steps below it, Top 10 panel on the right,
  * the demo chase runs along the bottom band (characters sit below ~75vh). */
-body.tv { margin: 0; height: 100vh; overflow: hidden; background: var(--night); cursor: none; }
+body.tv { margin: 0; height: 100vh; overflow: hidden; background: var(--night); }
+body.tv.idle, body.tv.idle * { cursor: none !important; } /* no mouse movement for 3 s */
+
+/* Fullscreen toggle: bottom-right corner; hidden in fullscreen and while the mouse is idle. */
+.tv-fs {
+  position: fixed; right: 1.6vh; bottom: 1.6vh; z-index: 5; cursor: pointer;
+  padding: 0.9vh 1.6vh; font: 800 1.8vh var(--font); color: var(--white);
+  background: var(--ink); border: 0.3vh solid var(--purple); border-radius: 1.2vh;
+}
+.tv-fs:hover, .tv-fs:focus-visible { background: var(--purple-d); }
+body.idle .tv-fs, body.fs .tv-fs { display: none; }
 .tv-scene { position: fixed; inset: 0; }
 .tv-scene .scene-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 

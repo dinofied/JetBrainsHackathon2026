@@ -50,8 +50,8 @@ The server ships **without Mellum** (fallback judge); no frontend impact.
 | 7. Stretch: end screen "You're #4 on the board!" from `rank` | done |
 | 8. Test against the Architect's real server | done (2026-12-05, Architect worktree e379a37 + uncommitted playerId work) |
 
-**Tested against the real server** (Architect worktree, `PORT=8093`, `DATA_DIR` etc. in a scratch folder so their
-data was untouched): `/api/info` → 3 LAN candidates, QR + "address 1 of 3"; board with 12 seeded games (4 wins) and
+**Tested against the real server** (Architect's checkout, a free port, `DATA_DIR` etc. in a scratch folder so the
+real data was untouched): `/api/info` → 3 LAN candidates, QR + "address 1 of 3"; board with 12 seeded games (4 wins) and
 2 live games at 1920×1080 and 1280×720; phone via Chrome DevTools protocol: `name_taken` message + focus,
 `playerId` saved, end screen "You’re #13 on the board!", same player can reuse their own name; TV with the server
 stopped for ~25 s keeps the board and shows the dot, clears it after restart, board (13 games) survived the restart.
@@ -75,6 +75,13 @@ server restart, so the TV redraws when version **or content** changes (key = ver
   fail). `?api=http://host:port` points at another origin.
 - Layout: title top-left, QR card + steps below, Top 10 panel right (44vw), all vh-based; rows 5vh (54 px at 1080p).
   Portrait-ish screens (`max-aspect-ratio: 4/3`) stack QR above the board and hide the steps.
+
+- Fullscreen: a small "⛶ Fullscreen" button in the bottom-right corner, the F key, or a double-click anywhere
+  (except on the QR address, which has its own click) toggles the Fullscreen API (`webkit` fallback; a refusal is
+  ignored). Browsers need a user gesture, so it can't start on load. The button is hidden in fullscreen. The button
+  and the mouse cursor hide after 3 s without mouse movement and come back when the mouse moves. The 30-minute
+  self-reload is skipped while in fullscreen (a reload would exit it). Tested in headless Chrome with a stubbed
+  Fullscreen API, since headless Chrome refuses real fullscreen ("not granted").
 
 **Phone details**
 - `js/app.js`: `playerId` read from localStorage `edgecase.playerId` at load (try/catch), sent with
@@ -122,8 +129,9 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - Files: `tv/index.html`, `tv/tv.css`, `tv/tv.js`; QR lib `vendor/qrcode.js` (qrcode-generator 2.0.4, MIT,
   Kazuhiko Arase, from the npm tarball; offline). Server serves `/tv` → `web/tv/index.html`; asset URLs use `../`
   (and `../tv/…` for its own files) so they resolve for both `/tv` and `/tv/`.
-- QR encodes `location.origin + "/"`, or `?url=…` override. Never hard-coded. If opened on localhost it shows a red
-  hint to open via the LAN IP or pass `?url=`. Booth: open `http://<LAN-IP>:8080/tv` on the TV, fullscreen (F11).
+- (Round 1; round 2 below supersedes the QR source.) QR encodes `location.origin + "/"`, or `?url=…` override.
+  Never hard-coded. Booth: open `/tv` on the TV (`start-booth.cmd` does this), then go fullscreen with the corner
+  button, F, or a double-click.
 - Landscape, vh-based sizing: big EDGE CASE logo, yellow tagline "Scan to play. Outrun the bug to step 30!",
   3 steps, white QR card on the right. Background = the same Scene (`new Scene(host, { minVw: 1400 })` so the
   characters stay in the clear lower band) running an endless demo chase: Kodee leaps, bug crawls, nervous
@@ -143,19 +151,19 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
    1-year immutable (index.html itself is no-cache + ETag). Currently `v=9` (tv files have their own `?v=`:
-   tv.css v=2, tv.js v=4).
+   tv.css v=3, tv.js v=5).
 
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
 - Offline / without server: serve `/web` with anything static and open `/?mock=1`, or open `index.html` directly
-  from disk (file:// auto-uses the mock). (On the original machine Node was not on the worker session's PATH;
-  the server ran in the Architect's session.)
+  from disk (file:// auto-uses the mock).
 - Reset a stuck game: `localStorage.clear()` in the console.
 - TV without a server: `/tv?mock=1`, `/tv?mock=empty`, `/tv?mock=flaky`, add `&live=1` for "Running now".
   Screenshots: headless Chrome `--window-size=1920,1080 --virtual-time-budget=4000 --screenshot=…`.
-- TV/phone against the Architect's server: in `E:slipstream-architectserver` run with
-  `WEB_DIR=E:slipstream-workerweb PORT=<free port> npm start`, open `http://localhost:<port>/tv`.
+- TV/phone against the Architect's server: from the Architect's checkout, in `server/`, run
+  `WEB_DIR=<your web folder> PORT=<free port> npm start` (add `DATA_DIR=<scratch folder>` to keep test games off the
+  real board), then open `http://localhost:<port>/tv`. Stop the server when you're done.
 
 ## Decisions (and why)
 - **Animation tool: GSAP 3.15.1 driving inline SVG** (`vendor/gsap.min.js`, downloaded from the npm registry

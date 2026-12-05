@@ -176,8 +176,50 @@
   }
   turn();
 
-  // TVs run for hours: reload every 30 minutes to shed any accumulated state.
-  setTimeout(function () { location.reload(); }, 30 * 60 * 1000);
+  // ---------- fullscreen ----------
+  // Browsers allow fullscreen only after a user gesture: the corner button, the F key or a double-click.
+  // The button and the cursor hide after 3 s without mouse movement; the button stays hidden in fullscreen.
+  var body = document.body;
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function toggleFullscreen() {
+    try {
+      var d = document.documentElement, p;
+      if (fsElement()) p = (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+      else {
+        var req = d.requestFullscreen || d.webkitRequestFullscreen;
+        if (!req) return;
+        p = req.call(d);
+      }
+      if (p && p.catch) p.catch(function () { /* refused: stay windowed */ });
+    } catch (e) { /* refused: stay windowed */ }
+  }
+  function syncFs() { body.classList.toggle('fs', !!fsElement()); }
+  ['fullscreenchange', 'webkitfullscreenchange'].forEach(function (ev) { document.addEventListener(ev, syncFs); });
+
+  $('fs').addEventListener('click', toggleFullscreen);
+  document.addEventListener('keydown', function (e) {
+    if ((e.key === 'f' || e.key === 'F') && !e.repeat && !e.ctrlKey && !e.metaKey && !e.altKey) toggleFullscreen();
+  });
+  document.addEventListener('dblclick', function (e) {
+    if (e.target.closest && e.target.closest('#fs, #url')) return; // the button and the address have their own clicks
+    toggleFullscreen();
+  });
+
+  var idleTimer = 0;
+  function wake() {
+    body.classList.remove('idle');
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () { body.classList.add('idle'); }, 3000);
+  }
+  body.classList.add('idle'); // a TV usually has nobody at the mouse
+  document.addEventListener('mousemove', wake);
+
+  // TVs run for hours: reload every 30 minutes to shed any accumulated state. A reload would leave fullscreen,
+  // so in fullscreen we skip it and try again later.
+  function scheduleReload() {
+    setTimeout(function () { if (fsElement()) scheduleReload(); else location.reload(); }, 30 * 60 * 1000);
+  }
+  scheduleReload();
 
   // ---------- mock (?mock=1 | empty | flaky): same shapes as the contract ----------
   var mock; // no initializer: mockGet can run before this line
