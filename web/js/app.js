@@ -140,7 +140,8 @@
     var total = 30000;
     var tick = function () {
       var left = game.question.deadline - api.serverNow();
-      var secs = Math.max(0, Math.ceil(left / 1000));
+      // Never more than 30: the clock offset is measured to within ~0.5 s, so a new question may read 30.4 s.
+      var secs = Math.max(0, Math.min(30, Math.ceil(left / 1000)));
       ui.timerText.textContent = secs;
       ui.timerFg.style.strokeDashoffset = (CIRC * (1 - Math.max(0, Math.min(1, left / total)))).toFixed(1);
       ui.timer.classList.toggle('warn', left <= 10000 && left > 5000);

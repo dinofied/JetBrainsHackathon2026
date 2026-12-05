@@ -161,8 +161,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=10` (tv files have their own `?v=`:
-   tv.css v=3, tv.js v=5).
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=11` (tv files have their own `?v=`:
+   tv.css v=4, tv.js v=6, qrcode.js v=2).
 
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
@@ -215,3 +215,18 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
 - Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
   5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
+
+## Change 2026-12-06: rate limits and the countdown after a reload (branch worker/handle-rate-limits, PR #14)
+- **429/503:** `api.js` waits `Retry-After` (default 2 s, max 10 s) and retries up to 3 times, with a
+  "Busy, retrying…" toast. On resume (`boot()`), only `404 game_not_found` drops the saved game; network
+  errors, 429/503 and 5xx keep it and retry after 3 s.
+- **Countdown after a reload (host's bug):** the deadline was always the server's, but the clock offset was a guess.
+  A "fresh" question was assumed to have ~30 s left, and after a reload the offset reset to 0 (the raw phone clock).
+  A phone 25 s behind the server showed ~50 s (a full ring) after a reload. Now `api.js` measures the offset from the
+  HTTP `Date` header of every response (bounds `[D - t1, D + 1000 - t0]`, intersected over responses). The 30 s guess
+  is only a fallback when there is no `Date` header (cross-origin `?api=`). The displayed seconds are capped at 30.
+  Reload path: `boot()` → `GET /api/game/:id` → `showQuestion(res.question)` → the timer counts down
+  `deadline - api.serverNow()`. If that is already ≤ 0, `timeUp()` POSTs the typed (possibly empty) answer and gets `timeout`.
+- Verified against a local server: the deadline is unchanged across GETs 5 s apart. Loading the real `api.js` in a VM
+  with a skewed `Date.now` (0, -25 s, +40 s) gives about 25 s left after a 5 s "reload" (the old code gave 50 s at -25 s).
+  An empty POST just after the deadline returns `timeout`.

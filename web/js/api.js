@@ -17,6 +17,7 @@
     attempt = attempt || 0;
     if (useMock) return window.EdgeMock.request(method, path, body ? JSON.parse(JSON.stringify(body)) : undefined);
     var ctrl = 'AbortController' in window ? new AbortController() : null;
+    var t0 = Date.now();
     var timer = ctrl && setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
     return fetch(base + path, {
       method: method,
@@ -25,6 +26,7 @@
       signal: ctrl ? ctrl.signal : undefined,
       cache: 'no-store'
     }).then(function (res) {
+      sampleClock(res.headers.get('Date'), t0, Date.now());
       return res.text().then(function (txt) {
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { /* non-JSON error page */ }
@@ -44,10 +46,22 @@
     }).finally(function () { if (timer) clearTimeout(timer); });
   }
 
-  // Server clock offset: deadlines are server epoch ms; phones' clocks can be off.
-  // Estimated from the HTTP Date header would need CORS exposure, so we estimate from the
-  // first question: assume the deadline was set ~30s before we received it.
-  var clockOffset = 0; // serverNow - clientNow
+  // Server clock offset (serverNow - clientNow). Deadlines are server epoch ms and phone clocks can be off,
+  // so we measure the offset from the HTTP Date header of every response (same origin, 1 s resolution): the
+  // server's clock read D..D+1000 somewhere between sending (t0) and receiving (t1), so the offset lies in
+  // [D - t1, D + 1000 - t0]. Intersecting those bounds over several responses narrows it to well under a second.
+  // It is measured, never guessed from "a question has 30 s left", so a reload or a slow or retried request
+  // can't hand the player a fresh countdown.
+  var clockOffset = 0, lo = -Infinity, hi = Infinity, sampled = false;
+  function sampleClock(dateHeader, t0, t1) {
+    var d = Date.parse(dateHeader || '');
+    if (!isFinite(d)) return;
+    var l = d - t1, h = d + 1000 - t0;
+    if (l > hi || h < lo) { lo = l; hi = h; } // the phone clock jumped: start over
+    else { lo = Math.max(lo, l); hi = Math.min(hi, h); }
+    clockOffset = Math.round((lo + hi) / 2);
+    sampled = true;
+  }
 
   window.EdgeApi = {
     isMock: useMock,
@@ -61,13 +75,13 @@
     answer: function (id, questionId, answer) {
       return http('POST', '/api/game/' + encodeURIComponent(id) + '/answer', { questionId: questionId, answer: answer });
     },
-    /** Call with a freshly received question; returns ms left on the client's clock. */
+    /** Call with a question as received; returns ms left by the server's clock. */
     syncDeadline: function (deadline, fresh) {
-      if (fresh) {
+      // Only without a Date header (?api= on another origin, which doesn't expose it) fall back to assuming
+      // a newly issued question has ~30 s, and only when the phone clock is clearly off.
+      if (!sampled && fresh) {
         var leftIfSynced = deadline - Date.now();
-        // A fresh question should have ~30s. If the phone clock is way off, correct for it.
-        if (leftIfSynced > 31000 || leftIfSynced < 25000) clockOffset = deadline - 30000 - Date.now();
-        else clockOffset = 0;
+        clockOffset = leftIfSynced > 31000 || leftIfSynced < 25000 ? deadline - 30000 - Date.now() : 0;
       }
       return deadline - (Date.now() + clockOffset);
     },
