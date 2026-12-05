@@ -87,7 +87,8 @@
   else refreshInfo();
 
   // ---------- Top 10 ----------
-  var lastVersion = null;
+  // The server's `version` restarts at 1 when the server restarts, so the key also covers the content.
+  var lastKey = null;
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
 
   function el(tag, cls, text) {
@@ -140,7 +141,8 @@
   function pollBoard() {
     getJSON('/api/leaderboard?limit=10').then(function (b) {
       $('dot').hidden = true;
-      if (b.version !== lastVersion) { lastVersion = b.version; drawBoard(b); }
+      var key = b.version + '|' + JSON.stringify([b.entries, b.totals, b.live]);
+      if (key !== lastKey) { lastKey = key; drawBoard(b); }
     }, function () {
       $('dot').hidden = false; // keep the last board on screen
     }).then(function () { setTimeout(pollBoard, 3000); });

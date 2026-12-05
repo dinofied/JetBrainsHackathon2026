@@ -43,13 +43,21 @@ The server ships **without Mellum** (fallback judge); no frontend impact.
 ### Round 2 status
 | Brief item | Status |
 |---|---|
-| 1. QR address from `?url=` / `/api/info` / `location.origin`, 60 s refresh, click-to-cycle candidates | done (mock) |
-| 2. TV layout: title, QR card, Top 10 panel, footer, empty board, demo chase behind | done (mock, 1920×1080 + 1280×720) |
-| 3. Poll `/api/leaderboard` every 3 s, redraw on `version` change, reconnecting dot | done (mock incl. `?mock=flaky`) |
-| 4. "Running now" prototype (`?live=1`) | done (mock) |
-| 6. Phone: send/save `playerId`, 409 `name_taken` message, mock implements it | done (mock, Node-tested) |
-| 7. Stretch: end screen "You're #4 on the board!" from `rank` | done (mock) |
-| 8. Test against the Architect's real server | **next** |
+| 1. QR address from `?url=` / `/api/info` / `location.origin`, 60 s refresh, click-to-cycle candidates | done |
+| 2. TV layout: title, QR card, Top 10 panel, footer, empty board, demo chase behind | done (1920×1080 + 1280×720) |
+| 3. Poll `/api/leaderboard` every 3 s, redraw on change, reconnecting dot | done |
+| 4. "Running now" prototype (`?live=1`) | done; **user decides** keep/drop |
+| 6. Phone: send/save `playerId`, 409 `name_taken` message, mock implements it | done |
+| 7. Stretch: end screen "You're #4 on the board!" from `rank` | done |
+| 8. Test against the Architect's real server | done (2026-12-05, Architect worktree e379a37 + uncommitted playerId work) |
+
+**Tested against the real server** (Architect worktree, `PORT=8093`, `DATA_DIR` etc. in a scratch folder so their
+data was untouched): `/api/info` → 3 LAN candidates, QR + "address 1 of 3"; board with 12 seeded games (4 wins) and
+2 live games at 1920×1080 and 1280×720; phone via Chrome DevTools protocol: `name_taken` message + focus,
+`playerId` saved, end screen "You’re #13 on the board!", same player can reuse their own name; TV with the server
+stopped for ~25 s keeps the board and shows the dot, clears it after restart, board (13 games) survived the restart.
+Note: `POST /api/game` answers 201 (the phone checks `res.ok`, fine). The server's `version` restarts at 1 after a
+server restart, so the TV redraws when version **or content** changes (key = version + entries/totals/live JSON).
 
 **TV details (`tv/tv.js`)**
 - QR: `?url=` wins and skips the API. Else `GET /api/info`; list = `joinUrl` + `candidates` (deduped). The saved
@@ -125,6 +133,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `Scene(host, opts)`: new `opts.minVw` (default 620 for phones).
 
 ### In progress / next steps
+0. Round 2: branch pushed, waiting for Coordinator review. After review: export the session log if asked
+   (`logs/` is the Coordinator's folder). Backlog: highlight animation for a new top-10 entry.
 1. (done) Win path.
 2. Real phone: the user confirmed the app works on their phone. Detailed feedback, if any, comes via the
    Coordinator; fix only what it requires.
@@ -134,7 +144,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
    1-year immutable (index.html itself is no-cache + ETag). Currently `v=9` (tv files have their own `?v=`:
-   tv.css v=2, tv.js v=3).
+   tv.css v=2, tv.js v=4).
 
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
