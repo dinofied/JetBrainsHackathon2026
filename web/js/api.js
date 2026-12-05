@@ -10,7 +10,11 @@
   var base = (params.get('api') || '').replace(/\/$/, '');
   var TIMEOUT_MS = 15000;
 
-  function http(method, path, body) {
+  var MAX_BUSY_RETRIES = 3;
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+
+  function http(method, path, body, attempt) {
+    attempt = attempt || 0;
     if (useMock) return window.EdgeMock.request(method, path, body ? JSON.parse(JSON.stringify(body)) : undefined);
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var timer = ctrl && setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
@@ -24,6 +28,13 @@
       return res.text().then(function (txt) {
         var data = null;
         try { data = txt ? JSON.parse(txt) : null; } catch (e) { /* non-JSON error page */ }
+        if ((res.status === 429 || res.status === 503) && attempt < MAX_BUSY_RETRIES) {
+          // Rate-limited or busy: honour Retry-After (seconds, default 2), then retry.
+          var ra = parseFloat(res.headers.get('Retry-After'));
+          var ms = Math.min(10, isFinite(ra) && ra >= 0 ? ra : 2) * 1000;
+          if (window.EdgeApi.onBusy) window.EdgeApi.onBusy();
+          return wait(ms).then(function () { return http(method, path, body, attempt + 1); });
+        }
         if (!res.ok) {
           var e = new Error((data && (data.error || data.message)) || res.statusText || 'Request failed');
           e.status = res.status; e.data = data; throw e;
