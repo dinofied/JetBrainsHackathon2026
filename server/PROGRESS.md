@@ -148,6 +148,9 @@ or stored. Code: `src/security.js` (+ `src/app.js`). Tests: `test/security.test.
   `/api/leaderboard` entries carry no gameId/playerId. `POST /api/admin/leaderboard/reset` needs the header token.
   `games.json` never stores typed answer text (only verdicts/moves); swept finished games drop out of it, and their
   board rank (results.jsonl) is unaffected.
+- **Booth with the Cloudflare Tunnel: set `PUBLIC_URL`** (e.g. `PUBLIC_URL=https://<tunnel-host>/`) before starting
+  the server. The TV runs on the laptop itself (localhost, not via the tunnel), so without `PUBLIC_URL` its QR code shows
+  the laptop's LAN address, which phones on mobile data can't open. With it, the QR shows only the public address.
 - Not covered by the server (Cloudflare's side): HTTPS/HSTS and large-scale DDoS are handled by Cloudflare.
 
 ## How to run
