@@ -91,8 +91,8 @@ Requires Node 20+. Nothing else to install. The server reloads `questions.json` 
 | Item | Owner | Status |
 |---|---|---|
 | Test on real iPhone and Android phones (keyboard, countdown, smoothness) | needs a human → Worker fixes | not done |
-| Mascot guidelines: is animating Kodee's limbs separately allowed? If not, make `?rig=whole` the default | human check → Worker | open |
-| Mascot guidelines: may the official Kodee files in `web/assets/kodee/` be redistributed in a public repo? | human check | open |
+| Mascot guidelines: is animating Kodee's limbs separately allowed? | user | **yes**: keep the limb rig as the default |
+| Mascot guidelines: may the official Kodee files in `web/assets/kodee/` be published in a public repo? | user | **yes** |
 | Completeness pass on closed-set questions (HTTP codes, git, Linux, JetBrains, protocols, keywords) | Thinker | done |
 | Same completeness pass on the open-ended questions | Thinker | optional, not started |
 | "Recent wins" ticker on `/tv` (needs `GET /api/recent-wins`) | Architect + Worker | optional, not decided |
