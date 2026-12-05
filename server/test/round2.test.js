@@ -177,15 +177,55 @@ test('step is capped at 30 and eaten games land on the board', async () => {
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, leaderboard, judge: async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }) });
   const g = games.create('Bo');
-  for (let i = 0; i < 3; i++) await games.answer(g.id, games.question(g.id).questionId, 'x');
+  // Wrong answers before the deadline only give another try; the turn ends when the time is up.
+  for (let i = 0; i < 3; i++) {
+    const q = games.question(g.id);
+    now.t = q.deadline + config.deadlineGraceMs + 1;
+    assert.equal((await games.answer(g.id, q.questionId, 'x')).verdict, 'timeout');
+  }
   assert.equal(g.status, 'eaten');
-  assert.deepEqual(leaderboard.entries()[0], { rank: 1, name: 'Bo', status: 'eaten', step: 0, turns: 3, finishedAt: 0 });
+  assert.deepEqual(leaderboard.entries()[0], { rank: 1, name: 'Bo', status: 'eaten', step: 0, turns: 3, finishedAt: now.t });
 
   const won = manager({ now, leaderboard, judge: async () => ({ verdict: 'correct', matched: 'X', rarity: 6, source: 't' }) });
   const w = won.create('Cy');
   w.player = 28;
   await won.answer(w.id, won.question(w.id).questionId, 'x');
   assert.equal(leaderboard.entries()[0].step, 30);
+});
+
+test('wrong tries are saved (attempts survive a restart); rejected and late rude answers never reach games.json', async () => {
+  const dir = tmpDir();
+  const now = { t: 2_000_000 };
+  const storage = new JsonFileStorage(dir, { log: quiet });
+  const judge = async (_q, a) => (/shit/.test(a)
+    ? { verdict: 'rejected', matched: null, rarity: 0, source: 'filter' }
+    : { verdict: 'incorrect', matched: null, rarity: 0, source: 't' });
+  const g1 = manager({ now, storage, judge });
+  const game = g1.create('Ana');
+  const q = g1.question(game.id);
+  g1.flush();
+  const r = await g1.answer(game.id, q.questionId, 'nope');
+  assert.equal(r.retry, true);
+  assert.ok(g1.saveTimer, 'a wrong try schedules a save');
+  await g1.answer(game.id, q.questionId, 'shit');
+  g1.flush();
+
+  now.t += 60_000;
+  const g2 = manager({ now, storage, judge });
+  g2.restore(storage.loadGames());
+  assert.equal(g2.get(game.id).current.attempts, 2);
+  const q2 = g2.question(game.id);
+  assert.equal(q2.questionId, q.questionId);
+  // Rejected text in the grace period, then an unjudged late answer past the grace: neither is kept.
+  now.t = q2.deadline + 1;
+  assert.equal((await g2.answer(game.id, q2.questionId, 'shit')).verdict, 'timeout');
+  const q3 = g2.question(game.id);
+  now.t = q3.deadline + config.deadlineGraceMs + 1;
+  assert.equal((await g2.answer(game.id, q3.questionId, 'fuck you')).verdict, 'timeout');
+  g2.flush();
+  const saved = fs.readFileSync(path.join(dir, 'games.json'), 'utf8');
+  assert.ok(!/shit|fuck/i.test(saved), 'no rude text in games.json');
+  assert.deepEqual(storage.loadGames()[0].history.map((h) => h.wrongTries), [2, 0]);
 });
 
 test('reset archives the board and starts an empty one; nothing is deleted', () => {

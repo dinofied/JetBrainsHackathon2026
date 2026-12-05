@@ -1,6 +1,7 @@
 'use strict';
 const crypto = require('node:crypto');
 const { nameKey } = require('./leaderboard');
+const { isInappropriate } = require('./moderation');
 
 const PLAYER_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
@@ -56,6 +57,7 @@ class GameManager {
         game.current = {
           questionId: s.current.questionId, text: s.current.text,
           deadline: Math.max(s.current.deadline, t + this.config.answerWindowMs), resolving: false,
+          attempts: s.current.attempts || 0,
         };
       }
       this.games.set(game.id, game);
@@ -71,7 +73,9 @@ class GameManager {
     return {
       ...rest,
       used: [...used],
-      current: current && { questionId: current.questionId, text: current.text, deadline: current.deadline },
+      current: current && {
+        questionId: current.questionId, text: current.text, deadline: current.deadline, attempts: current.attempts || 0,
+      },
     };
   }
 
@@ -249,6 +253,7 @@ class GameManager {
       if (receivedAt < cur.deadline && game.current === cur) {
         cur.attempts = (cur.attempts || 0) + 1;
         game.updatedAt = this.now();
+        this.changed();
         this.log.info?.(`[game] ${game.id} turn ${game.turn + 1} try ${cur.attempts}: ` +
           `"${shownAnswer(answerText, judged.verdict)}" → ${judged.verdict} (${judged.source}), try again`);
         return {
@@ -317,9 +322,13 @@ class GameManager {
   }
 }
 
-/** Answer text for logs and history: capped at 100 characters, but never the text of a rejected (inappropriate) answer. */
+/**
+ * Answer text for logs and history (also saved in games.json): capped at 100 characters, but never the text of a
+ * rejected (inappropriate) answer. Late answers are never judged, so they go through the word filter here.
+ */
 function shownAnswer(text, verdict) {
-  return verdict === 'rejected' ? '[rejected answer hidden]' : String(text ?? '').slice(0, 100);
+  if (verdict === 'rejected' || isInappropriate(String(text ?? ''))) return '[rejected answer hidden]';
+  return String(text ?? '').slice(0, 100);
 }
 
 function publicResult(r, game, mgr) {

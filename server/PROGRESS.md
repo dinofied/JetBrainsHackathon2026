@@ -42,6 +42,10 @@ DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, 
   `--start-fullscreen` in its own profile (`%LOCALAPPDATA%\EdgeCaseTV`, so it works when the browser is already open);
   no kiosk mode, so F11/Alt+F4 leave. No Edge/Chrome → default browser + "Press F11 for fullscreen". Honors `PORT`.
 
+- Merged main with PR #7 (wrong answers get another try): `current.attempts` is saved and restored, a wrong try calls
+  `changed()`, and `shownAnswer()` also runs the word filter, because late answers (past the grace) are never judged and
+  their text would otherwise land in `history` in games.json. 31 tests.
+
 Decisions (round 2)
 - `totals.playing` counts the same games as `live` (playing, active in the last 2 min), not abandoned ones.
 - "Active" = `updatedAt`, which changes on create, question issue and answer. Reads don't save anything.
