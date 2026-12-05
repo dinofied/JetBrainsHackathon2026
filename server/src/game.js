@@ -44,7 +44,7 @@ class GameManager {
       turn: 0,
       status: 'playing',
       used: new Set(),
-      current: null, // { questionId, text, deadline, resolving }
+      current: null, // { questionId, text, deadline, resolving, attempts }
       lastResult: null,
       history: [],
       createdAt: t,
@@ -135,6 +135,21 @@ class GameManager {
     } finally {
       cur.resolving = false;
     }
+    // Wrong or rejected answers don't end the turn: the player keeps trying until the deadline.
+    // Only once the countdown has run out (the frontend POSTs what is typed then) does it count, as a timeout.
+    if (judged.verdict !== 'correct') {
+      if (receivedAt < cur.deadline && game.current === cur) {
+        cur.attempts = (cur.attempts || 0) + 1;
+        game.updatedAt = this.now();
+        this.log.info?.(`[game] ${game.id} turn ${game.turn + 1} try ${cur.attempts}: ` +
+          `"${shownAnswer(answerText, judged.verdict)}" → ${judged.verdict} (${judged.source}), try again`);
+        return {
+          verdict: judged.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
+          retry: true, deadline: cur.deadline, state: this.state(game),
+        };
+      }
+      judged = { ...judged, verdict: 'timeout', matched: null, rarity: 0, source: `deadline_${judged.verdict}` };
+    }
     // Game could have been cleaned up mid-judge; it's still in memory via `game`, so just resolve it.
     return publicResult(this.resolve(game, judged, answerText), game, this);
   }
@@ -162,7 +177,7 @@ class GameManager {
     game.updatedAt = this.now();
     const result = {
       questionId: cur.questionId,
-      answer: String(answerText ?? '').slice(0, 100),
+      answer: shownAnswer(answerText, judged.source === 'deadline_rejected' ? 'rejected' : judged.verdict),
       verdict: judged.verdict,
       matched: judged.matched ?? null,
       rarity: judged.verdict === 'correct' ? judged.rarity : 0,
@@ -170,6 +185,7 @@ class GameManager {
       bugMoved,
       source: judged.source,
       judgeMs: judged.ms ?? 0,
+      wrongTries: cur.attempts || 0,
     };
     game.lastResult = result;
     game.history.push(result);
@@ -182,6 +198,11 @@ class GameManager {
     const cutoff = this.now() - this.config.gameTtlMs;
     for (const [id, g] of this.games) if (g.updatedAt < cutoff) this.games.delete(id);
   }
+}
+
+/** Answer text for logs and history: capped at 100 characters, but never the text of a rejected (inappropriate) answer. */
+function shownAnswer(text, verdict) {
+  return verdict === 'rejected' ? '[rejected answer hidden]' : String(text ?? '').slice(0, 100);
 }
 
 function publicResult(r, game, mgr) {

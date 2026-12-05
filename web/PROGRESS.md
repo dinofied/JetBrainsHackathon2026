@@ -58,6 +58,12 @@ stopped for ~25 s keeps the board and shows the dot, clears it after restart, bo
 Note: `POST /api/game` answers 201 (the phone checks `res.ok`, fine). The server's `version` restarts at 1 after a
 server restart, so the TV redraws when version **or content** changes (key = version + entries/totals/live JSON).
 
+**Merged with `main` (PR #7: wrong answers get another try, developer-themed rarity names).** `js/app.js` keeps both
+sides: the retry flow (`tryAgain`, input stays enabled, re-POST at the deadline) and `playerId`, `name_taken` and the
+end-screen rank. `js/mock.js` does retry and `name_taken`/`rank`. Phone assets bumped to `?v=10` (main had 8, this
+branch 9). Tested in the mock and against the Architect's merged server: wrong answer → "“zzz” is wrong. Try again!"
+with the input still enabled, then a correct answer; `name_taken`; won game → "You’re #1 on the board!"; TV loads.
+
 **TV details (`tv/tv.js`)**
 - QR: `?url=` wins and skips the API. Else `GET /api/info`; list = `joinUrl` + `candidates` (deduped). The saved
   choice (localStorage `edgecase.tv.joinUrl`, try/catch) is used if it is still in the list. Clicking the URL under
@@ -150,7 +156,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=9` (tv files have their own `?v=`:
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=10` (tv files have their own `?v=`:
    tv.css v=3, tv.js v=5).
 
 ## How to run / test
@@ -194,3 +200,13 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - (resolved) Animating Kodee's limbs separately: allowed by the user. Limb rig stays default; `?rig=whole` optional.
 - (resolved) Publishing the official Kodee files in the public repo: allowed by the user. Both recorded in AGENTS.md.
 - (resolved) Caching: server now sends no-cache+ETag for /web files; `?v=` assets are immutable.
+
+## Change 2026-12-05: wrong answers get another try (PR from thinker/retry-wrong-answers, user's request)
+- `app.js submit()`: a response with `retry: true` calls `tryAgain()`: shows "“X” is wrong. Try again!" (or
+  "That answer doesn't count. Try again!" for `rejected`) in `#a-feedback`, clears the input, keeps the timer running
+  and the keyboard open (the input is no longer disabled while judging, only the Go button).
+- If the countdown ends while a wrong answer is being judged, `tryAgain()` re-POSTs to get the `timeout` result.
+- Pressing Go with an empty input before the deadline does nothing (no request).
+- `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
+- Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
+  5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
