@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "lang-gc-001",
+      "text": "Name a programming language with garbage collection.",
+      "category": "languages",
+      "answers": [
+        { "text": "Java", "aliases": ["java"], "rarity": 1 },
+        { "text": "Python", "aliases": ["python", "py"], "rarity": 1 },
+        { "text": "JavaScript", "aliases": ["javascript", "js"], "rarity": 1 },
+        { "text": "C#", "aliases": ["c#", "csharp", "c sharp"], "rarity": 2 },
+        { "text": "Go", "aliases": ["go", "golang"], "rarity": 2 },
+        { "text": "Kotlin", "aliases": ["kotlin", "kt"], "rarity": 2 },
+        { "text": "TypeScript", "aliases": ["typescript", "ts"], "rarity": 3 },
+        { "text": "Ruby", "aliases": ["ruby"], "rarity": 3 },
+        { "text": "Scala", "aliases": ["scala"], "rarity": 4 },
+        { "text": "Haskell", "aliases": ["haskell"], "rarity": 4 },
+        { "text": "Lisp", "aliases": ["lisp", "common lisp"], "rarity": 5 },
+        { "text": "OCaml", "aliases": ["ocaml", "caml"], "rarity": 5 },
+        { "text": "Erlang", "aliases": ["erlang"], "rarity": 5 },
+        { "text": "Smalltalk", "aliases": ["smalltalk"], "rarity": 6 },
+        { "text": "Nim", "aliases": ["nim"], "rarity": 6 }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "http-status-001",
+      "text": "Name an HTTP status code.",
+      "category": "web",
+      "answers": [
+        { "text": "404", "aliases": ["404 not found", "not found"], "rarity": 1 },
+        { "text": "200", "aliases": ["200 ok", "ok"], "rarity": 1 },
+        { "text": "500", "aliases": ["500 internal server error", "internal server error"], "rarity": 2 },
+        { "text": "403", "aliases": ["403 forbidden", "forbidden"], "rarity": 2 },
+        { "text": "401", "aliases": ["401 unauthorized", "unauthorized"], "rarity": 3 },
+        { "text": "301", "aliases": ["301 moved permanently", "moved permanently"], "rarity": 3 },
+        { "text": "201", "aliases": ["201 created", "created"], "rarity": 3 },
+        { "text": "400", "aliases": ["400 bad request", "bad request"], "rarity": 3 },
+        { "text": "302", "aliases": ["302 found"], "rarity": 4 },
+        { "text": "503", "aliases": ["503 service unavailable", "service unavailable"], "rarity": 4 },
+        { "text": "204", "aliases": ["204 no content", "no content"], "rarity": 4 },
+        { "text": "418", "aliases": ["418 i'm a teapot", "im a teapot", "teapot"], "rarity": 5 },
+        { "text": "429", "aliases": ["429 too many requests", "too many requests"], "rarity": 5 },
+        { "text": "502", "aliases": ["502 bad gateway", "bad gateway"], "rarity": 4 },
+        { "text": "308", "aliases": ["308 permanent redirect", "permanent redirect"], "rarity": 6 },
+        { "text": "451", "aliases": ["451 unavailable for legal reasons"], "rarity": 6 }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "linux-cmd-001",
+      "text": "Name a Linux shell command.",
+      "category": "os",
+      "answers": [
+        { "text": "ls", "aliases": [], "rarity": 1 },
+        { "text": "cd", "aliases": [], "rarity": 1 },
+        { "text": "sudo", "aliases": [], "rarity": 2 },
+        { "text": "mkdir", "aliases": [], "rarity": 2 },
+        { "text": "rm", "aliases": [], "rarity": 2 },
+        { "text": "cat", "aliases": [], "rarity": 2 },
+        { "text": "grep", "aliases": [], "rarity": 3 },
+        { "text": "pwd", "aliases": [], "rarity": 3 },
+        { "text": "chmod", "aliases": [], "rarity": 3 },
+        { "text": "echo", "aliases": [], "rarity": 3 },
+        { "text": "top", "aliases": [], "rarity": 4 },
+        { "text": "awk", "aliases": [], "rarity": 5 },
+        { "text": "sed", "aliases": [], "rarity": 5 },
+        { "text": "xargs", "aliases": [], "rarity": 6 },
+        { "text": "tee", "aliases": [], "rarity": 6 },
+        { "text": "nohup", "aliases": [], "rarity": 6 }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "jb-ide-001",
+      "text": "Name a JetBrains IDE or product.",
+      "category": "jetbrains",
+      "answers": [
+        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intellij idea"], "rarity": 1 },
+        { "text": "PyCharm", "aliases": ["pycharm"], "rarity": 1 },
+        { "text": "WebStorm", "aliases": ["webstorm"], "rarity": 2 },
+        { "text": "CLion", "aliases": ["clion", "c lion"], "rarity": 2 },
+        { "text": "Rider", "aliases": ["rider"], "rarity": 3 },
+        { "text": "PhpStorm", "aliases": ["phpstorm"], "rarity": 3 },
+        { "text": "GoLand", "aliases": ["goland"], "rarity": 3 },
+        { "text": "DataGrip", "aliases": ["datagrip"], "rarity": 4 },
+        { "text": "RubyMine", "aliases": ["rubymine"], "rarity": 4 },
+        { "text": "Fleet", "aliases": ["fleet"], "rarity": 4 },
+        { "text": "YouTrack", "aliases": ["youtrack"], "rarity": 5 },
+        { "text": "TeamCity", "aliases": ["teamcity"], "rarity": 5 },
+        { "text": "ReSharper", "aliases": ["resharper"], "rarity": 5 },
+        { "text": "RustRover", "aliases": ["rustrover"], "rarity": 5 },
+        { "text": "DataSpell", "aliases": ["dataspell"], "rarity": 6 },
+        { "text": "Aqua", "aliases": ["aqua"], "rarity": 6 }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "sort-algo-001",
+      "text": "Name a sorting algorithm.",
+      "category": "algorithms",
+      "answers": [
+        { "text": "Bubble sort", "aliases": ["bubble sort", "bubblesort", "bubble"], "rarity": 1 },
+        { "text": "Quicksort", "aliases": ["quick sort", "quicksort", "quick"], "rarity": 1 },
+        { "text": "Merge sort", "aliases": ["merge sort", "mergesort", "merge"], "rarity": 1 },
+        { "text": "Insertion sort", "aliases": ["insertion sort", "insertion"], "rarity": 2 },
+        { "text": "Selection sort", "aliases": ["selection sort", "selection"], "rarity": 2 },
+        { "text": "Heapsort", "aliases": ["heap sort", "heapsort", "heap"], "rarity": 3 },
+        { "text": "Counting sort", "aliases": ["counting sort"], "rarity": 4 },
+        { "text": "Radix sort", "aliases": ["radix sort", "radix"], "rarity": 4 },
+        { "text": "Bucket sort", "aliases": ["bucket sort"], "rarity": 4 },
+        { "text": "Shell sort", "aliases": ["shell sort", "shellsort"], "rarity": 5 },
+        { "text": "Timsort", "aliases": ["tim sort", "timsort"], "rarity": 5 },
+        { "text": "Bogosort", "aliases": ["bogo sort", "bogosort"], "rarity": 5 },
+        { "text": "Cocktail shaker sort", "aliases": ["cocktail sort", "shaker sort"], "rarity": 6 },
+        { "text": "Gnome sort", "aliases": ["gnome sort"], "rarity": 6 },
+        { "text": "Introsort", "aliases": ["intro sort", "introsort"], "rarity": 6 }
+      ],
+      "reviewed": true
+    },
+    {
+      "id": "draft-unreviewed-001",
+      "text": "This draft question must never be served.",
+      "category": "test",
+      "answers": [{ "text": "nope", "aliases": [], "rarity": 1 }],
+      "reviewed": false
+    }
+  ]
+}

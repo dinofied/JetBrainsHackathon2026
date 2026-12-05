@@ -1,0 +1,198 @@
+'use strict';
+const crypto = require('node:crypto');
+
+class HttpError extends Error {
+  constructor(status, code, extra = {}) {
+    super(code);
+    this.status = status;
+    this.code = code;
+    this.extra = extra;
+  }
+}
+
+/** Bug speed for the given (1-based) turn: 2,2,2,3,3,3,4,4,… */
+function bugSpeed(turn) {
+  if (turn <= 3) return 2;
+  if (turn <= 6) return 3;
+  return 4;
+}
+
+/**
+ * Authoritative game state. All rules live here; HTTP is a thin layer on top.
+ *
+ * state.turn = number of turns completed (0 before the first answer). The turn being played is turn + 1.
+ */
+class GameManager {
+  constructor({ questions, judge, config, log = console, now = () => Date.now(), random = Math.random }) {
+    this.questions = questions;
+    this.judge = judge;
+    this.config = config;
+    this.log = log;
+    this.now = now;
+    this.random = random;
+    this.games = new Map();
+  }
+
+  create(name) {
+    this.questions.refresh(true);
+    const id = crypto.randomBytes(9).toString('base64url');
+    const t = this.now();
+    const game = {
+      id, name,
+      player: this.config.playerStart,
+      bug: this.config.bugStart,
+      turn: 0,
+      status: 'playing',
+      used: new Set(),
+      current: null, // { questionId, text, deadline, resolving }
+      lastResult: null,
+      history: [],
+      createdAt: t,
+      updatedAt: t,
+    };
+    this.games.set(id, game);
+    this.log.info?.(`[game] ${id} created for "${name}"`);
+    return game;
+  }
+
+  get(id) {
+    const game = this.games.get(id);
+    if (!game) throw new HttpError(404, 'game_not_found');
+    this.expireIfLate(game);
+    return game;
+  }
+
+  state(game) {
+    return { player: game.player, bug: game.bug, turn: game.turn, status: game.status };
+  }
+
+  /** Returns the open question, or issues a new one. Idempotent while a question is open (page refresh). */
+  question(id) {
+    const game = this.get(id);
+    if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
+    if (!game.current) game.current = this.issue(game);
+    const { questionId, text, deadline } = game.current;
+    return { questionId, text, deadline };
+  }
+
+  issue(game) {
+    const pool = this.questions.all();
+    if (!pool.length) throw new HttpError(503, 'no_questions');
+    let fresh = pool.filter((q) => !game.used.has(q.id));
+    if (!fresh.length) {
+      // Ran out (very long game or tiny question set): allow repeats rather than ending the game,
+      // but still never the question just asked.
+      this.log.warn?.(`[game] ${game.id} used all ${pool.length} questions; allowing repeats`);
+      game.used.clear();
+      fresh = pool.filter((q) => q.id !== game.history.at(-1)?.questionId);
+      if (!fresh.length) fresh = pool;
+    }
+    const q = fresh[Math.floor(this.random() * fresh.length)];
+    game.used.add(q.id);
+    game.updatedAt = this.now();
+    return { questionId: q.id, text: q.text, deadline: this.now() + this.config.answerWindowMs, resolving: false };
+  }
+
+  /** If the open question's deadline passed with no answer, resolve it as a timeout. */
+  expireIfLate(game) {
+    const cur = game.current;
+    if (game.status !== 'playing' || !cur || cur.resolving) return;
+    if (this.now() > cur.deadline + this.config.deadlineGraceMs) {
+      this.resolve(game, { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }, '');
+    }
+  }
+
+  async answer(id, questionId, answerText) {
+    const receivedAt = this.now();
+    const game = this.games.get(id);
+    if (!game) throw new HttpError(404, 'game_not_found');
+    if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
+    const cur = game.current;
+    if (!cur || cur.questionId !== questionId) {
+      // Most likely the deadline passed and the turn was already resolved as a timeout.
+      const last = game.lastResult;
+      if (last && last.questionId === questionId) return publicResult(last, game, this);
+      throw new HttpError(409, 'stale_question', { state: this.state(game) });
+    }
+    if (cur.resolving) throw new HttpError(409, 'already_answering');
+
+    if (receivedAt > cur.deadline + this.config.deadlineGraceMs) {
+      return publicResult(
+        this.resolve(game, { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }, answerText),
+        game, this);
+    }
+
+    cur.resolving = true;
+    let judged;
+    try {
+      const q = this.questions.get(questionId) || this.findQuestionFallback(questionId);
+      judged = q
+        ? await this.judge.judge(q, answerText)
+        : { verdict: 'incorrect', matched: null, rarity: 0, source: 'question_missing' };
+    } catch (e) {
+      this.log.error?.(`[game] judge crashed: ${e.stack || e}`);
+      judged = { verdict: 'incorrect', matched: null, rarity: 0, source: 'error' };
+    } finally {
+      cur.resolving = false;
+    }
+    // Game could have been cleaned up mid-judge; it's still in memory via `game`, so just resolve it.
+    return publicResult(this.resolve(game, judged, answerText), game, this);
+  }
+
+  findQuestionFallback(id) {
+    return this.questions.all().find((q) => q.id === id);
+  }
+
+  /** Applies a verdict: move player, check win, move bug, check eaten. */
+  resolve(game, judged, answerText) {
+    const cur = game.current;
+    const turn = game.turn + 1;
+    const playerMoved = judged.verdict === 'correct' ? judged.rarity : 0;
+    game.player += playerMoved;
+    let bugMoved = 0;
+    if (game.player >= this.config.winStep) {
+      game.status = 'won';
+    } else {
+      bugMoved = bugSpeed(turn);
+      game.bug += bugMoved;
+      if (game.bug >= game.player) game.status = 'eaten';
+    }
+    game.turn = turn;
+    game.current = null;
+    game.updatedAt = this.now();
+    const result = {
+      questionId: cur.questionId,
+      answer: String(answerText ?? '').slice(0, 100),
+      verdict: judged.verdict,
+      matched: judged.matched ?? null,
+      rarity: judged.verdict === 'correct' ? judged.rarity : 0,
+      playerMoved,
+      bugMoved,
+      source: judged.source,
+      judgeMs: judged.ms ?? 0,
+    };
+    game.lastResult = result;
+    game.history.push(result);
+    this.log.info?.(`[game] ${game.id} turn ${turn}: "${result.answer}" → ${result.verdict} r${result.rarity} ` +
+      `(${result.source}, ${result.judgeMs}ms) player ${game.player} bug ${game.bug} ${game.status}`);
+    return result;
+  }
+
+  sweep() {
+    const cutoff = this.now() - this.config.gameTtlMs;
+    for (const [id, g] of this.games) if (g.updatedAt < cutoff) this.games.delete(id);
+  }
+}
+
+function publicResult(r, game, mgr) {
+  return {
+    verdict: r.verdict,
+    matched: r.matched,
+    rarity: r.rarity,
+    playerMoved: r.playerMoved,
+    bugMoved: r.bugMoved,
+    state: mgr.state(game),
+  };
+}
+
+module.exports = { GameManager, HttpError, bugSpeed, publicResult };

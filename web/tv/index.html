@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#170F3D">
+  <title>Edge Case — Scan to play</title>
+  <link rel="icon" href="../assets/kodee/kodee-regular.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=8">
+  <link rel="stylesheet" href="../tv/tv.css?v=1">
+</head>
+<!-- Booth TV attract screen. Served at /tv. QR points at location.origin (or ?url=…). Static: no API calls. -->
+<body class="tv">
+  <div class="tv-scene" id="scene"></div>
+
+  <header class="tv-title">
+    <h1 class="logo tv-logo">EDGE<span>CASE</span></h1>
+    <p class="tv-tag">Scan to play. <b>Outrun the bug to step 30!</b></p>
+    <ul class="tv-steps">
+      <li><i>1</i>Scan the code</li>
+      <li><i>2</i>Answer tech questions in 30&nbsp;s</li>
+      <li><i>3</i>Rare answers = bigger leaps</li>
+    </ul>
+  </header>
+
+  <aside class="tv-qr-card">
+    <div class="tv-qr" id="qr" role="img" aria-label="QR code to open the game"></div>
+    <div class="tv-url" id="url"></div>
+  </aside>
+
+  <script src="../vendor/gsap.min.js?v=8"></script>
+  <script src="../vendor/qrcode.js?v=1"></script>
+  <script src="../js/scene.js?v=8"></script>
+  <script src="../tv/tv.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+# Server — PROGRESS (Architect)
+
+Read `../COORDINATION.md` first (rules, API contract + approved clarifications, schema). This file is the server's state.
+
+Contacts (Claude sessions on this machine, via SendMessage): Coordinator = **"Coordinator (Gupta)"** (renamed from
+edge-case-dd; send everything there), Worker = edge-case-4f, Thinker = edge-case-86.
+
+## Status (2026-12-05)
+**Decision (user): ship WITHOUT Mellum for now.** The default judge is the list-matching fallback. Mellum stays implemented
+behind the same interface (`JUDGE=mellum`) and may be enabled later.
+
+DONE
+- HTTP API (4 contract endpoints + approved clarifications), authoritative rules, 30s deadline (+1.5s grace) server-side.
+- Questions: `/questions/questions.json` (reviewed only), falling back to `fixtures/questions.sample.json` if it has none;
+  hot reload by mtime polling (works with the Thinker's atomic temp+rename writes). Currently 30 reviewed questions live.
+- Matching rules from the question reviewers: normalize (case, whitespace, surrounding <> quotes, trailing (), trailing
+  punctuation); exact/alias lookup; then variants tried EXACTLY: without flags (`ls -la`→`ls`), without a leading word the
+  question names (`git rebase -i`→`rebase`), first token, part before `:`. Fuzzy (typo) only on the full input,
+  only ≥5 chars, never for numbers or short/common-word aliases (`EXACT_ONLY` in `src/judge/match.js`), and only when
+  unambiguous (a tie between two different answers → no match). `found`=302, `not found`=404, `fount`=no match.
+- Moderation (`src/moderation.js`): blocklist for answers AND names with leetspeak folding (0→o, 1→i, 3→e, 4→a, 5/$→s, @→a…),
+  whole-word list for short words (ass, tit, rape…), substring list for distinctive words, allowlist for innocent hits
+  (cocktail, Scunthorpe, analysis, therapist…), single letters squashed ("f u c k"). Answer → `verdict: "rejected"`,
+  name → 400 `name_rejected`. Exact listed answers skip the filter.
+- Unmatched-answer log (option C, for the Thinker to add valid answers during the event): `src/unmatched.js` →
+  `data/unmatched.json`. Stores ONLY questionId, normalized answer, count, firstSeen/lastSeen. No names, no game ids.
+  Rejected (offensive) and empty answers are never logged.
+- `GET /api/admin/unmatched[?questionId=…]` protected by an admin token: header `x-admin-token: <t>` or `?token=<t>`.
+  Token = env `ADMIN_TOKEN`, else `server/data/admin-token.txt` (gitignored; generated, ask the user/coordinator).
+  No token configured → endpoint returns 404 (disabled). Wrong token → 401. Constant-time compare.
+- Static /web: everything `Cache-Control: no-cache` + ETag (304 revalidation); assets requested with `?v=` get
+  `max-age=31536000, immutable`.
+- Mellum backends (not default): `MellumChatBackend` (Mellum2.1-12B-A2.5B-Instruct, /api/chat + JSON schema, also flags
+  inappropriate) and `MellumBackend` (Mellum-4b-base, code-completion prompt). `scripts/eval-mellum.js` has ~110 labelled
+  cases on the real questions (valid, invalid, typo, borderline, offensive) and reports accuracy and latency.
+- 16 tests passing (`npm test`).
+
+- Thinker agreed (A: exhaustive closed-set lists at rarity 6, B: extra "hunter" reviewer, D: shared dictionaries
+  inlined at build time, so no schema change). For C they read `data/unmatched.jsonl` (one
+  `{"questionId","normalized","verdict","ts"}` per line; raw answer deliberately omitted per the Coordinator) or the aggregated
+  `data/unmatched.json`, via their `questions/triage.ps1`. Their typo thresholds were adopted (≤4 never, 5–8 → 1, ≥9 → 2),
+  and leading git/aws/amazon/npm/docker/kubectl/the/a/an get dropped.
+
+IN PROGRESS / WAITING
+- Nothing blocking. Thinker is expanding lists (ETA 1–2h); hot reload picks them up.
+- **User decision: no models for now; we ship without Mellum.** Downloads stopped. Partial GGUFs (~0.6 GB each, resumable
+  with `curl -C -`) are in `C:\Users\Dino\models`; Ollama is installed but unused. Mellum code stays in the repo, off by default.
+
+NEXT
+1. Act on the Thinker's answer (e.g. support whatever they propose; a schema change goes via the Coordinator).
+2. Phone test over the booth LAN once the Worker's build is final.
+3. Optional/later: if Mellum is wanted, run `scripts\setup-mellum.ps1` then
+   `node scripts/eval-mellum.js --style chat` (and `--style completion --model mellum-4b`), report to the Coordinator,
+   start with `JUDGE=mellum`.
+
+## How to run
+Requires Node ≥ 20 (Node 26 installed via winget; in a fresh PowerShell the PATH may need a restart). No npm dependencies.
+```
+cd server
+npm start                  # fallback judge (default)
+JUDGE=mellum npm start     # PowerShell: $env:JUDGE='mellum'; npm start   (needs Ollama + model)
+npm test
+```
+Env vars: PORT (8080), HOST (0.0.0.0), QUESTIONS_FILE, WEB_DIR, JUDGE (fallback|mellum), ADMIN_TOKEN, UNMATCHED_FILE,
+MELLUM_STYLE (chat|completion), MELLUM_MODEL (mellum-instruct|mellum-4b), OLLAMA_URL, MELLUM_TIMEOUT_MS (8000),
+ANSWER_WINDOW_MS (30000), DEADLINE_GRACE_MS (1500), VERDICT_CACHE_FILE.
+The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows judge mode, stats, question count/file.
+
+## Layout
+- `src/index.js` startup, Mellum warm-up (only with JUDGE=mellum), LAN URLs
+- `src/app.js` routes, JSON, CORS, admin auth, static files (`/web/dist` if it has index.html, else `/web`; SPA fallback)
+- `src/game.js` GameManager: rules, turns, deadline, no repeats
+- `src/questions.js` QuestionStore with fallback file list and hot reload
+- `src/judge/index.js` AnswerJudge: the single judging interface, verdict cache, unmatched logging
+- `src/judge/match.js` matching rules; `src/judge/mellum.js` Ollama backends + prompts
+- `src/moderation.js` word filter; `src/unmatched.js` unmatched log; `src/text.js` normalize/edit distance
+- `scripts/eval-mellum.js`, `scripts/setup-mellum.ps1`; `fixtures/questions.sample.json`; `data/` runtime (gitignored)
+
+## Decisions (and why)
+- **Node, zero deps**: nothing to install at the booth except Node.
+- **state.turn = turns completed**; bug speed by the turn being resolved (1–3→2, 4–6→3, 7+→4); no bug move on a winning turn.
+- **Deadline** issue+30s, +1.5s grace for phone latency; judging time doesn't count. Expired questions resolve lazily as
+  `timeout` on the next GET; a late POST returns that result. GET /question is idempotent while open.
+- **Out of questions** → repeats allowed (never the previous one) rather than ending the game.
+- **Cache** per (question id + hash of its answers, compact answer), persisted to `data/verdict-cache.json`.
+- **With Mellum (later)**: listed answers keep Mellum's rarity within ±1 of the reference; Mellum calling a reviewed answer
+  invalid is overruled by the list; Mellum's `appropriate:false` → rejected. Fallback results aren't cached while
+  Mellum is configured.
+- **Why no Mellum now**: model download is hours at the venue/home bandwidth; the user chose to finish without it.
+
+## Open questions
+- Thinker's answer on unlisted answers (see IN PROGRESS).

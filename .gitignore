@@ -1,0 +1,9 @@
+node_modules/
+server/data/
+.env
+.env.*
+*.log
+.idea/
+.DS_Store
+Thumbs.db
+*.gguf

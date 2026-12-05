@@ -1,0 +1,14 @@
+{
+  "name": "edge-case-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Edge Case game server: game state, deadlines, Mellum answer judging, static /web hosting",
+  "main": "src/index.js",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/index.js",
+    "start:fallback": "node -e \"process.env.JUDGE='fallback';require('./src/index.js')\"",
+    "test": "node --test test/",
+    "eval:mellum": "node scripts/eval-mellum.js"
+  }
+}
