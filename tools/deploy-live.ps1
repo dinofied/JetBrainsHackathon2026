@@ -5,7 +5,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\deploy-live.ps1 -Restart   # restart even if server/ didn't change
 #
 # - The live server runs from a deploy-only clone (default <home>\edge-case-live). It is created on first run.
-# - Only code changes in server/ need a restart (Markdown files such as PROGRESS.md do not). web/ and questions/ changes go live without one (web is served no-cache,
+# - Only server/ changes need a restart. web/ and questions/ changes go live without one (web is served no-cache,
 #   questions.json hot-reloads), so players keep their games.
 # - A restart ENDS ALL GAMES IN PROGRESS (games live in memory). The script shows how many are active and asks first,
 #   unless -Yes is given.
@@ -75,7 +75,7 @@ $local = git -C $LiveDir rev-parse HEAD
 $remote = git -C $LiveDir rev-parse origin/main
 $changed = @()
 if ($local -ne $remote) { $changed = @(git -C $LiveDir diff --name-only $local $remote) }
-$needsRestart = $Restart -or [bool]($changed | Where-Object { $_ -like 'server/*' -and $_ -notlike '*.md' }) -or -not (Get-ServerProcess)
+$needsRestart = $Restart -or [bool]($changed | Where-Object { $_ -like 'server/*' }) -or -not (Get-ServerProcess)
 $health = Get-Health
 $active = if ($health) { $health.activeGames } else { 0 }
 
