@@ -10,14 +10,6 @@ function int(name, def) {
   return v === undefined || v === '' ? def : Number.parseInt(v, 10);
 }
 
-function readTrim(f) {
-  try {
-    return fs.readFileSync(f, 'utf8').trim();
-  } catch {
-    return '';
-  }
-}
-
 const SAMPLE_QUESTIONS = path.join(SERVER_DIR, 'fixtures', 'questions.sample.json');
 
 /** Candidate files in priority order; the store uses the first with at least one reviewed question. */
@@ -53,8 +45,10 @@ module.exports = {
   // or "mellum" (Mellum via Ollama, which falls back automatically when Ollama is down).
   judge: process.env.JUDGE || 'fallback',
   // Admin endpoints (GET /api/admin/unmatched) are disabled unless ADMIN_TOKEN is set.
-  // Also read from server/data/admin-token.txt (gitignored) so it survives restarts.
-  adminToken: process.env.ADMIN_TOKEN || readTrim(path.join(SERVER_DIR, 'data', 'admin-token.txt')),
+  // Resolved at startup by ensureAdminToken (src/admin-token.js): ADMIN_TOKEN env, else this file (gitignored),
+  // else a freshly generated token written to this file.
+  adminToken: '',
+  adminTokenFile: process.env.ADMIN_TOKEN_FILE || path.join(SERVER_DIR, 'data', 'admin-token.txt'),
   unmatchedFile: process.env.UNMATCHED_FILE || path.join(SERVER_DIR, 'data', 'unmatched.json'),
   ollamaUrl: process.env.OLLAMA_URL || 'http://127.0.0.1:11434',
   // "chat" = Mellum2.1 Instruct via /api/chat; "completion" = Mellum-4b-base via a code-completion prompt.

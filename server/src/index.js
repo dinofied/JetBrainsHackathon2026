@@ -6,7 +6,10 @@ const { createJudge } = require('./judge');
 const { GameManager } = require('./game');
 const { createApp } = require('./app');
 
+const { ensureAdminToken } = require('./admin-token');
+
 const log = console;
+config.adminToken = ensureAdminToken(config.adminTokenFile, { log });
 const questions = new QuestionStore(config.pickQuestionsFile, { log });
 const judge = createJudge(config, log);
 const games = new GameManager({ questions, judge, config, log });

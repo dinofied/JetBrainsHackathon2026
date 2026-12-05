@@ -8,7 +8,8 @@ see `../AGENTS.md` for roles and the git workflow. On the shared checkout, never
 Coordinator handles git. Never put secrets in tracked files (`server/data/` is gitignored; the admin token lives there).
 
 Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm start`. The admin token is not in git:
-create `server/data/admin-token.txt` with any random string (or set `ADMIN_TOKEN`) to enable `/api/admin/unmatched`.
+on startup the server uses `ADMIN_TOKEN`, else `server/data/admin-token.txt` (override with `ADMIN_TOKEN_FILE`), else it
+generates a random token into that file and logs the path, never the value (`src/admin-token.js`).
 
 ## Status (2026-12-05)
 **Decision (user): ship WITHOUT Mellum for now.** The default judge is the list-matching fallback. Mellum stays implemented

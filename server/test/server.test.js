@@ -243,6 +243,24 @@ test('empty answer: incorrect before the deadline, timeout after it (never a 400
   assert.equal((await games.answer(g.id, q2.questionId, '')).verdict, 'timeout');
 });
 
+test('admin token: env wins, then file, else generated and written (path logged, value not)', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const { ensureAdminToken } = require('../src/admin-token');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ec-tok-'));
+  const file = path.join(dir, 'data', 'admin-token.txt');
+  const lines = [];
+  const log = { info: (m) => lines.push(m), warn: (m) => lines.push(m) };
+  assert.equal(ensureAdminToken(file, { envToken: 'fromenv', log }), 'fromenv');
+  assert.ok(!fs.existsSync(file), 'env token does not create a file');
+  const generated = ensureAdminToken(file, { envToken: '', log });
+  assert.ok(generated.length >= 20);
+  assert.equal(fs.readFileSync(file, 'utf8').trim(), generated);
+  assert.ok(lines.some((l) => l.includes(file)), 'path is logged');
+  assert.ok(!lines.some((l) => l.includes(generated)), 'value is never logged');
+  assert.equal(ensureAdminToken(file, { envToken: '', log }), generated, 'existing file is reused');
+});
+
 test('HTTP API end to end', async () => {
   const now = { t: Date.now() };
   const games = makeGames(now, async () => ({ verdict: 'correct', matched: 'Kotlin', rarity: 2, source: 't' }));
