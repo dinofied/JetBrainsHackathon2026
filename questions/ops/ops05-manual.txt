@@ -1,0 +1,334 @@
+Q cloud-provider-001
+DROP Dropbox
+DROP Google Drive
+DROP OneDrive
+DROP iCloud
+DROP GitHub Pages
+DROP Salesforce
+DROP GoDaddy
+DROP Hostinger
+DROP Bunny.net
+DROP Akamai Connected Cloud
+RARITY Firebase = 3
+RARITY Netlify = 3
+RARITY Vercel = 2
+RARITY Replit = 4
+RMALIAS Amazon Web Services = amazon
+RMALIAS Google Cloud Platform = google
+RMALIAS DigitalOcean = do
+RMALIAS Fly.io = fly
+RMALIAS Linode = akamai
+RMALIAS VMware Cloud = vsphere
+
+Q tools-buildtool-001
+RARITY npm scripts = 2
+RARITY Bun = 4
+RARITY setuptools = 4
+DROP Bazelisk
+RENAME Xcode build system = Xcode
+SPLIT rolldown FROM Rollup AS Rolldown = 6
+RMALIAS Autotools = configure
+
+Q os-wincmd-001
+SPLIT ls FROM Get-ChildItem AS ls = 2
+SPLIT cp FROM copy AS cp = 3
+SPLIT rm FROM del AS rm = 3
+SPLIT cat FROM type AS cat = 3
+SPLIT mv FROM move AS mv = 4
+SPLIT curl FROM Invoke-WebRequest AS curl = 3
+SPLIT wget FROM Invoke-WebRequest AS wget = 5
+SPLIT ps FROM tasklist AS ps = 4
+SPLIT kill FROM taskkill AS kill = 4
+SPLIT find FROM findstr AS find = 5
+SPLIT winver FROM ver AS winver = 5
+SPLIT reg FROM regedit AS reg = 5
+SPLIT comp FROM fc AS comp = 6
+SPLIT vol FROM label AS vol = 6
+SPLIT ftype FROM assoc AS ftype = 6
+SPLIT popd FROM pushd AS popd = 6
+SPLIT setx FROM set AS setx = 5
+SPLIT invoke-restmethod FROM Invoke-WebRequest AS Invoke-RestMethod = 6
+SPLIT test-netconnection FROM Test-Connection AS Test-NetConnection = 6
+RMALIAS Test-Connection = tnc
+ALIAS Test-NetConnection = tnc
+SPLIT get-winevent FROM Get-EventLog AS Get-WinEvent = 6
+SPLIT install-module FROM Import-Module AS Install-Module = 6
+SPLIT set-content FROM Out-File AS Set-Content = 6
+SPLIT add-content FROM Out-File AS Add-Content = 6
+SPLIT new-item FROM mkdir AS New-Item = 5
+SPLIT stop-computer FROM shutdown AS Stop-Computer = 6
+RARITY exit = 2
+RARITY help = 2
+RARITY time = 4
+RARITY date = 4
+RARITY set = 3
+RARITY start = 3
+RARITY wsl = 4
+RARITY winget = 4
+RARITY format = 4
+RARITY pause = 4
+RARITY Set-Location = 4
+ADD notepad | notepad.exe | 3
+ADD calc | calc.exe | 5
+ADD explorer | explorer.exe | 4
+ADD mstsc | | 6
+ADD cmd | cmd.exe | 4
+ADD powershell | pwsh | 4
+ADD ssh | | 4
+ADD tar | | 5
+ADD ftp | | 5
+ADD telnet | | 5
+ADD cscript | wscript | 6
+
+Q lang-any-001
+RARITY SQL = 2
+RARITY Bash = 3
+RARITY PHP = 2
+RARITY Scratch = 3
+RARITY MATLAB = 3
+RARITY COBOL = 3
+RARITY Brainfuck = 4
+RARITY Solidity = 4
+RARITY Zig = 5
+RARITY Carbon = 6
+RARITY Verilog = 5
+RARITY VHDL = 5
+RARITY Kotlin = 3
+RARITY Scala = 4
+RARITY Prolog = 3
+SPLIT octave FROM MATLAB AS GNU Octave = 6
+RMALIAS MATLAB = matlab
+RMALIAS Bash = zsh, shell
+SPLIT racket FROM Scheme AS Racket = 5
+SPLIT luau FROM Lua AS Luau = 6
+SPLIT vba FROM Visual Basic AS VBA = 5
+SPLIT hlsl FROM GLSL AS HLSL = 6
+SPLIT rescript FROM ReasonML AS ReScript = 6
+SPLIT q FROM K AS Q = 6
+ADD Arduino | arduino c | 4
+ADD Processing | | 5
+ADD AppleScript | apple script | 6
+ADD Dylan | | 6
+ADD Piet | | 6
+ADD ArnoldC | | 6
+ADD Hy | | 6
+ADD Squirrel | | 6
+
+Q tools-shell-001
+WORDING Name a command-line shell (the program that runs your commands, not the terminal window).
+DROP Windows Terminal
+DROP Terminal (macOS)
+DROP iTerm2
+DROP Warp
+DROP tmux
+DROP Starship
+DROP Cygwin
+DROP MSYS2
+DROP WSL
+DROP BusyBox
+RARITY Zsh = 2
+RARITY Command Prompt = 1
+RARITY fish = 3
+RARITY Dash = 5
+RARITY tcsh = 5
+RARITY Nushell = 5
+RMALIAS Command Prompt = command prompt
+SPLIT thompson shell FROM sh AS Thompson shell = 6
+SPLIT git bash FROM Bash AS Git Bash = 3
+
+Q data-imgformat-001
+DROP PDF
+DROP ASCII art
+DROP Sketch
+DROP Figma file
+RARITY WebP = 3
+RARITY ICO = 4
+RARITY HEIC = 4
+RARITY BMP = 3
+RARITY EPS = 5
+RARITY HDR = 6
+RARITY EXR = 6
+RARITY XCF = 6
+RMALIAS GIF = jif
+RMALIAS ICO = icon
+RMALIAS PSD = photoshop
+RMALIAS XCF = gimp
+RMALIAS AI (Adobe Illustrator) = illustrator
+RMALIAS SGI = rgb
+RMALIAS CDR = coreldraw
+RMALIAS PostScript = ps
+SPLIT dng FROM RAW AS DNG = 5
+SPLIT xpm FROM XBM AS XPM = 6
+SPLIT emf FROM WMF AS EMF = 6
+SPLIT ani FROM CUR AS ANI = 6
+ADD JFIF | | 6
+ADD OpenRaster | ora | 6
+ADD WBMP | | 6
+ADD JBIG2 | | 6
+ADD DjVu | djvu | 6
+
+Q apache-project-001
+RARITY Ant = 4
+RARITY Groovy = 4
+RARITY Log4j = 3
+RARITY Subversion = 4
+RARITY Cordova = 4
+RARITY JMeter = 4
+RARITY Airflow = 3
+RARITY Pig = 6
+DROP Kafka Streams
+DROP Spark Streaming
+SPLIT flex FROM Royale AS Apache Flex = 6
+RMALIAS Royale = apache flex
+ALIAS Apache Flex = apache flex
+SPLIT xalan FROM Xerces AS Xalan = 6
+RMALIAS Cordova = phonegap
+RMALIAS FreeMarker = freemarker
+ADD OpenWhisk | | 6
+ADD SkyWalking | | 6
+ADD Jena | | 6
+ADD Karaf | | 6
+ADD ServiceMix | | 6
+ADD Cayenne | | 6
+ADD OpenJPA | | 6
+ADD Qpid | | 6
+ADD MXNet | | 6
+ADD TVM | | 6
+ADD Ranger | | 6
+ADD Atlas | | 6
+ADD Knox | | 6
+ADD Livy | | 6
+ADD Cocoon | | 6
+ADD HttpComponents | httpclient | 5
+ADD OFBiz | | 6
+ADD Libcloud | | 6
+ADD Ozone | | 6
+ADD Helix | | 6
+ADD Hop | | 6
+ADD Fineract | | 6
+
+Q sec-tool-001
+WORDING Name a cybersecurity tool (offensive or defensive).
+RARITY Kali Linux = 3
+RARITY sqlmap = 4
+RARITY Nessus = 3
+RARITY Mimikatz = 5
+RARITY IDA Pro = 5
+RARITY Netcat = 3
+RARITY Shodan = 3
+RARITY Splunk = 4
+RARITY VirusTotal = 4
+RARITY Flipper Zero = 4
+SPLIT metasploitable FROM Metasploit AS Metasploitable = 5
+RMALIAS Social-Engineer Toolkit = set
+SPLIT ettercap FROM Bettercap AS Ettercap = 5
+SPLIT cutter FROM Radare2 AS Cutter = 6
+SPLIT ollydbg FROM x64dbg AS OllyDbg = 5
+RMALIAS x64dbg = olly
+ALIAS OllyDbg = olly
+SPLIT dirb FROM Gobuster AS dirb = 5
+SPLIT dirbuster FROM Gobuster AS DirBuster = 5
+SPLIT wfuzz FROM ffuf AS wfuzz = 5
+SPLIT subfinder FROM Amass AS Subfinder = 6
+SPLIT wifite FROM Reaver AS Wifite = 6
+SPLIT ossec FROM Wazuh AS OSSEC = 6
+RMALIAS Wifi Pineapple = hak5
+SPLIT winpeas FROM LinPEAS AS WinPEAS = 5
+ADD Windows Defender | microsoft defender, defender | 3
+ADD Norton | norton antivirus | 4
+ADD Kaspersky | | 4
+ADD Malwarebytes | | 4
+ADD Avast | | 4
+ADD McAfee | | 4
+ADD Bitdefender | | 5
+ADD ClamAV | | 5
+ADD pfSense | | 5
+ADD OpenVPN | | 5
+ADD WireGuard | | 5
+ADD Bitwarden | | 5
+ADD VeraCrypt | | 5
+ADD BitLocker | | 5
+ADD Fiddler | | 5
+ADD Scapy | | 5
+ADD hping3 | hping | 6
+ADD Ophcrack | | 6
+ADD Cain and Abel | cain & abel | 6
+ADD Armitage | | 6
+ADD Security Onion | | 6
+ADD Sysinternals | process monitor, procmon | 6
+ADD Sysmon | | 6
+ADD Steghide | | 6
+ADD ExifTool | | 6
+ADD Velociraptor | | 6
+ADD Caido | | 6
+
+Q ai-llm-001
+RARITY GitHub Copilot = 2
+RARITY Mellum = 5
+RARITY JetBrains AI Assistant = 5
+RARITY Alexa = 4
+RARITY Watson = 4
+RARITY Google Assistant = 4
+DROP Ollama
+DROP Cursor
+SPLIT gpt-3.5 FROM GPT-4 AS GPT-3.5 = 3
+SPLIT gpt-3 FROM GPT-4 AS GPT-3 = 3
+SPLIT gpt-5 FROM GPT-4 AS GPT-5 = 2
+RMALIAS GPT-4 = gpt5
+ALIAS GPT-5 = gpt5
+SPLIT o1 FROM GPT-4 AS OpenAI o1 = 4
+RMALIAS GPT-4 = o3, o4-mini
+ALIAS OpenAI o1 = o3, o4-mini
+RMALIAS GitHub Copilot = github copilot
+SPLIT junie FROM JetBrains AI Assistant AS Junie = 5
+SPLIT dbrx FROM Dolly AS DBRX = 6
+SPLIT jamba FROM Jurassic AS Jamba = 6
+SPLIT apple intelligence FROM Siri AS Apple Intelligence = 5
+RMALIAS ELIZA = eliza
+RMALIAS LaMDA = lamda
+ADD Devin | | 5
+ADD Tabnine | | 5
+ADD Amazon Q | codewhisperer | 5
+ADD Amazon Titan | titan | 6
+ADD Amazon Nova | | 6
+ADD Orca | | 6
+ADD Zephyr | | 6
+ADD GPT-J | gptj | 6
+ADD GPT-Neo | gptneo | 6
+ADD OPT | | 6
+ADD My AI (Snapchat) | my ai, snapchat ai | 5
+ADD AutoGPT | auto-gpt | 5
+ADD TinyLlama | | 6
+ADD Hunyuan | | 6
+ADD Doubao | | 6
+ADD Notion AI | | 6
+ADD Jasper | | 6
+ADD Aya | | 6
+ADD Snowflake Arctic | arctic | 6
+ADD Pythia | | 6
+
+Q lang-jvm-001
+WORDING Name a programming language that runs on the Java Virtual Machine (JVM).
+RMALIAS GraalJS = javascript, js
+SPLIT nashorn FROM GraalJS AS Nashorn = 6
+SPLIT rhino FROM GraalJS AS Rhino = 6
+RARITY GraalJS = 6
+DROP Unison (JVM)
+DROP Erjang
+DROP Jank
+RMALIAS Jasmin = jvm assembly, java bytecode
+RARITY Processing = 5
+RARITY Groovy = 3
+RARITY Xtend = 5
+ADD AspectJ | | 5
+ADD Whiley | | 6
+ADD Jess | | 6
+ADD JPHP | | 6
+ADD Quercus | | 6
+ADD Redline Smalltalk | | 6
+ADD Fortress | | 6
+ADD JavaFX Script | | 6
+ADD Pnuts | | 6
+ADD Sleep | | 6
+ADD JScheme | | 6
+ADD SISC | | 6

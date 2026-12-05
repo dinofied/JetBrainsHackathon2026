@@ -1,0 +1,76 @@
+Q net-port-001
+RENAME 3000 already present; ADD 4444 (Metasploit default) = 4444 (Metasploit default)
+Q lang-compiled-001
+RENAME Fortran is listed. ADD Forth = Forth
+RENAME Kotlin listed. ADD Dylan = Dylan
+Q web-jsarray-001
+RENAME Symbol.iterator / [Symbol.iterator]() = [Symbol.iterator]()
+Q kotlin-stdlib-001
+DROP main()
+DROP with / run / apply / also / let are listed. ADD let-family "takeUnless"
+RENAME lazy covered. ADD Delegates.observable = Delegates.observable()
+RENAME List() / MutableList() constructors = List()
+Q tools-editor-001
+DROP Cursor listed. ADD Claude Code
+RENAME Jupyter listed. ADD Kaggle Notebooks = Kaggle Notebooks
+RENAME Gedit listed. ADD Mousepad = Mousepad
+RENAME Nano listed. ADD Pico listed. ADD Vis = Vis
+RENAME Sublime listed. ADD Coda = Coda
+RENAME Eclipse listed. ADD Aptana Studio = Aptana Studio
+RENAME Brackets listed. ADD Bluefish = Bluefish
+DROP GitHub Copilot
+DROP Bolt
+DROP Lovable
+Q sec-webvuln-001
+DROP Meltdown / Spectre are bundled as aliases of Side-channel; Heartbleed, Shellshock as own entries. Add Spectre
+RENAME Wi-Fi attacks: Deauthentication attack = Deauthentication attack
+RENAME Cryptographic attacks: Known-plaintext attack = Known-plaintext attack
+RENAME Cross-origin attacks: DNS rebinding = DNS rebinding
+RENAME JWT attacks: JWT tampering = JWT tampering
+Q hw-cpuarch-001
+DROP Intel Core
+DROP AMD Ryzen
+DROP Pentium
+DROP Snapdragon
+DROP Apple A-series
+DROP Apple M1
+DROP NVIDIA Ampere
+DROP AMD GCN
+DROP Xeon Phi / MIC
+DROP Tensor Processing Unit
+RENAME Intel Core microarchitecture / Skylake = Skylake
+RARITY Skylake = 6
+DROP RISC-V extensions: RV32 / RV64
+ALIAS RISC-V = rv32, rv64, rv32i, rv64gc
+RENAME ARM Cortex-M covered; Cortex-R = Cortex-R
+Q ai-mlalgo-001
+DROP Llama
+DROP Claude
+DROP Gemini
+DROP DeepSeek
+DROP Mistral
+DROP DALL-E
+DROP Whisper
+DROP AlphaGo
+DROP PageRank
+DROP SIFT
+DROP RANSAC
+DROP Feature models: TF-IDF
+RENAME Time series: ARIMA = ARIMA
+RENAME Perceptron covered. ADD Adaline = Adaline
+RARITY Supervised learning = 3
+Q gamedev-engine-001
+DROP GDevelop listed. ADD Stencyl
+DROP Heaps is an alias on Haxe Flixel; add Heaps as its own entry
+RENAME LibGDX covered. ADD LWJGL = LWJGL
+RENAME EA: Frostbite listed; Ignite = Ignite (EA)
+RENAME Capcom: MT Framework = MT Framework
+RENAME Square Enix: Luminous listed; Crystal Tools = Crystal Tools
+RENAME Sega: Hedgehog Engine = Hedgehog Engine
+RENAME Microsoft: Slipspace = Slipspace Engine
+RENAME Bohemia: Real Virtuality = Real Virtuality
+RENAME Frictional: HPL Engine = HPL Engine
+RENAME Starbreeze: Diesel = Diesel
+RENAME 4A Games = 4A Engine
+DROP Core
+DROP Cube

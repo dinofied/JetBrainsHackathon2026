@@ -1,0 +1,346 @@
+Q web-cssprop-001
+ADD right | right | 4
+ADD bottom | bottom | 4
+ADD left | left | 4
+ADD min-height | min-height | 4
+ADD overflow-x | overflow-x | 4
+ADD overflow-y | overflow-y | 4
+ADD flex-basis | flex-basis | 4
+ADD flex-shrink | flex-shrink | 4
+ADD grid-template-rows | grid-template-rows | 4
+ADD grid-area | grid-area | 4
+ADD grid-column | grid-column | 4
+ADD grid-row | grid-row | 4
+ADD row-gap | row-gap | 4
+ADD column-gap | column-gap | 4
+ADD background-position | background-position | 4
+ADD background-repeat | background-repeat | 4
+ADD border-width | border-width | 4
+ADD border-style | border-style | 4
+ADD border-top | border-top | 4
+ADD border-bottom | border-bottom | 4
+ADD border-left | border-left | 4
+ADD border-right | border-right | 4
+ADD text-indent | text-indent | 4
+ADD list-style-type | list-style-type | 4
+ADD transform-origin | transform-origin | 4
+ADD transition-duration | transition-duration | 4
+ADD animation-name | animation-name | 4
+ADD animation-duration | animation-duration | 4
+ADD word-wrap | word-wrap | 4
+ADD overflow-wrap | overflow-wrap | 4
+ADD flex-flow | flex-flow | 5
+ADD grid-gap | grid-gap | 5
+ADD justify-items | justify-items | 5
+ADD justify-self | justify-self | 5
+ADD place-items | place-items | 5
+ADD place-content | place-content | 5
+ADD word-spacing | word-spacing | 5
+ADD font-variant | font-variant | 5
+ADD text-decoration-color | text-decoration-color | 5
+ADD background-attachment | background-attachment | 5
+ADD background-clip | background-clip | 5
+ADD background-origin | background-origin | 5
+ADD border-collapse | border-collapse | 5
+ADD border-spacing | border-spacing | 5
+ADD table-layout | table-layout | 5
+ADD outline-offset | outline-offset | 5
+ADD columns | columns | 5
+ADD column-count | column-count | 5
+ADD perspective | perspective | 5
+ADD backface-visibility | backface-visibility | 5
+ADD transition-delay | transition-delay | 5
+ADD transition-property | transition-property | 5
+ADD transition-timing-function | transition-timing-function | 5
+ADD animation-delay | animation-delay | 5
+ADD animation-iteration-count | animation-iteration-count | 5
+ADD animation-direction | animation-direction | 5
+ADD animation-fill-mode | animation-fill-mode | 5
+ADD animation-timing-function | animation-timing-function | 5
+ADD object-position | object-position | 5
+ADD overscroll-behavior | overscroll-behavior | 5
+ADD scroll-snap-type | scroll-snap-type | 5
+ADD scroll-snap-align | scroll-snap-align | 5
+ADD scroll-margin | scroll-margin | 5
+ADD scroll-padding | scroll-padding | 5
+ADD scrollbar-width | scrollbar-width | 5
+ADD scrollbar-color | scrollbar-color | 5
+ADD caret-color | caret-color | 5
+ADD accent-color | accent-color | 5
+ADD appearance | appearance | 5
+ADD hyphens | hyphens | 5
+ADD direction | direction | 5
+ADD writing-mode | writing-mode | 5
+ADD line-clamp | line-clamp | 5
+ADD text-wrap | text-wrap | 5
+ADD fill | fill | 5
+ADD stroke | stroke | 5
+ADD rotate | rotate | 5
+ADD scale | scale | 5
+ADD translate | translate | 5
+ADD container-type | container-type | 5
+ADD background-blend-mode | background-blend-mode | 6
+ADD caption-side | caption-side | 6
+ADD empty-cells | empty-cells | 6
+ADD list-style-position | list-style-position | 6
+ADD list-style-image | list-style-image | 6
+ADD box-decoration-break | box-decoration-break | 6
+ADD column-width | column-width | 6
+ADD column-rule | column-rule | 6
+ADD animation-play-state | animation-play-state | 6
+ADD clip | clip | 6
+ADD isolation | isolation | 6
+ADD tab-size | tab-size | 6
+ADD unicode-bidi | unicode-bidi | 6
+ADD quotes | quotes | 6
+ADD counter-reset | counter-reset | 6
+ADD counter-increment | counter-increment | 6
+ADD font-stretch | font-stretch | 6
+ADD font-kerning | font-kerning | 6
+ADD font-feature-settings | font-feature-settings | 6
+ADD font-variation-settings | font-variation-settings | 6
+ADD text-underline-offset | text-underline-offset | 6
+ADD text-decoration-thickness | text-decoration-thickness | 6
+ADD mask | mask | 6
+ADD mask-image | mask-image | 6
+ADD contain | contain | 6
+ADD content-visibility | content-visibility | 6
+ADD container-name | container-name | 6
+ADD all | all | 6
+ADD zoom | zoom | 6
+ADD touch-action | touch-action | 6
+ADD image-rendering | image-rendering | 6
+ADD shape-outside | shape-outside | 6
+ADD paint-order | paint-order | 6
+ADD stroke-width | stroke-width | 6
+ADD color-scheme | color-scheme | 6
+ADD offset-path | offset-path | 6
+ADD view-transition-name | view-transition-name | 6
+ADD anchor-name | anchor-name | 6
+ADD position-anchor | position-anchor | 6
+ADD field-sizing | field-sizing | 6
+ADD interpolate-size | interpolate-size | 6
+ADD break-before | break-before | 6
+ADD page-break-before | page-break-before | 6
+ADD orphans | orphans | 6
+ADD widows | widows | 6
+ADD inset-inline | inset-inline | 6
+ADD margin-inline | margin-inline | 6
+ADD padding-inline | padding-inline | 6
+ADD margin-block | margin-block | 6
+ADD padding-block | padding-block | 6
+ADD block-size | block-size | 6
+ADD inline-size | inline-size | 6
+ADD min-block-size | min-block-size | 6
+ADD text-align-last | text-align-last | 6
+ADD text-justify | text-justify | 6
+ADD text-emphasis | text-emphasis | 6
+ADD text-orientation | text-orientation | 6
+ADD line-break | line-break | 6
+ADD font-synthesis | font-synthesis | 6
+ADD font-optical-sizing | font-optical-sizing | 6
+ADD mask-size | mask-size | 6
+ADD mask-position | mask-position | 6
+ADD grid-auto-flow | grid-auto-flow | 6
+ADD grid-auto-rows | grid-auto-rows | 6
+ADD grid-auto-columns | grid-auto-columns | 6
+ADD grid-template-areas | grid-template-areas | 6
+ADD grid-template | grid-template | 6
+ADD justify-tracks | justify-tracks | 6
+ADD align-tracks | align-tracks | 6
+ADD scroll-timeline | scroll-timeline | 6
+ADD animation-timeline | animation-timeline | 6
+ADD view-timeline | view-timeline | 6
+ADD transform-style | transform-style | 6
+ADD transform-box | transform-box | 6
+ADD cursor | cursor | 6
+Q web-htmltag-001
+ADD <tbody> | tbody | 4
+ADD <tfoot> | tfoot | 4
+ADD <caption> | caption | 4
+ADD <dd> | dd | 4
+ADD <dt> | dt | 4
+ADD <source> | source | 4
+ADD <del> | del | 4
+ADD <s> | s | 4
+ADD <q> | q | 4
+ADD <cite> | cite | 4
+ADD <address> | address | 4
+ADD <col> | col | 5
+ADD <colgroup> | colgroup | 5
+ADD <optgroup> | optgroup | 5
+ADD <legend> | legend | 5
+ADD <output> | output | 5
+ADD <meter> | meter | 5
+ADD <track> | track | 5
+ADD <map> | map | 5
+ADD <area> | area | 5
+ADD <object> | object | 5
+ADD <base> | base | 5
+ADD <ins> | ins | 5
+ADD <samp> | samp | 5
+ADD <var> | var | 5
+ADD <wbr> | wbr | 5
+ADD <data> | data | 5
+ADD <search> | search | 5
+ADD <menu> | menu | 5
+ADD <hgroup> | hgroup | 5
+ADD <frame> | frame | 5
+ADD <frameset> | frameset | 5
+ADD <big> | big | 5
+ADD <tt> | tt | 5
+ADD <strike> | strike | 5
+ADD <math> | math | 5
+ADD <param> | param | 6
+ADD <bdi> | bdi | 6
+ADD <bdo> | bdo | 6
+ADD <dfn> | dfn | 6
+ADD <ruby> | ruby | 6
+ADD <rt> | rt | 6
+ADD <rp> | rp | 6
+ADD <noframes> | noframes | 6
+ADD <applet> | applet | 6
+ADD <acronym> | acronym | 6
+ADD <basefont> | basefont | 6
+ADD <dir> | dir | 6
+ADD <isindex> | isindex | 6
+ADD <keygen> | keygen | 6
+ADD <menuitem> | menuitem | 6
+ADD <xmp> | xmp | 6
+ADD <plaintext> | plaintext | 6
+ADD <listing> | listing | 6
+ADD <nobr> | nobr | 6
+ADD <spacer> | spacer | 6
+ADD <layer> | layer | 6
+ADD <ilayer> | ilayer | 6
+ADD <multicol> | multicol | 6
+ADD <bgsound> | bgsound | 6
+ADD <portal> | portal | 6
+Q py-builtin-001
+ADD quit() | quit | 5
+ADD aiter() | aiter | 6
+ADD anext() | anext | 6
+ADD copyright() | copyright | 6
+ADD credits() | credits | 6
+ADD license() | license | 6
+Q cloud-aws-001
+ADD AWS CLI | aws cli, cli | 4
+ADD Graviton | aws graviton | 5
+ADD Kiro | | 5
+ADD AWS SAM | sam, serverless application model | 5
+ADD Management Console | aws console, console | 5
+ADD Certificate Manager | acm | 5
+ADD IAM Identity Center | sso, aws sso | 5
+ADD Cost Explorer | | 5
+ADD Budgets | aws budgets | 5
+ADD Trusted Advisor | | 5
+ADD CloudShell | | 5
+ADD Security Hub | | 5
+ADD Inspector | | 5
+ADD Macie | | 5
+ADD Config | aws config | 5
+ADD Control Tower | | 5
+ADD Backup | aws backup | 5
+ADD FSx | | 5
+ADD DataSync | | 5
+ADD Storage Gateway | | 5
+ADD Transfer Family | | 5
+ADD DMS | database migration service | 5
+ADD Global Accelerator | | 5
+ADD Transit Gateway | | 5
+ADD PrivateLink | | 5
+ADD Outposts | | 5
+ADD GameLift | | 5
+ADD Pinpoint | | 5
+ADD Connect | amazon connect | 5
+ADD WorkSpaces | | 5
+ADD Kendra | | 5
+ADD Personalize | | 5
+ADD Forecast | | 6
+ADD Braket | | 6
+ADD Ground Station | | 6
+ADD DeepRacer | | 6
+ADD DeepLens | | 6
+ADD Panorama | | 6
+ADD Fraud Detector | | 6
+ADD Lookout for Vision | lookout | 6
+ADD Chime | | 6
+ADD WorkDocs | | 6
+ADD AppStream | | 6
+ADD Elastic Transcoder | | 6
+ADD MediaConvert | | 6
+ADD MediaLive | | 6
+ADD IVS | interactive video service | 6
+ADD Local Zones | | 6
+ADD Wavelength | | 6
+ADD Network Firewall | | 6
+ADD Firewall Manager | | 6
+ADD Detective | | 6
+ADD Artifact | | 6
+ADD Audit Manager | | 6
+ADD Service Catalog | | 6
+ADD License Manager | | 6
+ADD Health Dashboard | personal health dashboard | 6
+ADD Compute Optimizer | | 6
+ADD Savings Plans | | 6
+ADD Marketplace | aws marketplace | 6
+ADD Directory Service | | 6
+ADD Resource Access Manager | ram | 6
+ADD CloudHSM | | 6
+ADD AppConfig | | 6
+ADD Proton | | 6
+ADD CodeArtifact | | 6
+ADD CodeGuru | | 6
+ADD CodeCatalyst | | 6
+ADD CodeStar | | 6
+ADD Device Farm | | 6
+ADD App Mesh | | 6
+ADD Cloud Map | | 6
+ADD Lake Formation | | 6
+ADD Data Exchange | | 6
+ADD Elastic Disaster Recovery | | 6
+ADD Migration Hub | | 6
+ADD Application Migration Service | | 6
+ADD Timestream | | 6
+ADD Keyspaces | | 6
+ADD QLDB | | 6
+ADD MemoryDB | | 6
+ADD Managed Grafana | | 6
+ADD Managed Prometheus | | 6
+ADD MWAA | managed airflow | 6
+ADD Data Pipeline | | 6
+ADD Clean Rooms | | 6
+ADD DataZone | | 6
+ADD HealthLake | | 6
+ADD IoT Greengrass | greengrass | 6
+ADD IoT Analytics | | 6
+ADD IoT Events | | 6
+ADD IoT SiteWise | sitewise | 6
+ADD FreeRTOS | | 6
+ADD RoboMaker | | 6
+ADD Inferentia | | 6
+ADD Trainium | | 6
+ADD Nitro | nitro system | 6
+ADD AppFlow | | 6
+ADD SWF | simple workflow service | 6
+ADD CloudSearch | | 6
+ADD Wickr | | 6
+ADD PartyRock | | 6
+ADD Comprehend Medical | | 6
+ADD Augmented AI | a2i | 6
+ADD Mechanical Turk | mturk | 6
+ADD ParallelCluster | | 6
+ADD Copilot CLI | aws copilot | 6
+ADD Chalice | | 6
+ADD Location Service | | 6
+ADD Verified Permissions | | 6
+ADD Verified Access | | 6
+ADD OpsWorks | | 6
+ADD Snowmobile | snowcone | 6
+ADD Elemental | aws elemental | 6
+ADD Q Developer | amazon q developer | 6
+ADD Bedrock AgentCore | agentcore | 6
+ADD SageMaker Studio | | 6
+ADD Elastic IP | eip | 6
+ADD Security Groups | security group | 6
+ADD AMI | amazon machine image | 6

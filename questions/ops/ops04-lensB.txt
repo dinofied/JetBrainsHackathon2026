@@ -1,0 +1,862 @@
+Q net-port-001
+ADD 8081 (alt dev/proxy) | port 8081  | 5
+ADD 9000 (PHP-FPM / SonarQube / dev) | port 9000  | 5
+ADD 5500 (Live Server) | port 5500, live server  | 5
+ADD 4000 (dev servers) | port 4000  | 5
+ADD 8008 (HTTP alt) | port 8008  | 6
+ADD 5555 (ADB) | port 5555, adb  | 6
+ADD 5037 (ADB server) | port 5037  | 6
+ADD 5601 (Kibana) | port 5601, kibana  | 6
+ADD 3001 (dev servers) | port 3001  | 5
+ADD 2181 (ZooKeeper) | port 2181, zookeeper  | 6
+ADD 2222 (alt SSH) | port 2222  | 6
+ADD 15672 (RabbitMQ management) | port 15672  | 6
+ADD 9042 (Cassandra) | port 9042, cassandra  | 6
+ADD 2379 (etcd) | port 2379, etcd  | 6
+ADD 10250 (Kubelet) | port 10250, kubelet  | 6
+ADD 500 (IKE / IPsec) | port 500, ike, ipsec  | 6
+ADD 1812 (RADIUS) | port 1812, radius  | 6
+ADD 119 (NNTP) | port 119, nntp  | 6
+ADD 79 (Finger) | port 79, finger  | 6
+ADD 43 (WHOIS) | port 43, whois  | 6
+ADD 3000 already present; ADD 4444 (Metasploit default) | port 4444, metasploit  | 6
+ADD 19132 (Minecraft Bedrock) | port 19132  | 6
+ADD 27015 (Steam / Source servers) | port 27015, steam  | 6
+ALIAS 80 (HTTP) = web, http port, hypertext transfer protocol
+ALIAS 443 (HTTPS) = ssl, tls, secure http
+ALIAS 22 (SSH) = secure shell, sftp, scp
+ALIAS 53 (DNS) = domain name system
+ALIAS 3306 (MySQL) = mariadb
+ALIAS 5432 (PostgreSQL) = pg, psql, pgsql, postgre
+ALIAS 27017 (MongoDB) = mongo
+ALIAS 3389 (RDP) = remote desktop
+ALIAS 25 (SMTP) = simple mail transfer protocol, mail
+ALIAS 21 (FTP) = file transfer protocol
+ALIAS 110 (POP3) = pop
+ALIAS 9092 (Kafka) = apache kafka
+ALIAS 5173 (Vite dev server) = vite dev
+ALIAS 8080 (HTTP alternate) = http-alt, http proxy, tomcat
+ALIAS 1521 (Oracle DB) = oracle
+ALIAS 6443 (Kubernetes API) = kubernetes, k8s
+ALIAS 2375 (Docker API) = docker
+ALIAS 1433 (SQL Server) = sql server, sqlserver, microsoft sql
+ALIAS 4200 (Angular dev server) = angular
+ALIAS 5000 (Flask / dev servers) = flask
+ALIAS 8000 (dev servers) = django
+ALIAS 3000 (dev servers) = react, node, express
+ALIAS 67 (DHCP) = 67/68, bootp
+ALIAS 5900 (VNC) = virtual network computing
+ALIAS 1883 (MQTT) = mqtt broker
+Q web-httpheader-001
+ADD Accept-Charset | accept charset  | 6
+ADD Content-Range | content range  | 6
+ADD Keep-Alive | keep alive  | 6
+ADD If-Range | if range  | 6
+ADD If-Unmodified-Since | if unmodified since  | 6
+ADD Proxy-Authenticate | proxy authenticate  | 6
+ADD Trailer | trailers  | 6
+ADD X-Forwarded-Proto | x forwarded proto  | 5
+ADD X-Forwarded-Host | x forwarded host  | 6
+ADD X-Real-IP | x real ip  | 6
+ADD X-XSS-Protection | x xss protection  | 6
+ADD Sec-WebSocket-Accept | sec websocket accept  | 6
+ADD Sec-WebSocket-Protocol | sec websocket protocol  | 6
+ADD Sec-WebSocket-Version | sec websocket version  | 6
+ADD Sec-Fetch-Mode | sec fetch mode  | 6
+ADD Sec-Fetch-Dest | sec fetch dest  | 6
+ADD Cross-Origin-Embedder-Policy | coep, cross origin embedder policy  | 6
+ADD Cross-Origin-Resource-Policy | corp, cross origin resource policy  | 6
+ADD Access-Control-Request-Headers | access control request headers  | 6
+ADD Content-Location | content location  | 6
+ADD Max-Forwards | max forwards  | 6
+ADD From |  | 6
+ADD Warning |  | 6
+ADD Refresh |  | 6
+ADD Public-Key-Pins | hpkp  | 6
+ADD Upgrade-Insecure-Requests | upgrade insecure requests  | 6
+ADD Save-Data | save data  | 6
+ADD Authentication-Info |  | 6
+ADD Proxy-Connection |  | 6
+ADD X-Forwarded-Port |  | 6
+ADD X-HTTP-Method-Override | x http method override, method override  | 6
+ADD X-UA-Compatible | x ua compatible  | 6
+ADD X-DNS-Prefetch-Control |  | 6
+ADD Content-Security-Policy-Report-Only | csp report only  | 6
+ADD Report-To | report to  | 6
+ADD NEL | network error logging  | 6
+ADD Clear-Site-Data | clear site data  | 6
+ADD Sec-CH-UA | user agent client hints, client hints, sec-ch-ua  | 6
+ADD Early-Data |  | 6
+ADD Priority |  | 6
+ADD Timing-Allow-Origin | timing allow origin  | 6
+ADD X-Robots-Tag | x robots tag, robots  | 6
+ADD CF-Connecting-IP | cf connecting ip, cloudflare  | 6
+ALIAS Content-Type = mime type, mimetype, media type
+ALIAS Authorization = authentication, jwt, token, basic auth, authorisation header
+ALIAS User-Agent = ua, user-agent string, useragent string
+ALIAS Cookie = cookie header
+ALIAS Accept = accept header
+ALIAS Host = host header
+ALIAS Cache-Control = cache, cachecontrol, no-cache, max-age
+ALIAS Content-Length = contentlength, length
+ALIAS Set-Cookie = setcookie
+ALIAS Access-Control-Allow-Origin = cross origin
+ALIAS Referer = referer header, referrer header, refferer
+ALIAS ETag = etag
+ALIAS X-Forwarded-For = x-forwarded, forwarded for
+ALIAS Content-Security-Policy = content-security
+ALIAS Strict-Transport-Security = strict-transport, sts
+ALIAS WWW-Authenticate = www-authenticate header, www authentication
+ALIAS X-Frame-Options = xfo, frame options
+ALIAS If-None-Match = if-none-match header
+Q lang-compiled-001
+ADD Lisp (Common Lisp, SBCL) | common lisp, sbcl, lisp  | 6
+ADD Objective-C++ | objc++, objective c++  | 6
+ADD Fortran is listed. ADD Forth |  | 6
+ADD Racket |  | 6
+ADD Scheme | chicken scheme, bigloo  | 6
+ADD Prolog | swi-prolog, gnu prolog  | 6
+ADD Pony | ponylang  | 6
+ADD Red | red-lang  | 6
+ADD Ballerina |  | 6
+ADD Reason | reasonml, rescript  | 6
+ADD Koka |  | 6
+ADD Lean | lean 4  | 6
+ADD Roc | roc-lang  | 6
+ADD Visual C++ | vc++, msvc  | 6
+ADD Turbo C |  | 6
+ADD Ada SPARK | spark  | 6
+ADD Smalltalk |  | 6
+ADD RPG | rpg iv, rpgle  | 6
+ADD Occam |  | 6
+ADD APL |  | 6
+ADD Kotlin listed. ADD Dylan |  | 6
+ALIAS C = c programming, plain c, ansi c, c99, c11
+ALIAS C++ = c plus, cpp17, c++11, c++17, modern c++, c pp
+ALIAS Rust = rs
+ALIAS Go = google go, go language
+ALIAS Java = jave, java se, jdk
+ALIAS C# = c#.net, c sharp .net, dotnet c#, cs
+ALIAS Kotlin = kotlin jvm, kt
+ALIAS Swift = swift lang, swiftlang
+ALIAS Fortran = fortran 77, fortran 90, fortran77
+ALIAS Haskell = hasskell
+ALIAS Pascal = pascal lang
+ALIAS COBOL = cobol language, kobol
+ALIAS Scala = scala lang
+ALIAS Dart = dart lang, dartlang
+ALIAS Objective-C = objectivec, objective-c++
+ALIAS TypeScript = typescript lang
+ALIAS Delphi = embarcadero delphi
+ALIAS Ada = ada 95, ada 2012
+ALIAS Nim = nimlang
+ALIAS Crystal = crystal lang, crystallang
+ALIAS OCaml = o caml, objective caml
+ALIAS Visual Basic = visual basic .net, vbnet, vb net
+ALIAS Julia = julia lang, julialang
+ALIAS Elixir = elixer
+ALIAS Erlang = erlang otp
+ALIAS Zig = zig lang
+ALIAS Odin = odin lang, odinlang
+ALIAS Solidity = solidty
+ALIAS Clojure = clojurescript is not compiled-native; skip
+Q web-jsarray-001
+ADD findLastIndex() | findlastindex, find last index  | 6
+ADD Symbol.iterator / [Symbol.iterator]() | symbol.iterator, iterator  | 6
+ADD valueOf() | valueof  | 6
+ADD Array() / new Array() | new array, array constructor  | 5
+ALIAS map() = mapping, array map, array.prototype.map, map function
+ALIAS push() = pust, push to array, append
+ALIAS filter() = filtre, fliter
+ALIAS forEach() = foreach(), for-each, each, forech, forEach loop
+ALIAS pop() = pop()
+ALIAS reduce() = reduce(), reducer
+ALIAS slice() = slice(), slise
+ALIAS splice() = splice(), splise, spice
+ALIAS find() = find()
+ALIAS sort() = sort(), sorting
+ALIAS shift() = shift(), dequeue
+ALIAS concat() = concat(), concatenate, concatenation
+ALIAS join() = join()
+ALIAS includes() = includes(), contains, include()
+ALIAS indexOf() = indexof(), index
+ALIAS unshift() = unshift(), unshif
+ALIAS reverse() = reverse(), reversed
+ALIAS some() = some()
+ALIAS every() = every()
+ALIAS findIndex() = findindex(), .findindex
+ALIAS flat() = flat()
+ALIAS flatMap() = flatmap(), .flatmap
+ALIAS fill() = fill()
+ALIAS keys() = keys()
+ALIAS entries() = entries()
+ALIAS toString() = tostring(), .tostring
+ALIAS at() = at()
+ALIAS toSorted() = tosorted()
+Q kotlin-stdlib-001
+ADD mapIndexed() | mapindexed  | 5
+ADD forEachIndexed() | foreachindexed  | 5
+ADD filterNot() | filternot  | 5
+ADD filterIsInstance() | filterisinstance  | 6
+ADD sortedDescending() | sorteddescending, sortedwith  | 5
+ADD sortBy() | sortby, sortwith  | 5
+ADD toString() | tostring  | 4
+ADD trim() | trim, trimindent, trimmargin  | 5
+ADD split() | split  | 4
+ADD toInt() | toint, tointornull, todouble, tolong, tostring  | 4
+ADD firstOrNull() | firstornull  | 5
+ADD getOrNull() | getornull  | 5
+ADD getValue() | getvalue  | 6
+ADD emptyList() | emptylist, emptymap, emptyset  | 5
+ADD mutableMapOf() | mutablemapof  | 3
+ADD mutableSetOf() | mutablesetof  | 3
+ADD hashMapOf() | hashmapof  | 4
+ADD arrayListOf() | arraylistof  | 4
+ADD listOfNotNull() | listofnotnull  | 5
+ADD List() / MutableList() constructors | mutablelist  | 6
+ADD indices | lastindex  | 5
+ADD take() | take, takelast  | 5
+ADD drop() | drop, droplast  | 5
+ADD reversed() | reversed, asreversed  | 5
+ADD min() / max() | min, max, minorNull, maxornull, minby, maxby  | 4
+ADD average() | average  | 5
+ADD sumOf() | sumof  | 5
+ADD find() | find, findlast  | 4
+ADD indexOf() | indexof  | 5
+ADD toTypedArray / toIntArray | toarray, tointarray  | 6
+ADD lines() | lines, lineSequence  | 6
+ADD uppercase() | uppercase, lowercase, touppercase, tolowercase, capitalize  | 4
+ADD startsWith() | startswith, endswith  | 5
+ADD format() | format, string.format  | 5
+ADD with / run / apply / also / let are listed. ADD let-family "takeUnless" | takeunless  | 6
+ADD Thread() | thread  | 6
+ADD copyOf() | copyof, copyofrange  | 6
+ADD toSortedMap | tosortedmap  | 6
+ADD withIndex() | withindex  | 6
+ADD associate() | associate  | 5
+ADD groupingBy() | groupingby, eachcount  | 6
+ADD minOf() | minof  | 5
+ADD ifEmpty() | ifempty, ifblank  | 6
+ADD orEmpty() | orempty  | 6
+ADD lazy covered. ADD Delegates.observable | observable, delegates.observable, notnull  | 6
+ADD main() | main, fun main  | 4
+ALIAS listOf() = listof(), list(), mutablelist
+ALIAS let = let it, scope function, scope functions
+ALIAS map() = map(), map function
+ALIAS filter() = filter()
+ALIAS apply = apply scope
+ALIAS mutableListOf() = mutablelistof(), arraylist, arraylistof
+ALIAS forEach() = foreach(), for each, foreach loop
+ALIAS also = also()
+ALIAS run = run()
+ALIAS with = with()
+ALIAS mapOf() = mapof(), mutablemapof()
+ALIAS setOf() = setof()
+ALIAS readLine() = readline(), readln, readlnornull, readlineornull
+ALIAS require() = require(), requirenotnull()
+ALIAS check() = check(), checknotnull()
+ALIAS TODO() = todo(), not implemented yet
+ALIAS repeat() = repeat()
+ALIAS lazy = lazy(), lazy initialization
+Q tools-editor-001
+ADD Vi |  | 3
+ADD Cursor listed. ADD Claude Code | claude  | 5
+ADD GitHub Copilot | copilot  | 5
+ADD Antigravity | google antigravity  | 5
+ADD Trae | trae ai, bytedance trae  | 5
+ADD Firebase Studio | project idx, idx, google idx  | 6
+ADD Bolt | bolt.new, stackblitz bolt  | 6
+ADD Lovable |  | 6
+ADD Gitpod | git pod, ona  | 6
+ADD AWS Cloud9 | cloud9, cloud 9  | 6
+ADD Apple Swift Playgrounds | swift playgrounds, playgrounds  | 6
+ADD Code Composer Studio | ccs  | 6
+ADD Keil | keil uvision, uvision, mdk  | 6
+ADD IAR Embedded Workbench | iar  | 6
+ADD STM32CubeIDE | cubeide, stm32 cube ide  | 6
+ADD PlatformIO | platform io  | 5
+ADD MPLAB X | mplab  | 6
+ADD Quartus | quartus prime  | 6
+ADD Vivado | xilinx vivado  | 6
+ADD Eclipse Che | che  | 6
+ADD Visual Studio Code for the Web | vscode.dev, github.dev  | 6
+ADD JOE | joe editor  | 6
+ADD Gedit listed. ADD Mousepad |  | 6
+ADD Pluma |  | 6
+ADD Xed |  | 6
+ADD Leafpad |  | 6
+ADD Nano listed. ADD Pico listed. ADD Vis |  | 6
+ADD TextEdit | text edit  | 5
+ADD EditPlus | edit plus  | 6
+ADD UltraEdit | ultra edit  | 6
+ADD PSPad |  | 6
+ADD Sublime listed. ADD Coda | panic coda  | 6
+ADD Dreamweaver | adobe dreamweaver  | 5
+ADD Eclipse listed. ADD Aptana Studio | aptana  | 6
+ADD JDeveloper | oracle jdeveloper  | 6
+ADD JCreator |  | 6
+ADD Greenfoot |  | 6
+ADD DrJava | dr java  | 6
+ADD Processing | processing ide, p5.js editor  | 5
+ADD Jupyter listed. ADD Kaggle Notebooks | kaggle  | 5
+ADD Deepnote |  | 6
+ADD Observable |  | 6
+ADD Codeanywhere |  | 6
+ADD Glitch |  | 6
+ADD JSFiddle | js fiddle, codepen, jsbin  | 6
+ADD IntelliJ IDEA Community | intellij community, idea community, intellij ultimate  | 5
+ADD Eclipse STS | sts, spring tool suite  | 6
+ADD Brackets listed. ADD Bluefish |  | 6
+ADD CodeWarrior | code warrior, metrowerks  | 6
+ADD Anjuta |  | 6
+ADD KDevelop | k develop  | 6
+ADD MonoDevelop | mono develop, xamarin studio  | 6
+ADD Visual Studio for Mac |  | 6
+ADD SharpDevelop | sharp develop  | 6
+ADD Zend Studio | zend  | 6
+ADD Notepad3 | notepad 3  | 6
+ALIAS Visual Studio Code = vsc, ms vscode, microsoft vs code, vs-code, visual studio coed, visualstudio code
+ALIAS IntelliJ IDEA = intellij idea, intellij community, intellij ultimate, jetbrains idea, intelli j, inteliji, jetbrains
+ALIAS Vim = vim editor, vi improved
+ALIAS Visual Studio = visualstudio, visual studio community, ms visual studio, visual studio 2019, visual studio enterprise
+ALIAS PyCharm = pycharm community, pycharm professional, pycarm, py-charm
+ALIAS Eclipse = eclipce, eclipse jdt
+ALIAS Neovim = neo-vim, lunarvim, lazyvim, astronvim
+ALIAS Sublime Text = sublime text 3, sublime text 4, sublimetext, sublime txt
+ALIAS Notepad++ = notepad plus, notepad pp, notepadd++, notepad+
+ALIAS Emacs = emac, gnu-emacs
+ALIAS Nano = nano editor, pico nano
+ALIAS Android Studio = androidstudio, android-studio
+ALIAS WebStorm = webstorm ide, web-storm
+ALIAS Xcode = xcode ide, xcod
+ALIAS Cursor = cursor editor, cursor.com, cursor.sh
+ALIAS Jupyter Notebook = ipython notebook, ipynb, jupyter notebooks
+ALIAS NetBeans = netbean
+ALIAS CLion = clion ide, c-lion
+ALIAS Zed = zed.dev
+ALIAS Windsurf = windsurf ide, windsurf editor, codeium
+ALIAS Kiro = kiro ide, amazon kiro, aws kiro
+ALIAS Fleet = fleet ide
+ALIAS GoLand = goland ide, go-land
+ALIAS PhpStorm = phpstorm ide, php-storm
+ALIAS DataGrip = data-grip
+ALIAS RStudio = rstudio ide, rstudio desktop
+ALIAS Google Colab = google colaboratory, colaboratory, colab notebook, google collab, collab
+ALIAS Replit = replit ide, repl.it ide
+ALIAS Arduino IDE = arduino ide 2, arduino software
+ALIAS Dev-C++ = devc++, dev c plus plus, bloodshed dev-c++
+Q sec-webvuln-001
+ADD Insider threat | insider attack, malicious insider  | 5
+ADD Man-in-the-browser | mitb, man in the browser  | 6
+ADD Credential harvesting | credential theft, password harvesting  | 5
+ADD Password spraying | password spray  | 5
+ADD Pharming | dns pharming  | 5
+ADD Baiting | usb drop attack, usb baiting  | 5
+ADD Tailgating | piggybacking  | 5
+ADD Pretexting |  | 5
+ADD Shoulder surfing |  | 5
+ADD Dumpster diving |  | 6
+ADD Business email compromise | bec, ceo fraud  | 5
+ADD Whaling | whale phishing  | 5
+ADD Vishing | voice phishing  | 5
+ADD Quishing | qr phishing, qr code phishing  | 6
+ADD SIM swapping | sim swap, sim jacking  | 5
+ADD Logic bomb | time bomb  | 5
+ADD Fileless malware |  | 6
+ADD Polymorphic malware | metamorphic malware  | 6
+ADD Bootkit |  | 6
+ADD Ransomware as a service | raas  | 6
+ADD Advanced persistent threat | apt  | 5
+ADD Zero-click exploit | zero click  | 6
+ADD Cross-site script inclusion | xssi  | 6
+ADD HTML injection | html inject  | 5
+ADD Code injection | eval injection, php injection, script injection  | 4
+ADD NoSQL injection | nosql inject, mongodb injection  | 5
+ADD XPath injection |  | 6
+ADD Blind SQL injection | blind sqli  | 5
+ADD File inclusion | lfi, rfi, local file inclusion, remote file inclusion  | 5
+ADD Unrestricted file upload | file upload vulnerability, malicious file upload  | 5
+ADD Broken authentication | weak authentication, broken auth  | 5
+ADD Sensitive data exposure | data leak, data breach, information disclosure  | 4
+ADD Security misconfiguration | misconfiguration, default credentials, default password  | 5
+ADD Using components with known vulnerabilities | outdated software, vulnerable dependencies  | 5
+ADD Insufficient logging |  | 6
+ADD Weak passwords | weak password, password reuse  | 4
+ADD Eavesdropping | sniffing, packet sniffing, network sniffing  | 4
+ADD Cookie theft | cookie stealing  | 4
+ADD Cross-site tracing | xst  | 6
+ADD DNS tunneling | dns tunnelling  | 6
+ADD DNS amplification | amplification attack, reflection attack, ntp amplification  | 5
+ADD Slowloris | slow loris  | 5
+ADD HTTP flood | http flooding, udp flood, icmp flood, ping flood  | 5
+ADD Teardrop attack | teardrop  | 6
+ADD Land attack |  | 6
+ADD Fork bomb | forkbomb  | 5
+ADD Zip bomb | decompression bomb  | 5
+ADD ReDoS | regex dos, regular expression denial of service  | 5
+ADD Magecart | web skimming, formjacking  | 6
+ADD Wi-Fi attacks: Deauthentication attack | deauth attack, deauth  | 5
+ADD KRACK | key reinstallation attack  | 6
+ADD WPS attack | pixie dust  | 6
+ADD War driving | wardriving  | 6
+ADD Skimming | card skimming, atm skimming  | 5
+ADD Juice jacking | juicejacking  | 6
+ADD Bad USB | badusb, rubber ducky, usb rubber ducky  | 6
+ADD Cold boot attack |  | 6
+ADD Evil maid attack | evil maid  | 6
+ADD Fault injection | glitching, voltage glitching  | 6
+ADD Meltdown / Spectre are bundled as aliases of Side-channel; Heartbleed, Shellshock as own entries. Add Spectre | aliases: spectre attack | rarity 5 and Meltdown | meltdown attack  | 5
+ADD EternalBlue | wannacry, eternal blue  | 5
+ADD Stuxnet |  | 5
+ADD Mirai | mirai botnet  | 6
+ADD NotPetya | petya  | 6
+ADD Log injection | log forging  | 6
+ADD Typosquatting | typo squatting, domain squatting, cybersquatting  | 5
+ADD Dependency confusion | namespace confusion  | 5
+ADD Downgrade attack | protocol downgrade, poodle, drown  | 6
+ADD SSL stripping | sslstrip, ssl strip  | 5
+ADD BGP hijacking | bgp hijack, route hijacking  | 6
+ADD DNS hijacking | dns hijack, domain hijacking  | 5
+ADD Session fixation |  | 6
+ADD Account takeover | ato, account hijacking  | 4
+ADD Kerberoasting |  | 6
+ADD Golden ticket | silver ticket  | 6
+ADD Hash cracking | password cracking  | 4
+ADD Cryptographic attacks: Known-plaintext attack | chosen plaintext, chosen ciphertext  | 6
+ADD Data exfiltration | exfiltration  | 5
+ADD Doxxing | doxing  | 5
+ADD Deepfake | deepfakes, voice cloning  | 5
+ADD Click fraud |  | 6
+ADD Scareware | fake antivirus  | 5
+ADD Wiper malware | wiper, data wiper  | 6
+ADD RAT | remote access trojan  | 4
+ADD Exploit kit | exploit kits  | 6
+ADD Macro virus | macro malware, malicious macro  | 5
+ADD Boot sector virus |  | 6
+ADD Cross-origin attacks: DNS rebinding | dns rebind  | 6
+ADD JWT attacks: JWT tampering | jwt none algorithm, alg none  | 6
+ADD OAuth misconfiguration |  | 6
+ADD Hardcoded credentials | hardcoded secrets, leaked api keys, exposed secrets  | 5
+ADD Port scanning | nmap, port scan  | 4
+ALIAS SQL injection = sql injection attack, sql-injection, sql ijection, sql injecton, sql, sql inj, sqlinjection, blind sql injection
+ALIAS DDoS = ddos attack, d-dos, distributed dos, ddossing
+ALIAS Phishing = phish, phising attack, fishing attack, email phishing
+ALIAS Cross-site scripting = crosssite scripting, cross site scripting xss, xss attack, cross-site scripting attack, javascript injection
+ALIAS Man-in-the-middle = man in middle, man-in-the-middle attack, mitm attack, man in the middle attack, mim attack
+ALIAS Brute force = brute forcing, brute-force attack, brutforce, bruteforce attack, exhaustive search, password guessing
+ALIAS Ransomware = ransom ware, ransomeware, ransomware attack, wannacry, cryptolocker
+ALIAS Denial of service = denial-of-service, dos attack, denial of service attack
+ALIAS Buffer overflow = buffer overflow attack, bof, stack overflow, heap overflow is on Heap spraying
+ALIAS Cross-site request forgery = cross site request forgery attack, csrf attack, session riding, one-click attack
+ALIAS Malware = malicious software, malicous software
+ALIAS Social engineering = social engineer, socialengineering
+ALIAS Trojan horse = trojan malware, trojan virus
+ALIAS Zero-day = zero day vulnerability, zero-day attack, zero day attack, 0 day
+ALIAS Virus = computer virus attack, virii
+ALIAS Keylogger = key logger, keystroke logging, keystroke logger
+ALIAS Spoofing = mac spoofing, caller id spoofing, spoof, ip spoof
+ALIAS Credential stuffing = credential stuff
+ALIAS Dictionary attack = wordlist attack, password dictionary
+ALIAS Remote code execution = arbitrary code execution, ace, remote execution
+ALIAS Command injection = cmd injection, os injection
+ALIAS Session hijacking = session hijack, session stealing, sidejacking, session theft
+ALIAS Path traversal = directory traversal attack, ../, local file traversal
+ALIAS Privilege escalation = privilege elevation, privesc attack, escalation of privilege
+ALIAS Rainbow table attack = rainbowtable
+ALIAS Server-side request forgery = server side request forgery
+ALIAS Insecure direct object reference = insecure direct object references
+ALIAS XML external entity = xml external entity injection, xml injection
+ALIAS Replay attack = replay
+ALIAS Backdoor = back door, backdoors
+ALIAS Botnet = zombie network, bot net, zombie computers
+ALIAS Cryptojacking = crypto jacking, cryptomining, crypto mining
+ALIAS Prompt injection = prompt injections, indirect prompt injection, llm jailbreak
+ALIAS Race condition = race conditions, toctou attack
+ALIAS Use-after-free = use after free vulnerability, dangling pointer
+ALIAS Integer overflow = integer underflow, int overflow, integer wraparound
+ALIAS Format string attack = format string bug, printf vulnerability
+ALIAS Watering hole attack = waterhole
+ALIAS Evil twin = fake wifi, rogue wifi, fake access point
+ALIAS Smishing = sms phishing, text phishing
+ALIAS Open redirect = unvalidated redirect, url redirection
+ALIAS Log4Shell = log4shell vulnerability, cve-2021-44228
+ALIAS Heartbleed = heart bleed, openssl heartbleed
+ALIAS Shellshock = shell shock, bashdoor, bash bug
+ALIAS SYN flood = syn flood attack, tcp syn flood
+ALIAS Ping of death = ping death
+ALIAS Clickjacking = click-jacking
+ALIAS Birthday attack = birthday paradox attack
+Q hw-cpuarch-001
+ADD ARMv7 | armv7, arm32, armv6, armv5, aarch32, arm 32  | 4
+ADD ARM Cortex-A | cortex-a, cortex a, cortex-a53, cortex-a72  | 5
+ADD Apple Silicon | m-series  | 3
+ADD Intel Core | core i7, core i5, core i9, core i3, intel core i7, i7, i5, i9  | 3
+ADD AMD Ryzen | ryzen, zen, zen 4  | 3
+ADD Zen | zen architecture, zen 2, zen 3, zen 4, zen 5  | 4
+ADD Intel Core microarchitecture / Skylake | skylake, haswell, alder lake, raptor lake, sandy bridge, kaby lake, coffee lake, ice lake, nehalem  | 5
+ADD NetBurst | pentium 4, p4  | 6
+ADD Pentium | intel pentium, pentium pro, p5, p6  | 5
+ADD Intel 80386 | 80386, 386, i386, intel 386  | 5
+ADD Intel 80286 | 80286, 286  | 6
+ADD Intel 8008 | 8008  | 6
+ADD Intel 8085 | 8085  | 6
+ADD Zilog Z8000 | z8000  | 6
+ADD Motorola 6800 | 6800, mc6800  | 6
+ADD Motorola 6809 | 6809  | 6
+ADD ColdFire | coldfire  | 6
+ADD 65816 | 65c816, wdc 65c816  | 6
+ADD RISC-V extensions: RV32 / RV64 | rv32, rv64, rv32i, rv64gc, rv32imac  | 5
+ADD ARM Cortex-M covered; Cortex-R | cortex r  | 6
+ADD AMD GCN | gcn, rdna, rdna 2, rdna 3  | 6
+ADD NVIDIA Ampere | ampere, turing, pascal, volta, hopper, blackwell, ada lovelace  | 5
+ADD Apple A-series | a14, a15, a16, a17, a18  | 5
+ADD Snapdragon | qualcomm snapdragon, kryo  | 5
+ADD Power10 / POWER9 | power9, power8, power10  | 6
+ADD Transmeta Crusoe | crusoe, transmeta  | 6
+ADD Cell | cell broadband engine, cell be, ibm cell  | 6
+ADD Xeon Phi / MIC | knights landing  | 6
+ADD Tensor Processing Unit | tpu  | 6
+ADD Stack machine | stack architecture  | 5
+ADD Superscalar | superscalar architecture  | 5
+ADD EPIC | explicitly parallel instruction computing  | 6
+ADD MISC | minimal instruction set computer  | 6
+ADD OISC | one instruction set computer, subleq  | 6
+ADD Transport triggered architecture | tta  | 6
+ADD Dataflow architecture | dataflow  | 6
+ADD MicroBlaze | micro blaze, xilinx microblaze  | 6
+ADD Nios II | nios, nios 2  | 6
+ADD ARC | arc processor, arcompact, synopsys arc  | 6
+ADD Tensilica | tensilica  | 6
+ADD Blackfin | analog devices blackfin  | 6
+ADD TMS320 | tms320, ti dsp, c6000  | 6
+ADD STM8 | stm8  | 6
+ADD Renesas RX | rx, rl78, renesas  | 6
+ADD MIPS32 | mips32, mips64, mips-i  | 5
+ALIAS x86 = x86-32, x86 32, i686, i586, 80x86, x86 architecture, intel, 32-bit, 32 bit, intel architecture
+ALIAS ARM = advanced risc machines, arm processor, arm cpu, arm isa, arm holdings, acorn risc machine, arm v7
+ALIAS x86-64 = x64 architecture, 64-bit, 64 bit, amd 64, emt64, x86 64 bit, x86-64 architecture, intel x64
+ALIAS RISC-V = risc-five, rv, risc 5 listed
+ALIAS ARM64 = arm 64, arm-64, aarch 64, arm v8, arm v9
+ALIAS MIPS = mips architecture, mips32, mips64, mips cpu, mips32
+ALIAS PowerPC = powerpc, ppc64, ppc64le, power architecture, power8, power9, power10, g4, g5
+ALIAS SPARC = sun sparc, ultrasparc, ultra sparc, sparc v9, sparc64
+ALIAS AVR = avr8, atmega328, atmega328p, atmel, arduino avr
+ALIAS 6502 = mos6502, 65c02, mos technology 6502, 6510
+ALIAS Itanium = itanium 2, ia 64, intel itanium, ia-64 architecture
+ALIAS Z80 = z-80, zilog z80, z80 cpu, z 80
+ALIAS Motorola 68000 = motorola 68k, 68020, 68030, 68040, mc68000, 680x0, m68000, motorola 68000 series
+ALIAS Intel 8086 = 8086 cpu, 80186, 80286
+ALIAS Intel 4004 = intel4004
+ALIAS Alpha = alpha axp, dec alpha axp, axp
+ALIAS PA-RISC = pa-risc, hp pa-risc, parisc
+ALIAS LoongArch = loongarch64, loongson mips
+ALIAS s390x = z architecture, ibm zseries, zseries, mainframe
+ALIAS SuperH = super h, renesas superh, sh2
+ALIAS PIC = microchip pic, pic16, pic18, pic16f84, pic32
+ALIAS 8051 = 8051 microcontroller, mcs 51, mcs51, intel mcs-51, 8052
+ALIAS MSP430 = ti msp430, msp 430
+ALIAS Xtensa = tensilica xtensa, esp32 xtensa, esp8266
+ALIAS VAX = dec vax, vax-11, vax 11
+ALIAS PDP-11 = pdp 11, dec pdp-11, pdp-8, pdp 8, pdp8, pdp-1
+ALIAS IBM System/360 = system 360, ibm 360, ibm s/360, s360, ibm/360
+ALIAS Thumb = thumb2, thumb 2, thumb instruction set, thumb-1
+ALIAS Cortex-M = cortex-m0, cortex-m3, cortex-m4, cortex-m7, cortex m0, cortex m3, cortex m4, cortex m7, cortex-m33
+ALIAS WebAssembly = web assembly, wasm32
+ALIAS JVM bytecode = jvm, java virtual machine, java bytecode instruction set
+ALIAS SSE / AVX = sse2, sse3, sse4, ssse3, avx512, avx 512, 3dnow, advanced vector extensions, streaming simd extensions, x87, fma, aes-ni, vt-x, amd-v
+ALIAS NEON = arm neon simd, sve, sve2, arm sve, scalable vector extension
+ALIAS RISC = risc architecture, risc processor
+ALIAS CISC = cisc architecture, cisc processor
+ALIAS VLIW = very long instruction word architecture, vliw architecture
+ALIAS Harvard architecture = harvard arch, modified harvard
+ALIAS Von Neumann architecture = von neumann arch, von neumann model, von neumann machine, princeton architecture, neumann
+ALIAS OpenRISC = or1k, openrisc 1000
+ALIAS Elbrus = elbrus 2000
+ALIAS Hexagon = qualcomm hexagon dsp, hexagon dsp
+ALIAS CUDA / PTX = nvidia ptx, sass nvidia
+ALIAS Apple M1 = m1 chip, m2 chip, m3 chip, m4 chip, apple m2, apple m3, apple m4, apple m1 chip, apple silicon m1, m1 pro, m1 max
+Q ai-mlalgo-001
+ADD Generative pre-trained transformer | gpt-3, gpt-4, gpt-2, chatgpt, gpt 4, openai gpt  | 3
+ADD ChatGPT | chat gpt, chat-gpt  | 2
+ADD Llama | llama 2, llama 3, meta llama, llama2, llama3  | 4
+ADD Claude | anthropic claude, claude 3  | 4
+ADD Gemini | google gemini, gemini pro  | 4
+ADD DeepSeek | deepseek r1, deepseek-v3, deep seek  | 4
+ADD Mistral | mixtral, mistral 7b  | 5
+ADD Stable Diffusion | sd, sdxl, stable diffusion xl  | 4
+ADD DALL-E | dalle, dall e, dall-e 3, midjourney  | 4
+ADD CLIP | contrastive language image pretraining, openclip  | 5
+ADD Whisper | openai whisper  | 5
+ADD VGG | vgg16, vgg19, vggnet  | 5
+ADD AlexNet | alex net  | 5
+ADD LeNet | lenet-5, le net  | 5
+ADD Inception | googlenet, inception v3  | 5
+ADD MobileNet | mobile net, mobilenetv2  | 5
+ADD EfficientNet | efficient net  | 5
+ADD DenseNet | dense net  | 6
+ADD Faster R-CNN | rcnn, r-cnn, fast rcnn, faster rcnn, mask rcnn, mask r-cnn  | 5
+ADD SSD | single shot detector, single shot multibox detector  | 6
+ADD GPT | gpt-2, gpt-3, gpt-4, gpt-4o, generative pretrained transformer  | 3
+ADD T5 | flan-t5, text-to-text transfer transformer  | 6
+ADD RoBERTa | roberta  | 6
+ADD DistilBERT | distil bert  | 6
+ADD ELMo | elmo  | 6
+ADD FastText | fast text  | 6
+ADD Seq2Seq | sequence to sequence, sequence-to-sequence, encoder decoder  | 5
+ADD Attention mechanism | self-attention, self attention, multi-head attention  | 4
+ADD Deep learning | deep neural network, dnn, deep nn  | 2
+ADD Feedforward neural network | fnn, feed forward, feedforward, multi layer perceptron  | 3
+ADD Deep Q-Network | dqn  | 5
+ADD SARSA | sarsa  | 6
+ADD Actor-critic | actor critic, a2c, a3c  | 6
+ADD PPO | proximal policy optimization  | 5
+ADD Multi-armed bandit | bandit, bandits, thompson sampling, ucb  | 6
+ADD Decision stump | stump  | 6
+ADD Gradient boosted decision trees | gbdt, gbrt, gradient boosting machine  | 4
+ADD Kernel SVM | kernel trick, rbf kernel  | 6
+ADD K-medoids | kmedoids, pam, k medoids  | 6
+ADD K-means++ | kmeans++, k-means plus plus  | 6
+ADD BIRCH | birch clustering  | 6
+ADD OPTICS | optics clustering  | 6
+ADD Affinity propagation |  | 6
+ADD Fuzzy c-means | fcm, fuzzy clustering  | 6
+ADD Canonical correlation analysis | cca  | 6
+ADD Independent component analysis | ica  | 6
+ADD Singular value decomposition | svd  | 5
+ADD Non-negative matrix factorization | nmf  | 6
+ADD Matrix factorization | collaborative filtering, als, recommender system  | 5
+ADD Factorization machines | fm  | 6
+ADD Softmax regression | multinomial logistic regression, softmax classifier  | 5
+ADD Quantile regression |  | 6
+ADD Support vector regression | svr  | 5
+ADD Perceptron covered. ADD Adaline | adaptive linear neuron  | 6
+ADD Radial basis function network | rbf network, rbfn  | 6
+ADD Extreme learning machine | elm  | 6
+ADD Echo state network | esn, reservoir computing  | 6
+ADD Spiking neural network | snn  | 6
+ADD Deep belief network | dbn  | 6
+ADD Neural Turing machine | ntm, differentiable neural computer, dnc  | 6
+ADD Normalizing flow | flow-based model, realnvp, glow  | 6
+ADD Energy-based model | ebm  | 6
+ADD VQ-VAE | vqvae  | 6
+ADD StyleGAN | style gan, cyclegan, cycle gan, pix2pix, dcgan  | 5
+ADD Neural style transfer | style transfer  | 5
+ADD Contrastive learning | simclr, moco  | 6
+ADD Self-supervised learning | ssl  | 5
+ADD Supervised learning |  | 2
+ADD Transfer learning | fine-tuning, fine tuning  | 4
+ADD Federated learning |  | 6
+ADD Meta-learning | maml, few-shot learning  | 6
+ADD Knowledge distillation | model distillation, distillation  | 6
+ADD Ensemble learning | ensemble methods, voting classifier  | 4
+ADD Nearest centroid | rocchio  | 6
+ADD Learning vector quantization | lvq  | 6
+ADD Genetic algorithm | ga, evolutionary algorithm, evolutionary computation, genetic programming  | 4
+ADD Simulated annealing |  | 5
+ADD Particle swarm optimization | pso, swarm intelligence, ant colony optimization, aco  | 5
+ADD Bayesian optimization | bayes opt  | 6
+ADD Adam optimizer | adam, adamw, rmsprop  | 4
+ADD Quadratic discriminant analysis | qda  | 6
+ADD Gaussian naive Bayes | gaussian nb, multinomial naive bayes, bernoulli naive bayes  | 5
+ADD Bayesian linear regression | bayesian regression  | 6
+ADD Markov decision process | mdp  | 5
+ADD Kalman filter | kalman  | 5
+ADD Time series: ARIMA | arima, sarima, arma, autoregressive model  | 4
+ADD Prophet | facebook prophet, fbprophet  | 6
+ADD Exponential smoothing | holt-winters, ets  | 6
+ADD Temporal convolutional network | tcn, wavenet  | 6
+ADD Neural architecture search | nas, automl  | 6
+ADD AlphaGo | alphazero, alpha go, alpha zero  | 5
+ADD Feature models: TF-IDF | tfidf, tf idf  | 4
+ADD Bag of words | bow, bag-of-words  | 4
+ADD N-gram model | ngram, n-gram, n gram, bigram model  | 5
+ADD Latent semantic analysis | lsa, lsi, latent semantic indexing  | 6
+ADD PageRank | page rank  | 6
+ADD RANSAC |  | 6
+ADD SIFT | sift, surf, orb  | 6
+ADD Haar cascade | viola-jones, haar cascades  | 6
+ADD HOG + SVM | hog  | 6
+ADD Generalized linear model | glm  | 5
+ADD Poisson regression |  | 6
+ADD Multiple linear regression | multilinear regression, multivariate regression, multiple regression  | 3
+ALIAS Linear regression = linear regresion, linear regresssion, simple linear regression, multiple linear regression, multiple regression, multivariate regression, least squares, regression, linreg, linear model, linear regression model
+ALIAS Neural network = neural net, neural nets, neuralnetwork, neual network, neural networks nn, deep neural network, dnn, deep learning, deep nets, feedforward neural network, feed forward neural network, fnn, ffnn, artificial neural networks, neural-network
+ALIAS Decision tree = decision-tree, decison tree, decision tree classifier, classification tree, regression tree, tree
+ALIAS Logistic regression = logistic regresion, logit regression, logistic classifier, log reg, logreg, logistic regession
+ALIAS K-means = k means clustering, kmean, k-mean, k mean, kmeans clustering, k-means algorithm, lloyd's algorithm
+ALIAS Random forest = random forrest, randomforest, rf, random forest classifier, random-forest, random tree
+ALIAS K-nearest neighbors = k nearest neighbor, k-nearest neighbour, k-nearest neighbours, k-nearest neighbor, nearest neighbour, nearest neighbors, nearest neighbours, knn algorithm, k neighbors, k-neighbors, kn, nn search
+ALIAS Support vector machine = support vector, svms, support vector machine svm, support-vector machine, supprt vector machine, suport vector machine
+ALIAS Transformer = transformer model, transformer network, transformer architecture, attention is all you need, transformer neural network, tranformer, transfomer
+ALIAS Convolutional neural network = conv net, convolutional, convolution neural network, convolutional nn, cnns, conv nn, conv network, covnet, deep cnn
+ALIAS Naive Bayes = naive bayes classification, naïve bayes classifier, nb, naive baye, naive bays, naive-bayes, bayes classifier, bayesian classifier, bayesian
+ALIAS Gradient boosting = gradient boosted, gradient boosting machine, gradient boosted decision trees, gbdt, gradient boost, gradient-boosting, gradientboosting, gbt
+ALIAS Recurrent neural network = recurrent network, recurrent nn, rnns, recurrent neural networks, recurrent
+ALIAS Large language model = large language models, llms, language model, language models, foundation model, chatgpt, chat gpt, claude, gemini, llama, mistral, copilot
+ALIAS Perceptron = single layer perceptron, perceptrons, percepton, preceptron, rosenblatt perceptron, multilayer perceptron is on NN
+ALIAS LSTM = lstm network, lstm model, long short-term memory network, long-short-term-memory, lstms
+ALIAS XGBoost = xg-boost, xgb, extreme gradient boosting, xgboost classifier, x g boost
+ALIAS Principal component analysis = principal components analysis, principal component, principle component analysis, pca analysis
+ALIAS Q-learning = q learning algorithm, qlearning, q-table, q table, q network
+ALIAS Generative adversarial network = generative adversarial networks, adversarial network, generative adversarial, gan network
+ALIAS Gradient descent = grad descent, batch gradient descent, mini-batch gradient descent, adam, momentum, optimizer, minibatch gradient descent
+ALIAS Backpropagation = back-propagation, backwards propagation, back prop, backward propagation, bprop, backprop algorithm
+ALIAS DBSCAN = db scan, density-based clustering, density based clustering, hdbscan
+ALIAS AdaBoost = adaptive boosting, ada-boost, adaboost classifier
+ALIAS Autoencoder = auto-encoder, autoencoders, auto encoders, variational auto encoder, denoising autoencoder, sparse autoencoder
+ALIAS Diffusion model = diffusion models, denoising diffusion, ddpm, ddim, latent diffusion, stable diffusion model
+ALIAS Hierarchical clustering = hierarchical, hierarchical cluster, dendrogram, agglomerative, linkage clustering, divisive clustering
+ALIAS Reinforcement learning = reinforcement, rl algorithm, deep reinforcement learning, deep rl, drl, reinforcement lerning
+ALIAS Lasso regression = lasso regularization, l1 regularization, lasso regresion, l1 penalty
+ALIAS Ridge regression = ridge regularization, l2 regularization, ridge regresion, l2 penalty, weight decay
+ALIAS Polynomial regression = polynomial, poly regression, polynomial regresion
+ALIAS Gaussian mixture model = gaussian mixture, gaussian mixtures, mixture model, mixture of gaussians, mog, em, expectation-maximization
+ALIAS Hidden Markov model = hidden markov, hidden markov models, hmms, markov models
+ALIAS LightGBM = light-gbm, lgbm, lgb, lightgbm model
+ALIAS CatBoost = cat-boost, catboost model
+ALIAS t-SNE = t distributed stochastic neighbor embedding, tsne algorithm, t-distributed stochastic neighbor embedding
+ALIAS UMAP = uniform manifold approximation and projection, uniform manifold approximation
+ALIAS Bayesian network = bayesian networks, bayes network, belief network, bayesian belief network, bayes nets, bayesian net, bayes nets
+ALIAS GRU = gru network, gated recurrent units, gated recurrent unit network
+ALIAS ResNet = res net, resnet50, resnet-50, resnet18, resnet101, residual neural network, residual networks, resnets
+ALIAS U-Net = u net, unet model, u-net architecture
+ALIAS YOLO = yolo v3, yolov5, yolov8, yolov3, yolov7, yolo object detection, you only look once yolo, yolo model
+ALIAS BERT = bidirectional encoder representations from transformers, bert model, bert language model, distilbert, roberta, albert
+ALIAS Word2Vec = word to vec, word 2 vec, w2v, skip-gram, cbow, skipgram, continuous bag of words, word embedding, embeddings, glove vectors, fasttext
+ALIAS Isolation forest = iforest, isolation trees, isolation tree
+ALIAS Mean shift = meanshift
+ALIAS Elastic net = elasticnet, elastic-net, elastic net regression
+ALIAS Linear discriminant analysis = linear discriminant, fisher discriminant, fisher's linear discriminant, fld
+ALIAS Latent Dirichlet allocation = dirichlet allocation, topic modeling, topic model
+ALIAS Monte Carlo tree search = monte carlo search, mc tree search, monte-carlo tree search
+ALIAS Graph neural network = graph neural networks, graph network, gnns, gat, graph attention network, graph convolutional network, graphsage, message passing neural network
+ALIAS Restricted Boltzmann machine = restricted boltzmann, rbms
+ALIAS Self-organizing map = self organizing map, self-organising map, kohonen network, kohonen
+ALIAS Mixture of experts = mixture-of-experts, moe model
+ALIAS Vision transformer = vision transformers, vit model, visual transformer
+ALIAS Bagging = bagged trees, bootstrap aggregation, bootstrap aggregating, bagged ensemble
+ALIAS Hopfield network = hopfield net, hopfield networks
+ALIAS Mamba = mamba model, selective state space model, s4
+ALIAS Neural radiance field = neural radiance fields, nerfs, neural radiance
+ALIAS Capsule network = capsule networks, capsnets, capsule net
+Q gamedev-engine-001
+ADD Gamebryo | gamebryo engine, netimmerse  | 6
+ADD Dunia | dunia engine  | 6
+ADD Disrupt | disrupt engine  | 6
+ADD Core | core games  | 6
+ADD Fortnite UEFN | uefn, unreal editor for fortnite  | 6
+ADD GDevelop listed. ADD Stencyl |  | 6
+ADD Buildbox | build box  | 6
+ADD Gideros |  | 6
+ADD Marmalade | marmalade sdk  | 6
+ADD App Game Kit | agk, appgamekit  | 6
+ADD Blitz3D | blitz basic, blitzmax, blitz 3d  | 6
+ADD DarkBASIC | dark basic, darkbasic pro  | 6
+ADD Torque 3D | torque3d  | 6
+ADD Horde3D | horde 3d  | 6
+ADD Cube | cube engine, sauerbraten, cube 2  | 6
+ADD Xash3D | xash  | 6
+ADD OpenMW | open mw  | 6
+ADD Stratagus | wargus  | 6
+ADD Nvidia Omniverse | omniverse  | 6
+ADD Stingray | autodesk stingray, bitsquid  | 6
+ADD Bitsquid / Vision Engine | vision engine  | 6
+ADD Nebula | nebula device, nebula engine  | 6
+ADD Hazel | hazel engine  | 6
+ADD Flutter Flame | flame, flame engine  | 5
+ADD Kaboom.js | kaboom, kaplay  | 6
+ADD melonJS | melon js, melonjs  | 6
+ADD PixiJS | pixi, pixi.js, pixijs  | 5
+ADD Excalibur.js | excalibur  | 6
+ADD Impact.js | impact, impactjs  | 6
+ADD A-Frame | aframe, a frame  | 6
+ADD Egret | egret engine  | 6
+ADD LayaAir | laya, laya air  | 6
+ADD Wonderland Engine | wonderland  | 6
+ADD Ebitengine | ebiten, ebitengine  | 6
+ADD SFML | sfml, simple and fast multimedia library  | 5
+ADD Allegro | allegro 5, allegro library  | 6
+ADD OpenFrameworks | openframeworks, of  | 6
+ADD Heaps is an alias on Haxe Flixel; add Heaps as its own entry | heaps.io  | 6
+ADD OpenFL | openfl, open fl  | 6
+ADD Kha | kha  | 6
+ADD Kore | kore  | 6
+ADD Nez | nez  | 6
+ADD FNA | fna  | 6
+ADD Ct.js | ctjs  | 6
+ADD LibGDX covered. ADD LWJGL | lwjgl  | 6
+ADD Slick2D | slick  | 6
+ADD jPCT | jpct  | 6
+ADD GameSalad | game salad  | 6
+ADD Unreal Engine 3 | ue3, unreal engine 3, udk  | 5
+ADD Evergine | wave engine  | 6
+ADD Urho3D | urho 3d, urho  | 6
+ADD Filament | google filament  | 6
+ADD bgfx | bgfx  | 6
+ADD Magnum | magnum engine  | 6
+ADD Aurora Engine | aurora, odyssey engine  | 6
+ADD Infinity Engine | infinity  | 6
+ADD EA: Frostbite listed; Ignite | ignite engine  | 6
+ADD Capcom: MT Framework | mt framework  | 6
+ADD Square Enix: Luminous listed; Crystal Tools | crystal tools  | 6
+ADD Sega: Hedgehog Engine | hedgehog  | 6
+ADD Microsoft: Slipspace | aliases: slipspace engine, halo engine, blam | rarity 6; Forzatech | forza tech  | 6
+ADD 4A Games | 4a engine  | 6
+ADD Bohemia: Real Virtuality | real virtuality, enfusion  | 6
+ADD Frictional: HPL Engine | hpl  | 6
+ADD Starbreeze: Diesel | diesel engine  | 6
+ALIAS Unity = unity engine, unity game engine, unity 6, unity editor, unity c#, unity technologies, untiy, unitiy
+ALIAS Unreal Engine = unreal engine 4, unreal engine 3, ue3, udk, unreal engine 4, unreal 5, unreal 4, unreal engine 5, unreal editor, unrael, unreal enginee, epic games engine, unreal ngine, unreal blueprint
+ALIAS Godot = godot 4, godot 3, godot4, gdscript, godotengine, godott
+ALIAS GameMaker = gamemaker 8, gamemaker studio 2, game maker studio, game maker studio 2, gml, gamemaker language, game-maker, yoyo games, gm studio
+ALIAS Roblox Studio = roblox engine, roblux, roblox lua
+ALIAS CryEngine = cryengine 5, cryengine 3, cry-engine, crytek engine, cry engin
+ALIAS Source = source engine 2, valve engine, source2, hl2 engine, half-life 2 engine, source sdk
+ALIAS RPG Maker = rpg maker mv, rpg maker mz, rpg maker vx, rpg maker xp, rpgmaker mv, rpgmaker mz, rpg maker 2000, rpg maker 2003
+ALIAS Pygame = py-game, pygame zero, pygame ce
+ALIAS Frostbite = frostbite engine, ea frostbite, dice frostbite
+ALIAS Scratch = mit scratch, scratch 3, scratch jr
+ALIAS Construct = construct 2, construct2, construct3, scirra construct
+ALIAS LÖVE = lövé, love2d engine, löve2d, lua love, love lua
+ALIAS Bevy = bevy engine, bevy rust, bevy ecs
+ALIAS Phaser = phaser 3, phaser3, phaser 2, phaser io
+ALIAS id Tech = id tech 4, id tech 5, id tech 6, id tech 7, quake 3 engine, id software engine, doom 3 engine, idtech engine
+ALIAS Cocos2d = cocos2d-js, cocos2dx, cocos2d x, cocos 2d, cocos2d-iphone, cocos2d-x engine
+ALIAS MonoGame = mono-game, monogame framework, xna framework
+ALIAS libGDX = lib-gdx, libgdx framework, libgdx java
+ALIAS Defold = defold engine
+ALIAS RAGE = rage engine, rockstar engine, rockstar game engine
+ALIAS REDengine = red engine, redengine 4, red engine 4, cd projekt engine, cdpr engine
+ALIAS Creation Engine = creation engine 2, bethesda engine, creation engin
+ALIAS Lumberyard = amazon lumberyard engine, o3de engine, aws lumberyard
+ALIAS Babylon.js = babylon js, babylon.js engine
+ALIAS Three.js = three, threejs, three js engine, 3js
+ALIAS PlayCanvas = play-canvas, playcanvas engine
+ALIAS Stride = stride engine, stride3d, xenko engine
+ALIAS Ren'Py = ren'py, renpy engine, ren-py
+ALIAS Solar2D = solar 2d, solar2d engine, corona labs, coronasdk
+ALIAS Raylib = ray lib, raylib library
+ALIAS SDL = sdl3, sdl 2, sdl 3, libsdl
+ALIAS Decima = decima engine, guerrilla decima
+ALIAS Anvil = anvil engine, anvilnext 2.0, ubisoft anvil
+ALIAS IW engine = iw engine, infinity ward engine, call of duty engine
+ALIAS Snowdrop = snowdrop engine, massive snowdrop
+ALIAS Fox Engine = fox, foxengine, kojima engine
+ALIAS RE Engine = re engine, resident evil engine, capcom re engine, reengine
+ALIAS Luminous Engine = luminous, luminous studio, luminous productions
+ALIAS Havok = havok physics, havok engine
+ALIAS GoldSrc = gold src, goldsrc engine, half-life engine
+ALIAS Build engine = build, ken silverman build, build engine ken
+ALIAS Irrlicht = irrlicht engine, irrlicht 3d
+ALIAS Ogre = ogre engine, ogre 3d, ogre3d engine, ogre3d rendering engine
+ALIAS Panda3D = panda3d engine, panda-3d
+ALIAS jMonkeyEngine = jmonkeyengine, jmonkey engine, j monkey engine, jme3
+ALIAS Flax Engine = flax engine, flaxengine
+ALIAS Clickteam Fusion = click team fusion, clickteam fusion 2.5, clickteam fusion 2
+ALIAS Twine = twine engine, twine story
+ALIAS PICO-8 = pico-8, pico8 engine, lexaloffle pico-8
+ALIAS Haxe Flixel = haxe flixel, flixel engine
+ALIAS Unigine = unigine engine, unigine 2
+ALIAS Glacier = glacier 2, io glacier
+ALIAS Northlight = northlight engine, remedy northlight
+ALIAS Spring = spring engine, springrts

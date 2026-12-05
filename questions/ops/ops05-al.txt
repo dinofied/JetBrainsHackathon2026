@@ -1,0 +1,31 @@
+Q lang-any-001
+RMALIAS Assembly = x86, arm
+RMALIAS PostScript = ps
+RMALIAS C++ = c+
+Q tools-shell-001
+RMALIAS Python REPL = python, idle
+Q apache-project-001
+RMALIAS Apache Age = age
+RMALIAS Apache Rat = rat
+Q lang-jvm-001
+RMALIAS Fantom = fan
+Q cloud-provider-001
+REVIEWED
+Q tools-buildtool-001
+REVIEWED
+Q os-wincmd-001
+REVIEWED
+Q lang-any-001
+REVIEWED
+Q tools-shell-001
+REVIEWED
+Q data-imgformat-001
+REVIEWED
+Q apache-project-001
+REVIEWED
+Q sec-tool-001
+REVIEWED
+Q ai-llm-001
+REVIEWED
+Q lang-jvm-001
+REVIEWED

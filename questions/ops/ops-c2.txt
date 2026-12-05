@@ -1,0 +1,21 @@
+Q lang-javakw-001
+ADD null | | 3
+ADD true | | 4
+ADD false | | 4
+ADD var | | 4
+ADD record | | 5
+ADD sealed | | 5
+ADD permits | | 6
+ADD yield | | 6
+ADD non-sealed | non sealed | 6
+ADD module | | 6
+ADD requires | | 6
+ADD exports | | 6
+ADD opens | | 6
+ADD provides | | 6
+ADD uses | | 6
+ADD transitive | | 6
+ADD open | | 6
+ADD when | | 6
+ADD with | | 6
+ADD to | | 6

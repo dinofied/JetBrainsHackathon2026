@@ -1,0 +1,207 @@
+Q web-httpstatus-001
+ADD 203 Non-Authoritative Information | 203, non-authoritative information, error 203 | 6
+ADD 205 Reset Content | 205, reset content, error 205 | 6
+ADD 208 Already Reported | 208, already reported, error 208 | 6
+ADD 226 IM Used | 226, im used, error 226 | 6
+ADD 305 Use Proxy | 305, use proxy, error 305 | 6
+ADD 306 Switch Proxy | 306, switch proxy, error 306 | 6
+ADD 421 Misdirected Request | 421, misdirected request, error 421 | 6
+ADD 424 Failed Dependency | 424, failed dependency, error 424 | 6
+ADD 428 Precondition Required | 428, precondition required, error 428 | 6
+ADD 506 Variant Also Negotiates | 506, variant also negotiates, error 506 | 6
+ADD 510 Not Extended | 510, not extended, error 510 | 6
+ADD 499 Client Closed Request | 499, client closed request, error 499 | 6
+ADD 444 No Response | 444, no response, error 444 | 6
+ADD 419 Page Expired | 419, page expired, error 419 | 6
+ADD 420 Enhance Your Calm | 420, enhance your calm, error 420 | 6
+ADD 509 Bandwidth Limit Exceeded | 509, bandwidth limit exceeded, error 509 | 6
+ADD 520 Web Server Returned an Unknown Error | 520, web server returned an unknown error, error 520 | 6
+ADD 521 Web Server Is Down | 521, web server is down, error 521 | 6
+ADD 522 Connection Timed Out | 522, connection timed out, error 522 | 6
+ADD 523 Origin Is Unreachable | 523, origin is unreachable, error 523 | 6
+ADD 524 A Timeout Occurred | 524, a timeout occurred, error 524 | 6
+ADD 525 SSL Handshake Failed | 525, ssl handshake failed, error 525 | 6
+ADD 526 Invalid SSL Certificate | 526, invalid ssl certificate, error 526 | 6
+ADD 530 Site Frozen | 530, site frozen, error 530 | 6
+ADD 495 SSL Certificate Error | 495, ssl certificate error, error 495 | 6
+ADD 496 SSL Certificate Required | 496, ssl certificate required, error 496 | 6
+ADD 497 HTTP Request Sent to HTTPS Port | 497, http request sent to https port, error 497 | 6
+ADD 494 Request Header Too Large | 494, request header too large, error 494 | 6
+Q tools-gitcmd-001
+ADD range-diff | git range-diff | 6
+ADD request-pull | git request-pull | 6
+ADD send-email | git send-email | 6
+ADD maintenance | git maintenance | 6
+ADD citool | git citool | 6
+ADD gui | git gui | 6
+ADD instaweb | git instaweb | 6
+ADD whatchanged | git whatchanged | 6
+ADD annotate | git annotate | 6
+ADD cherry | git cherry | 6
+ADD count-objects | git count-objects | 6
+ADD verify-commit | git verify-commit | 6
+ADD verify-tag | git verify-tag | 6
+ADD hash-object | git hash-object | 6
+ADD update-index | git update-index | 6
+ADD update-ref | git update-ref | 6
+ADD symbolic-ref | git symbolic-ref | 6
+ADD write-tree | git write-tree | 6
+ADD read-tree | git read-tree | 6
+ADD commit-tree | git commit-tree | 6
+ADD ls-tree | git ls-tree | 6
+ADD ls-remote | git ls-remote | 6
+ADD rev-list | git rev-list | 6
+ADD merge-base | git merge-base | 6
+ADD name-rev | git name-rev | 6
+ADD for-each-ref | git for-each-ref | 6
+ADD show-ref | git show-ref | 6
+ADD show-branch | git show-branch | 6
+ADD pack-refs | git pack-refs | 6
+ADD repack | git repack | 6
+ADD fast-export | git fast-export | 6
+ADD fast-import | git fast-import | 6
+ADD daemon | git daemon | 6
+ADD var | git var | 6
+ADD column | git column | 6
+ADD credential | git credential | 6
+ADD check-ignore | git check-ignore | 6
+ADD check-attr | git check-attr | 6
+ADD interpret-trailers | git interpret-trailers | 6
+ADD mailinfo | git mailinfo | 6
+ADD mailsplit | git mailsplit | 6
+ADD rerere | git rerere | 6
+ADD replace | git replace | 6
+ADD svn | git svn | 6
+ADD p4 | git p4 | 6
+ADD cvsimport | git cvsimport | 6
+ADD quiltimport | git quiltimport | 6
+ADD version | git version | 6
+ADD update-server-info | git update-server-info | 6
+ADD upload-pack | git upload-pack | 6
+ADD receive-pack | git receive-pack | 6
+ADD http-backend | git http-backend | 6
+ADD scalar | git scalar | 6
+ADD diff-tree | git diff-tree | 6
+ADD diff-index | git diff-index | 6
+ADD diff-files | git diff-files | 6
+ADD merge-tree | git merge-tree | 6
+ADD merge-file | git merge-file | 6
+ADD multi-pack-index | git multi-pack-index | 6
+ADD commit-graph | git commit-graph | 6
+ADD bugreport | git bugreport | 6
+ADD diagnose | git diagnose | 6
+ADD show-index | git show-index | 6
+ADD unpack-objects | git unpack-objects | 6
+ADD verify-pack | git verify-pack | 6
+ADD index-pack | git index-pack | 6
+ADD prune-packed | git prune-packed | 6
+ADD stripspace | git stripspace | 6
+ADD hook | git hook | 6
+ADD imap-send | git imap-send | 6
+ADD archimport | git archimport | 6
+ADD cvsserver | git cvsserver | 6
+ADD shell | git shell | 6
+ADD fmt-merge-msg | git fmt-merge-msg | 6
+ADD get-tar-commit-id | git get-tar-commit-id | 6
+ADD check-ref-format | git check-ref-format | 6
+ADD check-mailmap | git check-mailmap | 6
+ADD mktree | git mktree | 6
+ADD mktag | git mktag | 6
+ADD patch-id | git patch-id | 6
+ADD backfill | git backfill | 6
+ADD refs | git refs | 6
+ADD replay | git replay | 6
+ADD flow | git flow, git-flow, gitflow | 6
+Q jb-product-001
+ADD JetBrains Mono | jetbrains mono font | 4
+ADD IdeaVim | | 6
+ADD Kotlin Coroutines | kotlinx.coroutines, coroutines | 5
+ADD kotlinx.serialization | kotlin serialization | 6
+ADD Dokka | | 6
+ADD Amper | | 6
+ADD Kover | | 6
+ADD Koog | | 6
+ADD PyCharm Edu | intellij idea edu | 6
+ADD JetBrains IDE Services | ide services | 6
+ADD CodeCanvas | | 6
+ADD JetBrains Client | | 6
+ADD Projector | | 6
+ADD IntelliJ Platform | intellij platform sdk | 6
+ADD JetBrains Air | | 6
+ADD Kotlin/Wasm | kotlin wasm | 6
+ADD Kotlin/JS | kotlin js | 6
+ADD Kotlin/Native | kotlin native | 6
+Q net-protocol-001
+ALIAS HTTP = http/1.1, http 1.1
+ADD Wi-Fi | wifi, wi fi, 802.11, wlan | 4
+ADD Bluetooth | bluetooth le, ble | 4
+ADD SCP | secure copy | 5
+ADD OAuth | oauth2, oauth 2.0 | 5
+ADD OpenVPN | | 5
+ADD WPA2 | wpa, wpa3 | 5
+ADD SPDY | | 6
+ADD Zigbee | | 6
+ADD LoRaWAN | lora | 6
+ADD NFC | near field communication | 6
+ADD rsync | | 6
+ADD VNC | rfb | 6
+ADD LLDP | | 6
+ADD CDP | cisco discovery protocol | 6
+ADD HSRP | | 6
+ADD GRE | | 6
+ADD VXLAN | | 6
+ADD PPTP | | 6
+ADD DNSSEC | | 6
+ADD DNS over TLS | dot | 6
+ADD DTLS | | 6
+ADD STOMP | | 6
+ADD Server-Sent Events | sse | 6
+ADD JSON-RPC | json rpc | 6
+ADD XML-RPC | xml rpc | 6
+ADD SAML | | 6
+ADD OpenID Connect | oidc, openid | 6
+ADD EAP | | 6
+ADD 802.1X | 8021x | 6
+ADD NDP | neighbor discovery protocol | 6
+ADD RARP | | 6
+ADD BOOTP | | 6
+ADD PIM | | 6
+ADD 802.1Q | vlan tagging | 6
+ADD LACP | | 6
+ADD CAN bus | can | 6
+ADD I2C | i²c | 6
+ADD SPI | | 6
+ADD UART | | 6
+ADD USB | | 6
+ADD Matter | | 6
+ADD HLS | http live streaming | 6
+ADD MPEG-DASH | dash | 6
+ADD RTCP | | 6
+ADD SRTP | | 6
+ADD H.323 | | 6
+ADD IPX | ipx/spx | 6
+ADD AppleTalk | | 6
+ADD Token Ring | | 6
+ADD X.25 | | 6
+ADD Frame Relay | | 6
+ADD ATM | asynchronous transfer mode | 6
+ADD Finger | | 6
+ADD PTP | precision time protocol | 6
+ADD LPD | | 6
+ADD IPP | internet printing protocol | 6
+ADD AFP | apple filing protocol | 6
+ADD iSCSI | | 6
+ADD Fibre Channel | | 6
+ADD OPC UA | | 6
+ADD BACnet | | 6
+ADD IPFS | | 6
+ADD Gemini protocol | | 6
+ADD SNTP | | 6
+ADD CIFS | | 6
+ADD ICMPv6 | | 6
+ADD DCCP | | 6
+ADD HTTP/1.0 | http 1.0 | 6
+ADD SOCKS | socks5 | 6
+ADD WebDAV | | 6
+ADD CalDAV | carddav | 6
+ADD SSE | | 6

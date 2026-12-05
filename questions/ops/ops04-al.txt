@@ -1,0 +1,47 @@
+Q net-port-001
+RMALIAS 80 (HTTP) = web
+RMALIAS 443 (HTTPS) = ssl, tls
+RMALIAS 110 (POP3) = pop
+RMALIAS 6443 (Kubernetes API) = k8s
+Q web-httpheader-001
+RMALIAS Authorization = jwt
+Q lang-compiled-001
+RMALIAS Rust = rs
+RMALIAS C# = cs
+RMALIAS Java = jdk
+Q tools-editor-001
+RMALIAS Firebase Studio = idx
+RMALIAS Eclipse Che = che
+Q sec-webvuln-001
+RMALIAS SQL injection = sql
+RMALIAS Remote code execution = ace
+Q hw-cpuarch-001
+RMALIAS SSE / AVX (SIMD extensions) = vt-x, fma
+RMALIAS NEON = sve
+RMALIAS Renesas RX = rx
+Q ai-mlalgo-001
+RMALIAS Gaussian mixture model = em
+RMALIAS Particle swarm optimization = aco
+RMALIAS Factorization machines = fm
+Q gamedev-engine-001
+RMALIAS OpenFrameworks = of
+Q net-port-001
+REVIEWED
+Q web-httpheader-001
+REVIEWED
+Q lang-compiled-001
+REVIEWED
+Q web-jsarray-001
+REVIEWED
+Q kotlin-stdlib-001
+REVIEWED
+Q tools-editor-001
+REVIEWED
+Q sec-webvuln-001
+REVIEWED
+Q hw-cpuarch-001
+REVIEWED
+Q ai-mlalgo-001
+REVIEWED
+Q gamedev-engine-001
+REVIEWED

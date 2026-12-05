@@ -1,0 +1,383 @@
+Q net-port-001
+RARITY 3000 = 2
+RARITY 5000 = 3
+RARITY 8000 = 3
+RARITY 23 = 3
+RARITY 3306 = 3
+RARITY 5173 = 4
+RARITY 25565 = 4
+RARITY 4200 = 4
+RARITY 8888 = 5
+RARITY 110 = 4
+RARITY 143 = 4
+RARITY 20 = 5
+RARITY 1337 = 5
+SPLIT 8883 FROM 1883 AS 8883 (MQTT over TLS) = 6
+SPLIT 2376 FROM 2375 AS 2376 (Docker API TLS) = 6
+SPLIT 68 FROM 67 AS 68 (DHCP client) = 6
+SPLIT 162 FROM 161 AS 162 (SNMP trap) = 6
+SPLIT 139 FROM 137 AS 139 (NetBIOS session) = 6
+SPLIT 138 FROM 137 AS 138 (NetBIOS datagram) = 6
+RMALIAS 3478 = turn
+
+Q web-httpheader-001
+RARITY Accept = 3
+RARITY Host = 3
+RARITY Set-Cookie = 2
+RARITY Location = 5
+RARITY Connection = 5
+RARITY Content-Encoding = 5
+RARITY Date = 6
+RARITY Upgrade = 6
+RARITY X-Requested-With = 6
+RARITY Retry-After = 6
+RARITY Content-Security-Policy = 4
+RMALIAS Authorization = bearer
+RMALIAS Transfer-Encoding = chunked
+RMALIAS X-Content-Type-Options = nosniff
+RMALIAS X-API-Key = api key header
+RMALIAS Access-Control-Allow-Origin = cors, cors header
+SPLIT content-range FROM Range AS Content-Range = 6
+SPLIT keep-alive FROM Connection AS Keep-Alive = 6
+SPLIT proxy-authenticate FROM Proxy-Authorization AS Proxy-Authenticate = 6
+SPLIT x-forwarded-proto FROM Forwarded AS X-Forwarded-Proto = 5
+SPLIT x-forwarded-host FROM Forwarded AS X-Forwarded-Host = 6
+SPLIT sec-websocket-accept FROM Sec-WebSocket-Key AS Sec-WebSocket-Accept = 6
+SPLIT sec-fetch-mode FROM Sec-Fetch-Site AS Sec-Fetch-Mode = 6
+SPLIT sec-fetch-dest FROM Sec-Fetch-Site AS Sec-Fetch-Dest = 6
+SPLIT cross-origin-embedder-policy FROM Cross-Origin-Opener-Policy AS Cross-Origin-Embedder-Policy = 6
+RMALIAS Cross-Origin-Opener-Policy = coep
+ALIAS Cross-Origin-Embedder-Policy = coep
+SPLIT trailer FROM TE AS Trailer = 6
+SPLIT x-correlation-id FROM X-Request-ID AS X-Correlation-ID = 6
+SPLIT x-xsrf-token FROM X-CSRF-Token AS X-XSRF-Token = 6
+SPLIT digest FROM Content-MD5 AS Digest = 6
+
+Q lang-compiled-001
+WORDING Name a compiled programming language (to machine code or bytecode).
+DROP TypeScript
+DROP GLSL
+DROP Verilog
+RARITY Assembly = 4
+RARITY Fortran = 4
+RARITY COBOL = 3
+RARITY Visual Basic = 4
+RARITY Mojo = 6
+RARITY Carbon = 6
+RARITY Julia = 6
+RMALIAS Haskell = ghc
+
+Q web-jsarray-001
+WORDING Name a JavaScript array method (instance or static).
+RARITY filter() = 2
+RARITY sort() = 2
+RARITY join() = 2
+RARITY includes() = 2
+RARITY indexOf() = 2
+RARITY pop() = 3
+RARITY shift() = 4
+RARITY fill() = 4
+RARITY toString() = 6
+RARITY toSorted() = 5
+RARITY toReversed() = 5
+DROP Object.groupBy()
+SPLIT findlastindex FROM findLast() AS findLastIndex() = 6
+RMALIAS Array.from() = from
+
+Q kotlin-stdlib-001
+RARITY map() = 1
+RARITY listOf() = 2
+RARITY forEach() = 2
+RARITY mutableListOf() = 3
+RARITY first() = 3
+RARITY repeat() = 5
+RARITY check() = 5
+RARITY TODO() = 5
+RARITY all() = 4
+RARITY count() = 4
+RARITY sum() = 4
+RARITY contains() = 4
+RARITY error() = 6
+SPLIT print FROM println() AS print() = 1
+RMALIAS println() = print()
+SPLIT split FROM substring() AS split() = 4
+SPLIT trim FROM substring() AS trim() = 4
+RMALIAS substring() = split(), trim()
+SPLIT firstornull FROM first() AS firstOrNull() = 5
+RMALIAS first() = firstornull()
+SPLIT lastornull FROM last() AS lastOrNull() = 6
+SPLIT requirenotnull FROM require() AS requireNotNull() = 6
+SPLIT checknotnull FROM check() AS checkNotNull() = 6
+SPLIT takeunless FROM takeIf() AS takeUnless() = 6
+SPLIT mutablemapof FROM mapOf() AS mutableMapOf() = 4
+SPLIT hashmapof FROM mapOf() AS hashMapOf() = 6
+SPLIT mutablesetof FROM setOf() AS mutableSetOf() = 5
+SPLIT hashsetof FROM setOf() AS hashSetOf() = 6
+SPLIT sorted FROM sortedBy() AS sorted() = 3
+RMALIAS sortedBy() = sorted()
+SPLIT sortedbydescending FROM sortedBy() AS sortedByDescending() = 6
+SPLIT maxby FROM maxOf() AS maxBy() = 5
+SPLIT minof FROM maxOf() AS minOf() = 5
+SPLIT minby FROM maxOf() AS minBy() = 5
+SPLIT maxbyornull FROM maxOf() AS maxByOrNull() = 6
+SPLIT flatten FROM flatMap() AS flatten() = 5
+SPLIT windowed FROM chunked() AS windowed() = 6
+SPLIT associate FROM associateBy() AS associate() = 6
+SPLIT associatewith FROM associateBy() AS associateWith() = 6
+SPLIT distinctby FROM distinct() AS distinctBy() = 6
+SPLIT filternotnull FROM mapNotNull() AS filterNotNull() = 5
+SPLIT emptylist FROM arrayOf() AS emptyList() = 4
+RMALIAS arrayOf() = emptylist()
+SPLIT buildmap FROM buildList() AS buildMap() = 6
+SPLIT buildstring FROM buildList() AS buildString() = 6
+SPLIT tomutablelist FROM toList() AS toMutableList() = 5
+SPLIT toset FROM toList() AS toSet() = 5
+SPLIT tomap FROM toList() AS toMap() = 5
+SPLIT isempty FROM isNullOrEmpty() AS isEmpty() = 3
+SPLIT isnotempty FROM isNullOrEmpty() AS isNotEmpty() = 4
+SPLIT isblank FROM isNullOrEmpty() AS isBlank() = 5
+SPLIT isnullorblank FROM isNullOrEmpty() AS isNullOrBlank() = 6
+SPLIT take FROM takeWhile() AS take() = 5
+SPLIT drop FROM takeWhile() AS drop() = 5
+SPLIT dropwhile FROM takeWhile() AS dropWhile() = 6
+SPLIT coerceatleast FROM coerceIn() AS coerceAtLeast() = 6
+SPLIT coerceatmost FROM coerceIn() AS coerceAtMost() = 6
+SPLIT getordefault FROM getOrElse() AS getOrDefault() = 6
+SPLIT getorput FROM getOrElse() AS getOrPut() = 6
+SPLIT minus FROM plus() AS minus() = 6
+DROP Pair / to()
+ADD to() | to, infix to | 6
+ADD Pair() | pair | 6
+ADD Triple() | triple | 6
+SPLIT sequenceof FROM sequence() AS sequenceOf() = 6
+SPLIT generatesequence FROM sequence() AS generateSequence() = 6
+SPLIT measuretime FROM measureTimeMillis() AS measureTime() = 6
+SPLIT runningfold FROM scan() AS runningFold() = 6
+SPLIT runningreduce FROM scan() AS runningReduce() = 6
+ADD toString() | tostring | 3
+ADD toInt() | toint, tointornull | 3
+ADD reversed() | reversed, reverse | 4
+ADD find() | find | 4
+ADD mapIndexed() | mapindexed | 5
+ADD forEachIndexed() | foreachindexed | 5
+ADD filterNot() | filternot | 5
+ADD maxOrNull() | maxornull, minornull | 5
+ADD withIndex() | withindex | 5
+ADD until | until() | 5
+ADD downTo | downto | 5
+
+Q tools-editor-001
+RARITY IntelliJ IDEA = 2
+RARITY Eclipse = 3
+RARITY Cursor = 2
+RARITY WebStorm = 4
+RARITY Xcode = 4
+RARITY Jupyter Notebook = 3
+RARITY Windsurf = 5
+RARITY Fleet = 5
+RARITY MATLAB = 4
+RARITY Google Colab = 4
+RARITY BlueJ = 4
+RARITY IDLE = 4
+RARITY Arduino IDE = 4
+RARITY Replit = 4
+RARITY Kiro = 6
+RARITY Pico = 5
+RMALIAS Visual Studio = vs
+RMALIAS Visual Studio Code = code
+RMALIAS RStudio = posit
+RMALIAS Turbo Pascal IDE = borland, turbo c
+SPLIT turbo c++ FROM Turbo Pascal IDE AS Turbo C++ = 6
+ALIAS Turbo C++ = turbo c
+SPLIT vi FROM Vim AS vi = 3
+ADD Google Antigravity | antigravity | 4
+ADD Dreamweaver | adobe dreamweaver | 5
+ADD SQL Server Management Studio | ssms | 5
+ADD MySQL Workbench | mysql workbench | 5
+ADD Trae | | 6
+ADD AWS Cloud9 | cloud9 | 6
+ADD Gitpod | | 6
+ADD UltraEdit | | 6
+ADD TextPad | | 6
+ADD EditPlus | | 6
+
+Q sec-webvuln-001
+RARITY Virus = 2
+RARITY Malware = 2
+RARITY Trojan horse = 2
+RARITY Spyware = 3
+RARITY Worm = 3
+RARITY Keylogger = 3
+RARITY Spoofing = 3
+RARITY Denial of service = 2
+RARITY Heartbleed = 5
+RARITY SYN flood = 4
+RARITY Botnet = 4
+RARITY Backdoor = 4
+RARITY Replay attack = 4
+RARITY Prompt injection = 3
+SPLIT vishing FROM Smishing AS Vishing = 5
+SPLIT whaling FROM Smishing AS Whaling = 5
+SPLIT spectre FROM Side-channel attack AS Spectre = 5
+SPLIT meltdown FROM Side-channel attack AS Meltdown = 5
+SPLIT timing attack FROM Side-channel attack AS Timing attack = 5
+SPLIT adware FROM Spyware AS Adware = 4
+SPLIT typosquatting FROM Supply chain attack AS Typosquatting = 6
+SPLIT dependency confusion FROM Supply chain attack AS Dependency confusion = 6
+SPLIT jailbreak FROM Prompt injection AS Jailbreaking = 5
+SPLIT nosql injection FROM LDAP injection AS NoSQL injection = 5
+SPLIT xpath injection FROM LDAP injection AS XPath injection = 6
+SPLIT smurf attack FROM Ping of death AS Smurf attack = 6
+SPLIT bluesnarfing FROM Bluejacking AS Bluesnarfing = 6
+SPLIT golden ticket FROM Pass-the-hash AS Golden ticket = 6
+SPLIT kerberoasting FROM Pass-the-hash AS Kerberoasting = 6
+SPLIT pass-the-ticket FROM Pass-the-hash AS Pass-the-ticket = 6
+SPLIT heap overflow FROM Heap spraying AS Heap overflow = 5
+SPLIT session fixation FROM Session hijacking AS Session fixation = 6
+SPLIT hash collision FROM Birthday attack AS Hash collision attack = 6
+SPLIT broken access control FROM Insecure direct object reference AS Broken access control = 5
+RMALIAS DNS poisoning = dns spoofing attack
+RMALIAS Buffer overflow = stack overflow attack
+ADD Insider threat | insider attack | 4
+ADD Password cracking | password attack | 3
+ADD Password spraying | | 5
+ADD Packet sniffing | sniffing, eavesdropping | 4
+ADD Logic bomb | | 5
+ADD Tailgating | piggybacking | 5
+ADD Baiting | | 5
+ADD Pretexting | | 5
+ADD Dumpster diving | | 5
+ADD Shoulder surfing | | 5
+ADD Man-in-the-browser | man in the browser | 6
+ADD DNS tunneling | | 6
+ADD Zip bomb | | 6
+ADD Slowloris | | 6
+ADD UDP flood | | 5
+ADD HTTP flood | | 5
+ADD Ping flood | | 5
+ADD Deepfake | deepfake fraud | 5
+ADD Downgrade attack | | 6
+ADD Credential harvesting | | 5
+ADD Scareware | | 6
+ADD Fileless malware | | 6
+
+Q hw-cpuarch-001
+RARITY ARM64 = 2
+RARITY SPARC = 5
+RARITY AVR = 4
+RARITY Intel 4004 = 5
+RARITY WebAssembly = 4
+RMALIAS SSE / AVX (SIMD extensions) = simd
+RMALIAS ARM = arm cortex
+SPLIT esp32 FROM Xtensa AS ESP32 = 5
+ADD ARMv7 | armv7, arm32, aarch32 | 4
+ADD LC-3 | lc3 | 5
+ADD Intel 8085 | 8085 | 6
+ADD Motorola 6800 | 6800 | 6
+ADD CHIP-8 | chip8 | 6
+ADD eBPF | | 6
+ADD Little Man Computer | lmc | 6
+ADD Nios II | | 6
+ADD MicroBlaze | | 6
+ADD Blackfin | | 6
+ADD TriCore | | 6
+
+Q ai-mlalgo-001
+RARITY Support vector machine = 3
+RARITY Transformer = 2
+RARITY Convolutional neural network = 2
+RARITY Large language model = 2
+RARITY Gradient boosting = 4
+RARITY LSTM = 3
+RARITY Gradient descent = 3
+RARITY Backpropagation = 3
+RARITY Diffusion model = 3
+RARITY Generative adversarial network = 3
+RARITY Principal component analysis = 3
+RARITY Hierarchical clustering = 4
+RARITY Polynomial regression = 4
+RARITY Lasso regression = 4
+RARITY Ridge regression = 4
+RARITY BERT = 4
+RARITY ResNet = 4
+RARITY YOLO = 4
+SPLIT glove FROM Word2Vec AS GloVe = 6
+RMALIAS Word2Vec = word embeddings
+SPLIT dqn FROM Q-learning AS Deep Q-network = 5
+RMALIAS Q-learning = deep q network
+ALIAS Deep Q-network = deep q network
+SPLIT vae FROM Autoencoder AS Variational autoencoder = 5
+RMALIAS Autoencoder = variational autoencoder
+SPLIT gpt FROM Large language model AS GPT = 3
+SPLIT mlp FROM Neural network AS Multilayer perceptron = 4
+RMALIAS Neural network = multilayer perceptron
+SPLIT id3 FROM Decision tree AS ID3 = 5
+SPLIT cart FROM Decision tree AS CART = 5
+SPLIT c4.5 FROM Decision tree AS C4.5 = 6
+SPLIT ppo FROM Policy gradient AS PPO = 5
+RMALIAS Policy gradient = proximal policy optimization
+ALIAS PPO = proximal policy optimization
+SPLIT actor-critic FROM Policy gradient AS Actor-critic = 6
+RMALIAS Policy gradient = a2c, a3c
+ALIAS Actor-critic = a2c, a3c, actor critic
+SPLIT fp-growth FROM Apriori AS FP-Growth = 6
+SPLIT em algorithm FROM Gaussian mixture model AS Expectation-maximization = 6
+RMALIAS Gaussian mixture model = expectation maximization
+ALIAS Expectation-maximization = expectation maximization
+SPLIT markov chain FROM Hidden Markov model AS Markov chain = 4
+SPLIT gcn FROM Graph neural network AS Graph convolutional network = 6
+RMALIAS Stacking = ensemble
+RMALIAS Gradient boosting = boosting
+RMALIAS Transformer = attention
+ADD Deep learning | deep neural network, dnn | 2
+ADD Feedforward neural network | fnn, feed forward | 3
+ADD Genetic algorithm | evolutionary algorithm | 4
+ADD Seq2seq | sequence to sequence | 5
+ADD AlexNet | | 5
+ADD VGG | vggnet | 5
+ADD MobileNet | | 6
+ADD EfficientNet | | 6
+ADD SARSA | | 6
+ADD Markov decision process | mdp | 5
+ADD Support vector regression | svr | 5
+ADD Deep belief network | dbn | 6
+ADD CLIP | | 6
+
+Q gamedev-engine-001
+WORDING Name a game engine or game framework.
+RARITY CryEngine = 4
+RARITY Source = 4
+RARITY Pygame = 3
+RARITY Bevy = 5
+RARITY libGDX = 5
+RARITY MonoGame = 5
+RARITY Construct = 5
+RARITY LÖVE = 5
+RARITY Three.js = 4
+RARITY GDevelop = 4
+RARITY Lumberyard = 6
+RARITY SDL = 6
+DROP Havok
+SPLIT heaps FROM Haxe Flixel AS Heaps = 6
+SPLIT o3de FROM Lumberyard AS O3DE = 5
+RMALIAS Lumberyard = open 3d engine
+ALIAS O3DE = open 3d engine
+SPLIT gamebryo FROM Creation Engine AS Gamebryo = 6
+SPLIT xna FROM MonoGame AS XNA = 6
+SPLIT cocos creator FROM Cocos2d AS Cocos Creator = 5
+SPLIT source 2 FROM Source AS Source 2 = 5
+RMALIAS LÖVE = love
+RMALIAS IW engine = iw
+RMALIAS Spring = recoil
+ADD SFML | | 5
+ADD Pixi.js | pixijs, pixi | 5
+ADD Stencyl | | 6
+ADD Buildbox | | 6
+ADD Allegro | | 6
+ADD Kaboom.js | kaboom, kaplay | 6
+ADD Excalibur.js | excalibur | 6
+ADD Flame | flutter flame | 6
+ADD Unreal Development Kit | udk | 6
+ADD Blender Game Engine | bge | 6
+ADD Leadwerks | | 6
+ADD Dunia | dunia engine | 6

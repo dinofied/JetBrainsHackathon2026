@@ -34,11 +34,11 @@ Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd)
 
 ## Next steps (priorities from Coordinator: lean, no new batches beyond 50)
 1. DONE: 50 reviewed (batches 01-05).
-2. NOW: completeness pass on closed-set questions, in this order: web-httpstatus-001, tools-gitcmd-001, os-linuxcmd-001,
-   jb-product-001, net-protocol-001, lang-javakw-001, lang-kotlinkw-001, py-builtin-001, web-htmltag-001, web-cssprop-001,
-   data-sqlkw-001, cloud-aws-001. Add every valid answer (long tail at rarity 6) + common misspelling aliases.
-   Method: write an ops file (see apply-ops.ps1 header), apply with apply-ops.ps1, build, record here.
-3. Message Coordinator (Gupta) when the completeness pass is done. Keep messages short.
+2. DONE: completeness pass on closed sets. Long tail added (mostly rarity 5-6) to: web-httpstatus (80 answers), tools-gitcmd (138),
+   os-linuxcmd (388), jb-product (65), net-protocol (138), lang-javakw (71, incl. contextual keywords), py-builtin (75),
+   web-htmltag (137), web-cssprop (202), data-sqlkw (177), cloud-aws (192). Ops files kept in questions/ops/ for reference.
+   Possible next: same pass on open-ended questions, if the Coordinator asks; otherwise live-event triage.
+3. DONE: messaged Coordinator (Gupta) after the completeness pass.
 4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build (server hot-reloads).
 
 ## Tools

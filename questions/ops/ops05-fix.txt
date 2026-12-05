@@ -1,0 +1,86 @@
+Q cloud-provider-001
+DROP AWS Lambda
+DROP Amazon S3
+DROP Azure DevOps
+DROP Azure App Service
+DROP Box
+DROP Mega
+DROP Bluehost
+RENAME Vercel-like: Cloudflare Pages = Cloudflare Pages
+Q tools-buildtool-001
+DROP Jenkins
+DROP Docker
+DROP Visual Studio
+DROP GCC
+DROP Yarn
+DROP pnpm
+DROP Composer
+DROP Bundler
+DROP Next.js
+DROP Conan
+DROP uv
+DROP Emscripten
+RARITY Go build = 4
+RARITY dotnet CLI = 4
+Q os-wincmd-001
+RENAME cmd chcp = chcp
+Q lang-any-001
+DROP HTML
+DROP CSS
+DROP HCL
+DROP Assembly x86
+ALIAS Assembly = x86 assembly, arm assembly
+Q tools-shell-001
+DROP Linux terminal
+DROP Powershell ISE
+DROP Cmder
+DROP Anaconda Prompt
+DROP Developer Command Prompt
+DROP Windows Console Host
+DROP Bash (restricted)
+Q data-imgformat-001
+DROP Pixelmator
+DROP Affinity Photo
+DROP Affinity Designer
+DROP Procreate
+DROP DXF
+Q apache-project-001
+DROP Apache Yarn
+DROP Apache MXNet
+DROP Apache TVM
+DROP Apache HttpComponents
+DROP Apache Skywalking
+DROP Apache Ranger
+DROP Apache Atlas
+DROP Apache Knox
+DROP Apache OpenWhisk
+DROP Apache Libcloud
+DROP Apache OFBiz
+DROP Apache OpenJPA
+DROP Apache Karaf
+DROP Apache ServiceMix
+DROP Apache Qpid
+DROP Apache Ozone
+DROP Apache Jena
+DROP Apache Cocoon
+DROP Apache Fineract
+DROP Apache Hop
+DROP Apache Livy
+DROP Apache Cayenne
+Q sec-tool-001
+RENAME Firewall (iptables) = iptables
+DROP Hack The Box
+DROP TryHackMe
+Q ai-llm-001
+DROP Hugging Face
+DROP Snapchat My AI
+DROP Bolt
+DROP v0
+Q lang-jvm-001
+DROP Java Bytecode
+DROP Kotlin Script
+DROP Scheme (Kawa/SISC)
+DROP Smalltalk (Redline/JSqueak)
+DROP PHP (Quercus)
+DROP Haxe (Java target)
+RENAME Prolog (tuProlog) = tuProlog

@@ -1,0 +1,705 @@
+Q cloud-provider-001
+ADD Google Cloud Run | cloud run  | 5
+ADD AWS Lambda | lambda  | 4
+ADD Amazon S3 | s3  | 4
+ADD Azure DevOps |  | 6
+ADD Surge | surge.sh  | 6
+ADD Glitch |  | 6
+ADD Cloudways |  | 6
+ADD Equinix Metal | packet  | 6
+ADD Aiven |  | 6
+ADD PlanetScale | planet scale  | 5
+ADD MongoDB Atlas | atlas  | 5
+ADD Neon | neon.tech  | 6
+ADD Appwrite |  | 6
+ADD Vercel-like: Cloudflare Pages | cloudflare pages  | 5
+ADD AWS Amplify | amplify  | 5
+ADD Azure App Service |  | 6
+ADD Box | box.com  | 6
+ADD Mega | mega.nz  | 6
+ADD Ionos | 1&1, 1and1  | 6
+ADD Bluehost |  | 6
+ALIAS Amazon Web Services = amazon web service, amazon web servises, amason
+ALIAS Microsoft Azure = microsoft azur, ms azure, azue
+ALIAS Google Cloud Platform = google cloud platform, gcloud, google cloud services, gce, google compute engine
+ALIAS DigitalOcean = digitalocean, digital oceon, droplet
+ALIAS Heroku = heruko, herokuapp
+ALIAS Cloudflare = cloudfare, cloud fare
+ALIAS Vercel = versel, vercell, zeit, now.sh
+ALIAS Netlify = netlfy, netlyfy
+ALIAS Firebase = fire base, google firebase
+ALIAS Supabase = supa base, supabse
+ALIAS Alibaba Cloud = ali cloud, alicloud, aliababa
+ALIAS OpenStack = openstak
+ALIAS iCloud = apple cloud, icloud drive
+ALIAS Linode = linode cloud
+ALIAS Hetzner = hetznner, hezner
+ALIAS Railway = rail way
+ALIAS Rackspace = rack space
+ALIAS Snowflake = snow flake
+ALIAS Databricks = data bricks
+ALIAS Fly.io = flyio (already present), fly.io
+ALIAS Dropbox = drop box
+ALIAS Red Hat OpenShift = red hat openshift, redhat openshift, redhat
+ALIAS Oracle Cloud = oracle cloud (fine), oracle db cloud
+Q tools-buildtool-001
+ADD Yarn | yarn build, yarnpkg  | 4
+ADD pnpm | pnpm build  | 5
+ADD Vue CLI | vue-cli  | 5
+ADD Create React App | cra, react-scripts  | 4
+ADD Next.js | nextjs, next  | 4
+ADD Angular CLI | ng build, ng, angular  | 4
+ADD Rolldown |  | 5
+ADD tsup |  | 6
+ADD FuseBox | fuse-box  | 6
+ADD Broccoli | broccoli.js  | 6
+ADD Metro | metro bundler  | 6
+ADD Swift Package Manager | swift pm, spm, swift build  | 4
+ADD Go build | go build, go tool, go modules, go mod  | 3
+ADD dotnet CLI | dotnet, dotnet cli  | 3
+ADD Jenkins |  | 3
+ADD Docker | docker build, dockerfile, buildkit  | 3
+ADD Conan | conan.io  | 5
+ADD Ivy | apache ivy  | 5
+ADD Bundler | bundle  | 5
+ADD Composer | php composer  | 4
+ADD Shake | shake build  | 6
+ADD FAKE | fake f#, f# make  | 6
+ADD Cake | cake build, c# make  | 6
+ADD NUKE | nuke.build  | 6
+ADD Emscripten | emcc  | 6
+ADD GN | gn build, generate ninja  | 6
+ADD Gyp | node-gyp, node gyp  | 5
+ADD Visual Studio | vs, visual studio build, devenv  | 3
+ADD Jam | boost.jam, b2, bjam, boost build  | 6
+ADD GCC | gcc, clang, g++, javac  | 3
+ADD NMake | nmake  | 6
+ADD Flit | flit  | 6
+ADD uv | astral uv  | 5
+ALIAS Maven = maven2, maven3, mavan, pom.xml, pom
+ALIAS Gradle = gradlew, gradle build, graddle
+ALIAS Make = makefile (present), make file, nmake? no
+ALIAS CMake = cmake build, cmake lists
+ALIAS Webpack = webpak, web-pack, webpack5
+ALIAS Vite = veet, viet
+ALIAS Cargo = cargo rust, rust cargo
+ALIAS Bazel = bazel build, bazelisk (currently a separate answer; fine)
+ALIAS Ninja = ninja-build
+ALIAS esbuild = es-build, esbuld
+ALIAS Rollup = roll up, rollupjs
+ALIAS Gulp = gulpjs (present), gulb
+ALIAS Grunt = grunt build
+ALIAS Turborepo = turborepo, turbo repo (present)
+ALIAS sbt = simple build tool
+ALIAS Autotools = gnu autotools, gnu build system, autogen
+ALIAS MSBuild = msbuild.exe, microsoft build
+ALIAS Ant = ant build, build.xml
+ALIAS Babel = babel.js, babeljs
+ALIAS Leiningen = leinigen, lein build
+ALIAS Rake = rakefile
+ALIAS Nix = nixos, nix flakes
+ALIAS Bitbake = bit bake
+ALIAS Poetry = poetry build
+ALIAS setuptools = setup tools, setuptools build
+ALIAS Hatch = hatch build
+ALIAS Tup = tup build
+ALIAS Bun = bun.js, bunjs
+ALIAS Rspack = rs pack, rspack.js
+ALIAS Lerna = lerna.js
+ALIAS Nx = nx.dev, nx build
+ALIAS tsc = typescript, ts compiler, tsc build
+ALIAS Xcode build system = xcode
+ALIAS Zig build = zig
+ALIAS Dagger = dagger.io
+ALIAS Task = task file
+Q os-wincmd-001
+ADD cmd | cmd.exe  | 3
+ADD powershell | powershell.exe, pwsh  | 3
+ADD telnet |  | 4
+ADD ssh | openssh  | 4
+ADD mstsc | remote desktop  | 6
+ADD notepad | notepad.exe  | 3
+ADD calc | calc.exe, calculator  | 4
+ADD explorer | explorer.exe  | 4
+ADD mspaint | paint  | 5
+ADD control | control panel, control.exe  | 5
+ADD taskmgr | task manager  | 4
+ADD services.msc | services  | 5
+ADD eventvwr | event viewer  | 6
+ADD gpedit.msc | gpedit  | 6
+ADD ftp | tftp  | 5
+ADD path | setpath  | 5
+ADD if | if exist  | 6
+ADD for | for /f  | 6
+ADD Get-Location | pwd, gl  | 5
+ADD Get-Item | gi  | 6
+ADD Get-Alias | gal  | 6
+ADD Select-Object | select  | 5
+ADD Format-Table | ft  | 5
+ADD Format-List | fl  | 6
+ADD Invoke-Command | icm  | 6
+ADD Export-Csv | import-csv  | 6
+ADD Compress-Archive | expand-archive  | 5
+ADD Start-Sleep | sleep, timeout  | 5
+ADD Get-NetIPAddress | get-netipconfiguration  | 6
+ADD cmd chcp | chcp  | 6
+ADD query | quser  | 6
+ADD cscript | wscript  | 6
+ADD cleanmgr | disk cleanup  | 6
+ALIAS dir: dir /s, dir /b, ls (collision = ls is on Get-ChildItem; do not add), list
+ALIAS cd: set-location (collision = Set-Location is own answer; do not add), cd.., chdir present
+ALIAS ipconfig = ip-config, ipconfg, ifconfig
+ALIAS ping = ping -t, pinq, test-connection (collision; Test-Connection is own answer)
+ALIAS cls = clear screen, cls.
+ALIAS mkdir = make directory, md (present), mkdr
+ALIAS copy = copy /y
+ALIAS del = delete, del /f, erase (present)
+ALIAS tracert = traceroute, trace-route, tracert.exe
+ALIAS netstat = netstat -an, netsat
+ALIAS shutdown = shutdown /r, shut down, restart
+ALIAS taskkill = task-kill, taskkill /f
+ALIAS type = cat (present), more? (collision with more)
+ALIAS move = move-item (present), mv (present)
+ALIAS ren = ren, rename (present)
+ALIAS help = /?, help command
+ALIAS rmdir = rmdir /s, remove directory, rd (present)
+ALIAS chkdsk = chkdsk /f, chckdsk
+ALIAS sfc = system file checker, scannow
+ALIAS systeminfo = sysinfo
+ALIAS robocopy = robo copy, robocpy
+ALIAS xcopy = x copy
+ALIAS whoami = who-am-i
+ALIAS diskpart = disk-part
+ALIAS nslookup = nslookup.exe
+ALIAS netsh = net sh, netsh wlan
+ALIAS gpupdate = gp update
+ALIAS regedit = registry editor, reg edit
+ALIAS msconfig = ms config, system configuration
+ALIAS attrib = attributes
+ALIAS winget = windows package manager
+ALIAS wsl = wsl.exe
+ALIAS findstr = find str, grep
+ALIAS format = format c:
+ALIAS powercfg = power cfg
+ALIAS schtasks = sch tasks, task scheduler
+ALIAS takeown = take own
+ALIAS icacls = i cacls
+ALIAS getmac = get mac
+ALIAS certutil = cert util
+ALIAS mklink = mk link
+ALIAS Get-ChildItem = get-childitem, get childitem (present), dir (collision; do not add)
+Q lang-any-001
+ADD HTML | html5  | 3
+ADD CSS | css3  | 3
+ADD Racket |  | 5
+ADD Octave | gnu octave  | 5
+ADD Assembly x86 | x86 assembly, nasm, masm, mips, arm assembly  | 3
+ADD WebAssembly | wasm, wat  | 4
+ADD SystemVerilog | system verilog  | 6
+ADD TeX | latex, tex  | 5
+ADD PostScript | ps  | 6
+ADD Ladder Logic | plc  | 6
+ADD LabVIEW | lab view  | 5
+ADD Processing |  | 5
+ADD Arduino | arduino c, arduino language  | 4
+ADD MicroPython | micropython, circuitpython  | 5
+ADD Visual FoxPro | foxpro  | 6
+ADD HCL | terraform, hcl  | 5
+ADD ColdFusion | cfml, coldfusion  | 6
+ADD Visual Basic Script | vbscript, vbs  | 5
+ADD AutoHotkey | ahk, auto hotkey  | 5
+ADD Batch | batch file, bat, cmd script  | 4
+ADD GML | gamemaker language, game maker language  | 5
+ALIAS Python = pythn, pyton (present), pythin, python2, python 2, pythob, py thon
+ALIAS Java = jave, jva, java se
+ALIAS JavaScript = javscript, javascript, java scrip, jscript, node, nodejs, node.js, es6
+ALIAS C++ = c ++, c plus, cplus, c+, cpp (present)
+ALIAS C# = c shaprp, c sharpe, c hash, dotnet c#
+ALIAS Rust = rusty, rust lang, rst
+ALIAS Go = go language, google go, go-lang
+ALIAS Kotlin = kotlin (present), kotln, kotlinn
+ALIAS TypeScript = typescript, typscript, type-script, typesript
+ALIAS PHP = php8, hypertext preprocessor, p h p
+ALIAS Swift = swiftui, swift lang
+ALIAS Ruby = ruby on rails, rails, rubby, ror (frameworks; "rails" borderline, skip)
+ALIAS SQL = structured query language, mysql, postgresql, plsql, sqlite, mssql
+ALIAS R = r programming
+ALIAS Assembly = assembly code, x86, nasm, masm, mips, risc-v, arm
+ALIAS Scala = scalla, scala lang
+ALIAS Haskell = haskel (present), haskall
+ALIAS Dart = dart lang, dart language
+ALIAS Lua = lua script, luajit
+ALIAS MATLAB = mat lab, matlab (duplicate of text; normalizer comparison; harmless but violates "text need not appear"; remove)
+ALIAS Perl = perl5, pearl, perl 5
+ALIAS Bash = bash script, bash shell, bourne again shell, terminal, command line
+ALIAS Fortran = fortran77, fortran 90, fortran90
+ALIAS COBOL = cobal, cobol
+ALIAS Objective-C = objective-c++
+ALIAS Elixir = elixer, elixir lang
+ALIAS Visual Basic = visual basic, visualbasic, vbasic, visual basic 6
+ALIAS PowerShell = powershel
+ALIAS Clojure = closure (collision? "closure" is alias in JVM q, different question; fine here), clojurescript, cljs
+ALIAS Erlang = erlag
+ALIAS F# = f-sharp
+ALIAS OCaml = ocaml, o caml, objective caml, ocamel
+ALIAS Ada = ada lang, ada 95
+ALIAS Delphi = delphy
+ALIAS BASIC = basic, visual basic (collision), gwbasic, gw-basic, applesoft basic
+ALIAS Solidity = soliditiy
+ALIAS Nim = nim lang, nimrod
+ALIAS D = d language, d lang
+ALIAS GDScript = gdscript, godot script
+ALIAS APL = a programming language
+ALIAS Logo = turtle, logo language
+ALIAS Forth = fourth
+ALIAS Eiffel = eifel
+ALIAS Tcl = tcl/tk, tickle
+ALIAS Raku = perl6
+ALIAS Elm = elm lang
+ALIAS CoffeeScript = coffee-script, coffeescript
+ALIAS CUDA = cuda c
+ALIAS Verilog = system verilog
+ALIAS VHDL = vhdl
+ALIAS Wolfram Language = mathematica (present), wolfram alpha
+ALIAS SAS = sas language
+ALIAS Stata = stata
+ALIAS Scheme = scheme lang
+ALIAS Lisp = lisp lang, clisp, sbcl
+ALIAS Julia = julia lang, julialang
+ALIAS Zig = zig lang, ziglang
+ALIAS Scratch = scratch mit, mit scratch
+ALIAS Groovy = apache groovy
+ALIAS Prolog = swi-prolog
+ALIAS Smalltalk = smalltalk-80
+Q tools-shell-001
+ADD Linux terminal | terminal, console, command line, cli  | 3
+ADD Wish | tclsh  | 6
+ADD Ksh93 | ksh93, ksh88  | 5
+ADD Powershell ISE | ise  | 6
+ADD Cmder | conemu  | 6
+ADD Bash (restricted) | rbash  | 6
+ADD Anaconda Prompt | anaconda prompt, conda prompt  | 6
+ADD Developer Command Prompt | developer command prompt for vs, vs command prompt  | 6
+ADD Windows Console Host | conhost  | 6
+ALIAS Bash = bsh, basj, bahs, bash shell, linux terminal, bash.exe
+ALIAS Zsh = zhs, zshh, z-shell, zsh shell
+ALIAS PowerShell = powershell 7, powershell ise, ps, powershel, power-shell, windows power shell
+ALIAS Command Prompt = command line, commandline, cmd prompt, dos prompt, windows command prompt, windows cmd, comand prompt, console, windows console, command-prompt, shell (generic; skip)
+ALIAS fish = fish-shell, fishshell, friendly shell
+ALIAS sh = shell, bourne, sh shell, /bin/sh, bin/sh
+ALIAS Korn shell = korn-shell, ksh93, korn shell 93
+ALIAS C shell = c-shell, cshell, c sh, berkeley shell
+ALIAS tcsh = tc shell, tcshell, t c shell
+ALIAS Dash = dash shell, dashh
+ALIAS Nushell = nushel
+ALIAS WSL = wsl2, wsl 2, ubuntu wsl, windows linux subsystem
+ALIAS Terminal (macOS) = macos terminal, apple terminal, terminal.app (present), mac os terminal
+ALIAS iTerm2 = iterm 2, i term, i term2
+ALIAS Warp = warp ai
+ALIAS Xonsh = xonsh shell
+ALIAS Elvish = elvish shell, elvsh
+ALIAS BusyBox = busy box
+ALIAS Cygwin = cygwin terminal
+ALIAS MSYS2 = mingw, mingw64, msys 2
+ALIAS tmux = terminal multiplexer, gnu screen
+ALIAS COMMAND.COM = command com, command.com (present; duplicate of text; remove), dos prompt
+ALIAS Python REPL = python, python interpreter, python console, idle
+ALIAS Node REPL = node, nodejs, node repl, node.js repl
+Q data-imgformat-001
+ADD JFIF | jfif  | 6
+ADD Photoshop Big | psb  | 6
+ADD Pixelmator | pxd  | 6
+ADD Affinity Photo | afphoto  | 6
+ADD Affinity Designer | afdesign  | 6
+ADD Procreate | .procreate  | 6
+ADD OpenRaster | ora  | 6
+ADD DjVu | djvu  | 6
+ADD DPX | .dpx  | 6
+ADD MNG | multiple-image network graphics  | 6
+ADD LBM | iff, ilbm, amiga iff  | 6
+ADD DXF | dwg  | 6
+ADD PCD | photo cd, kodak photo cd  | 6
+ADD Basis Universal | basis  | 6
+ALIAS PNG = png file, .png (present), pmg, pgn
+ALIAS JPEG = jpg (present), jpeg2, jpeg image, jpg image, jpge, jpeg/jpg, jpegs, joint photographic experts group
+ALIAS GIF = gif file, gifs, animated gif, jiff, graphic interchange format
+ALIAS SVG = svg file, scaleable vector graphics, scalable vector graphic
+ALIAS WebP = web-p, webp image
+ALIAS BMP = bitmap image, windows bitmap, bit map, bmp file
+ALIAS TIFF = tagged image file format, tif file, tiff file
+ALIAS ICO = ico file, windows icon
+ALIAS HEIC = high efficiency image, high efficiency image format, heic file, heif
+ALIAS PSD = photoshop file, photoshop psd
+ALIAS RAW = raw image, raw file, camera raw (present), crw, raf, orf, rw2, pef
+ALIAS AVIF = av1 image, avif file
+ALIAS PDF = portable document format, pdf file
+ALIAS EPS = eps file, postscript eps
+ALIAS AI (Adobe Illustrator) = adobe illustrator, adobe illustrator file, ai file
+ALIAS TGA = tga file, truevision tga
+ALIAS XCF = gimp file, gimp xcf
+ALIAS APNG = animated portable network graphics
+ALIAS EXR = exr file
+ALIAS DDS = dds file, direct draw surface
+ALIAS PPM = portable pixmap, portable pixel map, pam
+ALIAS ICNS = icns file, apple icon
+ALIAS DICOM = dcm (present as .dcm), dicom file
+ALIAS FITS = fits file
+ALIAS Figma file = figma
+ALIAS Sketch = sketch file
+ALIAS Krita = krita file
+ALIAS ASCII art = ascii
+Q apache-project-001
+ADD Apache Ranger | ranger  | 6
+ADD Apache Atlas | atlas  | 6
+ADD Apache Knox | knox  | 6
+ADD Apache Yarn | yarn, hadoop yarn  | 5
+ADD Apache OpenWhisk | openwhisk  | 6
+ADD Apache CloudStack | cloudstack, cloud stack  | 5
+ADD Apache Libcloud | libcloud  | 6
+ADD Apache OFBiz | ofbiz  | 6
+ADD Apache OpenJPA | openjpa  | 6
+ADD Apache TomEE | tomee  | 5
+ADD Apache Karaf | karaf  | 6
+ADD Apache ServiceMix | servicemix  | 6
+ADD Apache Qpid | qpid  | 6
+ADD Apache Artemis | artemis  | 5
+ADD Apache BookKeeper | bookkeeper  | 6
+ADD Apache Ozone | ozone  | 6
+ADD Apache Apex | apex (collision? "Apex" is a separate answer in lang-any, different question; fine)  | 6
+ADD Apache MXNet | mxnet  | 5
+ADD Apache SINGA | singa  | 6
+ADD Apache TVM | tvm  | 5
+ADD Apache SystemDS | systemml  | 6
+ADD Apache UIMA | uima  | 6
+ADD Apache Jena | jena  | 6
+ADD Apache HttpComponents | httpclient, apache httpclient, http components  | 5
+ADD Apache Cocoon | cocoon  | 6
+ADD Apache Roller | roller  | 6
+ADD Apache Jspwiki | jspwiki  | 6
+ADD Apache Rat | rat, release audit tool  | 6
+ADD Apache Daffodil | daffodil  | 6
+ADD Apache Fineract | fineract  | 6
+ADD Apache NuttX | nuttx  | 6
+ADD Apache PLC4X | plc4x  | 6
+ADD Apache IoTDB | iotdb  | 6
+ADD Apache jclouds | jclouds  | 6
+ADD Apache Skywalking | skywalking, sky walking  | 5
+ADD Apache DolphinScheduler | dolphinscheduler, dolphin scheduler  | 6
+ADD Apache SeaTunnel | seatunnel, sea tunnel  | 6
+ADD Apache Paimon | paimon  | 6
+ADD Apache Age | age, apache age  | 6
+ADD Apache ORC | orc  | 5
+ADD Apache Hop | hop  | 6
+ADD Apache DataFusion | datafusion  | 6
+ADD Apache Livy | livy  | 6
+ADD Apache Curator | curator  | 6
+ADD Apache Portable Runtime | apr  | 6
+ADD Apache Felix | felix  | 6
+ADD Apache MyFaces | myfaces, my faces  | 6
+ADD Apache Jakarta | jakarta, jakarta project  | 6
+ADD Apache Cayenne | cayenne  | 6
+ALIAS Apache HTTP Server = apache, apache http, apache http server (text), apache 2, httpd.exe, apatche, apache web
+ALIAS Kafka = kafka (text), apache kafak, kakfa, kafca
+ALIAS Maven = pom
+ALIAS Tomcat = tom cat, apache tomcat server, catalina
+ALIAS Spark = apache spak, spark core, spark sql, spark streaming (collision with Spark Streaming answer; do not add), pyspark (present), sparkml
+ALIAS Hadoop = hadoop yarn (if Yarn not added), hdfs (present), hadop, haddop
+ALIAS Cassandra = cassandra db, cassandar, casandra
+ALIAS OpenOffice = libreoffice (NOT valid; LibreOffice is TDF; do not add), apache open office
+ALIAS Lucene = lucen, elasticsearch (NOT valid; do not add)
+ALIAS Airflow = air flow
+ALIAS Flink = apache fink, flnk
+ALIAS ZooKeeper = zookeper, zoo-keeper
+ALIAS Hive = hiveql, hive sql
+ALIAS HBase = h base, hbase db
+ALIAS Log4j = log4j 2, log-4-j, log4shell, log 4j, log for j
+ALIAS CouchDB = couchdb (text), couch
+ALIAS ActiveMQ = active-mq, activemq artemis
+ALIAS Parquet = parquet file
+ALIAS Arrow = apache arow
+ALIAS Avro = avro schema
+ALIAS Struts = strutss, struts2, struts 2
+ALIAS Camel = camel-k
+ALIAS Beam = apache bem
+ALIAS Storm = storm topology
+ALIAS Pig = pig latin
+ALIAS Thrift = thrift rpc
+ALIAS Subversion = svn (present), apache svn
+ALIAS Cordova = apache cordova (present), phonegap (present)
+ALIAS Superset = apache superset (present), super set
+ALIAS NiFi = nifi (text), nify, apache nify
+ALIAS Pulsar = pulsar mq
+ALIAS Druid = apache druid (present)
+ALIAS Iceberg = iceberg table
+ALIAS POI = poi (text), apache poi (present), apache poi hssf
+ALIAS Groovy = groovy lang
+ALIAS NetBeans = net beans, netbeans ide
+ALIAS Ant = apache ant (present), ant build
+ALIAS Derby = java db (present), javadb
+ALIAS JMeter = j meter, apache j meter
+ALIAS Tika = apache tika (present)
+ALIAS Mahout = apache mahout
+ALIAS Sqoop = apache sqoop
+ALIAS Flume = apache flume
+ALIAS Oozie = apache oozie
+ALIAS Ambari = apache ambari
+ALIAS Tez = apache tez
+ALIAS Impala = apache impala
+ALIAS Kudu = apache kudu
+ALIAS Phoenix = apache phoenix
+ALIAS Calcite = apache calcite
+ALIAS Hudi = apache hudi
+ALIAS Pinot = apache pinot
+ALIAS Doris = apache doris
+ALIAS RocketMQ = rocket mq, apache rocketmq
+ALIAS Dubbo = apache dubbo
+ALIAS ShardingSphere = sharding sphere
+ALIAS APISIX = apache apisix, api six
+ALIAS Traffic Server = trafficserver, ats
+ALIAS Guacamole = apache guacamole
+Q sec-tool-001
+ADD Hping3 | hping  | 5
+ADD Scapy |  | 5
+ADD Charles Proxy | charles  | 6
+ADD mitmproxy | mitm proxy, mitm  | 5
+ADD Security Onion | securityonion  | 6
+ADD DVWA | damn vulnerable web application  | 5
+ADD OWASP Juice Shop | juice shop  | 5
+ADD Hack The Box | htb  | 5
+ADD TryHackMe | thm  | 5
+ADD Cain and Abel | cain & abel, cain abel  | 5
+ADD RainbowCrack | rainbow crack, rainbow tables  | 6
+ADD L0phtCrack | lophtcrack  | 6
+ADD CeWL | cewl  | 6
+ADD XSStrike | xsstrike  | 6
+ADD BeEF | beef, browser exploitation framework  | 5
+ADD w3af | w3 af  | 5
+ADD Rustscan | rust scan  | 5
+ADD ZMap | zmap  | 5
+ADD Angry IP Scanner | angry ip, ipscan  | 5
+ADD arp-scan | arpscan  | 6
+ADD Veil | veil framework, veil-evasion  | 6
+ADD msfvenom | msf venom  | 5
+ADD Brute Ratel | bruteratel  | 6
+ADD ScoutSuite | scout suite  | 6
+ADD Hopper | hopper disassembler  | 6
+ADD Immunity Debugger | immunity  | 5
+ADD WinDbg | windbg, windbg preview  | 5
+ADD Cheat Engine | cheatengine  | 5
+ADD Process Monitor | procmon  | 5
+ADD Process Hacker | system informer  | 6
+ADD Sysinternals | sysinternals suite, process explorer  | 5
+ADD ELK Stack | elk, elastic stack, elasticsearch, kibana  | 5
+ADD OSSIM | alienvault, alienvault ossim  | 6
+ADD FTK Imager | ftk  | 5
+ADD EnCase | en case  | 5
+ADD ExifTool | exif tool, exiftool  | 6
+ADD Steghide | stegsolve, zsteg, steg  | 6
+ADD Veracrypt | vera crypt, truecrypt  | 5
+ADD Netsparker | invicti  | 6
+ADD AppScan | ibm appscan  | 6
+ADD Fortify | hp fortify, micro focus fortify  | 6
+ADD Exploit-DB | exploit db, exploitdb, searchsploit  | 5
+ADD Have I Been Pwned | haveibeenpwned, hibp  | 5
+ADD SpiderFoot | spider foot  | 6
+ADD Google Dorks | google dork, dorking  | 5
+ADD BlackArch | black arch  | 6
+ADD Tails | tails os  | 5
+ADD REMnux | remnux  | 6
+ADD FLARE VM | flarevm  | 6
+ADD Cuckoo Sandbox | cuckoo  | 6
+ADD Any.Run | anyrun  | 6
+ADD Windows Defender | microsoft defender  | 4
+ADD Malwarebytes | malware bytes  | 4
+ADD ClamAV | clam av  | 5
+ADD Firewall (iptables) | iptables, nftables, ufw, pfsense  | 4
+ADD pfSense | opnsense  | 5
+ADD OpenVPN | wireguard  | 4
+ADD DNSenum | dnsenum  | 6
+ADD DNSrecon | dns recon  | 6
+ADD Dig | nslookup, whois  | 5
+ADD testssl.sh | testssl  | 6
+ADD GTFOBins | gtfobins  | 6
+ALIAS Wireshark = wire-shark, wiresharks, wireshar
+ALIAS Nmap = namp, nmap scan, network mapper, nmapp, nmap.org
+ALIAS Metasploit = metaspolit, metasploit pro, meterpreter, msf framework, metasloit
+ALIAS Burp Suite = burp suit, burpsuit, burp proxy, portswigger, burp professional
+ALIAS John the Ripper = john-the-ripper, johntheripper, john the ripper jumbo
+ALIAS Hashcat = hash-cat, hascat
+ALIAS Aircrack-ng = aircrack-ng suite, airmon-ng
+ALIAS Hydra = hidra, hydra brute force
+ALIAS sqlmap = sql-map, sqlmapp
+ALIAS Kali Linux = kali linux os, kalilinux, backtrack
+ALIAS OWASP ZAP = owasp zap proxy, zaproxy, zap proxy, owasp-zap
+ALIAS Nessus = tenable nessus, tenable, nesus
+ALIAS Netcat = net-cat, netcat (text)
+ALIAS tcpdump = tcp-dump, tcpdump
+ALIAS Nikto = nikto scanner, nikto2
+ALIAS Snort = snort ids
+ALIAS OpenVAS = open vas, openvas scanner, gvm
+ALIAS Mimikatz = mimi katz, mimikats, mimikatz.exe
+ALIAS Ghidra = ghidra nsa, gidra
+ALIAS IDA Pro = ida pro, ida disassembler, hex-rays, hexrays
+ALIAS Shodan = shodan.io, shodon
+ALIAS Maltego = maltego ce
+ALIAS BloodHound = bloodhound ad, bloodhound-ce
+ALIAS Cobalt Strike = cobaltstrike, cobalt-strike, beacon
+ALIAS Social-Engineer Toolkit = social engineering toolkit
+ALIAS Bettercap = bettercap (text)
+ALIAS Zeek = bro ids, zeek ids
+ALIAS Splunk = splunk enterprise
+ALIAS Radare2 = radare 2, r2 (present)
+ALIAS GDB = gnu debugger, gnu gdb, gdb debugger
+ALIAS Masscan = mass scan
+ALIAS Nuclei = nucleii, projectdiscovery nuclei
+ALIAS Amass = ow amass
+ALIAS WPScan = wp-scan, wpscan.com
+ALIAS CyberChef = cyber-chef, gchq cyberchef
+ALIAS VirusTotal = virus-total
+ALIAS YARA = yara rules, yara-x
+ALIAS Tor = tor browser, the onion router
+ALIAS Parrot OS = parrot security, parrot linux
+ALIAS Flipper Zero = flipperzero
+ALIAS Rubber Ducky = usb rubber duck, rubber duck, ducky script
+ALIAS Snyk = snyk.io
+ALIAS Trivy = aqua trivy
+ALIAS SonarQube = sonarqube community, sonar qube
+ALIAS Fail2ban = fail-2-ban, f2b
+ALIAS KeePass = keepass2, keepassx
+ALIAS GnuPG = gnupg, gnu privacy guard, pretty good privacy, gpg4win
+ALIAS OpenSSL = openssl.exe
+ALIAS Pwntools = pwn-tools
+ALIAS Frida = frida toolkit
+ALIAS Volatility = volatility 3, volatility3, volatility framework
+ALIAS Autopsy = autopsy forensic
+Q ai-llm-001
+ADD OpenAI o1 | o1-preview, o1-mini, openai o1, o3-mini, o3  | 4
+ADD Hugging Face | huggingface, hf  | 5
+ADD WizardLM | wizard lm  | 6
+ADD Orca | orca 2  | 6
+ADD Zephyr | zephyr 7b  | 6
+ADD OpenAssistant | open assistant, oasst  | 5
+ADD GPT-J | gpt j, gptj, gpt-neo, gpt neo, gpt-neox  | 5
+ADD MPT | mpt-7b, mosaicml mpt  | 6
+ADD Amazon Q | amazon q developer, codewhisperer, aws q  | 5
+ADD Amazon Titan | titan  | 6
+ADD Amazon Nova | nova  | 6
+ADD Tabnine | tab nine  | 5
+ADD Codeium | windsurf  | 5
+ADD Windsurf |  | 5
+ADD Devin | cognition devin  | 5
+ADD Cody | sourcegraph cody  | 6
+ADD Replit Ghostwriter | ghostwriter, replit ai  | 6
+ADD v0 | v0.dev  | 6
+ADD Bolt | bolt.new  | 6
+ADD NotebookLM | notebook lm  | 5
+ADD Brave Leo | leo  | 6
+ADD Snapchat My AI | my ai  | 5
+ADD Doubao | bytedance doubao  | 6
+ADD Hunyuan | tencent hunyuan  | 6
+ADD InternLM | intern lm  | 6
+ADD GigaChat | giga chat  | 6
+ADD YandexGPT | yandex gpt, alice  | 6
+ADD Naver HyperCLOVA | hyperclova  | 6
+ADD Aleph Alpha | luminous  | 6
+ADD Hermes | nous hermes  | 6
+ADD TinyLlama | tiny llama  | 6
+ADD OPT | opt-175b, meta opt  | 6
+ADD BlenderBot | blender bot  | 6
+ADD A.L.I.C.E. | alice, alicebot  | 6
+ADD Mitsuku | kuki  | 6
+ADD InstructGPT | instruct gpt  | 6
+ADD text-davinci-003 | davinci, text davinci  | 6
+ADD Duet AI | duet  | 6
+ADD GPT-OSS | gpt oss, gpt-oss-120b  | 5
+ALIAS ChatGPT = chatgpt (text), chat gtp, chatgp, chat gp, chat-gtp, chatgpt 4, gpt chat, openai, open ai, chat gpt 4, chatgbt, chat gbt, chat gpt-4
+ALIAS GPT-4 = gpt 4o, gpt-4 turbo, gpt4-turbo, gpt 3.5, gpt-3.5-turbo, gpt 5, gpt-5.1, gpt-5.2, gpt4.5, gpt-4.5, gpt-4o mini, o1-preview, o1-mini, o3-mini, openai gpt
+ALIAS Claude = clade, cloud ai, claude 3, claude 3.5, claude 4, claude code, claude opus 4, claude sonnet 4, claude 2, claude instant, anthropic
+ALIAS Gemini = gemini 2, gemini ai, gemini 1.5, gemini ultra, gemini advanced, jemini, gemni, geminy, gemini nano (collision with Gemini Nano answer; do not add), google ai
+ALIAS Llama = llama.cpp, llamma, llama 3.1, llama 3.2, llama 3.3, llama-2, llama-3, llama 1, ollama (collision with Ollama answer; do not add), meta ai (collision with Meta AI answer; do not add)
+ALIAS Microsoft Copilot = ms copilot, windows copilot, copilot ai, bing, github copilot (collision; do not add)
+ALIAS GitHub Copilot = git hub copilot, gh copilot, github co-pilot, copilot x, github copilot chat
+ALIAS Mistral = mistrel, mistral 7b, mistral-7b, mixtral 8x7b, pixtral, mistral nemo
+ALIAS DeepSeek = deepseek ai, deep-seek, deepseek chat, deepseek coder, deepseek-v3, deepseek v2, deepseak, deep sek
+ALIAS Grok = grock, grok 2, grok 3, grok 4, grok-2, grok-3, x ai, xai, grok ai
+ALIAS Bard = bard ai
+ALIAS Perplexity = perplexity.ai, perplexcity, perplexety, pplx
+ALIAS BERT = bert model, google bert, distilbert, albert, bidirectional encoder representations from transformers
+ALIAS Qwen = qwen 2, qwen 2.5, qwen2.5, qwen 3, alibaba qwen, qwen-vl, qwq, quen
+ALIAS Gemma = gemma 2, gemma2, gemma 3, gemma3, google gemma
+ALIAS Phi = phi 3, phi-2, phi 2, phi3, phi4, phi-3.5
+ALIAS Mellum = mellum 4b
+ALIAS JetBrains AI Assistant = jetbrains assistant, jetbrains ai assistant (text), ai assistant
+ALIAS Kimi = kimi chat, moonshot, moonshot ai, kimi k1.5
+ALIAS Character.AI = characterai, character.ai (text), c ai, character a.i., character a i
+ALIAS Meta AI = meta ai assistant, meta chatbot
+ALIAS Siri = apple siri, hey siri
+ALIAS Alexa = amazon echo
+ALIAS Google Assistant = hey google, ok google, google home
+ALIAS Command R = command r plus, command-r, cohere command r, command a
+ALIAS Falcon = falcon 40b, falcon-40b, falcon 180b, tii falcon, falcon 7b
+ALIAS PaLM = palm 1, palm-2, palm api, google palm, bard palm
+ALIAS LaMDA = la mda, lamda (text; redundant, remove)
+ALIAS T5 = t5 model, flan t5 (present), ul2, mt5, text-to-text transfer transformer
+ALIAS GPT-2 = gpt-2 (text; redundant), gpt 2 (present), gpt2 (present)
+ALIAS Codex = codex cli, github codex, chatgpt codex
+ALIAS Cursor = cursor ai, cursor ide, cursor editor
+ALIAS Pi = pi ai, heypi
+ALIAS Bloom = bloom 176b, bigscience, bloomz
+ALIAS Vicuna = vicuna 13b, lmsys vicuna
+ALIAS Alpaca = alpaca 7b
+ALIAS Granite = granite code, granite 3
+ALIAS Watson = watson assistant, ibm watson (present), watsonx (present), watson x
+ALIAS ERNIE = ernie 4, ernie 4.0, wenxin, wenxin yiyan
+ALIAS Yi = yi 34b, yi-34b, yi-lightning, 01 ai
+ALIAS GLM = glm-4, glm 4, glm4, chatglm (present), zhipu ai, zai
+ALIAS MiniMax = minimax abab, abab, hailuo
+ALIAS Nemotron = nemotron 4, nvidia nemotron (present)
+ALIAS OLMo = olmo 2, allen ai olmo, olmo ai2, ai2 olmo
+ALIAS StarCoder = starcoder2, star coder 2, starcoder 2
+ALIAS Code Llama = code llama 70b, code-llama
+ALIAS Stable LM = stable lm 2, stability lm
+ALIAS Jurassic = jurassic-2, jurassic 2, ai21 jurassic
+ALIAS Megatron = megatron-lm, megatron lm, megatron turing nlg
+ALIAS Chinchilla = chinchilla 70b
+ALIAS Gopher = gopher 280b
+ALIAS XLNet = xl net
+ALIAS RoBERTa = roberta base, ro bert a
+ALIAS ELIZA = eliza chatbot, eliza bot (also "eliza" alias duplicates text; remove)
+ALIAS Cleverbot = clever bot
+ALIAS Tay = tay ai, tay bot, microsoft tay chatbot
+ALIAS Replika = replika ai, replica, replica ai
+ALIAS HuggingChat = hugging chat (present), hf chat
+ALIAS Poe = poe ai, quora poe, poe.com
+ALIAS You.com = you.com (text), youchat, you dot com
+ALIAS Gemini Nano = gemini nano (text)
+ALIAS SmolLM = smol lm, smollm2, smollm3
+ALIAS Dolly = dolly 2, dolly 2.0, dbrx (present)
+ALIAS Ollama = ollama ai
+Q lang-jvm-001
+ADD Kotlin Script | kts, kotlin script  | 5
+ADD Java Bytecode | bytecode, jvm bytecode, class files  | 5
+ADD Scheme (Kawa/SISC) | sisc, jscheme  | 6
+ADD Prolog (tuProlog) | tuprolog, jlog  | 6
+ADD JavaFX Script | javafx script, f3  | 6
+ADD OCaml-Java | ocamljava, ocaml java  | 6
+ADD Smalltalk (Redline/JSqueak) | redline, jsqueak  | 6
+ADD Haxe (Java target) | haxe  | 6
+ADD PHP (Quercus) | quercus  | 6
+ALIAS Java = java se, java 8, java 17, java 21, jdk, jre
+ALIAS Kotlin = kotlin lang, kotlen, kotln, kts
+ALIAS Scala = scala jvm, scalla, scala 2, scala lang
+ALIAS Groovy = groovy lang, grovy, grooovy
+ALIAS Clojure = clojure jvm, clojur, clojrue, clj
+ALIAS Jython = jythn, jython 2, jython 3
+ALIAS JRuby = jruby, j-ruby, ruby on jvm, java ruby
+ALIAS Ceylon = eclipse ceylon
+ALIAS Frege = frege lang
+ALIAS Xtend = eclipse xtend, xtend lang
+ALIAS Gosu = guidewire gosu
+ALIAS Fantom = fan, fantom lang
+ALIAS ABCL = armed bear, armed bear lisp
+ALIAS Processing = processing.org, processing java, p5 (collision? p5.js is JS; skip)
+ALIAS Ballerina = ballerina lang
+ALIAS Flix = flix lang
+ALIAS TruffleRuby = truffle ruby (present)
