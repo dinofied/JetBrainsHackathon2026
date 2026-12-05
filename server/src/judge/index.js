@@ -21,7 +21,8 @@ const { UnmatchedLog } = require('../unmatched');
  *   5. If the backend fails or times out: fuzzy match + reference rarity (the fallback).
  */
 class AnswerJudge {
-  constructor({ backend = null, cacheFile = null, unmatched = null, log = console } = {}) {
+  constructor({ backend = null, cacheFile = null, unmatched = null, log = console, maxCache = 20_000 } = {}) {
+    this.maxCache = maxCache;
     this.backend = backend;
     this.unmatched = unmatched;
     this.log = log;
@@ -67,6 +68,8 @@ class AnswerJudge {
     const result = await p;
     if (result.cacheable) {
       delete result.cacheable;
+      // Bounded memory: drop the oldest entries beyond the cap (Map keeps insertion order).
+      while (this.cache.size >= this.maxCache) this.cache.delete(this.cache.keys().next().value);
       this.cache.set(key, result);
       this.saveCacheSoon();
     }
@@ -183,8 +186,10 @@ function createJudge(config, log = console) {
   const backend = config.judge === 'mellum'
     ? new Backend({ url: config.ollamaUrl, model: config.mellumModel, timeoutMs: config.mellumTimeoutMs, log })
     : null;
-  const unmatched = new UnmatchedLog(config.unmatchedFile, { log });
-  return new AnswerJudge({ backend, cacheFile: config.verdictCacheFile, unmatched, log });
+  const unmatched = new UnmatchedLog(config.unmatchedFile, {
+    log, maxEntries: config.maxUnmatchedEntries, maxJsonlBytes: config.maxUnmatchedJsonlBytes,
+  });
+  return new AnswerJudge({ backend, cacheFile: config.verdictCacheFile, unmatched, log, maxCache: config.maxVerdictCache });
 }
 
 module.exports = { AnswerJudge, createJudge };

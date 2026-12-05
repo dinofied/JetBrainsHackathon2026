@@ -115,6 +115,41 @@ NEXT
 - CI: `.github/workflows/test.yml` runs `npm test` plus a questions.json check on every push/PR.
 - The server logs uncaught exceptions instead of dying, and exits with a clear message (code 1) if the port is taken.
 
+## Security hardening for the public Cloudflare Tunnel (branch architect/security-hardening)
+Goal (user's requirement): nobody on the internet can reach anything except the game, and no personal info is exposed
+or stored. Code: `src/security.js` (+ `src/app.js`). Tests: `test/security.test.js` (attacks a real server instance).
+- **Static files**: only files under the web root, with web-asset extensions (html/js/css/images/fonts/audio).
+  Rejected (404, same as missing): `..` in any encoding, backslashes, `:` (drive letters, NTFS streams), NUL, dotfiles
+  and dot-folders (.git, .env), .md/.ps1/.map etc., and anything whose real path (symlinks/junctions resolved) is outside the root.
+- **Request limits**: URL ≤ 2 KB (414), headers ≤ 8 KB (431), JSON body ≤ 2 KB (413), headers within 10 s, whole
+  request within 15 s, idle sockets closed after 30 s, max 1000 connections, game ids ≤ 32 chars, answers ≤ 200 chars.
+- **Rate limits** (token buckets, `config.limits`, 429 + Retry-After). Behind the tunnel the WHOLE VENUE shares one
+  CF-Connecting-IP, so per-IP limits are sized for a crowd (PR #13 review: 20 simultaneous starts must all succeed;
+  tested): per IP all API 100/s (burst 400), new games 2/s (burst 60), answers 60/s (burst 200), static 300/s (burst 1000).
+  Answers are also limited **per game**: 5/s (burst 15), which is what stops one client from hammering.
+  Client IP = `CF-Connecting-IP` **only when the connection comes from localhost** (the tunnel); otherwise the socket
+  address, so LAN clients can't spoof it. IPs are used in memory for limiting only: never logged or stored.
+- **Caps**: active games 2000 (then 503 `server_busy`; finished games dropped after 15 min), verdict cache 20 000
+  entries, unmatched log 5 000 entries + `unmatched.jsonl` ≤ 10 MB.
+- **Admin**: token only via the `x-admin-token` header (query string no longer accepted), constant-time compare
+  (sha256 + timingSafeEqual). Detailed stats moved from `/api/health` to `/api/admin/health`.
+- **Headers on every response**: CSP (pages: `default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'`
+  (style="" attributes in the HTML); img/font also `data:`; `frame-ancestors 'none'`; API: `default-src 'none'`),
+  `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `X-Frame-Options: DENY`, COOP/CORP same-origin,
+  Permissions-Policy (no camera/mic/geo). CORS is off (same-origin); `CORS_ORIGIN` env re-enables it for a dev frontend only.
+- **Errors**: clients only get `{error: "<code>"}`. No stacks, no paths (placeholder page no longer shows the web root;
+  malformed URLs → 400).
+- **Personal info**: `/api/health` is `{ok, questions, now}` only. Logs contain no player names, no answer text, no IPs,
+  and no home-folder paths (question/web/token files logged repo-relative). The unmatched log holds only
+  questionId + normalized answer + counts + timestamps (tested: no names, IPs or game ids).
+- **Round 2 routes** (merged with #9): `/api/health` = `{ok, questions, board: {games, wins, playing, players,
+  boardStartedAt}, now}` (counts only; detail incl. board in `/api/admin/health`). `/api/info` returns ONLY the public
+  address when `PUBLIC_URL` is set or the request came through the tunnel (no LAN IPs on the internet).
+  `/api/leaderboard` entries carry no gameId/playerId. `POST /api/admin/leaderboard/reset` needs the header token.
+  `games.json` never stores typed answer text (only verdicts/moves); swept finished games drop out of it, and their
+  board rank (results.jsonl) is unaffected.
+- Not covered by the server (Cloudflare's side): HTTPS/HSTS and large-scale DDoS are handled by Cloudflare.
+
 ## How to run
 Requires Node ≥ 20 (Node 26 installed via winget; in a fresh PowerShell the PATH may need a restart). No npm dependencies.
 ```

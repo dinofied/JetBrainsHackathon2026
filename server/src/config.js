@@ -48,6 +48,26 @@ module.exports = {
   liveIdleMs: 2 * 60 * 1000,
   // Address phones should open, when the server is behind a tunnel or hosted (GET /api/info).
   publicUrl: process.env.PUBLIC_URL || '',
+  // Finished (won/eaten) games are dropped from memory and games.json sooner; they're only kept so a refresh can
+  // show the end screen. Their result stays on the leaderboard (results.jsonl).
+  finishedGameTtlMs: int('FINISHED_GAME_TTL_MS', 15 * 60 * 1000),
+
+  // Abuse limits (public internet via Cloudflare Tunnel). Rates are per second, token buckets.
+  // Per client IP — but at the venue the whole Wi-Fi shares ONE IP behind the tunnel, so these are sized for a
+  // crowd (20+ players starting at once), only stopping a runaway script from overloading the laptop.
+  maxActiveGames: int('MAX_ACTIVE_GAMES', 2000),
+  limits: {
+    api: { rate: 100, burst: 400 },      // all /api requests, per IP
+    create: { rate: 2, burst: 60 },      // new games, per IP: 60 at once, then 2/s
+    answer: { rate: 60, burst: 200 },    // answers, per IP (whole venue)
+    answerPerGame: { rate: 5, burst: 15 }, // answers, per GAME: spam within a turn allowed, but capped
+    static: { rate: 300, burst: 1000 },  // page + assets, per IP
+  },
+  maxVerdictCache: int('MAX_VERDICT_CACHE', 20_000),
+  maxUnmatchedEntries: int('MAX_UNMATCHED_ENTRIES', 5_000),
+  maxUnmatchedJsonlBytes: int('MAX_UNMATCHED_JSONL_BYTES', 10 * 1024 * 1024),
+  // Cross-origin API access is off (the page is same-origin). Set CORS_ORIGIN for a separate dev frontend only.
+  corsOrigin: process.env.CORS_ORIGIN || '',
 
   // Judge: "fallback" (list matching only; the default, decided by the user to ship without Mellum for now)
   // or "mellum" (Mellum via Ollama, which falls back automatically when Ollama is down).

@@ -69,9 +69,13 @@ class GameManager {
   }
 
   serialize(game) {
-    const { current, used, ...rest } = game;
+    const { current, used, history, lastResult, ...rest } = game;
+    // Privacy: what players typed is never written to disk next to their name; only verdicts and moves are kept.
+    const noText = (r) => r && (({ answer, ...keep }) => keep)(r);
     return {
       ...rest,
+      history: (history || []).map(noText),
+      lastResult: noText(lastResult),
       used: [...used],
       current: current && {
         questionId: current.questionId, text: current.text, deadline: current.deadline, attempts: current.attempts || 0,
@@ -145,6 +149,9 @@ class GameManager {
   create(name, playerId = playerIdOrNew()) {
     this.checkNameFree(name, playerId);
     this.questions.refresh(true);
+    const max = this.config.maxActiveGames || Infinity;
+    if (this.games.size >= max) this.sweep();
+    if (this.games.size >= max) throw new HttpError(503, 'server_busy');
     const id = crypto.randomBytes(9).toString('base64url');
     const t = this.now();
     const game = {
@@ -162,7 +169,8 @@ class GameManager {
     };
     this.games.set(id, game);
     this.changed();
-    this.log.info?.(`[game] ${id} created for "${name}"`);
+    // Player names are never logged.
+    this.log.info?.(`[game] ${id} created`);
     return game;
   }
 
@@ -255,7 +263,7 @@ class GameManager {
         game.updatedAt = this.now();
         this.changed();
         this.log.info?.(`[game] ${game.id} turn ${game.turn + 1} try ${cur.attempts}: ` +
-          `"${shownAnswer(answerText, judged.verdict)}" → ${judged.verdict} (${judged.source}), try again`);
+          `${judged.verdict} (${judged.source}), try again`);
         return {
           verdict: judged.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
           retry: true, deadline: cur.deadline, state: this.state(game),
@@ -304,16 +312,21 @@ class GameManager {
     game.history.push(result);
     if (game.status !== 'playing') this.record(game);
     this.changed();
-    this.log.info?.(`[game] ${game.id} turn ${turn}: "${result.answer}" → ${result.verdict} r${result.rarity} ` +
+    // Answer text is never logged (players type free text, which may be personal).
+    this.log.info?.(`[game] ${game.id} turn ${turn}: ${result.verdict} r${result.rarity} ` +
       `(${result.source}, ${result.judgeMs}ms) player ${game.player} bug ${game.bug} ${game.status}`);
     return result;
   }
 
   sweep() {
-    const cutoff = this.now() - this.config.gameTtlMs;
+    // Finished games go after finishedGameTtlMs, idle ones after gameTtlMs. Their result is already on the board
+    // (results.jsonl), so rank is unaffected; changed() rewrites games.json without them.
+    const now = this.now();
+    const cutoff = now - this.config.gameTtlMs;
+    const doneCutoff = now - (this.config.finishedGameTtlMs ?? this.config.gameTtlMs);
     let removed = 0;
     for (const [id, g] of this.games) {
-      if (g.updatedAt < cutoff) {
+      if (g.updatedAt < cutoff || (g.status !== 'playing' && g.updatedAt < doneCutoff)) {
         this.games.delete(id);
         removed++;
       }
