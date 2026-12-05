@@ -2,7 +2,7 @@
   "questions": [
     {
       "id": "tech-uielement-001",
-      "text": "Name something you see on an app or website screen (like a button or a menu).",
+      "text": "Name something you see on an app or website screen (like a button).",
       "category": "general",
       "answers": [
         { "text": "Button", "aliases": ["buttons"], "rarity": 1 },
@@ -377,7 +377,7 @@
     },
     {
       "id": "tech-problem-001",
-      "text": "Name something that can go wrong with a computer (like a crash or a virus).",
+      "text": "Name something that can go wrong with a computer (like a crash).",
       "category": "general",
       "answers": [
         { "text": "Crash", "aliases": ["crashing", "crashed", "program crash", "app crash"], "rarity": 1 },
@@ -555,7 +555,7 @@
     },
     {
       "id": "tech-doubleword-001",
-      "text": "Name a computer word that is also an everyday word (like mouse or bug).",
+      "text": "Name a computer word that is also an everyday word (like mouse).",
       "category": "general",
       "answers": [
         { "text": "Mouse", "aliases": [], "rarity": 1 },
@@ -854,7 +854,7 @@
     },
     {
       "id": "tech-mascot-001",
-      "text": "Name an animal that is a tech logo, mascot or code name (like the Linux penguin).",
+      "text": "Name an animal that is a tech logo, mascot or code name (like a penguin).",
       "category": "general",
       "answers": [
         { "text": "Penguin", "aliases": ["tux", "linux penguin", "linux"], "rarity": 1 },
@@ -983,6 +983,7 @@
         { "text": "Gerbil", "aliases": [], "rarity": 5 },
         { "text": "Tapir", "aliases": [], "rarity": 5 },
         { "text": "Fennec", "aliases": [], "rarity": 5 },
+        { "text": "Kodee", "aliases": ["kodee the kotlin mascot"], "rarity": 5 },
         { "text": "Wildebeest calf", "aliases": [], "rarity": 6 },
         { "text": "Okapi", "aliases": [], "rarity": 6 },
         { "text": "Axolotl", "aliases": [], "rarity": 6 }

@@ -11336,6 +11336,7 @@
         { "text": "9", "aliases": ["nine"], "rarity": 1 },
         { "text": "25", "aliases": ["twenty five"], "rarity": 1 },
         { "text": "100", "aliases": ["one hundred", "hundred"], "rarity": 1 },
+        { "text": "16", "aliases": ["sixteen"], "rarity": 1 },
         { "text": "36", "aliases": ["thirty six"], "rarity": 2 },
         { "text": "49", "aliases": ["forty nine"], "rarity": 2 },
         { "text": "64", "aliases": ["sixty four"], "rarity": 2 },
@@ -12398,7 +12399,7 @@
         { "text": "Astronomical unit", "aliases": ["au"], "rarity": 4 },
         { "text": "Parsec", "aliases": ["pc"], "rarity": 4 },
         { "text": "Angstrom", "aliases": ["ångström"], "rarity": 4 },
-        { "text": "Micrometer", "aliases": ["micron", "µm"], "rarity": 4 },
+        { "text": "Micrometer", "aliases": ["micron", "um", "micrometre", "micrometers", "micrometres"], "rarity": 4 },
         { "text": "Nanometer", "aliases": ["nm"], "rarity": 4 },
         { "text": "Picometer", "aliases": [], "rarity": 4 },
         { "text": "Femtometer", "aliases": ["fermi"], "rarity": 4 },
@@ -12409,14 +12410,14 @@
         { "text": "Barn", "aliases": [], "rarity": 4 },
         { "text": "Watt-hour", "aliases": ["wh"], "rarity": 4 },
         { "text": "Ampere-hour", "aliases": ["ah", "mah", "milliampere hour"], "rarity": 4 },
-        { "text": "Microsecond", "aliases": ["μs", "us"], "rarity": 4 },
+        { "text": "Microsecond", "aliases": ["us", "microseconds"], "rarity": 4 },
         { "text": "Nanosecond", "aliases": ["ns"], "rarity": 4 },
         { "text": "Gigawatt", "aliases": ["gw"], "rarity": 4 },
         { "text": "Kilopascal", "aliases": ["kpa"], "rarity": 4 },
         { "text": "Hectopascal", "aliases": ["hpa"], "rarity": 4 },
         { "text": "Millibar", "aliases": ["mbar"], "rarity": 4 },
         { "text": "Kilonewton", "aliases": ["kn"], "rarity": 4 },
-        { "text": "Microgram", "aliases": ["µg", "mcg"], "rarity": 4 },
+        { "text": "Microgram", "aliases": ["mcg", "ug", "microgramme"], "rarity": 4 },
         { "text": "Decade", "aliases": [], "rarity": 4 },
         { "text": "Century", "aliases": [], "rarity": 4 },
         { "text": "Millennium", "aliases": [], "rarity": 4 },
@@ -12616,7 +12617,7 @@
     },
     {
       "id": "sci-solarsystem-001",
-      "text": "Name a planet, moon or dwarf planet in our Solar System.",
+      "text": "Name something in our Solar System (like a planet or a moon).",
       "category": "science",
       "answers": [
         { "text": "Earth", "aliases": [], "rarity": 1 },
@@ -12644,6 +12645,7 @@
         { "text": "Charon", "aliases": [], "rarity": 3 },
         { "text": "Haumea", "aliases": [], "rarity": 3 },
         { "text": "Makemake", "aliases": [], "rarity": 3 },
+        { "text": "Asteroid belt", "aliases": ["main belt"], "rarity": 3 },
         { "text": "Mimas", "aliases": [], "rarity": 4 },
         { "text": "Tethys", "aliases": [], "rarity": 4 },
         { "text": "Dione", "aliases": [], "rarity": 4 },
@@ -12669,6 +12671,9 @@
         { "text": "Galatea", "aliases": [], "rarity": 4 },
         { "text": "Despina", "aliases": [], "rarity": 4 },
         { "text": "Thalassa", "aliases": [], "rarity": 4 },
+        { "text": "Kuiper belt", "aliases": [], "rarity": 4 },
+        { "text": "Oort cloud", "aliases": [], "rarity": 4 },
+        { "text": "Halley\u0027s Comet", "aliases": ["halleys comet", "halley comet", "comet halley"], "rarity": 4 },
         { "text": "Naiad", "aliases": [], "rarity": 5 },
         { "text": "Halimede", "aliases": [], "rarity": 5 },
         { "text": "Nix", "aliases": [], "rarity": 5 },
@@ -13332,22 +13337,22 @@
       "text": "Name a metric (SI) prefix (like kilo).",
       "category": "science",
       "answers": [
-        { "text": "Kilo", "aliases": ["k"], "rarity": 1 },
-        { "text": "Mega", "aliases": [], "rarity": 1 },
-        { "text": "Giga", "aliases": [], "rarity": 1 },
-        { "text": "Milli", "aliases": [], "rarity": 2 },
+        { "text": "Kilo", "aliases": ["k", "killo"], "rarity": 1 },
+        { "text": "Mega", "aliases": ["megga"], "rarity": 1 },
+        { "text": "Giga", "aliases": ["gigga"], "rarity": 1 },
+        { "text": "Milli", "aliases": ["mili"], "rarity": 2 },
         { "text": "Centi", "aliases": [], "rarity": 2 },
-        { "text": "Micro", "aliases": ["µ", "u"], "rarity": 2 },
-        { "text": "Tera", "aliases": [], "rarity": 2 },
-        { "text": "Nano", "aliases": [], "rarity": 2 },
-        { "text": "Deci", "aliases": [], "rarity": 3 },
+        { "text": "Micro", "aliases": ["u"], "rarity": 2 },
+        { "text": "Tera", "aliases": ["terra"], "rarity": 2 },
+        { "text": "Nano", "aliases": ["nanno"], "rarity": 2 },
+        { "text": "Deci", "aliases": ["desi"], "rarity": 3 },
         { "text": "Deca", "aliases": ["deka", "da"], "rarity": 3 },
         { "text": "Hecto", "aliases": [], "rarity": 3 },
-        { "text": "Pico", "aliases": [], "rarity": 3 },
+        { "text": "Pico", "aliases": ["piko"], "rarity": 3 },
         { "text": "Peta", "aliases": [], "rarity": 3 },
         { "text": "Exa", "aliases": [], "rarity": 3 },
         { "text": "Femto", "aliases": [], "rarity": 3 },
-        { "text": "Atto", "aliases": [], "rarity": 3 },
+        { "text": "Atto", "aliases": ["ato"], "rarity": 3 },
         { "text": "Zetta", "aliases": [], "rarity": 3 },
         { "text": "Yotta", "aliases": [], "rarity": 3 },
         { "text": "Zepto", "aliases": [], "rarity": 3 },
@@ -17278,7 +17283,7 @@
     },
     {
       "id": "tech-emoji-001",
-      "text": "Name an emoji (describe it in words, like \"thumbs up\").",
+      "text": "Name an emoji, in words (like \"thumbs up\" or \"heart\").",
       "category": "general",
       "answers": [
         { "text": "Smiley face", "aliases": ["smile", "smiley", "smiling face", "happy face", "grinning face", "grin", "grinning"], "rarity": 1 },
@@ -18639,7 +18644,7 @@
     },
     {
       "id": "tech-uielement-001",
-      "text": "Name something you see on an app or website screen (like a button or a menu).",
+      "text": "Name something you see on an app or website screen (like a button).",
       "category": "general",
       "answers": [
         { "text": "Button", "aliases": ["buttons"], "rarity": 1 },
@@ -19014,7 +19019,7 @@
     },
     {
       "id": "tech-problem-001",
-      "text": "Name something that can go wrong with a computer (like a crash or a virus).",
+      "text": "Name something that can go wrong with a computer (like a crash).",
       "category": "general",
       "answers": [
         { "text": "Crash", "aliases": ["crashing", "crashed", "program crash", "app crash"], "rarity": 1 },
@@ -19192,7 +19197,7 @@
     },
     {
       "id": "tech-doubleword-001",
-      "text": "Name a computer word that is also an everyday word (like mouse or bug).",
+      "text": "Name a computer word that is also an everyday word (like mouse).",
       "category": "general",
       "answers": [
         { "text": "Mouse", "aliases": [], "rarity": 1 },
@@ -19491,7 +19496,7 @@
     },
     {
       "id": "tech-mascot-001",
-      "text": "Name an animal that is a tech logo, mascot or code name (like the Linux penguin).",
+      "text": "Name an animal that is a tech logo, mascot or code name (like a penguin).",
       "category": "general",
       "answers": [
         { "text": "Penguin", "aliases": ["tux", "linux penguin", "linux"], "rarity": 1 },
@@ -19620,6 +19625,7 @@
         { "text": "Gerbil", "aliases": [], "rarity": 5 },
         { "text": "Tapir", "aliases": [], "rarity": 5 },
         { "text": "Fennec", "aliases": [], "rarity": 5 },
+        { "text": "Kodee", "aliases": ["kodee the kotlin mascot"], "rarity": 5 },
         { "text": "Wildebeest calf", "aliases": [], "rarity": 6 },
         { "text": "Okapi", "aliases": [], "rarity": 6 },
         { "text": "Axolotl", "aliases": [], "rarity": 6 }
@@ -22660,7 +22666,7 @@
     },
     {
       "id": "tech-city-001",
-      "text": "Name a city or region famous for tech or startups (like Silicon Valley).",
+      "text": "Name a city or region famous for tech (like Silicon Valley).",
       "category": "general",
       "answers": [
         { "text": "Silicon Valley", "aliases": ["bay area", "san francisco bay area"], "rarity": 1 },
@@ -23865,7 +23871,7 @@
     },
     {
       "id": "game-item-001",
-      "text": "Name something you can collect or use in a video game (like coins or a power-up).",
+      "text": "Name something you collect or use in a video game (like coins).",
       "category": "games",
       "answers": [
         { "text": "Coins", "aliases": ["coin", "gold coins", "money", "gold"], "rarity": 1 },
@@ -24123,7 +24129,7 @@
     },
     {
       "id": "tech-gesture-001",
-      "text": "Name something you do with a mouse, trackpad or touchscreen (like click or swipe).",
+      "text": "Name a mouse or touchscreen action (like click or swipe).",
       "category": "general",
       "answers": [
         { "text": "Click", "aliases": ["left click", "clicking"], "rarity": 1 },
@@ -25487,7 +25493,7 @@
     },
     {
       "id": "sci-spaceobject-001",
-      "text": "Name something you can find in space (like a star, a comet or a black hole).",
+      "text": "Name something you can find in space (like a comet or a black hole).",
       "category": "science",
       "answers": [
         { "text": "Star", "aliases": ["stars"], "rarity": 1 },
@@ -26515,7 +26521,7 @@
     },
     {
       "id": "tech-food-001",
-      "text": "Name a food or drink that is also a tech name (like Java, Cookie or Raspberry Pi).",
+      "text": "Name a food or drink that is also a tech name (like Java or Cookie).",
       "category": "general",
       "answers": [
         { "text": "Java", "aliases": ["coffee"], "rarity": 1 },

@@ -251,7 +251,7 @@
     },
     {
       "id": "tech-emoji-001",
-      "text": "Name an emoji (describe it in words, like \"thumbs up\").",
+      "text": "Name an emoji, in words (like \"thumbs up\" or \"heart\").",
       "category": "general",
       "answers": [
         { "text": "Smiley face", "aliases": ["smile", "smiley", "smiling face", "happy face", "grinning face", "grin", "grinning"], "rarity": 1 },

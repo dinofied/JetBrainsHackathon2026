@@ -226,7 +226,7 @@
     },
     {
       "id": "sci-spaceobject-001",
-      "text": "Name something you can find in space (like a star, a comet or a black hole).",
+      "text": "Name something you can find in space (like a comet or a black hole).",
       "category": "science",
       "answers": [
         { "text": "Star", "aliases": ["stars"], "rarity": 1 },
@@ -1254,7 +1254,7 @@
     },
     {
       "id": "tech-food-001",
-      "text": "Name a food or drink that is also a tech name (like Java, Cookie or Raspberry Pi).",
+      "text": "Name a food or drink that is also a tech name (like Java or Cookie).",
       "category": "general",
       "answers": [
         { "text": "Java", "aliases": ["coffee"], "rarity": 1 },

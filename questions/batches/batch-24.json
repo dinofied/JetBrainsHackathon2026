@@ -429,7 +429,7 @@
     },
     {
       "id": "game-item-001",
-      "text": "Name something you can collect or use in a video game (like coins or a power-up).",
+      "text": "Name something you collect or use in a video game (like coins).",
       "category": "games",
       "answers": [
         { "text": "Coins", "aliases": ["coin", "gold coins", "money", "gold"], "rarity": 1 },
@@ -687,7 +687,7 @@
     },
     {
       "id": "tech-gesture-001",
-      "text": "Name something you do with a mouse, trackpad or touchscreen (like click or swipe).",
+      "text": "Name a mouse or touchscreen action (like click or swipe).",
       "category": "general",
       "answers": [
         { "text": "Click", "aliases": ["left click", "clicking"], "rarity": 1 },

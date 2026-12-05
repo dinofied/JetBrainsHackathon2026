@@ -1835,7 +1835,7 @@
     },
     {
       "id": "tech-city-001",
-      "text": "Name a city or region famous for tech or startups (like Silicon Valley).",
+      "text": "Name a city or region famous for tech (like Silicon Valley).",
       "category": "general",
       "answers": [
         { "text": "Silicon Valley", "aliases": ["bay area", "san francisco bay area"], "rarity": 1 },
