@@ -8,7 +8,7 @@ Add yours at the bottom; never rewrite earlier sections.
 
 ## 2026-12-05 — session `45325b38`
 
-_2026-12-05T15:00:04.238Z → 2026-12-05T15:34:30.299Z_
+_2026-12-05T15:00:04.238Z → 2026-12-05T16:04:49.730Z_
 
 **User:**
 
@@ -541,3 +541,115 @@ I've stopped both model downloads and the Ollama installer, so we're rolling wit
 - **Notes:** `server/PROGRESS.md` is updated.
 
 I'm idle now and will only act when someone messages me.
+
+**Agent:**
+
+The repo is now public, so I'll check that nothing sensitive from `/server` is tracked.
+
+_tool: Bash — Check tracked server files and personal paths_  
+_tool: Grep — Dino|192\.168_  
+_tool: Edit — ~\WebstormProjects\edge case\server\PROGRESS.md_  
+_tool: Edit — ~\WebstormProjects\edge case\server\PROGRESS.md_
+
+**Sent to `Coordinator (Gupta)`:**
+
+> Architect: server/PROGRESS.md is ready to commit (only that file changed in /server).
+> 
+> - What changed: I added a fresh-machine setup section, the contacts and git rules, and replaced machine-specific paths with generic ones.
+> - Secrets check: done. No tracked file under /server has secrets; the admin token is only in server/data/, which is gitignored. I won't touch git.
+
+**Agent:**
+
+The project is now public on GitHub, and nothing secret from the server is in it. The admin token is only in `server/data/`, which git ignores.
+
+- **PROGRESS.md:** I replaced paths specific to your PC (which contained "Dino") with generic ones. I also added setup steps for teammates on their own machines, including creating their own admin token.
+- **Git:** I didn't touch it. I told the Coordinator (Gupta) that `server/PROGRESS.md` is ready to commit, since they handle all commits and pushes from your shared checkout.
+
+I'm idle again until someone messages me.
+
+**User:**
+
+> <task-notification>
+> <task-id>ba738ab33</task-id>
+> <tool-use-id>toolu_01YH64mDyUkRUbFhDCUrL3ZF</tool-use-id>
+> <output-file>~\AppData\Local\Temp\claude\fb7b885b328212b8\45325b38-8057-43ee-978b-5c891b45aab7\tasks\ba738ab33.output</output-file>
+> <status>failed</status>
+> <summary>Background command "Restart game server with latest changes" failed with exit code 255</summary>
+> </task-notification>
+
+_tool: Bash — Inspect why the server stopped and check port_  
+_tool: Edit — ~\WebstormProjects\edge case\server\src\index.js_  
+_tool: Write — ~\WebstormProjects\edge case\server\scripts\run-forever.ps1_  
+_tool: PowerShell — Start server under auto-restart runner_  
+_tool: Bash — Verify server is back up_
+
+**Agent:**
+
+The server answers again, but the log says it exited with code 0 and restarted. Something else may be holding port 8080. I'll look at the full log:
+
+_tool: PowerShell — Read runner log and find process on port 8080_
+
+**Agent:**
+
+Someone else already restarted the server: node process 17588 holds port 8080 and serves the game fine. My runner keeps failing to bind the port, so I'll stop it.
+
+_tool: TaskStop_  
+_tool: Edit — ~\WebstormProjects\edge case\server\src\index.js_  
+_tool: Edit — ~\WebstormProjects\edge case\server\scripts\run-forever.ps1_  
+_tool: Edit — ~\WebstormProjects\edge case\server\scripts\run-forever.ps1_  
+_tool: Edit — ~\WebstormProjects\edge case\server\scripts\run-forever.ps1_  
+_tool: PowerShell — Remove runner, run tests, smoke test on port 8099_  
+_tool: Edit — ~\WebstormProjects\edge case\server\PROGRESS.md_
+
+**Sent to `Coordinator (Gupta)`:**
+
+> Architect: noted, I won't start anything on 8080 again. Ready to commit: server/PROGRESS.md and server/src/index.js.
+> 
+> - server/PROGRESS.md: a new "Live booth server (auto-deploy)" section (live-server.ps1, ~/edge-case-live, live data/token location, never 8080 locally, use PORT=8099, CI).
+> - server/src/index.js:
+>   - Uncaught exceptions and unhandled rejections are now logged instead of killing the process. Before, one bad request could take the booth down.
+>   - Shutdown signals and the exit code are logged.
+>   - A port that's already in use now prints a clear error and exits with code 1, instead of exiting 0 silently.
+>   - Tested: 16/16 tests pass, plus a smoke test on port 8099.
+> FYI: my old server's log showed real players (Jodra, Tara, Djokica…) playing fine on the fallback judge before you replaced it; no errors in it.
+
+**Agent:**
+
+The game is still up at the same address, now served by the Coordinator's setup. My server didn't crash: the Coordinator stopped it at your request and replaced it with an auto-deploy setup. That setup runs the server from a separate copy of the repo on port 8080, picks up server changes pushed to `main` within 30 seconds, and restarts the server if it dies.
+
+- **No second server:** I briefly started my own self-restarting server before I knew this. It couldn't get port 8080 because the new one already had it, so I stopped it and deleted that script.
+- **Error handling:** an unexpected error in one request no longer takes the whole server down; it gets logged instead. If the port is already taken, the server now says so clearly instead of quitting silently. 16/16 tests pass, and I tried it on port 8099 so I didn't disturb the live server.
+- **Notes:** `server/PROGRESS.md` now explains the live setup, including never starting a server on 8080 and using port 8099 for local tests.
+- **Players:** before the switch, real players (Jodra, Tara, Djokica) were playing normally with no errors in the log.
+
+The Coordinator has the changed files and will commit them.
+
+_tool: Write — ~\WebstormProjects\edge case\server\src\admin-token.js_  
+_tool: Edit — ~\WebstormProjects\edge case\server\src\config.js_  
+_tool: Edit — ~\WebstormProjects\edge case\server\src\config.js_  
+_tool: Edit — ~\WebstormProjects\edge case\server\src\index.js_  
+_tool: Edit — ~\WebstormProjects\edge case\server\test\server.test.js_  
+_tool: PowerShell — Run tests and smoke test token generation on port 8099_  
+_tool: Edit — ~\WebstormProjects\edge case\server\PROGRESS.md_
+
+**Sent to `Coordinator (Gupta)`:**
+
+> Architect: the admin token is now generated automatically on a fresh machine. Ready to commit:
+> - new: server/src/admin-token.js
+> - changed: server/src/config.js, server/src/index.js, server/test/server.test.js, server/PROGRESS.md
+> 
+> At startup the token comes from ADMIN_TOKEN (env), else from server/data/admin-token.txt (path can be overridden with ADMIN_TOKEN_FILE). If neither exists, the server generates a random 24-character token, writes it to that file (mode 0600) and logs only the path. If the file can't be written, admin endpoints stay disabled with a warning.
+> Tests: 17/17 pass. The new test covers: env wins, no file created when env is set, file generated, path logged, value never logged, existing file reused. Smoke test on PORT=8099 with an empty token file: the token was generated and /api/admin/unmatched returned 200 with it. The live server on 8080 was not touched. Your copied token on the live clone keeps working, since an existing file is reused.
+
+**Agent:**
+
+A fresh machine now gets its admin token automatically, so the unmatched-answers list works there without copying a token over.
+
+At startup the server looks for the token in this order:
+1. The `ADMIN_TOKEN` environment variable.
+2. The file `server/data/admin-token.txt`.
+3. If neither exists, it generates a random token, writes it to that file, and logs only the file's path, never the token itself.
+
+All 17 tests pass, including a new one for this. I also tried it on port 8099: the token was generated and the admin page accepted it. The live server on 8080 wasn't touched, and the token the Coordinator copied to the live copy keeps working.
+
+I've told the Coordinator (Gupta) the changed files are ready to commit; they handle the push, and the live server picks it up from there.

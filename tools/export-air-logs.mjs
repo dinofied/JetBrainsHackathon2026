@@ -6,7 +6,7 @@
 //   node tools/export-air-logs.mjs --list            # list this machine's transcripts for this repo
 //
 // role: coordinator | architect | worker | thinker
-// It appends one dated section to logs/<role>.md (it extends the log, never overwrites it).
+// It appends one dated section to logs/<role>.md. Exporting the same session again updates only that section.
 // Transcripts are in ~/.claude/projects/<project-path-with-dashes>/*.jsonl
 //
 // The log keeps: user prompts, the agent's replies, cross-session messages, and the names of the tools it called.
@@ -138,13 +138,25 @@ for (const e of out) {
 const logPath = path.join(repoRoot, 'logs', `${role}.md`);
 fs.mkdirSync(path.dirname(logPath), { recursive: true });
 const sessionId = path.basename(file, '.jsonl').slice(0, 8);
-let header = '';
-if (!fs.existsSync(logPath)) {
-  header = `# ${role[0].toUpperCase() + role.slice(1)} log\n\nAppend-only. Each section is one agent session, exported with \`tools/export-air-logs.mjs\`.\nAdd yours at the bottom; never rewrite earlier sections.\n`;
-} else if (fs.readFileSync(logPath, 'utf8').includes(`session \`${sessionId}\``)) {
-  console.error(`Session ${sessionId} is already in ${logPath}. Nothing appended.`);
-  process.exit(1);
-}
 const section = `\n\n---\n\n## ${(first || '').slice(0, 10)} — session \`${sessionId}\`${author ? ` — ${redact(author)}` : ''}\n\n_${first || '?'} → ${last || '?'}_\n\n` + collapsed.map(redact).join('\n\n') + '\n';
-fs.appendFileSync(logPath, header + section);
-console.log(`Appended ${collapsed.length} entries to ${path.relative(repoRoot, logPath)}. Review it before committing: the repo is public.`);
+const rel = path.relative(repoRoot, logPath);
+if (!fs.existsSync(logPath)) {
+  const header = `# ${role[0].toUpperCase() + role.slice(1)} log\n\nAppend-only. Each section is one agent session, exported with \`tools/export-air-logs.mjs\`.\nAdd yours at the bottom; never rewrite other people's sections.\n`;
+  fs.writeFileSync(logPath, header + section);
+  console.log(`Created ${rel} with ${collapsed.length} entries.`);
+} else {
+  const log = fs.readFileSync(logPath, 'utf8');
+  const marker = `session \`${sessionId}\``;
+  const at = log.indexOf(marker);
+  if (at === -1) {
+    fs.appendFileSync(logPath, section);
+    console.log(`Appended ${collapsed.length} entries to ${rel}.`);
+  } else {
+    // Same session exported again (it continued): replace only its own section, keep everything else.
+    const start = log.lastIndexOf('\n\n---\n\n## ', at);
+    const next = log.indexOf('\n\n---\n\n## ', at);
+    fs.writeFileSync(logPath, log.slice(0, start) + section.replace(/\n$/, '') + (next === -1 ? '\n' : log.slice(next)));
+    console.log(`Updated session ${sessionId} in ${rel} (${collapsed.length} entries).`);
+  }
+}
+console.log('Review it before committing: the repo is public.');

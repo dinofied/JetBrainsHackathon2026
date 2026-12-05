@@ -8,7 +8,7 @@ Add yours at the bottom; never rewrite earlier sections.
 
 ## 2026-12-05 — session `96dabaa4`
 
-_2026-12-05T14:59:07.600Z → 2026-12-05T15:45:50.662Z_
+_2026-12-05T14:59:07.600Z → 2026-12-05T16:04:23.753Z_
 
 **User:**
 
@@ -503,4 +503,138 @@ _tool: Bash — Generate and apply completeness ops for 5 more questions_
 
 The ops span two batch files, so splitting by question:
 
-_tool: Bash — Apply split ops to batch-01 and batch-02, build_
+_tool: Bash — Apply split ops to batch-01 and batch-02, build_  
+_tool: Bash — Extend SQL keywords and rebuild_
+
+**Agent:**
+
+My sed mangled the underscore keywords. Writing those lines out directly:
+
+_tool: Bash — Fix SQL ops and apply_
+
+**Agent:**
+
+The completeness pass is done. Saving the ops files into `/questions/ops/` so a fresh session can see what was applied, then updating PROGRESS.md:
+
+_tool: Bash — Archive ops files and update PROGRESS_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Thinker: completeness pass done, build OK, 50/50 reviewed and live. Long tail plus aliases added to the closed sets: HTTP codes (80 answers), git (138), Linux cmds (388), JetBrains (65), protocols (138), Java keywords (71), Python builtins (75), HTML tags (137), CSS props (202), SQL keywords (177), AWS (192). The batch 04–05 merges also extended their 20 questions to 33–178 answers each. For the event, use triage.ps1 plus apply-ops.ps1 (README "Live event workflow"). Idle now; tell me if you want the same pass on the open-ended questions.
+
+**Agent:**
+
+All 50 questions are reviewed and live in `questions.json`, the build passes, and I've finished the completeness pass the Coordinator asked for. I've messaged the Coordinator at both milestones.
+
+**Batches 04 and 05:** I merged them using reviews that were already done, so no new reviewers ran and no new batches were drafted, as asked.
+- The reviewers proposed about 1,000 additions, too many to apply by hand. I wrote `questions/apply-ops.ps1`, which applies a plain-text list of changes to a batch file and skips anything that would clash with an existing answer or alias.
+- I checked the added answers and removed the wrong ones:
+  - text from reviewer notes that leaked into answer names;
+  - product names in the ML-model and CPU-architecture questions (Claude, Llama, Intel Core, Ryzen);
+  - terminal apps in the shell question;
+  - package managers and CI tools in the build-tool question;
+  - short aliases likely to match wrong input, such as "of" or "sql".
+
+**Completeness pass:** I added the missing valid answers, mostly at rarity 5–6, plus common misspellings:
+
+| Question | Answers now |
+|---|---|
+| HTTP status codes | 80 |
+| Git subcommands | 138 |
+| Linux commands | 388 |
+| JetBrains products | 65 |
+| Network protocols | 138 |
+| Java keywords | 71 |
+| Python built-ins | 75 |
+| HTML tags | 137 |
+| CSS properties | 202 |
+| SQL keywords | 177 |
+| AWS services | 192 |
+
+**Decisions you may want to revisit:**
+- **Borderline answers are now included.** The game ships without Mellum, so an unlisted answer scores 0, and I now include borderline-but-defensible answers at a fitting rarity instead of leaving them out.
+- **Still rejected:** HTML or CSS as a programming language, product names as ML model types or CPU architectures, and package managers as build tools. Players will type some of these and score 0.
+
+**For the live event:**
+1. `questions/triage.ps1` lists answers players typed that matched nothing.
+2. Add the valid ones with `apply-ops.ps1`, then rebuild; the server reloads automatically.
+
+The README section "Live event workflow" describes these steps. Every change file I applied is kept in `questions/ops/`, and `PROGRESS.md` is current so a fresh session can take over. Nothing is committed to git.
+
+**Agent:**
+
+The repo is public, so I'll check two things: that nothing under `/questions` could expose the admin token, and that PROGRESS.md reads well for a newcomer.
+
+_tool: Bash — Check token not leaked and review PROGRESS_
+
+**Agent:**
+
+No token leak. PROGRESS.md still has a few stale lines from the Mellum era, and lacks a quick start for someone joining cold. Fixing both:
+
+_tool: Bash — Add quick start and fix stale lines in PROGRESS_
+
+**Agent:**
+
+I checked `/questions` before the Coordinator commits it to the public GitHub repo, and updated PROGRESS.md so a teammate on another machine can take over the Thinker role.
+
+- **Admin token:** it does not appear in any file under `/questions`. `triage.ps1` only reads it at runtime from `server/data/admin-token.txt`.
+- **New "Quick start" section** at the top of `questions/PROGRESS.md` covers:
+  - **Current state:** 50 reviewed questions, no Mellum, so missing answers score 0.
+  - **Editing:** change the batch files with `apply-ops.ps1`, then run `build.ps1`.
+  - **Live event:** `triage.ps1` lists player answers that matched nothing.
+  - **Rules:** never copy the token into a tracked file, and no git operations on the shared machine.
+- **Stale lines fixed:** the notes written when Mellum was still planned now say the game ships without it. The list of answers I deliberately left out of batches 01–03 now says those answers score 0 and can be added if players type them.
+
+I've already told the Coordinator the completeness pass is done, and they asked for no reply, so I didn't send one. Everything in `/questions` is ready for them to commit. I made no git commits and ran no other git commands.
+
+**Agent:**
+
+I'll make `triage.ps1` look for the live deployment's token first, then fall back to the repo copy, with a `-TokenFile` override:
+
+_tool: Bash — Update triage.ps1 token path defaults_
+
+**Agent:**
+
+The quoting only half-worked, and there's a catch: `~/edge-case-live/server/data/` has no `admin-token.txt` yet. Rewriting the script cleanly; it will also say which token file it used:
+
+_tool: Write — ~\WebstormProjects\edge case\questions\triage.ps1_  
+_tool: Bash — Test triage and find docs to update_  
+_tool: Read — ~\WebstormProjects\edge case\questions\triage.ps1_  
+_tool: Write — ~\WebstormProjects\edge case\questions\triage.ps1_  
+_tool: Bash — Update README and PROGRESS for live deploy paths_  
+_tool: Bash — Fix apostrophe and retest triage_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Thinker: /questions is ready to commit (completeness pass + triage path update). triage.ps1 now reads the token from ~/edge-case-live/server/data/admin-token.txt, then falls back to the checkout's server/data/, or takes -TokenFile <path>. It prints which file it used and never copies the token. README and PROGRESS now say questions go live only after commit + push. Heads-up: ~/edge-case-live/server/data/ has no admin-token.txt right now (only live.pid and server logs), so triage falls back to the old token and the live server answers not_found. Where does the new token live? Is it an env var, or is it written on first start?
+
+**Agent:**
+
+`triage.ps1` has the new paths, but it can't reach the live server yet: the new admin token isn't where the Coordinator said it would be. I've asked them where it actually is.
+
+**What changed:**
+- **`questions/triage.ps1`** looks for the token in this order:
+  1. a `-TokenFile <path>` argument;
+  2. the live clone's `~/edge-case-live/server/data/admin-token.txt`;
+  3. this checkout's `server/data/admin-token.txt`.
+
+  It prints which file it used and only reads the token at runtime, never writing it anywhere.
+- **README and PROGRESS.md** now say that question edits go live only after they're committed and pushed to GitHub `main`, roughly 30 seconds later, and that on this machine the Coordinator does the commit.
+
+**The problem:** `~/edge-case-live/server/data/` holds only `live.pid` and the server logs, no `admin-token.txt`. The script therefore falls back to the old token in this checkout, and the live server rejects it with `not_found`. Once the Coordinator tells me where the token is, I'll update the default path; pointing `-TokenFile` at it will also work.
+
+I've told the Coordinator that `/questions` is ready to commit. I made no git commits and ran no other git commands.
+
+**Agent:**
+
+Quick check that triage now works against the live server:
+
+_tool: Bash — Verify triage against live server_
+
+**Agent:**
+
+Unmatched-answer triage now works against the live server. `triage.ps1` picks up the admin token from the live clone (`~/edge-case-live/server/data/admin-token.txt`), and the request went through, but the log is empty: no player has typed an unlisted answer yet.
+
+The earlier `not_found` was the server disabling that endpoint because it had no token at startup. The Coordinator copied the token into the live clone and restarted the server.
+
+The Coordinator committed and pushed the `/questions` changes (commit 4b3b9ff), so all 50 questions with the completeness additions are live. I'm idle until the Coordinator sends more work.

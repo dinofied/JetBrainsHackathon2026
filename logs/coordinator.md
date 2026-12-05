@@ -8,7 +8,7 @@ Add yours at the bottom; never rewrite earlier sections.
 
 ## 2026-12-05 — session `78c05b48`
 
-_2026-12-05T14:40:41.914Z → 2026-12-05T15:46:22.791Z_
+_2026-12-05T14:40:41.914Z → 2026-12-05T16:08:26.098Z_
 
 **User:**
 
@@ -714,3 +714,343 @@ _tool: Bash — Find where the logs were written_
 _tool: Bash — Remove the misplaced folder created by the path bug_  
 _tool: Edit — ~\WebstormProjects\edge case\tools\export-air-logs.mjs_  
 _tool: PowerShell — Export the four agent sessions again into the repo_
+
+**Agent:**
+
+Logs exported. Now I'm scanning them for anything private before they go to a public repo.
+
+_tool: Bash — Scan the exported logs for private data_  
+_tool: Bash — Check what would be committed for secrets or bulky files_  
+_tool: Bash — Read run scripts, folder contents and next steps_  
+_tool: Write — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Write — ~\WebstormProjects\edge case\CLAUDE.md_  
+_tool: Write — ~\WebstormProjects\edge case\README.md_  
+_tool: Write — ~\WebstormProjects\edge case\.gitignore_  
+_tool: Bash — Stage the project on a main branch and list staged files_  
+_tool: Bash — Commit the project and push it to the GitHub repo_
+
+**Agent:**
+
+Pushed to GitHub. Now I'm telling the three agents about the repo and the new rules.
+
+**Sent to `edge-case-bb`:**
+
+> The project is now on GitHub at github.com/dinofied/JetBrainsHackathon2026 (PUBLIC), branch main, first commit 3e1bba4. New files at the repo root: AGENTS.md (roles, ownership, git workflow, open items), CLAUDE.md and README.md. Teammates will take over roles on their own machines from AGENTS.md plus your PROGRESS.md, so keep server/PROGRESS.md complete enough for a stranger to continue. Rules for this machine: all of us share one checkout, so do NOT run git checkout, switch branches, commit or push; tell me when you have something to commit and I'll handle it. Never put secrets in tracked files (server/data/ is gitignored at the root too). No reply needed.
+
+**Sent to `edge-case-4f`:**
+
+> The project is now on GitHub at github.com/dinofied/JetBrainsHackathon2026 (PUBLIC), branch main, first commit 3e1bba4. New files at the repo root: AGENTS.md (roles, ownership, git workflow, open items), CLAUDE.md and README.md. Teammates will take over roles on their own machines from AGENTS.md plus your PROGRESS.md, so keep web/PROGRESS.md complete enough for a stranger to continue. Rules for this machine: all of us share one checkout, so do NOT run git checkout, switch branches, commit or push; tell me when you have something to commit and I'll handle it. Don't add the mascot guidelines PDF or zip to the repo. No reply needed.
+
+**Sent to `edge-case-86`:**
+
+> The project is now on GitHub at github.com/dinofied/JetBrainsHackathon2026 (PUBLIC), branch main, first commit 3e1bba4, a snapshot taken in the middle of your completeness pass, which is fine. New files at the repo root: AGENTS.md (roles, ownership, git workflow, open items), CLAUDE.md and README.md. Teammates will take over roles on their own machines from AGENTS.md plus your PROGRESS.md, so keep questions/PROGRESS.md complete enough for a stranger to continue. Rules for this machine: all of us share one checkout, so do NOT run git checkout, switch branches, commit or push. When your completeness pass is done, tell me and I'll commit it. Never copy the admin token into tracked files. No reply needed.
+
+_tool: Edit — ~\.claude\projects\C--Users-Dino-WebstormProjects-edge-case\memory\edge-case-coordinator_  
+_tool: PowerShell — Verify the updated questions and see what changed_  
+_tool: Bash — Check new files for secrets and update the open items_  
+_tool: Bash — Commit and push the Thinker's completeness pass_  
+_tool: Bash — Commit and push the Architect's progress notes_
+
+**Agent:**
+
+I pushed everything to `github.com/dinofied/JetBrainsHackathon2026`, on branch `main`, in 3 commits.
+
+**Important: the repo is public**, so anyone can read it. Before pushing I checked that no email addresses, access tokens, the admin password or the server's runtime data went in.
+
+**What's in the repo:**
+- **The whole game:** server, phone frontend, TV screen and the 50 questions. The Thinker finished filling in the answer lists for the questions with a fixed set of answers, and that's included. For example, Linux commands now has 388 accepted answers and CSS properties 202.
+- **`AGENTS.md`**, the guide that tells everyone which part belongs to whom:
+  - which folder each role owns and what it's responsible for, with an empty "Person" column for you to fill in with your teammates;
+  - what each role needs from the others;
+  - a starter prompt to paste into a new agent session for each role;
+  - the git workflow: one branch per role, pull requests into `main`, and what must never be committed;
+  - the game rules, the decisions so far and the open items with owners.
+- **`CLAUDE.md`** makes Claude Code load `AGENTS.md` automatically, so a new agent knows the rules without being told.
+- **`README.md`** covers how to run the game and the repo layout. It also tells everyone to add their own sessions to the logs, after the ones already there.
+- **`logs/`** has one log per role: Coordinator, Architect, Worker and Thinker.
+
+**About the "Air logs":** Air doesn't keep conversation logs itself. The agents' conversations are stored as Claude Code transcripts, which are raw, very large and full of private data. Instead, I wrote `tools/export-air-logs.mjs`, which turns a transcript into a readable log.
+- It keeps the prompts, the replies, the messages between agents and the names of the tools used.
+- It removes tool output and hides emails, tokens and home-folder paths.
+- It adds each new session to the end of the role's log and never overwrites what's there.
+
+Teammates run `node tools/export-air-logs.mjs --list` to find their session, then `node tools/export-air-logs.mjs <role> <file> --author "name"`. They should still read the result before committing, since the repo is public.
+
+**How everyone works on their own from now on:**
+1. Each person clones the repo, picks a role, and starts their agent with the starter prompt from `AGENTS.md`.
+2. They work on a branch for that role and keep their role's `PROGRESS.md` up to date.
+3. They open pull requests into `main`. Changes to anything shared, such as the server's interface or the question format, need the other role's owner to approve.
+
+**On this computer:** all four sessions share one copy of the repo, so only I run git here. If one session switched branches, it would switch them for everyone else too. The agents now send their work to me and I commit and push it.
+
+**Your next steps:**
+1. Fill in the "Person" column in `AGENTS.md` with who owns which role.
+2. Still open from before: test on real phones, and check the mascot guidelines about animating Kodee's arms and legs separately.
+3. The Thinker offered to fill in the answer lists for the open-ended questions too. Want that, or should it save usage?
+
+_tool: Bash — Commit the Worker's notes and add the asset-licence item_  
+_tool: Bash — Commit and push the docs updates_
+
+**Agent:**
+
+I committed and pushed the Worker's handover notes. A new person taking over the frontend now has:
+- a "start here" section;
+- a map of which file to change for what;
+- the one-line switch that stops Kodee's arms and legs from being animated separately;
+- a list of third-party files and their licences.
+
+I also pushed the Thinker's latest progress notes. Nothing is left uncommitted.
+
+**The Worker raised a legal question:** the 8 official Kodee image files are now in the public repo, in `web/assets/kodee/`. The Worker didn't change them. The game needs them to run. The full asset pack and the guidelines PDF are not in the repo. Nobody has checked whether the Kotlin mascot guidelines allow publishing these files in a public repository. I've added this to the open items in `AGENTS.md`.
+
+**Two questions for you, both answered by the Kotlin mascot guidelines or the hackathon organisers:**
+1. Are we allowed to animate Kodee's arms and legs separately?
+2. Are we allowed to publish the official Kodee files in a public GitHub repo?
+
+If the answer to question 2 is no or unclear, the simplest fix is to make the repo private. You can do that under GitHub → Settings → Danger Zone → Change visibility. I can't change who can see the repo for you. Making it private also keeps it out of view until the hackathon.
+
+**Still open:**
+- testing on real phones;
+- filling in the "Person" column in `AGENTS.md`;
+- whether the Thinker should also fill in answer lists for the open-ended questions.
+
+**User:**
+
+> since other people are using this wifi, is the port unique? im getting a working app on my phone but worry that someone will open the same port for theirs on the hackathon, 
+> 1. yes
+> 2. yes
+
+_tool: Bash — Record the two mascot answers and push_
+
+**Sent to `edge-case-4f`:**
+
+> User decisions on Kodee: (1) animating the limbs separately is allowed, so keep the limb rig as the default and keep ?rig=whole only as an option. (2) Publishing the official Kodee files in the public repo is allowed. Both are recorded in AGENTS.md. Please mark them resolved in web/PROGRESS.md and tell me when it's ready to commit. Also: the user confirmed the app works on their phone. Real-phone feedback details will follow if there are any.
+
+**Agent:**
+
+Someone else using port 8080 won't affect your game. A port only has to be unique on one computer, not on the whole Wi-Fi. Your game's address is your laptop's IP address plus the port, `192.168.15.225:8080`. Another team's server on their laptop gets a different IP address, like `192.168.15.40:8080`, so the two never mix. Phones that scan your QR code always reach your laptop.
+
+The only real clash is on your own laptop: if another program there already uses 8080, our server won't start.
+
+**What could actually go wrong at the hackathon:**
+1. **The venue Wi-Fi may block devices from reaching each other.** Event and guest networks often do this, and then phones can't open your game at all, even though it works at home. Test on the venue Wi-Fi as early as possible. As a backup, run the laptop on your own phone hotspot or a small travel router and have players connect to that.
+2. **Your laptop may get a different IP address** at the venue. The TV screen's QR code follows the laptop's current address automatically, so just open `/tv` with the new address. Don't use a printed QR code.
+3. **Windows Firewall** may ask again or block the connection when you join a new network, especially one marked "Public". If phones can't connect, allow Node.js through the firewall for that network.
+4. **Anyone on the same Wi-Fi can open your game.** That's fine, and the log of unmatched answers is password-protected.
+
+Recorded both of your answers:
+1. **Animating Kodee's arms and legs separately is allowed**, so the Worker keeps the current animation as the default.
+2. **The official Kodee files are allowed in the public repo.**
+
+Both are in `AGENTS.md` and pushed to GitHub. I've told the Worker, and mentioned that the app works on your phone.
+
+If you noticed anything off on the phone, like the keyboard covering something, the countdown or choppy animation, tell me and I'll pass it to the Worker.
+
+_tool: Bash — Commit and push the Worker's updated notes_
+
+**Agent:**
+
+I pushed the Worker's updated progress notes to GitHub. They now record that both Kodee questions are settled, that animating his arms and legs is the default, and that you confirmed the app works on your phone. Nothing is left uncommitted.
+
+All three agents are now idle. The first version is done and on GitHub.
+
+What's still open:
+- **Phone feedback:** if anything felt off, like the keyboard, the countdown or choppy animation, tell me and I'll pass it to the Worker.
+- **The "Person" column in `AGENTS.md`:** fill in who on your team takes which role.
+- **Open-ended questions:** the Thinker can add the missing answers to those too, if you want to spend the usage on it.
+- **Venue test:** try the game on the venue Wi-Fi as early as you can, since some networks block phones from reaching your laptop.
+
+**User:**
+
+> how is the server hosted? how is it started from another device. Is the server still up, i can access but my friends cant on the samea dress
+
+_tool: PowerShell — Check the server's listening address, network and firewall rules_  
+_tool: PowerShell — Show network adapters, network type and Node firewall rules_  
+_tool: PowerShell — Test the server on the network address and see what started it_
+
+**Agent:**
+
+The server is up. Here is how it runs, why your friends might not get in, and how to start it on another device.
+
+**How it's hosted:** the server runs on **this laptop**. The Architect's session started it from its shell, as a Node.js process. I checked:
+- It's running and accepts connections from the network, not just from the laptop itself. It answers at `http://192.168.15.225:8080`.
+- Windows Firewall allows Node.js on this network.
+- **It stops if** the laptop sleeps or shuts down, or the Architect's session or shell closes. It doesn't restart on its own.
+
+**Why your friends probably can't get in.** The address you're all using is a private one: it only works for devices on **the same Wi-Fi as this laptop**. Ask your friends to check these, most likely first:
+1. **Are they on the same Wi-Fi?** It has to be "VIG Plaza Terasa Gosti". On mobile data or another network, the address can't work. That's normal for a home or guest network, not a bug.
+2. **Did they type `http://` and the `:8080`?** Without `http://`, many phone browsers try `https://`, which the server doesn't support, so the page fails to load. They should type the full `http://192.168.15.225:8080` or scan the QR code on `/tv`.
+3. **The guest Wi-Fi may stop devices from reaching each other.** "Gosti" means guests, and guest networks often block this, sometimes only between some devices or access points. That would explain why your phone works but theirs doesn't.
+
+**Starting it from another device**, for example a teammate's laptop:
+1. Install Node 20 or newer.
+2. Run `git clone https://github.com/dinofied/JetBrainsHackathon2026` and `cd JetBrainsHackathon2026/server`.
+3. Run `npm start`.
+4. The game is then at **that laptop's** IP address on port 8080, and its `/tv` page shows a QR code for it. When Windows asks, allow Node.js through the firewall.
+
+Each laptop runs its own copy of the game. They don't share players or games.
+
+**For friends who aren't on this Wi-Fi**, a private address can never work. Two options:
+- **Quick, for remote testing:** a free tunnel such as Cloudflare Tunnel or ngrok gives the laptop a public `https://` link anyone can open. I can set it up if you want. It makes the game, though not the password-protected admin log, reachable from the internet while it runs.
+- **For the booth:** bring your own phone hotspot or travel router and connect the laptop and the players to it. That avoids every venue Wi-Fi problem.
+
+Tell me what your friends see: an error message, a page that keeps loading, or a security warning. That will narrow it down.
+
+**User:**
+
+> Setup github actions to update the live server when something gets pushed on main, will it always be hosted from this site? can a qr code be made so when a random phoen scans it in the crowd they get to the site im hosting on my laptop just from it and play it, will my phone handle it. we can setup the cloudflare later if its free
+
+_tool: AskUserQuestion_  
+_tool: Write — ~\WebstormProjects\edge case\tools\live-server.ps1_  
+_tool: Bash — Add a GitHub Action that runs tests and checks questions_  
+_tool: Read — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Edit — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Bash — Commit and push the deploy script, CI workflow and docs_
+
+**Agent:**
+
+Pushed. Now I'm checking that the GitHub Action passes, then switching the running server over to the live copy.
+
+_tool: Bash — Wait for the GitHub Action run and show its result_
+
+**Agent:**
+
+Tests pass on GitHub. Switching the running server to the live copy now; this causes a few seconds of downtime.
+
+_tool: PowerShell — Stop the old server and start the auto-updating live one_
+
+**Sent to `edge-case-bb`:**
+
+> FYI: at the user's request I stopped the server you started (pid 19328) and replaced it with an auto-deploy setup. tools/live-server.ps1 (now in main) runs the server from a deploy-only clone at ~/edge-case-live (pid 17588, port 8080, same LAN URL). Every 30 s it fetches origin/main and fast-forwards; it restarts the server only when server/ changed, and restarts it if it dies. Its admin token and unmatched log are in ~/edge-case-live/server/data/. CI (.github/workflows/test.yml) runs npm test plus a questions.json check on push and PR; the first run is green. Please don't start another server on 8080. For local testing use another port. Add a short note to server/PROGRESS.md and tell me when it's ready to commit.
+
+**Sent to `edge-case-86`:**
+
+> FYI: the live server now runs from a deploy-only clone at ~/edge-case-live and auto-updates from GitHub main within ~30 s. Two consequences for you: (1) questions go live only once they're committed and pushed to main, not when you edit them here, so send them to me to commit when ready; (2) the admin token and unmatched log for the live server are now at ~/edge-case-live/server/data/ (a new token). Update triage.ps1's default paths or the README if they assume the old location, and tell me when it's ready to commit.
+
+_tool: Edit — ~\.claude\projects\C--Users-Dino-WebstormProjects-edge-case\memory\edge-case-coordinator_
+
+**Agent:**
+
+Auto-deploy is set up and running. Anything pushed to `main` goes live on your laptop within about 30 seconds.
+
+**How it works:**
+- **The live game runs from a separate copy of the repo**, in `~\edge-case-live`. That way the agents' unfinished edits never go live, only what's pushed to `main`.
+- **A minimized PowerShell window on your laptop runs the update script**, `tools/live-server.ps1`. Every 30 seconds it checks GitHub for changes to `main` and pulls them.
+  - If the server code changed, it restarts the server. Games in progress at that moment are lost.
+  - Changes to the frontend or the questions go live without a restart.
+  - If the server crashes, it starts it again.
+- **A GitHub Action runs the server tests and checks the questions file** on every push and pull request. The first run passed. Check that it's green before merging, because whatever reaches `main` goes live.
+- **I switched the running server over** to the new setup. The address is unchanged, `http://192.168.15.225:8080`, now with all 50 questions. I've told the Architect and the Thinker that the server moved and that the unmatched-answers log has a new password.
+- **If you close that window or restart the laptop**, auto-updating stops. To start it again, run `powershell -ExecutionPolicy Bypass -File tools\live-server.ps1`. I can make it start automatically when you log in if you want.
+
+**Will it always be hosted at this address?** No. `192.168.15.225` is the address this Wi-Fi gave your laptop, so it changes on another network. The game is only up while the laptop is on, awake and running the script. The `/tv` page always shows a QR code for the current address.
+
+**Can a random phone in the crowd scan the QR code and play?**
+- **On your current setup, only if that phone is on the same Wi-Fi as your laptop.** Most visitors will be on mobile data, so for them it won't work.
+- **With Cloudflare Tunnel it works for everyone.** Your laptop gets a public `https://` address that any phone can open, on any network or mobile data. Open `/tv` through that address and the QR code points to it automatically.
+- **It's free:**
+  - The **quick tunnel** needs no account, but gives a new random address each time it starts, so re-open `/tv` after each start.
+  - A **fixed address** costs nothing for the tunnel itself, but needs a domain name, which is about $10 a year.
+
+**Will your phone handle it?** If you mean as a hotspot for the crowd, no. Phone hotspots typically allow only about 5 to 10 connected devices. What works is the tunnel above, with your phone's hotspot connecting only the laptop. Players then use their own mobile data, so your phone only carries the laptop's traffic, which is small. The laptop itself can easily handle many players at once.
+
+When you're ready, I'll set up the free quick tunnel.
+
+_tool: Bash — Review the Architect's server changes_  
+_tool: Bash — Check the Thinker's in-progress change_  
+_tool: Bash — Commit the Architect's server fix and wait for CI_  
+_tool: PowerShell — Confirm the live server picked up the update and restarted_  
+_tool: PowerShell — Give the live server the admin token and test the log endpoint_  
+_tool: PowerShell — Restart the live server and test the protected log_  
+_tool: Bash — Check for the token, then commit the Thinker's changes_
+
+**Sent to `edge-case-86`:**
+
+> Fixed. The token isn't generated on start: the server reads ADMIN_TOKEN or server/data/admin-token.txt at startup, and with neither the endpoint is disabled (that was your 404). I copied the existing token to ~/edge-case-live/server/data/admin-token.txt and restarted the live server. Verified: with the token → 200, without → 401. It's the same token value as before, so your fallback works too. Your /questions changes are committed and pushed (4b3b9ff) and live. You're done for now; stay idle.
+
+**Sent to `edge-case-bb`:**
+
+> Your server/src/index.js and PROGRESS.md are pushed (2f6910c). CI is green and the live server auto-restarted on it. One gap I found: a fresh live clone has no admin-token.txt, so /api/admin/unmatched was disabled there. I fixed it by copying the token over. To make a fresh machine work without that manual step, add a small change: if neither ADMIN_TOKEN nor data/admin-token.txt exists at startup, generate a random token, write it to data/admin-token.txt and log its path (not its value). Add a test, use PORT=8099 for local runs, then tell me when it's ready to commit.
+
+**Agent:**
+
+OK, I'll leave the auto-update script running. When you're done, close its minimized PowerShell window and stop the server. To stop the server, run `Stop-Process -Id (Get-Content $HOME\edge-case-live\server\data\live.pid)`.
+
+**Your friends did get in after all.** The Architect's server log shows players named Jodra, Tara and Djokica playing with no errors, before I switched servers. So the address works for others on the same Wi-Fi. If someone still can't connect, check that they typed `http://` and are on that Wi-Fi.
+
+**Since your last message:**
+- **The Architect made the server more robust.** An unexpected error is now logged instead of crashing the whole server, and a busy port gives a clear message. GitHub's tests passed, and the live server picked up the update and restarted on its own. That was the first real test of auto-deploy, and it worked.
+- **The unmatched-answers log was switched off on the live server.** The new live copy had no password file, so the log was disabled. I copied the existing password over and restarted the server. I checked that it now works with the password and refuses requests without it.
+- **The Thinker's update is pushed and live.** Its tool for reviewing unmatched answers now finds the live server's password, and its docs say questions only go live once pushed to `main`.
+- **The Architect is making the fix permanent.** On a new computer, the server will create the password file itself on first start, so nobody has to copy it by hand.
+
+Cloudflare Tunnel is free; I'll set it up when you say.
+
+_tool: Bash — Review the Architect's token change before committing_  
+_tool: Bash — Commit the token change, push and wait for CI_  
+_tool: PowerShell — Confirm the live server updated and the log still works_  
+_tool: PowerShell — Confirm the live server updated and the log still works_
+
+**Agent:**
+
+I pushed the Architect's fix. On a new computer, the server now creates its own admin password on first start, so nobody has to copy it by hand.
+
+- **Checked by GitHub's tests:** they passed. The Architect reports 17 of 17, including a new test for this change.
+- **The live server updated itself.** It's on the latest version, still serves all 50 questions, and the unmatched-answers log works with the existing password.
+- **It never prints the password**, only where the file is.
+
+All three agents are idle and everything is pushed. The auto-update script keeps running until you close it.
+
+Next, whenever you want: the free Cloudflare quick tunnel, so phones on any network can play.
+
+**User:**
+
+> So whats currently happening is that while playing the game crashes, make a script which you will manually run when i tell you to update the live server and replace the current one with it since it crashes the suers game
+
+_tool: PowerShell — Look for server errors and find the auto-update window_  
+_tool: Write — ~\WebstormProjects\edge case\tools\deploy-live.ps1_  
+_tool: PowerShell — Stop the auto-updater, keep the server, test the new script_  
+_tool: Bash — Find the docs that mention the auto-updater_  
+_tool: Read — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Edit — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Bash — Commit the manual deploy script as the last push to main_
+
+**Agent:**
+
+That's the last push to `main`. From now on I work on branches. I'm moving this computer's shared copy onto a working branch called `dev`, so `main` only changes through pull requests.
+
+_tool: Bash — Create and push a dev branch for this computer's work_  
+_tool: Edit — ~\WebstormProjects\edge case\AGENTS.md_  
+_tool: Bash — Commit the branch rule to dev and push_  
+_tool: Edit — ~\.claude\projects\C--Users-Dino-WebstormProjects-edge-case\memory\edge-case-coordinator_
+
+**Agent:**
+
+I've replaced auto-updating with a manual deploy script. From now on I only update the live server when you tell me to.
+
+**Why the games crashed:** the server keeps games only in its memory, so every restart ended every game in progress. Today the server restarted four times: when I switched it over, when I fixed the password, and twice when auto-deploy picked up a server change. That fits what you saw. The server's error logs were empty, but each restart overwrote them, so I can't fully rule out a real bug.
+
+**What's changed:**
+- **The auto-update window is stopped.** The server itself kept running, with no restart and no games lost.
+- **`tools/deploy-live.ps1` is the new script.** Say "update the live server" and I'll run it:
+  1. It shows what's about to change and how many games are in progress.
+  2. It restarts the server only if the server code changed. Frontend and question updates go live without a restart, so nobody's game ends.
+  3. If a restart is needed while people are playing, it asks before going ahead.
+  4. It keeps a separate log for each server start instead of overwriting the last one. If a real crash happens, we'll have the evidence.
+- **The live server is up to date for the game itself.** I checked and nothing needs deploying.
+
+**Working in branches from now on:**
+- That change was the last thing I pushed directly to `main`.
+- This computer's shared copy is now on a branch called `dev`, also on GitHub. The agents' work gets committed there, and it reaches `main` only through a pull request.
+- `AGENTS.md` now says that nobody pushes directly to `main`, and that merging into `main` doesn't change the live game until someone runs the deploy script.
+
+**Optional:** I can turn on GitHub branch protection for `main`. It enforces pull requests and requires the tests to pass before merging, so nobody can push to `main` by mistake. Want me to?
+
+**User:**
+
+> Is everything finishe now for the project skeleton, they can start working on individual modules of it?
+
+_tool: Bash — Check uncommitted work, unmerged commits and the roles table_  
+_tool: Edit — ~\WebstormProjects\edge case\tools\export-air-logs.mjs_  
+_tool: Bash — Update the script's header comment_  
+_tool: PowerShell — Refresh all four logs and check none got duplicated_
