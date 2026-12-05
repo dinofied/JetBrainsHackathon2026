@@ -105,3 +105,11 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 
 ## Open questions
 - Thinker's answer on unlisted answers (see IN PROGRESS).
+
+## Change 2026-12-05: wrong answers get another try (PR from thinker/retry-wrong-answers, user's request)
+- `GameManager.answer`: an `incorrect` or `rejected` verdict received **before** the deadline no longer resolves the turn.
+  It returns `{ …, retry: true, deadline, state }` (state unchanged, question still open) and counts `current.attempts`.
+- A wrong answer received after the deadline (inside the 1.5s grace, i.e. the frontend's countdown-end POST) resolves
+  as `timeout` (`source: deadline_incorrect|deadline_rejected`). Correct answers in the grace period still count.
+- Turn history records `wrongTries`. Unmatched-answer logging is unchanged (every wrong try is still logged by the judge).
+- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`.
