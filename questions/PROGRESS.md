@@ -63,8 +63,9 @@ Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd)
   short words, abbreviations and alternative names.
 - Difficulty: no schema field; "easy" = everyday tech most visitors can answer, "hard" = specialist closed sets.
   The server picks questions at random, so players get a mix.
-- Status: batches 06-11 committed (110 questions). Remaining plan: 12 tools+devops, 13 devops+cloud, 14 data, 15 algorithms,
-  16 networking, 17 security+AI, 18 AI+misc, 19 gamedev+software engineering, 20 hardware+languages.
+- Status: batches 06-14 committed (140 questions). User asked (2026-12-05) to swap some programming topics for broader
+  tech, brands, hardware, gadgets and easy math and physics. Remaining plan: 15 gadgets+brands+hardware, 16 easy math,
+  17 easy physics+science, 18 security+AI, 19 networking+algorithms, 20 gamedev+software engineering.
   Source texts for new-batch.ps1 are not kept in the repo; edit batches via apply-ops.ps1 from now on.
 
 ## Tools
