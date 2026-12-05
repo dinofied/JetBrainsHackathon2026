@@ -3,7 +3,7 @@
 Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
 
 ## Quick start (new Thinker)
-- State: 200 questions (batches 01-20), all `reviewed: true`, in `questions.json`. Batches 06-20 (150 questions) are on branch thinker/more-questions, PR #2, until it is merged. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
+- State: 200 questions (batches 01-08, 11-25; 09 and 10 were removed), all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
   the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
 - Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
   ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
@@ -35,25 +35,28 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
 | Batch | IDs | Reviewed |
 |---|---|---|
 | 01 | lang-gc-001, os-linuxcmd-001, web-httpstatus-001, jb-product-001, algo-sort-001, tools-gitcmd-001, data-dbms-001, web-jsfw-001, net-protocol-001, algo-ds-001 | YES |
-| 02 | web-cssprop-001, web-htmltag-001, py-builtin-001, lang-javakw-001, se-designpattern-001, cloud-aws-001, os-name-001, tools-cicd-001, tools-testfw-001, tools-pkgmgr-001 | YES |
-| 03 | lang-kotlinkw-001, os-distro-001, web-browser-001, se-paradigm-001, data-sqlkw-001, data-format-001, devops-container-001, algo-graph-001, sec-crypto-001, py-library-001 | YES |
-| 04 | net-port-001, web-httpheader-001, lang-compiled-001, web-jsarray-001, kotlin-stdlib-001, tools-editor-001, sec-webvuln-001, hw-cpuarch-001, ai-mlalgo-001, gamedev-engine-001 | YES |
-| 05 | cloud-provider-001, tools-buildtool-001, os-wincmd-001, lang-any-001, tools-shell-001, data-imgformat-001, apache-project-001, sec-tool-001, ai-llm-001, lang-jvm-001 | YES |
-| 06 | hw-component-001, hw-peripheral-001, tech-company-001, web-site-001, web-socialmedia-001, tools-messaging-001, web-searchengine-001, hw-console-001, data-fileext-001, hw-keyboardkey-001 | PR #2 (human review) |
-| 07 | lang-datatype-001, se-jobrole-001, hw-port-001, hw-storage-001, net-wireless-001, tools-office-001, tools-videocall-001, tools-design-001, cloud-storage-001, tech-person-001 | PR #2 (human review) |
-| 08 | web-cssunit-001, web-csscolor-001, web-httpmethod-001, web-cms-001, web-server-001, web-jsruntime-001, web-cssfw-001, web-domevent-001, web-htmlattr-001, web-jsstring-001 | PR #2 (human review) |
-| 09 | lang-pythonkw-001, lang-jskw-001, lang-ckw-001, lang-cskw-001, lang-gokw-001, lang-rustkw-001, py-exception-001, py-strmethod-001, py-dunder-001, lang-functional-001 | PR #2 (human review) |
-| 10 | java-class-001, java-exception-001, java-annotation-001, java-framework-001, kotlin-lib-001, kotlin-coroutines-001, jb-refactoring-001, jb-toolwindow-001, java-collection-001, kotlin-type-001 | PR #2 (human review) |
-| 11 | os-concept-001, os-filesystem-001, os-linuxdir-001, os-signal-001, os-version-001, tools-terminal-001, tools-vim-001, os-schedalgo-001, os-windowsapp-001, os-macapp-001 | PR #2 (human review) |
-| 12 | tools-vcs-001, tools-githost-001, tools-linter-001, tools-debugger-001, tools-pm-001, tools-docs-001, devops-dockercmd-001, devops-k8s-001, devops-iac-001, devops-monitoring-001 | PR #2 (human review) |
-| 13 | devops-virt-001, devops-mq-001, cloud-gcp-001, cloud-azure-001, cloud-concept-001, web-bundler-001, tools-apitool-001, sec-passwordmgr-001, web-apistyle-001, web-nodemodule-001 | PR #2 (human review) |
-| 14 | data-sqlfunc-001, data-dbconcept-001, data-viz-001, data-compression-001, data-mediaformat-001, data-encoding-001, data-orm-001, data-nosql-001, data-unit-001, data-spreadsheetfunc-001 | PR #2 (human review) |
-| 15 | hw-laptopbrand-001, hw-gadget-001, hw-smarthome-001, hw-wearable-001, hw-phonemodel-001, hw-chipline-001, hw-audiobrand-001, hw-camerabrand-001, tech-ev-001, tech-streaming-001 | PR #2 (human review) |
-| 16 | math-prime-001, math-square-001, math-shape-001, math-solid-001, math-constant-001, math-mathematician-001, math-branch-001, math-theorem-001, math-numbertype-001, math-bignumber-001 | PR #2 (human review) |
-| 17 | sci-element-001, phys-unit-001, phys-physicist-001, sci-solarsystem-001, phys-quantity-001, phys-particle-001, sci-energysource-001, phys-law-001, tech-invention-001, phys-siprefix-001 | PR #2 (human review) |
-| 18 | sec-malware-001, sec-auth-001, sec-famoushack-001, ai-chatbot-001, ai-company-001, ai-concept-001, ai-imagegen-001, ai-framework-001, tech-robot-001, sec-habit-001 | PR #2 (human review) |
-| 19 | net-tld-001, net-telecom-001, net-concept-001, net-device-001, net-tool-001, algo-famous-001, algo-problem-001, tech-acronym-001, tech-email-001, tech-payment-001 | PR #2 (human review) |
-| 20 | game-famous-001, game-genre-001, game-character-001, game-platform-001, gamedev-term-001, gamedev-graphicsapi-001, se-methodology-001, se-testingtype-001, se-license-001, se-principle-001 | PR #2 (human review) |
+| 02 | web-cssprop-001, web-htmltag-001, se-designpattern-001, cloud-aws-001, os-name-001, tools-cicd-001, tools-testfw-001, tools-pkgmgr-001 | YES |
+| 03 | os-distro-001, web-browser-001, se-paradigm-001, data-sqlkw-001, data-format-001, devops-container-001, algo-graph-001, sec-crypto-001, py-library-001 | YES |
+| 04 | net-port-001, tools-editor-001, sec-webvuln-001, ai-mlalgo-001, gamedev-engine-001 | YES |
+| 05 | cloud-provider-001, tools-buildtool-001, os-wincmd-001, lang-any-001, tools-shell-001, data-imgformat-001, sec-tool-001, ai-llm-001 | YES |
+| 06 | hw-component-001, hw-peripheral-001, tech-company-001, web-site-001, web-socialmedia-001, tools-messaging-001, web-searchengine-001, hw-console-001, data-fileext-001, hw-keyboardkey-001 | PR #2 (merged) |
+| 07 | lang-datatype-001, se-jobrole-001, hw-port-001, hw-storage-001, net-wireless-001, tools-office-001, tools-videocall-001, tools-design-001, cloud-storage-001, tech-person-001 | PR #2 (merged) |
+| 08 | web-cssunit-001, web-csscolor-001, web-httpmethod-001, web-cms-001, web-server-001, web-jsruntime-001, web-cssfw-001 | PR #2 (merged) |
+| 11 | os-concept-001, os-filesystem-001, os-version-001, tools-terminal-001, os-windowsapp-001, os-macapp-001 | PR #2 (merged) |
+| 12 | tools-vcs-001, tools-githost-001, tools-linter-001, tools-pm-001, tools-docs-001, devops-iac-001, devops-monitoring-001 | PR #2 (merged) |
+| 13 | devops-virt-001, cloud-concept-001, tools-apitool-001, sec-passwordmgr-001, web-apistyle-001 | PR #2 (merged) |
+| 14 | data-dbconcept-001, data-viz-001, data-compression-001, data-mediaformat-001, data-nosql-001, data-unit-001, data-spreadsheetfunc-001 | PR #2 (merged) |
+| 15 | hw-laptopbrand-001, hw-gadget-001, hw-smarthome-001, hw-wearable-001, hw-phonemodel-001, hw-chipline-001, hw-audiobrand-001, hw-camerabrand-001, tech-ev-001, tech-streaming-001 | PR #2 (merged) |
+| 16 | math-prime-001, math-square-001, math-shape-001, math-solid-001, math-constant-001, math-mathematician-001, math-branch-001, math-theorem-001, math-numbertype-001, math-bignumber-001 | PR #2 (merged) |
+| 17 | sci-element-001, phys-unit-001, phys-physicist-001, sci-solarsystem-001, phys-quantity-001, phys-particle-001, sci-energysource-001, phys-law-001, tech-invention-001, phys-siprefix-001 | PR #2 (merged) |
+| 18 | sec-malware-001, sec-auth-001, sec-famoushack-001, ai-chatbot-001, ai-company-001, ai-concept-001, ai-imagegen-001, ai-framework-001, tech-robot-001, sec-habit-001 | PR #2 (merged) |
+| 19 | net-tld-001, net-telecom-001, net-concept-001, net-device-001, net-tool-001, algo-famous-001, algo-problem-001, tech-acronym-001, tech-email-001, tech-payment-001 | PR #2 (merged) |
+| 20 | game-famous-001, game-genre-001, game-character-001, game-platform-001, gamedev-term-001, se-methodology-001, se-testingtype-001, se-principle-001 | PR #2 (merged) |
+| 21 | tech-phoneapp-001, hw-phonebrand-001, tech-emoji-001, tech-badpassword-001, tech-slang-001, tech-online-001, tech-smart-001, tech-retro-001, hw-computertype-001, hw-appliance-001, tech-phonefeature-001 | thinker/easy-questions (human review) |
+| 22 | tech-uielement-001, tech-menuaction-001, tech-problem-001, tech-doubleword-001, tech-mascot-001, tech-google-001, tech-apple-001, tech-microsoft-001, tech-amazon-001, web-shopping-001 | thinker/easy-questions (human review) |
+| 23 | tech-travelapp-001, web-sitetype-001, web-learning-001, web-socialfeature-001, tech-product-001, tech-opensource-001, tech-movie-001, tech-city-001, prog-concept-001, web-webtech-001 | thinker/easy-questions (human review) |
+| 24 | game-mobile-001, game-board-001, game-item-001, tech-gesture-001, web-devsite-001, ai-use-001, sci-scientist-001, sci-space-001, sci-weather-001, sci-lab-001 | thinker/easy-questions (human review) |
+| 25 | sci-body-001, sci-spaceobject-001, sci-branch-001, sci-color-001, math-operation-001, math-time-001, math-measure-001, tech-ware-001, tech-food-001 | thinker/easy-questions (human review) |
 
 Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent). Next message: when completeness pass is done.
 
@@ -66,7 +69,32 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 3. DONE: messaged the Coordinator after the completeness pass.
 4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build → commit on a branch + PR → after merge the host runs tools/deploy-live.ps1.
 
-## Done, awaiting review: expansion to 200 questions (branch thinker/more-questions, draft PR #2)
+## Done, awaiting review: easier questions (branch thinker/easy-questions)
+- User request (2026-12-05): cull oddly specific questions, especially programming-language ones, and add easy questions
+  with large answer pools. Total stays at 200.
+- Removed 50: all language keyword questions (Java, Kotlin, Python, JS, C, C#, Go, Rust), Python builtins/exceptions/
+  string methods/dunders, Java classes/exceptions/annotations/collections/frameworks, Kotlin stdlib/libs/coroutines/types,
+  JS array/string methods, Node modules, compiled/JVM/functional languages, HTTP headers, DOM events, HTML attributes,
+  CPU architectures, Apache projects, Linux dirs, Unix signals, Vim, CPU scheduling, debuggers, Docker commands,
+  Kubernetes kinds, message queues, GCP, Azure, bundlers, SQL functions, encodings, ORMs, graphics APIs, licenses.
+  Batches 09 and 10 are gone completely. Kept lang-gc-001 on purpose: server/test/server.test.js uses it.
+- Added 50 (batches 21-25, 62-497 answers each): phone apps/brands/features, emoji, bad passwords, internet slang,
+  things people do online, smart ___, retro tech, kinds of computer, appliances, UI elements, menu actions, computer
+  problems, computer words that are everyday words, tech mascots, Google/Apple/Microsoft/Amazon products, shopping,
+  travel apps, website types, learning sites, social media features, famous tech products, open-source projects,
+  tech movies, tech cities, basic programming concepts, web technologies, mobile/board games, game items, gestures,
+  developer sites, what AI can do, scientists, space missions, weather, lab equipment, body parts, things in space,
+  science branches, colors, math operations, time units, measuring tools, "-ware" words, food-named tech.
+- Rarity: written in familiarity order, then long runs spread upward in list order (per question, caps 50/80/90/100
+  for rarity 2-5; tighter 30/40/40/40 or 15/20/20/20 for lists written flat) so obscure answers still score 4-6.
+- Checked: build.ps1, a Python copy of the server's normalize() for collisions after normalization (aliases that
+  normalize to nothing, like math symbols, were dropped), the moderation word list, the real matcher, `npm test` (20/20).
+- For the Architect: moderation.js substring 'twat' blocks typo'd "smartwatch"/"wristwatch"/"Sweetwater", 'fuk'
+  blocks "Fukuoka", 'boob' blocks "haboob", 'pedo' blocks "pedology". Exact matches are unaffected (moderation only runs
+  when the match is not exact), so it only hits misspellings. Suggest adding these to ALLOW.
+- Next: push and open the PR when the user says so; apply review feedback with apply-ops.ps1. Do not merge.
+
+## Done (merged as PR #2): expansion to 200 questions (branch thinker/more-questions, draft PR #2)
 - User request (2026-12-05): add questions to every category, both really easy and harder ones; max 200 questions in total
   (so up to 150 new); as many answers as possible, each with a rarity. Overrides the Coordinator's earlier "no new
   batches beyond 50".

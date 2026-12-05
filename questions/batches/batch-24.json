@@ -252,7 +252,6 @@
         { "text": "Hungry Hungry Hippos", "aliases": [], "rarity": 2 },
         { "text": "Sorry!", "aliases": [], "rarity": 2 },
         { "text": "Werewolf", "aliases": ["mafia"], "rarity": 2 },
-        { "text": "Secret Hitler", "aliases": [], "rarity": 3 },
         { "text": "Coup", "aliases": [], "rarity": 3 },
         { "text": "Love Letter", "aliases": [], "rarity": 3 },
         { "text": "Skip-Bo", "aliases": ["skip bo"], "rarity": 3 },
