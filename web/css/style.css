@@ -131,6 +131,10 @@ body {
 .end-card { width: 100%; text-align: center; position: relative; z-index: 2; }
 .end-img { width: 60vw; max-width: 240px; height: auto; }
 .end-title { font-size: 42px; font-weight: 900; margin: 8px 0; line-height: 1; }
+.end-rank {
+  display: inline-block; margin: 6px 0 12px; padding: 8px 16px; font-size: 20px; font-weight: 900; color: var(--ink);
+  background: var(--yellow); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink);
+}
 .end-text { font-size: 18px; font-weight: 700; margin: 0 0 22px; line-height: 1.35; color: #F0EAFF; }
 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; border: 2px solid var(--ink); border-radius: 2px; }

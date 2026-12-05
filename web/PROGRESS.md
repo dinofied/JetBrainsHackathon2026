@@ -5,9 +5,10 @@ Last updated: 2026-12-05
 ## Start here (new owner of /web)
 - Repo: github.com/dinofied/JetBrainsHackathon2026 (public). Roles, ownership and git workflow: `AGENTS.md` at the
   repo root; game rules + API contract: `COORDINATION.md`. Only edit `/web`.
-- Contacts: the Coordinator (session "Coordinator (Gupta)", formerly edge-case-dd) owns contracts and git. On the
-  original machine all agents share one checkout: **do not checkout/switch branches, commit or push**; ask the
-  Coordinator to commit. Do not add the Kodee guidelines PDF or the mascot zip to the repo.
+- Contacts: the Coordinator owns contracts and git (round 2: session `jetbrains-hakaton-slipstream-a9`).
+  Round 2 runs in separate worktrees: the Worker works in `E:slipstream-worker` on `worker/tv-leaderboard`,
+  commits and pushes only that branch, never pushes to `main`, never merges. Do not add the Kodee guidelines PDF or
+  the mascot zip to the repo.
 - Quick start: run the server (`cd server && npm start`), open `http://localhost:8080/` (game), `/?mock=1`
   (offline mock), `/tv` (booth screen). No build step, no npm install for `/web`.
 
@@ -20,7 +21,7 @@ Last updated: 2026-12-05
 | `js/api.js` | HTTP client; `?mock=1`, `?api=` switches; server clock offset. |
 | `js/mock.js` | In-browser mock server (same contract). |
 | `js/scene.js` | World art, Kodee rig, bug, all animations (`runKodee`, `crawlBug`, `setNervous`, `eat`, `celebrate`). Palette in `C`. |
-| `tv/*` | Booth TV attract screen + QR. |
+| `tv/*` | Booth TV: QR (from `/api/info`), live Top 10 (`/api/leaderboard`), "Running now" (`?live=1`), TV mock. |
 | `assets/kodee/` | Official Kodee files (unmodified copies). |
 | `vendor/` | `gsap.min.js` (3.15.1), `qrcode.js` (qrcode-generator 2.0.4). |
 
@@ -35,10 +36,48 @@ to force it globally, set `var LIMBS = false;` in `js/scene.js` and bump `?v=`.
 - qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
 - Bug, Kotlin Island world, UI: original work for this project.
 
-## Current directive (from the user via the Coordinator, 2026-12-05)
-- Core is done. **No new polish work.** Stay idle until the Coordinator sends real-phone feedback, then fix
-  only what it requires. (Mascot decisions are resolved; the user confirmed the app works on their phone.)
-- The server is final and ships **without Mellum** (fallback judge). No frontend impact.
+## Current directive (2026-12-05): round 2
+Implement "Brief: Worker, round 2" in `COORDINATION.md` (contract: "Leaderboard, saved games and join URL").
+The server ships **without Mellum** (fallback judge); no frontend impact.
+
+### Round 2 status
+| Brief item | Status |
+|---|---|
+| 1. QR address from `?url=` / `/api/info` / `location.origin`, 60 s refresh, click-to-cycle candidates | done (mock) |
+| 2. TV layout: title, QR card, Top 10 panel, footer, empty board, demo chase behind | done (mock, 1920×1080 + 1280×720) |
+| 3. Poll `/api/leaderboard` every 3 s, redraw on `version` change, reconnecting dot | done (mock incl. `?mock=flaky`) |
+| 4. "Running now" prototype (`?live=1`) | done (mock) |
+| 6. Phone: send/save `playerId`, 409 `name_taken` message, mock implements it | done (mock, Node-tested) |
+| 7. Stretch: end screen "You're #4 on the board!" from `rank` | done (mock) |
+| 8. Test against the Architect's real server | **next** |
+
+**TV details (`tv/tv.js`)**
+- QR: `?url=` wins and skips the API. Else `GET /api/info`; list = `joinUrl` + `candidates` (deduped). The saved
+  choice (localStorage `edgecase.tv.joinUrl`, try/catch) is used if it is still in the list. Clicking the URL under
+  the QR cycles through the list (shows "address 1 of 3 · click to switch" only when there are several). Refresh
+  every 60 s; while `/api/info` has never answered, retry every 5 s and show `location.origin` meanwhile. The red
+  localhost warning appears only when the chosen address is localhost.
+- Board: `GET /api/leaderboard?limit=10` every 3 s (next poll starts after the previous one ends, 5 s timeout).
+  Redraw only when `version` changes. Errors keep the last board and show a blinking pink dot next to "Top 10".
+  Rows: rank badge (gold/silver/bronze for 1–3), name (ellipsis), "🏆 9 turns" for winners or "step 17".
+  Footer "57 games played · 6 escaped the bug" (hidden while 0 games). Empty: "Be the first on the board!".
+  All text via `textContent` (names are user input).
+- `?live=1`: up to 5 `live` rows replace the 3 "how to play" steps while games run ("Marko" / "step 18 · bug 2
+  behind", pink when the bug is ≤ 4 behind); the steps come back when nothing is running.
+- Mock: `?mock=1` (12 results, grows every ~7 s, 2 live games), `?mock=empty`, `?mock=flaky` (2 of every 6 calls
+  fail). `?api=http://host:port` points at another origin.
+- Layout: title top-left, QR card + steps below, Top 10 panel right (44vw), all vh-based; rows 5vh (54 px at 1080p).
+  Portrait-ish screens (`max-aspect-ratio: 4/3`) stack QR above the board and hide the steps.
+
+**Phone details**
+- `js/app.js`: `playerId` read from localStorage `edgecase.playerId` at load (try/catch), sent with
+  `POST /api/game`, replaced by the response's `playerId` (saved in try/catch; kept in memory if storage fails).
+  409 `name_taken` → "Alex is already on the board. Add an initial, like Alex P." and the name field is focused.
+  End screen: `showRank(gameId)` fetches `GET /api/game/:id` and shows a yellow "You’re #4 on the board!" pill
+  when `rank` is a number.
+- `js/mock.js`: issues a `playerId` when missing/invalid (16–64 of `A–Z a–z 0–9 _ -`); `name_taken` when the
+  normalized name belongs to another playerId's game; the name "Alex" is always taken (test hook, like "badword");
+  `rank` on finished games from a best-run-per-player board.
 
 ## Status
 **Playable end to end** against both the in-browser mock (`?mock=1`) and the real server (`/api`, Architect's
@@ -82,7 +121,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
   3 steps, white QR card on the right. Background = the same Scene (`new Scene(host, { minVw: 1400 })` so the
   characters stay in the clear lower band) running an endless demo chase: Kodee leaps, bug crawls, nervous
   state when close, celebrate + reset at step 26. Never catches him. Page self-reloads every 30 min.
-- Static, no API. A live "recent wins" ticker would need a new endpoint (ask Coordinator).
+- Round 2 replaced the static version: see "Round 2 status" above.
 - `Scene(host, opts)`: new `opts.minVw` (default 620 for phones).
 
 ### In progress / next steps
@@ -94,7 +133,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=8` (tv files have their own `?v=`).
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=9` (tv files have their own `?v=`:
+   tv.css v=2, tv.js v=3).
 
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
@@ -103,6 +143,10 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
   from disk (file:// auto-uses the mock). (On the original machine Node was not on the worker session's PATH;
   the server ran in the Architect's session.)
 - Reset a stuck game: `localStorage.clear()` in the console.
+- TV without a server: `/tv?mock=1`, `/tv?mock=empty`, `/tv?mock=flaky`, add `&live=1` for "Running now".
+  Screenshots: headless Chrome `--window-size=1920,1080 --virtual-time-budget=4000 --screenshot=…`.
+- TV/phone against the Architect's server: in `E:slipstream-architectserver` run with
+  `WEB_DIR=E:slipstream-workerweb PORT=<free port> npm start`, open `http://localhost:<port>/tv`.
 
 ## Decisions (and why)
 - **Animation tool: GSAP 3.15.1 driving inline SVG** (`vendor/gsap.min.js`, downloaded from the npm registry

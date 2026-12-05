@@ -40,7 +40,11 @@
 
   window.EdgeApi = {
     isMock: useMock,
-    createGame: function (name) { return http('POST', '/api/game', { name: name }); },
+    createGame: function (name, playerId) {
+      var body = { name: name };
+      if (playerId) body.playerId = playerId;
+      return http('POST', '/api/game', body);
+    },
     getGame: function (id) { return http('GET', '/api/game/' + encodeURIComponent(id)); },
     getQuestion: function (id) { return http('GET', '/api/game/' + encodeURIComponent(id) + '/question'); },
     answer: function (id, questionId, answer) {
