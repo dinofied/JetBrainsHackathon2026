@@ -114,4 +114,4 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - Turn history records `wrongTries`. Unmatched-answer logging is unchanged (every wrong try is still logged by the judge).
 - The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
   `[rejected answer hidden]` (review point 3 on PR #7).
-- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`., `text of rejected answers never reaches the log`.
+- Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
