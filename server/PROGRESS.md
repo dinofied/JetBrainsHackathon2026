@@ -33,7 +33,7 @@ DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, 
 - `src/info.js` `joinInfo()`: PUBLIC_URL → Host header (not localhost/127.x/::1/0.0.0.0; honours `x-forwarded-proto`)
   → LAN IPv4 (Wi-Fi/Ethernet names first, other, then virtual: vEthernet/WSL/Hyper-V/VirtualBox/VMware/Docker/
   Tailscale…, then 169.254.x) → `http://localhost:PORT/` with `source: "localhost"` only if nothing else exists.
-- Endpoints: `GET /api/leaderboard?limit=` (version = counter bumped when the JSON for that limit changes),
+- Endpoints: `GET /api/leaderboard?limit=` (version = counter starting at the process start time, bumped when the JSON for that limit changes),
   `GET /api/info`, `POST /api/admin/leaderboard/reset`, `rank` on `GET /api/game/:id` (only once over),
   `POST /api/game` takes/returns `playerId` (16–64 of `[A-Za-z0-9_-]`, else a new 22-char one), `/api/health` has `board`.
 - `start-booth.cmd` (repo root, CRLF): checks Node ≥ 20 (else a message with the nodejs.org link), if the server

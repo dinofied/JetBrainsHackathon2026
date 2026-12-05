@@ -19,7 +19,8 @@ const MIME = {
 
 function createApp({ games, judge, questions, config, log = console, leaderboard = null, storage = null }) {
   // GET /api/leaderboard `version`: bumped whenever the response for a given limit differs from the last one served.
-  let boardVersion = 0;
+  // Starts at the process start time, so a TV never sees a version from before a restart again.
+  let boardVersion = Date.now();
   const lastBoard = new Map(); // limit -> { json, version }
 
   function boardTotals() {

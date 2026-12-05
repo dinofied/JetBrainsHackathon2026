@@ -257,6 +257,7 @@ test('HTTP: /api/leaderboard, /api/info, rank, reset, health', async () => {
     assert.deepEqual(Object.keys(b).sort(), ['boardStartedAt', 'entries', 'live', 'totals', 'version']);
     assert.deepEqual(b.totals, { games: 1, wins: 0, playing: 0 });
     const v1 = b.version;
+    assert.ok(v1 > Date.now() - 60_000, 'version is unique per process, not restarting at 0');
     assert.equal((await call('GET', '/api/leaderboard'))[1].version, v1, 'unchanged board keeps its version');
 
     [s, b] = await call('POST', '/api/game', { name: 'Marko' });
