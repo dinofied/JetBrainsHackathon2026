@@ -41,7 +41,6 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
 | 05 | cloud-provider-001, tools-buildtool-001, os-wincmd-001, lang-any-001, tools-shell-001, data-imgformat-001, apache-project-001, sec-tool-001, ai-llm-001, lang-jvm-001 | YES |
 
 Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent). Next message: when completeness pass is done.
-Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd); send all messages there. Architect = edge-case-bb.
 
 ## Next steps (priorities from Coordinator: lean, no new batches beyond 50)
 1. DONE: 50 reviewed (batches 01-05).
@@ -49,7 +48,7 @@ Coordinator address: session renamed to "Coordinator (Gupta)" (was edge-case-dd)
    os-linuxcmd (388), jb-product (65), net-protocol (138), lang-javakw (71, incl. contextual keywords), py-builtin (75),
    web-htmltag (137), web-cssprop (202), data-sqlkw (177), cloud-aws (192). Ops files kept in questions/ops/ for reference.
    Possible next: same pass on open-ended questions, if the Coordinator asks; otherwise live-event triage.
-3. DONE: messaged Coordinator (Gupta) after the completeness pass.
+3. DONE: messaged the Coordinator after the completeness pass.
 4. During the event: triage.ps1 → add valid unmatched answers via an ops file → build → commit on a branch + PR → after merge the host runs tools/deploy-live.ps1.
 
 ## In progress: expansion to up to 200 questions (branch thinker/more-questions, draft PR)

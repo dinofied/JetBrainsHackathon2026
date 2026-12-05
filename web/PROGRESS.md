@@ -5,7 +5,7 @@ Last updated: 2026-12-05
 ## Start here (new owner of /web)
 - Repo: github.com/dinofied/JetBrainsHackathon2026 (public). Roles, ownership and git workflow: `AGENTS.md` at the
   repo root; game rules + API contract: `COORDINATION.md`. Only edit `/web`.
-- Contacts: the Coordinator (session "Coordinator (Gupta)", formerly edge-case-dd) owns contracts and git. On the
+- Contacts: the Coordinator (see AGENTS.md) owns contracts and git. On the
   original machine all agents share one checkout: **do not checkout/switch branches, commit or push**; ask the
   Coordinator to commit. Do not add the Kodee guidelines PDF or the mascot zip to the repo.
 - Quick start: run the server (`cd server && npm start`), open `http://localhost:8080/` (game), `/?mock=1`
