@@ -2,8 +2,13 @@
 
 Read `../COORDINATION.md` first (rules, API contract + approved clarifications, schema). This file is the server's state.
 
-Contacts (Claude sessions on this machine, via SendMessage): Coordinator = **"Coordinator (Gupta)"** (renamed from
-edge-case-dd; send everything there), Worker = edge-case-4f, Thinker = edge-case-86.
+Contacts (Claude sessions on the original dev machine, via SendMessage): Coordinator = **"Coordinator (Gupta)"** (renamed
+from edge-case-dd; send everything there), Worker = edge-case-4f, Thinker = edge-case-86. Teammates on other machines:
+see `../AGENTS.md` for roles and the git workflow. On the shared checkout, never checkout/commit/push yourself; the
+Coordinator handles git. Never put secrets in tracked files (`server/data/` is gitignored; the admin token lives there).
+
+Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm start`. The admin token is not in git:
+create `server/data/admin-token.txt` with any random string (or set `ADMIN_TOKEN`) to enable `/api/admin/unmatched`.
 
 ## Status (2026-12-05)
 **Decision (user): ship WITHOUT Mellum for now.** The default judge is the list-matching fallback. Mellum stays implemented
@@ -44,7 +49,8 @@ DONE
 IN PROGRESS / WAITING
 - Nothing blocking. Thinker is expanding lists (ETA 1–2h); hot reload picks them up.
 - **User decision: no models for now; we ship without Mellum.** Downloads stopped. Partial GGUFs (~0.6 GB each, resumable
-  with `curl -C -`) are in `C:\Users\Dino\models`; Ollama is installed but unused. Mellum code stays in the repo, off by default.
+  with `curl -C -`) are in `%USERPROFILE%\models` on the original dev machine; Ollama is installed there but unused.
+  Mellum code stays in the repo, off by default.
 
 NEXT
 1. Act on the Thinker's answer (e.g. support whatever they propose; a schema change goes via the Coordinator).
