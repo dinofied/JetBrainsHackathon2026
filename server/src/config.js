@@ -40,6 +40,8 @@ module.exports = {
   playerStart: 0,
   bugStart: -5,
   gameTtlMs: int('GAME_TTL_MS', 2 * 60 * 60 * 1000),
+  // After a restart, an open question whose deadline ran out during the downtime gets this much time.
+  restoreMinMs: int('RESTORE_MIN_MS', 10_000),
   // Board and saved games (results.jsonl, games.json, board.json, archive/). Gitignored.
   dataDir: process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(SERVER_DIR, 'data'),
   // games.json is written at most this long after a change.

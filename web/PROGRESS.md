@@ -35,7 +35,24 @@ to force it globally, set `var LIMBS = false;` in `js/scene.js` and bump `?v=`.
 - qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
 - Bug, Kotlin Island world, UI: original work for this project.
 
-## Current directive (2026-12-05): round 2
+## Timer fix (2026-12-06, branch `worker/timer-sync`)
+"Brief: Worker, timer fix" in `COORDINATION.md` (contract: "Server clock", PR #24; server side: `architect/timer-sync`).
+- **Bug 1, refresh showed extra time:** the clock offset was only guessed from a fresh question ("it has ~30 s"), and
+  a refresh reset it to 0. A phone 30 s behind the server showed 51 s after a refresh (reproduced with the old code).
+  Now `js/api.js` sets `offset = serverNow - midpoint(send, receive)` on **every** response with `serverNow` (top level,
+  or in `question` for `GET /api/game/:id`). The old 30 s guess runs only if no response ever had `serverNow` (older server).
+- **Bug 2, server restart mid-turn:** the phone sat at 0 and re-POSTed every 250 ms. Now `tryAgain` adopts a later
+  `res.deadline`; if the countdown had already ended it clears `timedOut`, re-enables the input, restarts the
+  countdown and says "Back online. You have a few more seconds!" (only when nothing was typed). The ring still uses 30 s.
+- `js/mock.js`: `serverNow` on question, game question and retry; `?skew=30` runs the mock's clock 30 s ahead of the
+  phone; `EdgeMock.restart()` in the console applies the restart rule (passed deadline → now + 10 s); latency is now
+  split before/after the reply like a real round trip. Phone scripts bumped to `?v=11` (`mock.js`, `api.js`, `app.js`).
+- **Tested** (headless Chrome over CDP, `Date.now` faked): mock with `?skew=30` and the Architect's server (5f4c7ac +
+  8cefdb9, scratch `DATA_DIR`, free port, stopped afterwards) with the phone 30 s behind and 30 s ahead: 24 s left →
+  refresh → 21 s. Server stopped at ~21 s, restarted 3 s after the deadline: one answer POST after it came back, the
+  countdown showed 8 s and continued, a wrong answer got "try again", and the turn ended as a timeout at the new deadline.
+
+## Round 2 (2026-12-05, merged in PR #10)
 Implement "Brief: Worker, round 2" in `COORDINATION.md` (contract: "Leaderboard, saved games and join URL").
 The server ships **without Mellum** (fallback judge); no frontend impact.
 
@@ -113,7 +130,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `index.html` — all screens (name, game HUD + minimap + scene + question/result panel, end screen). No build step.
 - `css/style.css` — phone-first portrait, flat bold style, 60px touch targets, `100dvh`, safe-area insets.
 - `js/api.js` — client for the HTTP API. Real server by default (same origin); `?mock=1` = mock; `file://` = mock;
-  `?api=http://host:port` = other origin. Server-clock offset estimate from the first deadline of each fresh question.
+  `?api=http://host:port` = other origin. Server-clock offset from `serverNow` on every response that has it (fallback: the ~30 s guess on a fresh question).
 - `js/mock.js` — in-browser mock of the contract **incl. the clarifications** (turn = completed turns, 0 at start;
   matched/rarity null/0 unless correct; bug doesn't move on winning turn; `{error: code}` errors; GET /game returns
   name, lastResult, question). Games persist in localStorage so reload/reconnect can be tested. Typing "badword"
@@ -151,8 +168,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `Scene(host, opts)`: new `opts.minVw` (default 620 for phones).
 
 ### In progress / next steps
-0. Round 2: branch pushed, waiting for Coordinator review. After review: export the session log if asked
-   (`logs/` is the Coordinator's folder). Backlog: highlight animation for a new top-10 entry.
+0. Timer fix: PR open, waiting for review (depends on #24 and the Architect's `architect/timer-sync`).
+   Backlog: highlight animation for a new top-10 entry.
 1. (done) Win path.
 2. Real phone: the user confirmed the app works on their phone. Detailed feedback, if any, comes via the
    Coordinator; fix only what it requires.
@@ -161,9 +178,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=10` (tv files have their own `?v=`:
-   tv.css v=3, tv.js v=5).
-
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=16` (tv files have their own `?v=`:
+   tv.css v=5, tv.js v=8, qrcode.js v=2). Never reuse a number across branches: cached forever.
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
@@ -220,3 +236,19 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `GOAL = 23` in `scene.js`, `app.js`, `mock.js`. Track, lighthouse, FINISH flag, bollards and scenery follow GOAL;
   signpost 25 removed, promenade lamps moved to 21–22. Texts in `index.html`, `tv/index.html` and the end screen say 23.
   TV demo celebrates at GOAL - 4.
+
+## Change 2026-12-06: skip and restart buttons (PR from feature/skip-and-restart, user's request)
+- **Skip question** link under the answer field (`#skip-go`): `POST …/skip`; shows the result card with verdict
+  "Skipped" (Kodee +0, the bug moves). Disabled while an answer is being judged.
+- **↻ restart** button in the HUD (`#restart-go`): asks for confirmation, then `POST …/abandon` and creates a new game
+  with the same name (`newGame()` in `app.js`, shared with the name form). Late responses from the old game are ignored
+  (`game.id`/`game.question` checks, `game.epoch`). Disabled once the run has ended. The mock (`?mock=1`) supports both.
+- Asset version bumped to `?v=14` (after merging main incl. win at 23; now v=16 after #14). Needs a check on a real phone (button sizes, the confirm dialog).
+
+## Change 2026-12-06: rate limits and the countdown after a reload (branch worker/handle-rate-limits, PR #14)
+- **429/503:** `api.js` waits `Retry-After` (default 2 s, max 10 s) and retries up to 3 times, with a
+  "Busy, retrying…" toast. On resume (`boot()`), only `404 game_not_found` drops the saved game; network
+  errors, 429/503 and 5xx keep it and retry after 3 s.
+- **Countdown after a reload (host's bug):** the helper's HTTP `Date`-header clock estimate was dropped when merging
+  main: main (#24–#26) now syncs the offset from `serverNow` on every deadline response, which fixes the same bug
+  exactly. The display cap at 30 s in `app.js` stays.

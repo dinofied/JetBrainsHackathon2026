@@ -11,7 +11,7 @@
         { "text": "JavaScript", "aliases": ["js", "java script", "javascipt", "javasript", "javscript", "ecmascript"], "rarity": 1 },
         { "text": "C#", "aliases": ["c sharp", "csharp", "c #", "c-sharp"], "rarity": 2 },
         { "text": "Go", "aliases": ["golang", "go lang"], "rarity": 3 },
-        { "text": "Kotlin", "aliases": ["kt", "kotln", "kotlen", "kotlinn"], "rarity": 3 },
+        { "text": "Kotlin", "aliases": ["kt", "kotln", "kotlen", "kotlinn"], "rarity": 3, "jetbrains": true },
         { "text": "Ruby", "aliases": ["rb", "rubi"], "rarity": 3 },
         { "text": "TypeScript", "aliases": ["ts", "type script", "typescirpt", "typscript"], "rarity": 3 },
         { "text": "PHP", "aliases": ["php7", "php8"], "rarity": 3 },
@@ -62,6 +62,7 @@
         { "text": "Apex", "aliases": [], "rarity": 6 },
         { "text": "GDScript", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Kotlin/Native has its own garbage collector, so Kotlin manages memory for you even on iOS, where there is no JVM.",
       "reviewed": true
     },
     {
@@ -458,6 +459,7 @@
         { "text": "chkconfig", "aliases": [], "rarity": 6 },
         { "text": "update-rc.d", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs have a built-in terminal: press Alt+F12 (Option+F12 on macOS) to open it in your project folder.",
       "reviewed": true
     },
     {
@@ -465,75 +467,76 @@
       "text": "Name a JetBrains product (IDE, tool or language).",
       "category": "jetbrains",
       "answers": [
-        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "intellj", "intellij idea ultimate", "intellij idea community", "intellij ultimate", "intellij community", "community edition", "ultimate"], "rarity": 1 },
-        { "text": "PyCharm", "aliases": ["py charm", "pycharm community", "pycharm professional", "pycharn"], "rarity": 1 },
-        { "text": "Kotlin", "aliases": ["kotlin lang", "kotlin language"], "rarity": 2 },
-        { "text": "WebStorm", "aliases": ["web storm", "webstrom"], "rarity": 2 },
-        { "text": "CLion", "aliases": ["c lion"], "rarity": 2 },
-        { "text": "Rider", "aliases": ["jetbrains rider"], "rarity": 3 },
-        { "text": "PhpStorm", "aliases": ["php storm", "phpstrom"], "rarity": 3 },
-        { "text": "GoLand", "aliases": ["go land"], "rarity": 3 },
-        { "text": "DataGrip", "aliases": ["data grip"], "rarity": 3 },
-        { "text": "JetBrains AI Assistant", "aliases": ["ai assistant", "jetbrains ai"], "rarity": 3 },
-        { "text": "RubyMine", "aliases": ["ruby mine"], "rarity": 4 },
-        { "text": "RustRover", "aliases": ["rust rover"], "rarity": 4 },
-        { "text": "Fleet", "aliases": ["jetbrains fleet"], "rarity": 4 },
-        { "text": "Toolbox App", "aliases": ["toolbox", "jetbrains toolbox"], "rarity": 4 },
-        { "text": "YouTrack", "aliases": ["you track"], "rarity": 4 },
-        { "text": "ReSharper", "aliases": ["re sharper", "r#"], "rarity": 4 },
-        { "text": "TeamCity", "aliases": ["team city"], "rarity": 4 },
-        { "text": "Junie", "aliases": ["jetbrains junie"], "rarity": 4 },
-        { "text": "Ktor", "aliases": ["k tor"], "rarity": 4 },
-        { "text": "JetBrains Mono", "aliases": ["jetbrains mono font"], "rarity": 4 },
-        { "text": "Aqua", "aliases": ["jetbrains aqua"], "rarity": 5 },
-        { "text": "DataSpell", "aliases": ["data spell"], "rarity": 5 },
-        { "text": "Writerside", "aliases": ["writer side"], "rarity": 5 },
-        { "text": "Space", "aliases": ["jetbrains space"], "rarity": 5 },
-        { "text": "Qodana", "aliases": [], "rarity": 5 },
-        { "text": "Mellum", "aliases": [], "rarity": 5 },
-        { "text": "Code With Me", "aliases": ["codewithme"], "rarity": 5 },
-        { "text": "Datalore", "aliases": [], "rarity": 5 },
-        { "text": "AppCode", "aliases": ["app code"], "rarity": 5 },
-        { "text": "Compose Multiplatform", "aliases": ["compose", "jetpack compose multiplatform"], "rarity": 5 },
-        { "text": "Kotlin Multiplatform", "aliases": ["kmp", "kotlin multiplatform mobile", "kmm"], "rarity": 5 },
-        { "text": "JetBrains Academy", "aliases": ["hyperskill", "academy"], "rarity": 5 },
-        { "text": "Kotlin Coroutines", "aliases": ["kotlinx.coroutines", "coroutines"], "rarity": 5 },
-        { "text": "dotPeek", "aliases": ["dot peek"], "rarity": 6 },
-        { "text": "dotTrace", "aliases": ["dot trace"], "rarity": 6 },
-        { "text": "dotMemory", "aliases": ["dot memory"], "rarity": 6 },
-        { "text": "dotCover", "aliases": ["dot cover"], "rarity": 6 },
-        { "text": "MPS", "aliases": ["meta programming system", "jetbrains mps"], "rarity": 6 },
-        { "text": "Gateway", "aliases": ["jetbrains gateway"], "rarity": 6 },
-        { "text": "Hub", "aliases": ["jetbrains hub"], "rarity": 6 },
-        { "text": "Exposed", "aliases": ["kotlin exposed"], "rarity": 6 },
-        { "text": "Grazie", "aliases": [], "rarity": 6 },
-        { "text": "ReSharper C++", "aliases": ["resharper cpp"], "rarity": 6 },
-        { "text": "JetBrains Marketplace", "aliases": ["plugin marketplace", "marketplace", "plugins"], "rarity": 6 },
-        { "text": "JetBrains Runtime", "aliases": ["jbr"], "rarity": 6 },
-        { "text": "Kotlin Notebook", "aliases": [], "rarity": 6 },
-        { "text": "Big Data Tools", "aliases": [], "rarity": 6 },
-        { "text": "Upsource", "aliases": [], "rarity": 6 },
-        { "text": "dotUltimate", "aliases": ["dot ultimate"], "rarity": 6 },
-        { "text": "IdeaVim", "aliases": [], "rarity": 6 },
-        { "text": "kotlinx.serialization", "aliases": ["kotlin serialization"], "rarity": 6 },
-        { "text": "Dokka", "aliases": [], "rarity": 6 },
-        { "text": "Amper", "aliases": [], "rarity": 6 },
-        { "text": "Kover", "aliases": [], "rarity": 6 },
-        { "text": "Koog", "aliases": [], "rarity": 6 },
-        { "text": "PyCharm Edu", "aliases": ["intellij idea edu"], "rarity": 6 },
-        { "text": "JetBrains IDE Services", "aliases": ["ide services"], "rarity": 6 },
-        { "text": "CodeCanvas", "aliases": [], "rarity": 6 },
-        { "text": "JetBrains Client", "aliases": [], "rarity": 6 },
-        { "text": "Projector", "aliases": [], "rarity": 6 },
-        { "text": "IntelliJ Platform", "aliases": ["intellij platform sdk"], "rarity": 6 },
-        { "text": "JetBrains Air", "aliases": [], "rarity": 6 },
-        { "text": "Kotlin/Wasm", "aliases": ["kotlin wasm"], "rarity": 6 },
-        { "text": "Kotlin/JS", "aliases": ["kotlin js"], "rarity": 6 },
-        { "text": "Kotlin/Native", "aliases": ["kotlin native"], "rarity": 6 },
-        { "text": "Mono font", "aliases": [], "rarity": 4 },
-        { "text": "Air", "aliases": [], "rarity": 4 },
-        { "text": "TeamCity Cloud", "aliases": [], "rarity": 5 }
+        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "intellj", "intellij idea ultimate", "intellij idea community", "intellij ultimate", "intellij community", "community edition", "ultimate"], "rarity": 1, "jetbrains": true },
+        { "text": "PyCharm", "aliases": ["py charm", "pycharm community", "pycharm professional", "pycharn"], "rarity": 1, "jetbrains": true },
+        { "text": "Kotlin", "aliases": ["kotlin lang", "kotlin language"], "rarity": 2, "jetbrains": true },
+        { "text": "WebStorm", "aliases": ["web storm", "webstrom"], "rarity": 2, "jetbrains": true },
+        { "text": "CLion", "aliases": ["c lion"], "rarity": 2, "jetbrains": true },
+        { "text": "Rider", "aliases": ["jetbrains rider"], "rarity": 3, "jetbrains": true },
+        { "text": "PhpStorm", "aliases": ["php storm", "phpstrom"], "rarity": 3, "jetbrains": true },
+        { "text": "GoLand", "aliases": ["go land"], "rarity": 3, "jetbrains": true },
+        { "text": "DataGrip", "aliases": ["data grip"], "rarity": 3, "jetbrains": true },
+        { "text": "JetBrains AI Assistant", "aliases": ["ai assistant", "jetbrains ai"], "rarity": 3, "jetbrains": true },
+        { "text": "RubyMine", "aliases": ["ruby mine"], "rarity": 4, "jetbrains": true },
+        { "text": "RustRover", "aliases": ["rust rover"], "rarity": 4, "jetbrains": true },
+        { "text": "Fleet", "aliases": ["jetbrains fleet"], "rarity": 4, "jetbrains": true },
+        { "text": "Toolbox App", "aliases": ["toolbox", "jetbrains toolbox"], "rarity": 4, "jetbrains": true },
+        { "text": "YouTrack", "aliases": ["you track"], "rarity": 4, "jetbrains": true },
+        { "text": "ReSharper", "aliases": ["re sharper", "r#"], "rarity": 4, "jetbrains": true },
+        { "text": "TeamCity", "aliases": ["team city"], "rarity": 4, "jetbrains": true },
+        { "text": "Junie", "aliases": ["jetbrains junie"], "rarity": 4, "jetbrains": true },
+        { "text": "Ktor", "aliases": ["k tor"], "rarity": 4, "jetbrains": true },
+        { "text": "JetBrains Mono", "aliases": ["jetbrains mono font"], "rarity": 4, "jetbrains": true },
+        { "text": "Aqua", "aliases": ["jetbrains aqua"], "rarity": 5, "jetbrains": true },
+        { "text": "DataSpell", "aliases": ["data spell"], "rarity": 5, "jetbrains": true },
+        { "text": "Writerside", "aliases": ["writer side"], "rarity": 5, "jetbrains": true },
+        { "text": "Space", "aliases": ["jetbrains space"], "rarity": 5, "jetbrains": true },
+        { "text": "Qodana", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "Mellum", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "Code With Me", "aliases": ["codewithme"], "rarity": 5, "jetbrains": true },
+        { "text": "Datalore", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "AppCode", "aliases": ["app code"], "rarity": 5, "jetbrains": true },
+        { "text": "Compose Multiplatform", "aliases": ["compose", "jetpack compose multiplatform"], "rarity": 5, "jetbrains": true },
+        { "text": "Kotlin Multiplatform", "aliases": ["kmp", "kotlin multiplatform mobile", "kmm"], "rarity": 5, "jetbrains": true },
+        { "text": "JetBrains Academy", "aliases": ["hyperskill", "academy"], "rarity": 5, "jetbrains": true },
+        { "text": "Kotlin Coroutines", "aliases": ["kotlinx.coroutines", "coroutines"], "rarity": 5, "jetbrains": true },
+        { "text": "dotPeek", "aliases": ["dot peek"], "rarity": 6, "jetbrains": true },
+        { "text": "dotTrace", "aliases": ["dot trace"], "rarity": 6, "jetbrains": true },
+        { "text": "dotMemory", "aliases": ["dot memory"], "rarity": 6, "jetbrains": true },
+        { "text": "dotCover", "aliases": ["dot cover"], "rarity": 6, "jetbrains": true },
+        { "text": "MPS", "aliases": ["meta programming system", "jetbrains mps"], "rarity": 6, "jetbrains": true },
+        { "text": "Gateway", "aliases": ["jetbrains gateway"], "rarity": 6, "jetbrains": true },
+        { "text": "Hub", "aliases": ["jetbrains hub"], "rarity": 6, "jetbrains": true },
+        { "text": "Exposed", "aliases": ["kotlin exposed"], "rarity": 6, "jetbrains": true },
+        { "text": "Grazie", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "ReSharper C++", "aliases": ["resharper cpp"], "rarity": 6, "jetbrains": true },
+        { "text": "JetBrains Marketplace", "aliases": ["plugin marketplace", "marketplace", "plugins"], "rarity": 6, "jetbrains": true },
+        { "text": "JetBrains Runtime", "aliases": ["jbr"], "rarity": 6, "jetbrains": true },
+        { "text": "Kotlin Notebook", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Big Data Tools", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Upsource", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "dotUltimate", "aliases": ["dot ultimate"], "rarity": 6, "jetbrains": true },
+        { "text": "IdeaVim", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "kotlinx.serialization", "aliases": ["kotlin serialization"], "rarity": 6, "jetbrains": true },
+        { "text": "Dokka", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Amper", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Kover", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Koog", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "PyCharm Edu", "aliases": ["intellij idea edu"], "rarity": 6, "jetbrains": true },
+        { "text": "JetBrains IDE Services", "aliases": ["ide services"], "rarity": 6, "jetbrains": true },
+        { "text": "CodeCanvas", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "JetBrains Client", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Projector", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "IntelliJ Platform", "aliases": ["intellij platform sdk"], "rarity": 6, "jetbrains": true },
+        { "text": "JetBrains Air", "aliases": [], "rarity": 6, "jetbrains": true },
+        { "text": "Kotlin/Wasm", "aliases": ["kotlin wasm"], "rarity": 6, "jetbrains": true },
+        { "text": "Kotlin/JS", "aliases": ["kotlin js"], "rarity": 6, "jetbrains": true },
+        { "text": "Kotlin/Native", "aliases": ["kotlin native"], "rarity": 6, "jetbrains": true },
+        { "text": "Mono font", "aliases": [], "rarity": 4, "jetbrains": true },
+        { "text": "Air", "aliases": [], "rarity": 4, "jetbrains": true },
+        { "text": "TeamCity Cloud", "aliases": [], "rarity": 5, "jetbrains": true }
       ],
+      "funFact": "JetBrains started in 2000 under the name IntelliJ Software and was renamed JetBrains in 2002.",
       "reviewed": true
     },
     {
@@ -746,6 +749,7 @@
         { "text": "replay", "aliases": ["git replay"], "rarity": 6 },
         { "text": "flow", "aliases": ["git flow", "git-flow", "gitflow"], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs keep a Local History of your files, so you can get back changes you never committed to Git.",
       "reviewed": true
     },
     {
@@ -834,6 +838,7 @@
         { "text": "Amazon Neptune", "aliases": ["neptune"], "rarity": 6 },
         { "text": "ObjectBox", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "DataGrip, the JetBrains database IDE, works with dozens of databases, from PostgreSQL and MySQL to MongoDB, in one tool.",
       "reviewed": true
     },
     {
@@ -1200,6 +1205,7 @@
         { "text": "\u003cbgsound\u003e", "aliases": ["bgsound"], "rarity": 6 },
         { "text": "\u003cportal\u003e", "aliases": ["portal"], "rarity": 6 }
       ],
+      "funFact": "Type an Emmet abbreviation like ul\u003eli*3 in a JetBrains IDE and press Tab: it expands into the full HTML.",
       "reviewed": true
     },
     {
@@ -1262,6 +1268,7 @@
         { "text": "Data Mapper", "aliases": [], "rarity": 6 },
         { "text": "Delegation", "aliases": ["delegate pattern"], "rarity": 6 }
       ],
+      "funFact": "IntelliJ IDEA\u0027s Generate menu (Alt+Insert, Cmd+N on macOS) writes constructors, getters, equals() and hashCode() for you.",
       "reviewed": true
     },
     {
@@ -1675,6 +1682,7 @@
         { "text": "CURRENT_TIMESTAMP", "aliases": ["current timestamp"], "rarity": 6 },
         { "text": "DENSE_RANK", "aliases": ["dense rank"], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs understand SQL inside strings: you get completion and error checks for queries in your Java, Kotlin or Python code.",
       "reviewed": true
     },
     {
@@ -1745,6 +1753,7 @@
         { "text": "vCard", "aliases": ["vcf"], "rarity": 5 },
         { "text": "iCalendar", "aliases": ["ics"], "rarity": 5 }
       ],
+      "funFact": "JetBrains IDEs can check a JSON file against a JSON Schema and complete its keys as you type.",
       "reviewed": true
     },
     {
@@ -2033,6 +2042,7 @@
         { "text": "Astropy", "aliases": [], "rarity": 5 },
         { "text": "Prophet", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "PyCharm, the JetBrains IDE for Python, first came out in 2010.",
       "reviewed": true
     },
     {
@@ -2109,7 +2119,7 @@
         { "text": "3128 (Squid proxy)", "aliases": ["3128", "port 3128", "squid"], "rarity": 6 },
         { "text": "5060 (SIP)", "aliases": ["5060", "port 5060", "sip"], "rarity": 6 },
         { "text": "31337 (Back Orifice / elite)", "aliases": ["31337", "port 31337"], "rarity": 6 },
-        { "text": "63342 (JetBrains built-in web server)", "aliases": ["63342", "port 63342"], "rarity": 6 },
+        { "text": "63342 (JetBrains built-in web server)", "aliases": ["63342", "port 63342"], "rarity": 6, "jetbrains": true },
         { "text": "8883 (MQTT over TLS)", "aliases": ["8883"], "rarity": 6 },
         { "text": "2376 (Docker API TLS)", "aliases": ["2376"], "rarity": 6 },
         { "text": "68 (DHCP client)", "aliases": ["68"], "rarity": 6 },
@@ -2135,6 +2145,7 @@
         { "text": "19132 (Minecraft Bedrock)", "aliases": ["port 19132"], "rarity": 6 },
         { "text": "27015 (Steam / Source servers)", "aliases": ["port 27015", "steam"], "rarity": 6 }
       ],
+      "funFact": "Port 63342 belongs to the built-in web server of JetBrains IDEs, which opens your HTML files in the browser.",
       "reviewed": true
     },
     {
@@ -2143,10 +2154,10 @@
       "category": "tools",
       "answers": [
         { "text": "Visual Studio Code", "aliases": ["vs code", "vscode", "visual studio code", "vsc", "ms vscode", "microsoft vs code", "vs-code", "visual studio coed", "visualstudio code"], "rarity": 1 },
-        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "jetbrains idea", "intelli j", "inteliji", "jetbrains"], "rarity": 2 },
+        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "jetbrains idea", "intelli j", "inteliji", "jetbrains"], "rarity": 2, "jetbrains": true },
         { "text": "Vim", "aliases": ["gvim", "vim editor", "vi improved"], "rarity": 2 },
         { "text": "Visual Studio", "aliases": ["visual studio 2022", "msvs", "visualstudio", "visual studio community", "ms visual studio", "visual studio 2019", "visual studio enterprise"], "rarity": 2 },
-        { "text": "PyCharm", "aliases": ["py charm", "pycharm community", "pycharm professional", "pycarm", "py-charm"], "rarity": 2 },
+        { "text": "PyCharm", "aliases": ["py charm", "pycharm community", "pycharm professional", "pycarm", "py-charm"], "rarity": 2, "jetbrains": true },
         { "text": "Cursor", "aliases": ["cursor ai", "cursor ide", "cursor editor", "cursor.com", "cursor.sh"], "rarity": 2 },
         { "text": "Eclipse", "aliases": ["eclipse ide", "eclipce", "eclipse jdt"], "rarity": 3 },
         { "text": "Neovim", "aliases": ["nvim", "neo vim", "neo-vim", "lunarvim", "lazyvim", "astronvim"], "rarity": 3 },
@@ -2157,16 +2168,16 @@
         { "text": "Android Studio", "aliases": ["androidstudio", "android-studio"], "rarity": 3 },
         { "text": "Jupyter Notebook", "aliases": ["jupyter", "jupyterlab", "jupyter lab", "ipython notebook", "ipynb", "jupyter notebooks"], "rarity": 3 },
         { "text": "vi", "aliases": [], "rarity": 3 },
-        { "text": "WebStorm", "aliases": ["web storm", "webstorm ide", "web-storm"], "rarity": 4 },
+        { "text": "WebStorm", "aliases": ["web storm", "webstorm ide", "web-storm"], "rarity": 4, "jetbrains": true },
         { "text": "Xcode", "aliases": ["x code", "xcode ide", "xcod"], "rarity": 4 },
         { "text": "NetBeans", "aliases": ["net beans", "apache netbeans", "netbean"], "rarity": 4 },
         { "text": "Notepad", "aliases": ["windows notepad"], "rarity": 4 },
-        { "text": "CLion", "aliases": ["c lion", "clion ide", "c-lion"], "rarity": 4 },
-        { "text": "Rider", "aliases": ["jetbrains rider"], "rarity": 4 },
+        { "text": "CLion", "aliases": ["c lion", "clion ide", "c-lion"], "rarity": 4, "jetbrains": true },
+        { "text": "Rider", "aliases": ["jetbrains rider"], "rarity": 4, "jetbrains": true },
         { "text": "Atom", "aliases": [], "rarity": 4 },
         { "text": "Zed", "aliases": ["zed editor", "zed.dev"], "rarity": 4 },
-        { "text": "GoLand", "aliases": ["go land", "goland ide", "go-land"], "rarity": 4 },
-        { "text": "PhpStorm", "aliases": ["php storm", "phpstorm ide", "php-storm"], "rarity": 4 },
+        { "text": "GoLand", "aliases": ["go land", "goland ide", "go-land"], "rarity": 4, "jetbrains": true },
+        { "text": "PhpStorm", "aliases": ["php storm", "phpstorm ide", "php-storm"], "rarity": 4, "jetbrains": true },
         { "text": "BlueJ", "aliases": ["blue j"], "rarity": 4 },
         { "text": "IDLE", "aliases": ["python idle"], "rarity": 4 },
         { "text": "Arduino IDE", "aliases": ["arduino", "arduino ide 2", "arduino software"], "rarity": 4 },
@@ -2175,10 +2186,10 @@
         { "text": "Google Colab", "aliases": ["colab", "google colaboratory", "colaboratory", "colab notebook", "google collab", "collab"], "rarity": 4 },
         { "text": "Google Antigravity", "aliases": ["antigravity"], "rarity": 4 },
         { "text": "Windsurf", "aliases": ["codeium windsurf", "windsurf ide", "windsurf editor", "codeium"], "rarity": 5 },
-        { "text": "Fleet", "aliases": ["jetbrains fleet", "fleet ide"], "rarity": 5 },
-        { "text": "DataGrip", "aliases": ["data grip", "data-grip"], "rarity": 5 },
-        { "text": "RustRover", "aliases": ["rust rover"], "rarity": 5 },
-        { "text": "RubyMine", "aliases": ["ruby mine"], "rarity": 5 },
+        { "text": "Fleet", "aliases": ["jetbrains fleet", "fleet ide"], "rarity": 5, "jetbrains": true },
+        { "text": "DataGrip", "aliases": ["data grip", "data-grip"], "rarity": 5, "jetbrains": true },
+        { "text": "RustRover", "aliases": ["rust rover"], "rarity": 5, "jetbrains": true },
+        { "text": "RubyMine", "aliases": ["ruby mine"], "rarity": 5, "jetbrains": true },
         { "text": "Code::Blocks", "aliases": ["codeblocks", "code blocks"], "rarity": 5 },
         { "text": "Brackets", "aliases": [], "rarity": 5 },
         { "text": "Spyder", "aliases": [], "rarity": 5 },
@@ -2197,7 +2208,7 @@
         { "text": "TextEdit", "aliases": ["text edit"], "rarity": 5 },
         { "text": "Processing", "aliases": ["processing ide", "p5.js editor"], "rarity": 5 },
         { "text": "Kaggle Notebooks", "aliases": ["kaggle"], "rarity": 5 },
-        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community", "idea community", "intellij ultimate"], "rarity": 5 },
+        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community", "idea community", "intellij ultimate"], "rarity": 5, "jetbrains": true },
         { "text": "Kiro", "aliases": ["kiro ide", "amazon kiro", "aws kiro"], "rarity": 6 },
         { "text": "Lapce", "aliases": [], "rarity": 6 },
         { "text": "TextMate", "aliases": ["text mate"], "rarity": 6 },
@@ -2219,14 +2230,14 @@
         { "text": "GitHub Codespaces", "aliases": ["codespaces"], "rarity": 6 },
         { "text": "Theia", "aliases": ["eclipse theia"], "rarity": 6 },
         { "text": "VSCodium", "aliases": ["codium"], "rarity": 6 },
-        { "text": "Aqua", "aliases": ["jetbrains aqua"], "rarity": 6 },
-        { "text": "DataSpell", "aliases": ["data spell"], "rarity": 6 },
-        { "text": "AppCode", "aliases": ["app code"], "rarity": 6 },
+        { "text": "Aqua", "aliases": ["jetbrains aqua"], "rarity": 6, "jetbrains": true },
+        { "text": "DataSpell", "aliases": ["data spell"], "rarity": 6, "jetbrains": true },
+        { "text": "AppCode", "aliases": ["app code"], "rarity": 6, "jetbrains": true },
         { "text": "Visual Basic 6 IDE", "aliases": ["vb6 ide"], "rarity": 6 },
         { "text": "Wing IDE", "aliases": ["wing"], "rarity": 6 },
         { "text": "Positron", "aliases": [], "rarity": 6 },
         { "text": "Void", "aliases": ["void editor"], "rarity": 6 },
-        { "text": "JetBrains Air", "aliases": [], "rarity": 6 },
+        { "text": "JetBrains Air", "aliases": [], "rarity": 6, "jetbrains": true },
         { "text": "Turbo C++", "aliases": ["turbo c"], "rarity": 6 },
         { "text": "Trae", "aliases": [], "rarity": 6 },
         { "text": "AWS Cloud9", "aliases": ["cloud9"], "rarity": 6 },
@@ -2276,6 +2287,7 @@
         { "text": "Jed", "aliases": [], "rarity": 6 },
         { "text": "PearAI", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "IntelliJ IDEA came out in January 2001 and was one of the first Java IDEs with built-in automated refactorings.",
       "reviewed": true
     },
     {
@@ -2619,6 +2631,7 @@
         { "text": "TIC-80", "aliases": [], "rarity": 6 },
         { "text": "Ink", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Rider, the JetBrains IDE for .NET, has deep Unity and Unreal Engine support and is free for non-commercial use.",
       "reviewed": true
     },
     {
@@ -2694,7 +2707,7 @@
         { "text": "Browserify", "aliases": [], "rarity": 6 },
         { "text": "Brunch", "aliases": [], "rarity": 6 },
         { "text": "Bitbake", "aliases": ["yocto", "bit bake"], "rarity": 6 },
-        { "text": "Kotlin Amper", "aliases": ["amper"], "rarity": 6 },
+        { "text": "Kotlin Amper", "aliases": ["amper"], "rarity": 6, "jetbrains": true },
         { "text": "Bloop", "aliases": [], "rarity": 6 },
         { "text": "Pybuilder", "aliases": [], "rarity": 6 },
         { "text": "Hatch", "aliases": ["hatchling", "hatch build"], "rarity": 6 },
@@ -2727,6 +2740,7 @@
         { "text": "pnpm", "aliases": [], "rarity": 5 },
         { "text": "Yarn", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Amper is an experimental JetBrains build tool: a Kotlin project can be described in a short YAML file.",
       "reviewed": true
     },
     {
@@ -2887,6 +2901,7 @@
         { "text": "query", "aliases": ["quser"], "rarity": 6 },
         { "text": "cleanmgr", "aliases": ["disk cleanup"], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs have a built-in terminal: press Alt+F12 to open it in your project folder.",
       "reviewed": true
     },
     {
@@ -2905,7 +2920,7 @@
         { "text": "TypeScript", "aliases": ["ts", "type script", "typscript", "type-script", "typesript"], "rarity": 2 },
         { "text": "PHP", "aliases": ["php8", "hypertext preprocessor", "p h p"], "rarity": 2 },
         { "text": "SQL", "aliases": ["sequel", "t-sql", "pl/sql", "structured query language", "mysql", "postgresql", "plsql", "sqlite", "mssql"], "rarity": 2 },
-        { "text": "Kotlin", "aliases": ["kotlen", "kotln", "kotlinn"], "rarity": 3 },
+        { "text": "Kotlin", "aliases": ["kotlen", "kotln", "kotlinn"], "rarity": 3, "jetbrains": true },
         { "text": "Swift", "aliases": ["swiftui", "swift lang"], "rarity": 3 },
         { "text": "Ruby", "aliases": ["ruby on rails", "rails", "rubby", "ror"], "rarity": 3 },
         { "text": "R", "aliases": ["r language", "rlang", "r programming"], "rarity": 3 },
@@ -3045,6 +3060,7 @@
         { "text": "Bend", "aliases": [], "rarity": 6 },
         { "text": "Rexx", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Kotlin is named after Kotlin Island near St. Petersburg, just like Java is named after an island. JetBrains created it.",
       "reviewed": true
     },
     {
@@ -3352,8 +3368,8 @@
         { "text": "Watson", "aliases": ["ibm watson", "watsonx", "watson assistant", "watson x"], "rarity": 4 },
         { "text": "OpenAI o1", "aliases": ["o1", "o3", "o4-mini"], "rarity": 4 },
         { "text": "Phi", "aliases": ["phi-3", "phi-4", "microsoft phi", "phi 3", "phi-2", "phi 2", "phi3", "phi4", "phi-3.5"], "rarity": 5 },
-        { "text": "Mellum", "aliases": ["jetbrains mellum", "mellum 4b"], "rarity": 5 },
-        { "text": "JetBrains AI Assistant", "aliases": ["jetbrains ai", "jetbrains assistant", "ai assistant"], "rarity": 5 },
+        { "text": "Mellum", "aliases": ["jetbrains mellum", "mellum 4b"], "rarity": 5, "jetbrains": true },
+        { "text": "JetBrains AI Assistant", "aliases": ["jetbrains ai", "jetbrains assistant", "ai assistant"], "rarity": 5, "jetbrains": true },
         { "text": "Kimi", "aliases": ["moonshot kimi", "kimi k2", "kimi chat", "moonshot", "moonshot ai", "kimi k1.5"], "rarity": 5 },
         { "text": "Command R", "aliases": ["cohere", "cohere command", "command r+", "command r plus", "command-r", "cohere command r", "command a"], "rarity": 5 },
         { "text": "Falcon", "aliases": ["falcon llm", "falcon 40b", "falcon-40b", "falcon 180b", "tii falcon", "falcon 7b"], "rarity": 5 },
@@ -3362,7 +3378,7 @@
         { "text": "T5", "aliases": ["flan-t5", "flan t5", "t5 model", "ul2", "mt5", "text-to-text transfer transformer"], "rarity": 5 },
         { "text": "Code Llama", "aliases": ["codellama", "code llama 70b", "code-llama"], "rarity": 5 },
         { "text": "ELIZA", "aliases": ["eliza chatbot"], "rarity": 5 },
-        { "text": "Junie", "aliases": [], "rarity": 5 },
+        { "text": "Junie", "aliases": [], "rarity": 5, "jetbrains": true },
         { "text": "Apple Intelligence", "aliases": [], "rarity": 5 },
         { "text": "Devin", "aliases": [], "rarity": 5 },
         { "text": "Tabnine", "aliases": [], "rarity": 5 },
@@ -3437,6 +3453,7 @@
         { "text": "Duet AI", "aliases": ["duet"], "rarity": 6 },
         { "text": "OpenAI o3", "aliases": [], "rarity": 3 }
       ],
+      "funFact": "Mellum is the JetBrains LLM made just for code completion. JetBrains open-sourced it on Hugging Face in 2025.",
       "reviewed": true
     },
     {
@@ -3596,7 +3613,7 @@
         { "text": "Amazon", "aliases": ["aws"], "rarity": 2 },
         { "text": "Meta", "aliases": ["facebook", "meta platforms"], "rarity": 2 },
         { "text": "Samsung", "aliases": [], "rarity": 2 },
-        { "text": "JetBrains", "aliases": ["jet brains", "jetbrain"], "rarity": 2 },
+        { "text": "JetBrains", "aliases": ["jet brains", "jetbrain"], "rarity": 2, "jetbrains": true },
         { "text": "Nvidia", "aliases": ["nvidea"], "rarity": 2 },
         { "text": "Intel", "aliases": [], "rarity": 2 },
         { "text": "IBM", "aliases": ["international business machines"], "rarity": 2 },
@@ -3824,6 +3841,7 @@
         { "text": "Tenstorrent", "aliases": [], "rarity": 6 },
         { "text": "SiFive", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "JetBrains was founded in Prague in 2000 by three developers: Sergey Dmitriev, Valentin Kipyatkov and Eugene Belyaev.",
       "reviewed": true
     },
     {
@@ -4515,7 +4533,7 @@
         { "text": ".gif", "aliases": ["gif", "animated image"], "rarity": 3 },
         { "text": ".csv", "aliases": ["csv", "comma separated values"], "rarity": 3 },
         { "text": ".xml", "aliases": ["xml"], "rarity": 3 },
-        { "text": ".kt", "aliases": ["kt", "kotlin", "kotlin file"], "rarity": 3 },
+        { "text": ".kt", "aliases": ["kt", "kotlin", "kotlin file"], "rarity": 3, "jetbrains": true },
         { "text": ".c", "aliases": ["c", "c file", "c source"], "rarity": 3 },
         { "text": ".cpp", "aliases": ["cpp", ".cc", ".cxx", "c++", "c plus plus"], "rarity": 3 },
         { "text": ".h", "aliases": ["h", ".hpp", "hpp"], "rarity": 3 },
@@ -4556,7 +4574,7 @@
         { "text": ".go", "aliases": ["go", "go file", "golang"], "rarity": 4 },
         { "text": ".rs", "aliases": ["rs", "rust"], "rarity": 4 },
         { "text": ".swift", "aliases": ["swift"], "rarity": 4 },
-        { "text": ".kts", "aliases": ["kts"], "rarity": 4 },
+        { "text": ".kts", "aliases": ["kts"], "rarity": 4, "jetbrains": true },
         { "text": ".dart", "aliases": ["dart"], "rarity": 4 },
         { "text": ".lua", "aliases": ["lua"], "rarity": 4 },
         { "text": ".ipynb", "aliases": ["ipynb"], "rarity": 4 },
@@ -4750,6 +4768,7 @@
         { "text": ".xcf", "aliases": ["xcf"], "rarity": 6 },
         { "text": ".lst", "aliases": ["lst"], "rarity": 6 }
       ],
+      "funFact": "Files ending in .kts are Kotlin scripts: Gradle build files written in Kotlin are called build.gradle.kts.",
       "reviewed": true
     },
     {
@@ -4857,6 +4876,7 @@
         { "text": "Copy key", "aliases": ["copy"], "rarity": 6 },
         { "text": "Cut key", "aliases": ["cut"], "rarity": 6 }
       ],
+      "funFact": "Forgot a shortcut in a JetBrains IDE? Press Ctrl+Shift+A (Cmd+Shift+A on macOS) and type the name of any action.",
       "reviewed": true
     },
     {
@@ -6137,8 +6157,8 @@
         { "text": "Greg Kroah-Hartman", "aliases": ["gregkh"], "rarity": 6 },
         { "text": "Ian Murdock", "aliases": ["murdock"], "rarity": 6 },
         { "text": "Eric S. Raymond", "aliases": ["esr"], "rarity": 6 },
-        { "text": "Sergey Dmitriev", "aliases": ["dmitriev"], "rarity": 6 },
-        { "text": "Valentin Kipyatkov", "aliases": ["kipyatkov"], "rarity": 6 },
+        { "text": "Sergey Dmitriev", "aliases": ["dmitriev"], "rarity": 6, "jetbrains": true },
+        { "text": "Valentin Kipyatkov", "aliases": ["kipyatkov"], "rarity": 6, "jetbrains": true },
         { "text": "Eugene Belyaev", "aliases": ["belyaev"], "rarity": 6 },
         { "text": "Max Shafirov", "aliases": ["shafirov"], "rarity": 6 },
         { "text": "Reed Hastings", "aliases": [], "rarity": 5 },
@@ -6156,6 +6176,7 @@
         { "text": "Tim Sweeney", "aliases": [], "rarity": 5 },
         { "text": "Palmer Luckey", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "JetBrains was founded in Prague in 2000 by three developers: Sergey Dmitriev, Valentin Kipyatkov and Eugene Belyaev.",
       "reviewed": true
     },
     {
@@ -6375,6 +6396,7 @@
         { "text": "Buttonface", "aliases": ["button face"], "rarity": 6 },
         { "text": "Highlight", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs show a small color square next to CSS colors. Click it to pick a new color.",
       "reviewed": true
     },
     {
@@ -7039,7 +7061,7 @@
         { "text": "Forgejo", "aliases": [], "rarity": 3 },
         { "text": "Gogs", "aliases": [], "rarity": 3 },
         { "text": "SourceHut", "aliases": ["sr.ht", "srht"], "rarity": 3 },
-        { "text": "JetBrains Space", "aliases": ["space"], "rarity": 3 },
+        { "text": "JetBrains Space", "aliases": ["space"], "rarity": 3, "jetbrains": true },
         { "text": "GitHub Enterprise", "aliases": [], "rarity": 3 },
         { "text": "GitLab self-managed", "aliases": ["self-hosted gitlab"], "rarity": 3 },
         { "text": "Launchpad", "aliases": [], "rarity": 4 },
@@ -7095,7 +7117,7 @@
         { "text": "Hastebin", "aliases": [], "rarity": 5 },
         { "text": "Ideone", "aliases": [], "rarity": 5 },
         { "text": "Compiler Explorer", "aliases": ["godbolt"], "rarity": 5 },
-        { "text": "Kotlin Playground", "aliases": ["play.kotlinlang.org"], "rarity": 4 },
+        { "text": "Kotlin Playground", "aliases": ["play.kotlinlang.org"], "rarity": 4, "jetbrains": true },
         { "text": "Go Playground", "aliases": [], "rarity": 5 },
         { "text": "Rust Playground", "aliases": [], "rarity": 5 },
         { "text": "Observable", "aliases": ["observablehq"], "rarity": 5 },
@@ -7107,6 +7129,7 @@
         { "text": "NuGet", "aliases": ["nuget gallery"], "rarity": 4 },
         { "text": "RubyGems", "aliases": ["rubygems.org", "gems"], "rarity": 5 }
       ],
+      "funFact": "JetBrains IDEs let you review, comment on and merge GitHub and GitLab pull requests without leaving the IDE.",
       "reviewed": true
     },
     {
@@ -7353,7 +7376,7 @@
         { "text": "Requests", "aliases": ["python requests"], "rarity": 3 },
         { "text": "Retrofit", "aliases": [], "rarity": 4 },
         { "text": "OkHttp", "aliases": [], "rarity": 4 },
-        { "text": "Ktor", "aliases": [], "rarity": 3 },
+        { "text": "Ktor", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "Express", "aliases": ["express.js", "expressjs"], "rarity": 2 },
         { "text": "Flask", "aliases": [], "rarity": 2 },
         { "text": "FastAPI", "aliases": [], "rarity": 3 },
@@ -7652,6 +7675,7 @@
         { "text": "Fishbone diagram", "aliases": ["ishikawa diagram", "cause and effect diagram"], "rarity": 5 },
         { "text": "Quadrant chart", "aliases": ["2x2 matrix", "magic quadrant"], "rarity": 5 }
       ],
+      "funFact": "Kandy and Lets-Plot are JetBrains libraries for drawing charts in Kotlin, for example in a Kotlin Notebook.",
       "reviewed": true
     },
     {
@@ -11484,8 +11508,8 @@
         { "text": "Snapchat My AI", "aliases": ["my ai"], "rarity": 3 },
         { "text": "Apple Intelligence", "aliases": [], "rarity": 3 },
         { "text": "Cursor", "aliases": [], "rarity": 3 },
-        { "text": "JetBrains AI Assistant", "aliases": ["jetbrains ai", "ai assistant"], "rarity": 3 },
-        { "text": "Junie", "aliases": [], "rarity": 3 },
+        { "text": "JetBrains AI Assistant", "aliases": ["jetbrains ai", "ai assistant"], "rarity": 3, "jetbrains": true },
+        { "text": "Junie", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "ELIZA", "aliases": [], "rarity": 4 },
         { "text": "PARRY", "aliases": [], "rarity": 4 },
         { "text": "A.L.I.C.E.", "aliases": ["alice"], "rarity": 4 },
@@ -11540,6 +11564,7 @@
         { "text": "Clova", "aliases": [], "rarity": 6 },
         { "text": "Celia", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Junie is the JetBrains AI coding agent: it can plan and carry out whole tasks in your project, not just complete lines.",
       "reviewed": true
     },
     {
@@ -11571,7 +11596,7 @@
         { "text": "Character.AI", "aliases": ["character ai"], "rarity": 3 },
         { "text": "Runway", "aliases": ["runwayml"], "rarity": 3 },
         { "text": "Scale AI", "aliases": ["scale"], "rarity": 3 },
-        { "text": "JetBrains", "aliases": ["jetbrains ai"], "rarity": 3 },
+        { "text": "JetBrains", "aliases": ["jetbrains ai"], "rarity": 3, "jetbrains": true },
         { "text": "Moonshot AI", "aliases": ["moonshot"], "rarity": 3 },
         { "text": "Zhipu AI", "aliases": ["zhipu"], "rarity": 3 },
         { "text": "01.AI", "aliases": [], "rarity": 3 },
@@ -11677,6 +11702,7 @@
         { "text": "Grammarly", "aliases": [], "rarity": 5 },
         { "text": "Lovable", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Junie is the JetBrains AI coding agent: it can plan and carry out whole tasks in your project, not just complete lines.",
       "reviewed": true
     },
     {
@@ -11843,6 +11869,7 @@
         { "text": "Superintelligence", "aliases": [], "rarity": 4 },
         { "text": "Turing machine", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Mellum is the JetBrains LLM made just for code completion. JetBrains open-sourced it on Hugging Face in 2025.",
       "reviewed": true
     },
     {
@@ -14635,6 +14662,7 @@
         { "text": "Playtesting", "aliases": [], "rarity": 4 },
         { "text": "Game testing", "aliases": [], "rarity": 4 }
       ],
+      "funFact": "In a JetBrains IDE, click the green arrow next to a test to run just that test, and rerun only the failed ones with one click.",
       "reviewed": true
     },
     {
@@ -17172,7 +17200,7 @@
         { "text": "Honeypot", "aliases": ["honey pot"], "rarity": 4 },
         { "text": "Jar", "aliases": [], "rarity": 4 },
         { "text": "Bean", "aliases": [], "rarity": 4 },
-        { "text": "Kotlin", "aliases": ["kotlin island"], "rarity": 4 },
+        { "text": "Kotlin", "aliases": ["kotlin island"], "rarity": 4, "jetbrains": true },
         { "text": "Rust", "aliases": [], "rarity": 4 },
         { "text": "Swift", "aliases": [], "rarity": 4 },
         { "text": "Go", "aliases": [], "rarity": 4 },
@@ -17405,11 +17433,12 @@
         { "text": "Gerbil", "aliases": [], "rarity": 5 },
         { "text": "Tapir", "aliases": [], "rarity": 5 },
         { "text": "Fennec", "aliases": [], "rarity": 5 },
-        { "text": "Kodee", "aliases": ["kodee the kotlin mascot"], "rarity": 5 },
+        { "text": "Kodee", "aliases": ["kodee the kotlin mascot"], "rarity": 5, "jetbrains": true },
         { "text": "Wildebeest calf", "aliases": [], "rarity": 6 },
         { "text": "Okapi", "aliases": [], "rarity": 6 },
         { "text": "Axolotl", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Kodee is the official Kotlin mascot. You\u0027re playing as Kodee right now!",
       "reviewed": true
     },
     {
@@ -17568,7 +17597,7 @@
         { "text": "Guava", "aliases": [], "rarity": 4 },
         { "text": "Gson", "aliases": [], "rarity": 4 },
         { "text": "Dagger", "aliases": ["hilt"], "rarity": 4 },
-        { "text": "Kotlin Multiplatform", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin Multiplatform", "aliases": [], "rarity": 4, "jetbrains": true },
         { "text": "Polymer", "aliases": [], "rarity": 4 },
         { "text": "Closure Compiler", "aliases": [], "rarity": 4 },
         { "text": "Skia", "aliases": [], "rarity": 4 },
@@ -19119,9 +19148,9 @@
         { "text": "CodinGame", "aliases": [], "rarity": 3 },
         { "text": "CheckiO", "aliases": [], "rarity": 3 },
         { "text": "Rosalind", "aliases": [], "rarity": 3 },
-        { "text": "Kotlin Koans", "aliases": ["koans"], "rarity": 3 },
-        { "text": "JetBrains Academy", "aliases": ["hyperskill"], "rarity": 3 },
-        { "text": "Kotlinlang.org", "aliases": ["kotlin docs"], "rarity": 3 },
+        { "text": "Kotlin Koans", "aliases": ["koans"], "rarity": 3, "jetbrains": true },
+        { "text": "JetBrains Academy", "aliases": ["hyperskill"], "rarity": 3, "jetbrains": true },
+        { "text": "Kotlinlang.org", "aliases": ["kotlin docs"], "rarity": 3, "jetbrains": true },
         { "text": "Python.org", "aliases": ["python docs"], "rarity": 3 },
         { "text": "Microsoft Learn", "aliases": ["ms learn"], "rarity": 3 },
         { "text": "Google Developers", "aliases": [], "rarity": 3 },
@@ -19283,6 +19312,7 @@
         { "text": "GeoGuessr", "aliases": [], "rarity": 5 },
         { "text": "BBC Bitesize", "aliases": ["bitesize"], "rarity": 4 }
       ],
+      "funFact": "Kotlin Koans are small exercises that teach Kotlin one feature at a time. Solve them in the browser or in IntelliJ IDEA.",
       "reviewed": true
     },
     {
@@ -19628,8 +19658,8 @@
         { "text": "TikTok", "aliases": [], "rarity": 3 },
         { "text": "Linux", "aliases": [], "rarity": 3 },
         { "text": "Android", "aliases": [], "rarity": 3 },
-        { "text": "Kotlin", "aliases": [], "rarity": 3 },
-        { "text": "IntelliJ IDEA", "aliases": [], "rarity": 3 },
+        { "text": "Kotlin", "aliases": [], "rarity": 3, "jetbrains": true },
+        { "text": "IntelliJ IDEA", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "Java", "aliases": [], "rarity": 3 },
         { "text": "Python", "aliases": [], "rarity": 3 },
         { "text": "VisiCalc", "aliases": [], "rarity": 3 },
@@ -19788,6 +19818,7 @@
         { "text": "Rubik\u0027s Cube", "aliases": [], "rarity": 5 },
         { "text": "Sony Walkman", "aliases": [], "rarity": 3 }
       ],
+      "funFact": "IntelliJ IDEA came out in January 2001 and was one of the first Java IDEs with built-in automated refactorings.",
       "reviewed": true
     },
     {
@@ -19810,7 +19841,7 @@
         { "text": "Audacity", "aliases": [], "rarity": 2 },
         { "text": "OBS Studio", "aliases": ["obs"], "rarity": 2 },
         { "text": "Thunderbird", "aliases": [], "rarity": 2 },
-        { "text": "Kotlin", "aliases": [], "rarity": 2 },
+        { "text": "Kotlin", "aliases": [], "rarity": 2, "jetbrains": true },
         { "text": "VS Code", "aliases": ["visual studio code", "vscode", "code oss"], "rarity": 2 },
         { "text": "Ubuntu", "aliases": [], "rarity": 2 },
         { "text": "Debian", "aliases": [], "rarity": 2 },
@@ -19899,7 +19930,7 @@
         { "text": "pandas", "aliases": [], "rarity": 3 },
         { "text": "scikit-learn", "aliases": ["sklearn"], "rarity": 3 },
         { "text": "Ollama", "aliases": [], "rarity": 3 },
-        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community", "intellij"], "rarity": 3 },
+        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community", "intellij"], "rarity": 3, "jetbrains": true },
         { "text": "Eclipse", "aliases": [], "rarity": 3 },
         { "text": "NetBeans", "aliases": [], "rarity": 3 },
         { "text": "Qt", "aliases": [], "rarity": 3 },
@@ -20077,14 +20108,14 @@
         { "text": "Solr", "aliases": [], "rarity": 5 },
         { "text": "Hibernate", "aliases": [], "rarity": 5 },
         { "text": "JUnit", "aliases": [], "rarity": 5 },
-        { "text": "Ktor", "aliases": [], "rarity": 5 },
-        { "text": "Kotlin Multiplatform", "aliases": [], "rarity": 5 },
-        { "text": "Compose Multiplatform", "aliases": [], "rarity": 5 },
-        { "text": "Exposed", "aliases": [], "rarity": 5 },
+        { "text": "Ktor", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "Kotlin Multiplatform", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "Compose Multiplatform", "aliases": [], "rarity": 5, "jetbrains": true },
+        { "text": "Exposed", "aliases": [], "rarity": 5, "jetbrains": true },
         { "text": "Kotest", "aliases": [], "rarity": 5 },
         { "text": "Detekt", "aliases": [], "rarity": 5 },
         { "text": "ktlint", "aliases": [], "rarity": 5 },
-        { "text": "Coroutines", "aliases": ["kotlinx coroutines"], "rarity": 5 },
+        { "text": "Coroutines", "aliases": ["kotlinx coroutines"], "rarity": 5, "jetbrains": true },
         { "text": "Lombok", "aliases": [], "rarity": 5 },
         { "text": "Guava", "aliases": [], "rarity": 5 },
         { "text": "Log4j", "aliases": [], "rarity": 5 },
@@ -20264,7 +20295,7 @@
         { "text": "OpenJS Foundation", "aliases": [], "rarity": 6 },
         { "text": "CNCF", "aliases": [], "rarity": 6 },
         { "text": "Python Software Foundation", "aliases": ["psf"], "rarity": 6 },
-        { "text": "Kotlin Foundation", "aliases": [], "rarity": 6 },
+        { "text": "Kotlin Foundation", "aliases": [], "rarity": 6, "jetbrains": true },
         { "text": "Rust Foundation", "aliases": [], "rarity": 6 },
         { "text": "Wikimedia", "aliases": [], "rarity": 6 },
         { "text": "Creative Commons", "aliases": [], "rarity": 6 },
@@ -20296,6 +20327,7 @@
         { "text": "Bitcoin", "aliases": [], "rarity": 4 },
         { "text": "Kotlin compiler", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "IntelliJ IDEA Community Edition has been open source since 2009, under the Apache 2.0 license. Its code is on GitHub.",
       "reviewed": true
     },
     {
@@ -20705,7 +20737,7 @@
         { "text": "Apple Park", "aliases": [], "rarity": 4 },
         { "text": "Googleplex", "aliases": [], "rarity": 4 },
         { "text": "One Microsoft Way", "aliases": [], "rarity": 4 },
-        { "text": "Kotlin Island", "aliases": ["kotlin"], "rarity": 4 },
+        { "text": "Kotlin Island", "aliases": ["kotlin"], "rarity": 4, "jetbrains": true },
         { "text": "Dogpatch", "aliases": [], "rarity": 5 },
         { "text": "Tech City", "aliases": [], "rarity": 5 },
         { "text": "Silicon Docks", "aliases": [], "rarity": 5 },
@@ -20725,6 +20757,7 @@
         { "text": "Washington", "aliases": [], "rarity": 5 },
         { "text": "Armonk", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Kotlin Island near St. Petersburg gave the Kotlin language its name, just like the island of Java did for Java.",
       "reviewed": true
     },
     {
@@ -21063,7 +21096,7 @@
         { "text": "REST", "aliases": ["rest api", "api"], "rarity": 2 },
         { "text": "GraphQL", "aliases": [], "rarity": 2 },
         { "text": "WebAssembly", "aliases": ["wasm"], "rarity": 2 },
-        { "text": "Kotlin", "aliases": ["kotlin multiplatform"], "rarity": 2 },
+        { "text": "Kotlin", "aliases": ["kotlin multiplatform"], "rarity": 2, "jetbrains": true },
         { "text": "Go", "aliases": ["golang"], "rarity": 2 },
         { "text": "Spring", "aliases": ["spring boot"], "rarity": 2 },
         { "text": "Express", "aliases": ["express.js"], "rarity": 2 },
@@ -21089,7 +21122,7 @@
         { "text": "Flexbox", "aliases": [], "rarity": 3 },
         { "text": "CSS Grid", "aliases": ["grid"], "rarity": 3 },
         { "text": "Web components", "aliases": [], "rarity": 3 },
-        { "text": "Ktor", "aliases": [], "rarity": 3 },
+        { "text": "Ktor", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "Nuxt", "aliases": [], "rarity": 3 },
         { "text": "Gatsby", "aliases": [], "rarity": 3 },
         { "text": "Remix", "aliases": [], "rarity": 3 },
@@ -21154,8 +21187,8 @@
         { "text": "Phoenix", "aliases": [], "rarity": 3 },
         { "text": "Blazor", "aliases": [], "rarity": 3 },
         { "text": "Flutter Web", "aliases": [], "rarity": 3 },
-        { "text": "Kotlin/JS", "aliases": ["kotlin js"], "rarity": 3 },
-        { "text": "Compose for Web", "aliases": [], "rarity": 3 },
+        { "text": "Kotlin/JS", "aliases": ["kotlin js"], "rarity": 3, "jetbrains": true },
+        { "text": "Compose for Web", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "Cloudflare", "aliases": [], "rarity": 3 },
         { "text": "Heroku", "aliases": [], "rarity": 3 },
         { "text": "GitHub Pages", "aliases": [], "rarity": 4 },
@@ -22180,8 +22213,8 @@
         { "text": "Azure", "aliases": [], "rarity": 3 },
         { "text": "Cloudflare", "aliases": [], "rarity": 3 },
         { "text": "DigitalOcean", "aliases": [], "rarity": 3 },
-        { "text": "Kotlinlang.org", "aliases": ["kotlinlang"], "rarity": 3 },
-        { "text": "JetBrains", "aliases": ["jetbrains.com"], "rarity": 3 },
+        { "text": "Kotlinlang.org", "aliases": ["kotlinlang"], "rarity": 3, "jetbrains": true },
+        { "text": "JetBrains", "aliases": ["jetbrains.com"], "rarity": 3, "jetbrains": true },
         { "text": "Python docs", "aliases": ["python.org"], "rarity": 3 },
         { "text": "Wikipedia", "aliases": [], "rarity": 3 },
         { "text": "Can I use", "aliases": ["caniuse"], "rarity": 3 },
@@ -22303,7 +22336,7 @@
         { "text": "Web.dev", "aliases": [], "rarity": 6 },
         { "text": "Chrome Status", "aliases": [], "rarity": 6 },
         { "text": "TypeScript Playground", "aliases": [], "rarity": 6 },
-        { "text": "Kotlin Playground", "aliases": ["play.kotlinlang.org"], "rarity": 6 },
+        { "text": "Kotlin Playground", "aliases": ["play.kotlinlang.org"], "rarity": 6, "jetbrains": true },
         { "text": "Rust Playground", "aliases": [], "rarity": 6 },
         { "text": "Go Playground", "aliases": [], "rarity": 6 },
         { "text": "Python Tutor", "aliases": [], "rarity": 6 },
@@ -22347,6 +22380,7 @@
         { "text": "AWS Console", "aliases": [], "rarity": 5 },
         { "text": "JetBrains Marketplace", "aliases": ["plugins.jetbrains.com"], "rarity": 5 }
       ],
+      "funFact": "You can run Kotlin in your browser at play.kotlinlang.org, the Kotlin Playground. No install needed.",
       "reviewed": true
     },
     {
@@ -24141,6 +24175,7 @@
         { "text": "setparam", "aliases": [], "rarity": 5 },
         { "text": "context", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "In Kotlin, a String can never be null. To allow null you write String?, and the compiler makes you handle it.",
       "reviewed": true
     },
     {
@@ -24253,6 +24288,7 @@
         { "text": "OpenEndRange", "aliases": [], "rarity": 6 },
         { "text": "dynamic", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "In Kotlin, a String can never be null. To allow null you write String?, and the compiler makes you handle it.",
       "reviewed": true
     },
     {
@@ -24291,7 +24327,7 @@
         { "text": "Find in files", "aliases": ["find in path"], "rarity": 2 },
         { "text": "Replace", "aliases": ["find and replace"], "rarity": 2 },
         { "text": "Go to declaration", "aliases": ["go to definition"], "rarity": 2 },
-        { "text": "AI Assistant", "aliases": ["ai chat", "ai assistant chat"], "rarity": 2 },
+        { "text": "AI Assistant", "aliases": ["ai chat", "ai assistant chat"], "rarity": 2, "jetbrains": true },
         { "text": "Profiler", "aliases": [], "rarity": 2 },
         { "text": "Build", "aliases": ["build project", "build output"], "rarity": 2 },
         { "text": "Gradle", "aliases": ["gradle tool window"], "rarity": 2 },
@@ -24344,8 +24380,8 @@
         { "text": "Cherry-pick", "aliases": ["cherry pick"], "rarity": 3 },
         { "text": "Pull", "aliases": ["git pull", "update project"], "rarity": 3 },
         { "text": "Push", "aliases": ["git push"], "rarity": 3 },
-        { "text": "Code With Me", "aliases": [], "rarity": 3 },
-        { "text": "Junie", "aliases": [], "rarity": 3 },
+        { "text": "Code With Me", "aliases": [], "rarity": 3, "jetbrains": true },
+        { "text": "Junie", "aliases": [], "rarity": 3, "jetbrains": true },
         { "text": "Full line code completion", "aliases": ["full line completion"], "rarity": 3 },
         { "text": "New UI", "aliases": [], "rarity": 3 },
         { "text": "Docker", "aliases": ["docker tool window"], "rarity": 3 },
@@ -24377,7 +24413,7 @@
         { "text": "Copyright", "aliases": [], "rarity": 4 },
         { "text": "Diagrams", "aliases": ["uml", "uml diagram"], "rarity": 4 },
         { "text": "Spring", "aliases": ["spring support", "spring tool window"], "rarity": 4 },
-        { "text": "Kotlin plugin", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin plugin", "aliases": [], "rarity": 4, "jetbrains": true },
         { "text": "Run dashboard", "aliases": [], "rarity": 5 },
         { "text": "Productivity guide", "aliases": [], "rarity": 5 },
         { "text": "Power save mode", "aliases": [], "rarity": 5 },
@@ -24459,6 +24495,7 @@
         { "text": "IdeaVim", "aliases": ["vim mode"], "rarity": 4 },
         { "text": "Jupyter notebooks", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Press Shift twice in any JetBrains IDE to open Search Everywhere: files, classes, actions and settings in one box.",
       "reviewed": true
     },
     {
@@ -24542,6 +24579,7 @@
         { "text": "credits()", "aliases": ["credits"], "rarity": 6 },
         { "text": "license()", "aliases": ["license"], "rarity": 6 }
       ],
+      "funFact": "PyCharm, the JetBrains IDE for Python, first came out in 2010.",
       "reviewed": true
     },
     {
@@ -24621,6 +24659,7 @@
         { "text": "with", "aliases": [], "rarity": 6 },
         { "text": "to", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "IntelliJ IDEA\u0027s Generate menu (Alt+Insert, Cmd+N on macOS) writes constructors, getters, equals() and hashCode() for you.",
       "reviewed": true
     },
     {
@@ -24744,6 +24783,7 @@
         { "text": "X-Robots-Tag", "aliases": ["x robots tag", "robots"], "rarity": 6 },
         { "text": "CF-Connecting-IP", "aliases": ["cf connecting ip", "cloudflare"], "rarity": 6 }
       ],
+      "funFact": "IntelliJ IDEA has a built-in HTTP Client: write requests in a .http file and send them from the editor.",
       "reviewed": true
     },
     {
@@ -24757,7 +24797,7 @@
         { "text": "Go", "aliases": ["golang", "go lang", "google go", "go language"], "rarity": 2 },
         { "text": "Java", "aliases": ["jave", "java se"], "rarity": 2 },
         { "text": "C#", "aliases": ["c sharp", "csharp", "c-sharp", "c#.net", "c sharp .net", "dotnet c#"], "rarity": 2 },
-        { "text": "Kotlin", "aliases": ["kotlin native", "kotlin/native", "kotlin jvm", "kt"], "rarity": 3 },
+        { "text": "Kotlin", "aliases": ["kotlin native", "kotlin/native", "kotlin jvm", "kt"], "rarity": 3, "jetbrains": true },
         { "text": "Swift", "aliases": ["swift lang", "swiftlang"], "rarity": 3 },
         { "text": "COBOL", "aliases": ["cobol language", "kobol"], "rarity": 3 },
         { "text": "Fortran", "aliases": ["fortan", "fortran 77", "fortran 90", "fortran77"], "rarity": 4 },
@@ -24835,6 +24875,7 @@
         { "text": "GLSL", "aliases": ["hlsl", "shader language"], "rarity": 6 },
         { "text": "C3", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "Kotlin compiles to JVM bytecode, JavaScript, WebAssembly and native machine code, so one codebase can run almost anywhere.",
       "reviewed": true
     },
     {
@@ -25277,6 +25318,7 @@
         { "text": "type", "aliases": [], "rarity": 5 },
         { "text": "_", "aliases": ["underscore", "wildcard"], "rarity": 5 }
       ],
+      "funFact": "PyCharm, the JetBrains IDE for Python, first came out in 2010.",
       "reviewed": true
     },
     {
@@ -25363,6 +25405,7 @@
         { "text": "using", "aliases": [], "rarity": 6 },
         { "text": "accessor", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "WebStorm, the JetBrains IDE for JavaScript and TypeScript, has been free for non-commercial use since October 2024.",
       "reviewed": true
     },
     {
@@ -25426,6 +25469,7 @@
         { "text": "_Decimal128", "aliases": ["decimal128"], "rarity": 6 },
         { "text": "asm", "aliases": ["__asm__"], "rarity": 6 }
       ],
+      "funFact": "CLion, the JetBrains IDE for C and C++, has been free for non-commercial use since 2025.",
       "reviewed": true
     },
     {
@@ -25556,6 +25600,7 @@
         { "text": "field", "aliases": [], "rarity": 5 },
         { "text": "allows", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "ReSharper, the JetBrains extension for Visual Studio, first came out in 2004.",
       "reviewed": true
     },
     {
@@ -25636,6 +25681,7 @@
         { "text": "PythonFinalizationError", "aliases": [], "rarity": 6 },
         { "text": "JSONDecodeError", "aliases": ["invalid json", "json error", "bad json"], "rarity": 4 }
       ],
+      "funFact": "PyCharm\u0027s debugger can stop right where a Python exception is raised, with every variable still visible.",
       "reviewed": true
     },
     {
@@ -25895,6 +25941,7 @@
         { "text": "Future", "aliases": [], "rarity": 4 },
         { "text": "Point", "aliases": [], "rarity": 5 }
       ],
+      "funFact": "Paste Java code into a Kotlin file in IntelliJ IDEA and it offers to convert it to Kotlin for you.",
       "reviewed": true
     },
     {
@@ -26022,6 +26069,7 @@
         { "text": "LazyInitializationException", "aliases": ["lazy loading error"], "rarity": 6 },
         { "text": "BeanCreationException", "aliases": ["bean creation error"], "rarity": 6 }
       ],
+      "funFact": "IntelliJ IDEA can stop the debugger the moment an exception is thrown, with every variable still visible.",
       "reviewed": true
     },
     {
@@ -26059,7 +26107,7 @@
         { "text": "JDBC", "aliases": [], "rarity": 3 },
         { "text": "Selenium", "aliases": [], "rarity": 3 },
         { "text": "Kafka", "aliases": ["apache kafka"], "rarity": 3 },
-        { "text": "Ktor", "aliases": [], "rarity": 4 },
+        { "text": "Ktor", "aliases": [], "rarity": 4, "jetbrains": true },
         { "text": "Spring Security", "aliases": [], "rarity": 4 },
         { "text": "Spring Data", "aliases": [], "rarity": 4 },
         { "text": "Spring Cloud", "aliases": [], "rarity": 4 },
@@ -26102,8 +26150,8 @@
         { "text": "Tomcat", "aliases": ["apache tomcat"], "rarity": 4 },
         { "text": "GraalVM", "aliases": ["graal"], "rarity": 4 },
         { "text": "OpenJFX", "aliases": [], "rarity": 4 },
-        { "text": "Compose Multiplatform", "aliases": ["compose desktop"], "rarity": 4 },
-        { "text": "JetBrains Exposed", "aliases": ["exposed"], "rarity": 4 },
+        { "text": "Compose Multiplatform", "aliases": ["compose desktop"], "rarity": 4, "jetbrains": true },
+        { "text": "JetBrains Exposed", "aliases": ["exposed"], "rarity": 4, "jetbrains": true },
         { "text": "Koin", "aliases": [], "rarity": 4 },
         { "text": "Netty", "aliases": [], "rarity": 5 },
         { "text": "Akka", "aliases": [], "rarity": 5 },
@@ -26205,10 +26253,10 @@
         { "text": "JVM", "aliases": ["java virtual machine", "virtual machine"], "rarity": 1 },
         { "text": "JDK", "aliases": ["java development kit", "openjdk"], "rarity": 2 },
         { "text": "JRE", "aliases": ["java runtime environment", "java runtime"], "rarity": 2 },
-        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea"], "rarity": 2 },
+        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea"], "rarity": 2, "jetbrains": true },
         { "text": "Eclipse", "aliases": ["eclipse ide"], "rarity": 2 },
         { "text": "NetBeans", "aliases": [], "rarity": 3 },
-        { "text": "Kotlin", "aliases": [], "rarity": 2 },
+        { "text": "Kotlin", "aliases": [], "rarity": 2, "jetbrains": true },
         { "text": "Scala", "aliases": [], "rarity": 3 },
         { "text": "Groovy", "aliases": [], "rarity": 3 },
         { "text": "Clojure", "aliases": [], "rarity": 4 },
@@ -26243,6 +26291,7 @@
         { "text": "Records", "aliases": ["record"], "rarity": 4 },
         { "text": "Hello World", "aliases": ["hello world program"], "rarity": 3 }
       ],
+      "funFact": "Paste Java code into a Kotlin file in IntelliJ IDEA and it offers to convert it to Kotlin for you.",
       "reviewed": true
     },
     {
@@ -26346,6 +26395,7 @@
         { "text": "Modularize", "aliases": ["split into modules", "modules"], "rarity": 4 },
         { "text": "Single responsibility", "aliases": ["single responsibility principle", "srp", "solid"], "rarity": 4 }
       ],
+      "funFact": "Press Ctrl+Alt+Shift+T (Ctrl+T on macOS) in IntelliJ IDEA to open Refactor This: every refactoring for the code under the caret.",
       "reviewed": true
     },
     {
@@ -26421,6 +26471,7 @@
         { "text": "Enumeration", "aliases": [], "rarity": 5 },
         { "text": "Map.Entry", "aliases": ["entry", "map entry"], "rarity": 5 }
       ],
+      "funFact": "Paste Java code into a Kotlin file in IntelliJ IDEA and it offers to convert it to Kotlin for you.",
       "reviewed": true
     },
     {
@@ -27012,6 +27063,7 @@
         { "text": "ST_Contains", "aliases": [], "rarity": 6 },
         { "text": "ST_Intersects", "aliases": [], "rarity": 6 }
       ],
+      "funFact": "JetBrains IDEs understand SQL inside strings: you get completion and error checks for queries in your Java, Kotlin or Python code.",
       "reviewed": true
     },
     {

@@ -52,7 +52,16 @@ test('normalize and match: exact, alias, typo, digits', () => {
   const t = matchListed(q, 'Kotiln');
   assert.equal(t.how, 'typo');
   assert.equal(t.answer.text, 'Kotlin');
-  assert.equal(matchListed(q, 'Rust'), null);
+  assert.equal(matchListed(q, 'Rust'), null, 'a different name 2 edits away (Ruby) does not score');
+  // Two typos on answers of 4+ letters: a short start of the answer, or 5+ chars with the first letter right.
+  assert.equal(matchListed(q, 'Kotl').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Kotlni').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Pythn').answer.text, 'Python');
+  assert.equal(matchListed(q, 'Ktoiln').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Jav').answer.text, 'Java');
+  assert.equal(matchListed(q, 'Ja'), null, 'two letters never fuzzy-match');
+  assert.equal(matchListed(q, 'Lotlin').answer.text, 'Kotlin', 'one typo may be anywhere');
+  assert.equal(matchListed(q, 'Lotlni'), null, 'two typos need the first letter right');
   const http = store().get('http-status-001');
   assert.equal(matchListed(http, '404').answer.text, '404');
   assert.equal(matchListed(http, '405'), null, '405 must not fuzzy-match 404');
@@ -201,14 +210,14 @@ test('game: wrong answers before the deadline let you try again; only time runni
   const q = games.question(g.id);
   const r1 = await games.answer(g.id, q.questionId, 'nope');
   assert.deepEqual(r1, { verdict: 'incorrect', matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
-    retry: true, deadline: q.deadline, state: { player: 0, bug: -5, turn: 0, status: 'playing' } });
+    retry: true, deadline: q.deadline, serverNow: now.t, state: { player: 0, bug: -5, turn: 0, status: 'playing' } });
   assert.deepEqual(games.question(g.id), q, 'same question stays open');
   now.t += 10_000;
   assert.equal((await games.answer(g.id, q.questionId, 'still nope')).retry, true);
   // The countdown ran out: the frontend POSTs what is typed, inside the grace period → the turn ends as a timeout.
   now.t = q.deadline + 500;
   const r2 = await games.answer(g.id, q.questionId, 'nope again');
-  assert.deepEqual(r2, { verdict: 'timeout', matched: null, rarity: 0, playerMoved: 0, bugMoved: 2,
+  assert.deepEqual(r2, { verdict: 'timeout', matched: null, rarity: 0, jetbrainsBonus: 0, playerMoved: 0, bugMoved: 2, funFact: null,
     state: { player: 0, bug: -3, turn: 1, status: 'playing' } });
   assert.equal(games.get(g.id).lastResult.wrongTries, 2);
 });
@@ -341,7 +350,7 @@ test('HTTP API end to end', async () => {
     assert.ok(b.questionId && b.text && b.deadline);
     [s, b] = await call('POST', `/api/game/${id}/answer`, { questionId: b.questionId, answer: 'kotlin' });
     assert.equal(s, 200);
-    assert.deepEqual(b, { verdict: 'correct', matched: 'Kotlin', rarity: 2, playerMoved: 2, bugMoved: 2,
+    assert.deepEqual(b, { verdict: 'correct', matched: 'Kotlin', rarity: 2, jetbrainsBonus: 0, playerMoved: 2, bugMoved: 2, funFact: null,
       state: { player: 2, bug: -3, turn: 1, status: 'playing' } });
     [s, b] = await call('GET', `/api/game/${id}`);
     assert.deepEqual(b.state, { player: 2, bug: -3, turn: 1, status: 'playing' });
@@ -370,4 +379,44 @@ test('HTTP API end to end', async () => {
   } finally {
     server.close();
   }
+});
+
+test('JetBrains answers move one extra step (up to 7) and every finished turn carries the fun fact', async () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const file = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ec-')), 'q.json');
+  fs.writeFileSync(file, JSON.stringify({ version: 1, questions: [{
+    id: 'jb-q', text: 'Name a code editor or IDE.', category: 'tools', reviewed: true,
+    funFact: 'IntelliJ IDEA came out in January 2001.',
+    answers: [
+      { text: 'IntelliJ IDEA', aliases: ['intellij'], rarity: 3, jetbrains: true },
+      { text: 'AppCode', aliases: [], rarity: 6, jetbrains: true },
+      { text: 'Vim', aliases: [], rarity: 2 },
+    ],
+  }] }));
+  const qs = new QuestionStore(file, { log: quiet });
+  const judge = new AnswerJudge({ log: quiet });
+  const q = qs.get('jb-q');
+  assert.equal(q.funFact, 'IntelliJ IDEA came out in January 2001.');
+  assert.equal((await judge.judge(q, 'intellij')).jetbrains, true);
+  assert.equal((await judge.judge(q, 'vim')).jetbrains, false);
+
+  const play = async (answer) => {
+    const now = { t: 1_000_000 };
+    const games = new GameManager({ questions: qs, judge, config: baseConfig, log: quiet, now: () => now.t });
+    const g = games.create('Ana');
+    const cur = games.question(g.id);
+    return games.answer(g.id, cur.questionId, answer);
+  };
+  let res = await play('IntelliJ');
+  assert.equal(res.rarity, 3);
+  assert.equal(res.jetbrainsBonus, 1);
+  assert.equal(res.playerMoved, 4);
+  assert.equal(res.funFact, 'IntelliJ IDEA came out in January 2001.');
+  res = await play('AppCode');
+  assert.equal(res.playerMoved, 7, 'rarity 6 + 1 is not capped');
+  res = await play('vim');
+  assert.equal(res.jetbrainsBonus, 0);
+  assert.equal(res.playerMoved, 2);
+  assert.equal(res.funFact, 'IntelliJ IDEA came out in January 2001.');
 });
