@@ -92,7 +92,7 @@
         { "text": "Rich text editor", "aliases": ["text editor", "editor"], "rarity": 3 },
         { "text": "File upload", "aliases": ["upload button", "upload"], "rarity": 3 },
         { "text": "Download button", "aliases": ["download"], "rarity": 3 },
-        { "text": "Play button", "aliases": ["play"], "rarity": 3 },
+        { "text": "Play button", "aliases": ["play", "pause button"], "rarity": 3 },
         { "text": "Volume slider", "aliases": ["volume"], "rarity": 3 },
         { "text": "Fullscreen button", "aliases": ["fullscreen"], "rarity": 3 },
         { "text": "Subscribe button", "aliases": ["subscribe", "follow button", "follow"], "rarity": 3 },
@@ -162,7 +162,16 @@
         { "text": "Jumbotron", "aliases": [], "rarity": 5 },
         { "text": "Dark pattern", "aliases": [], "rarity": 6 },
         { "text": "Skip link", "aliases": ["skip to content"], "rarity": 6 },
-        { "text": "Focus ring", "aliases": ["focus outline"], "rarity": 6 }
+        { "text": "Focus ring", "aliases": ["focus outline"], "rarity": 6 },
+        { "text": "Thumbs up", "aliases": [], "rarity": 3 },
+        { "text": "Clock", "aliases": ["time"], "rarity": 4 },
+        { "text": "Battery icon", "aliases": ["battery"], "rarity": 3 },
+        { "text": "Wi-Fi icon", "aliases": [], "rarity": 4 },
+        { "text": "Sign up button", "aliases": ["sign in button"], "rarity": 3 },
+        { "text": "QR code", "aliases": [], "rarity": 4 },
+        { "text": "Help button", "aliases": [], "rarity": 4 },
+        { "text": "Arrow", "aliases": [], "rarity": 4 },
+        { "text": "Price", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

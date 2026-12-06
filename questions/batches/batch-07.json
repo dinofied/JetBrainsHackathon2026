@@ -1281,7 +1281,21 @@
         { "text": "Sergey Dmitriev", "aliases": ["dmitriev"], "rarity": 6 },
         { "text": "Valentin Kipyatkov", "aliases": ["kipyatkov"], "rarity": 6 },
         { "text": "Eugene Belyaev", "aliases": ["belyaev"], "rarity": 6 },
-        { "text": "Max Shafirov", "aliases": ["shafirov"], "rarity": 6 }
+        { "text": "Max Shafirov", "aliases": ["shafirov"], "rarity": 6 },
+        { "text": "Reed Hastings", "aliases": [], "rarity": 5 },
+        { "text": "Brian Chesky", "aliases": [], "rarity": 5 },
+        { "text": "Travis Kalanick", "aliases": [], "rarity": 5 },
+        { "text": "Daniel Ek", "aliases": [], "rarity": 5 },
+        { "text": "Evan Spiegel", "aliases": [], "rarity": 5 },
+        { "text": "Kevin Systrom", "aliases": [], "rarity": 5 },
+        { "text": "Jan Koum", "aliases": [], "rarity": 5 },
+        { "text": "Pavel Durov", "aliases": [], "rarity": 4 },
+        { "text": "Michael Dell", "aliases": [], "rarity": 4 },
+        { "text": "Sid Meier", "aliases": [], "rarity": 5 },
+        { "text": "Aaron Swartz", "aliases": [], "rarity": 5 },
+        { "text": "John Romero", "aliases": [], "rarity": 5 },
+        { "text": "Tim Sweeney", "aliases": [], "rarity": 5 },
+        { "text": "Palmer Luckey", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     }

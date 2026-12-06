@@ -1541,7 +1541,19 @@
         { "text": "UKSA", "aliases": ["uk space agency"], "rarity": 6 },
         { "text": "CSA", "aliases": ["canadian space agency"], "rarity": 6 },
         { "text": "KARI", "aliases": [], "rarity": 6 },
-        { "text": "Interkosmos", "aliases": [], "rarity": 6 }
+        { "text": "Interkosmos", "aliases": [], "rarity": 6 },
+        { "text": "Moon landing", "aliases": [], "rarity": 2 },
+        { "text": "Apollo 13", "aliases": [], "rarity": 3 },
+        { "text": "Rocket", "aliases": [], "rarity": 2 },
+        { "text": "Satellite", "aliases": [], "rarity": 3 },
+        { "text": "Space probe", "aliases": [], "rarity": 3 },
+        { "text": "Laika", "aliases": [], "rarity": 4 },
+        { "text": "Yuri Gagarin", "aliases": ["gagarin"], "rarity": 3 },
+        { "text": "Neil Armstrong", "aliases": ["armstrong"], "rarity": 3 },
+        { "text": "Buzz Aldrin", "aliases": [], "rarity": 4 },
+        { "text": "Soyuz rocket", "aliases": [], "rarity": 4 },
+        { "text": "Space Race", "aliases": [], "rarity": 4 },
+        { "text": "Moon base", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

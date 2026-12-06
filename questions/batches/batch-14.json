@@ -115,7 +115,7 @@
         { "text": "Subquery", "aliases": ["subqueries", "nested query"], "rarity": 5 },
         { "text": "Window function", "aliases": ["window functions"], "rarity": 5 },
         { "text": "Aggregate function", "aliases": ["aggregation"], "rarity": 5 },
-        { "text": "Inner join", "aliases": [], "rarity": 5 },
+        { "text": "Inner join", "aliases": ["outer join"], "rarity": 5 },
         { "text": "Left join", "aliases": ["left outer join"], "rarity": 5 },
         { "text": "Right join", "aliases": [], "rarity": 5 },
         { "text": "Full outer join", "aliases": ["full join"], "rarity": 5 },
@@ -162,7 +162,16 @@
         { "text": "Tombstone", "aliases": [], "rarity": 6 },
         { "text": "Quorum", "aliases": [], "rarity": 6 },
         { "text": "Paxos", "aliases": [], "rarity": 6 },
-        { "text": "Raft", "aliases": [], "rarity": 6 }
+        { "text": "Raft", "aliases": [], "rarity": 6 },
+        { "text": "Key", "aliases": [], "rarity": 2 },
+        { "text": "Data", "aliases": [], "rarity": 2 },
+        { "text": "Select", "aliases": [], "rarity": 2 },
+        { "text": "Insert", "aliases": ["update", "delete"], "rarity": 2 },
+        { "text": "Relational database", "aliases": [], "rarity": 3 },
+        { "text": "Cascade delete", "aliases": [], "rarity": 5 },
+        { "text": "Aggregate", "aliases": ["group by"], "rarity": 4 },
+        { "text": "Dump", "aliases": [], "rarity": 5 },
+        { "text": "Restore", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
