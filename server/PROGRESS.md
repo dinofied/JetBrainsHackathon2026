@@ -236,3 +236,18 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - `POST /api/game/:id/abandon` → `GameManager.abandon()`: deletes a game still `playing` (no board entry, name freed,
   gone from `live()` and games.json). Finished or unknown games: `{ abandoned: false }`. Rate-limited like `POST /api/game`.
 - Tests: `test/skip-restart.test.js`. Contract: "HTTP API" in COORDINATION.md.
+
+## Change 2026-12-06: moderation fixes + Serbian (issue #12, PR #16)
+- Names are checked **strictly** (they show on the TV): exact allow list only, no typo tolerance.
+- Answers: a typo or variant of a listed answer passes if every banned term it hits is also in that listed answer
+  (`allowedByListed()` in `moderation.js`, used by the judge). Fixes IndexOutOfBoundsExeption, Brainfuk, smartwatches
+  and every other list-based false positive at once. A typo that adds a term the answer lacks is still rejected.
+- ALLOW gained smartwatch, wristwatch, sweetwater, sextillion, sexdecillion, dickman, typedoc, basex, ianal, fukuoka,
+  pedology/pedolog, pedersen/pederson, twatch, kurchatov, as exact substrings. No `sexy`/`sexp` (exact list answers
+  skip the filter anyway) and no typo tolerance: the first version let anal, cockit, ssex, bsex, herapist, SexyBoy and
+  sexpics through (PR #16 review; all tested now).
+- Serbian: Cyrillic is transliterated to Latin, diacritics folded (č ć→c, š→s, ž→z, đ→dj and d, both checked).
+  Roots in SUBSTRING (jeb*, kurac/kurc, pizd, govn, sranj, kurv, drolj, supak, drka, peder, siptar, balij, cigan) and
+  WHOLE_WORD (picka…, sise, kreten, debil, crnja…, ustasa…, cetnik…), so picket/pickup/debilitate/Crnjanski pass.
+  Accepted: ~28 rare typo variants of list answers are newly blocked (Thinker review).
+- `normalize()` maps µ (micro sign) and μ to "u", so "µm" matches the alias "um".

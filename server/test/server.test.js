@@ -7,7 +7,7 @@ const { AnswerJudge } = require('../src/judge');
 const { matchListed } = require('../src/judge/match');
 const { parseCompletion } = require('../src/judge/mellum');
 const { GameManager, bugSpeed } = require('../src/game');
-const { isInappropriate, checkName } = require('../src/moderation');
+const { isInappropriate, allowedByListed, checkName } = require('../src/moderation');
 const { normalize } = require('../src/text');
 const { createApp } = require('../src/app');
 
@@ -98,6 +98,51 @@ test('moderation', () => {
   assert.equal(checkName('  Ana ').name, 'Ana');
   assert.equal(checkName('').ok, false);
   assert.equal(checkName('fuckface').ok, false);
+});
+
+test('moderation: innocent words with a banned substring pass, exact spellings and plurals (issue #12)', () => {
+  for (const ok of ['smartwatch', 'smartwatches', 'Smart watch', 'wristwatch', 'wristwatches', 'Sweetwater',
+    'sextillion', 'sextillions', 'sexdecillion', 'TypeDoc', 'TypeDocs', 'BaseX', 'IANAL', 'pedology', 'pedologist',
+    'Golomb Dickman constant', 'Golomb-Dickman', 'Fukuoka', 'Pedersen', 'picket', 'pickup', 'debilitate', 'Crnjanski',
+    'kurs', 'kurir', 'govor', 'Jovan', 'Đorđe', 'Ђорђе', 'Miloš', 'Милош', 'šišanje', 'Nightwatch', 'stopwatch',
+    'Igor Kurchatov', 'cockpit', 'therapist', 'Essex', 'canal'])
+    assert.ok(!isInappropriate(ok), ok);
+  // PR #16 review: no typo tolerance in the filter itself, and no sexy/sexp on the allow list.
+  for (const bad of ['fuckuoka', 'twat', 'sex', 'dick', 'pedo', 'dickhead', 'sexsex', 'fuk', 'anal', 'anals', 'cockit',
+    'ssex', 'bsex', 'herapist', 'sexy', 'SexyBoy', 'sexygirl', 'sexpics', 'sexpert', 'sexplay'])
+    assert.ok(isInappropriate(bad), bad);
+  // Names show on the TV: strict.
+  for (const name of ['SexyBoy', 'anal', 'sexpert', 'Fukoka sex']) assert.equal(checkName(name).ok, false, name);
+});
+
+test('moderation: a typo of a listed answer passes only with banned parts the listed answer itself has', () => {
+  const ex = { text: 'IndexOutOfBoundsException', aliases: [] };
+  assert.ok(allowedByListed('IndexOutOfBoundsExeption', ex), 'typo of a listed answer (#12)');
+  assert.ok(allowedByListed('index out of bounds exception', ex));
+  assert.ok(allowedByListed('Brainfuk', { text: 'Brainfuck', aliases: ['bf'] }));
+  assert.ok(allowedByListed('smartwatches', { text: 'Smartwatch', aliases: [] }));
+  assert.ok(!allowedByListed('IndexOutOfBoundsExeption fuck', ex), 'a typo that adds a term is rejected');
+  assert.ok(!allowedByListed('anal', { text: 'Canal', aliases: [] }), 'canal does not contain the banned term');
+  assert.ok(!allowedByListed('sexpics', null), 'no listed match: strict');
+  assert.ok(allowedByListed('Kotlin', null), 'clean text passes');
+});
+
+test('moderation: Serbian profanity and slurs in Latin, Cyrillic, with and without diacritics', () => {
+  for (const bad of ['jebem ti', 'jebote', 'jebiga', 'kurac', 'kurčina', 'kurcina', 'pička', 'picka', 'pizda', 'pizdo',
+    'govno', 'sranje', 'kurva', 'drolja', 'šupak', 'supak', 'drkadžija', 'peder', 'pederu', 'šiptar', 'siptar',
+    'balija', 'cigani', 'ustaša', 'četnik', 'crnja', 'kreten', 'debil', 'p1zd4', 'k u r a c',
+    'јебем', 'Јебем ти', 'курац', 'пичка', 'пизда', 'говно', 'курва', 'педер', 'шиптар', 'усташа', 'четник', 'шупак'])
+    assert.ok(isInappropriate(bad), bad);
+  assert.equal(checkName('Пичка').ok, false);
+  assert.equal(checkName('Marko Kurac').ok, false);
+  assert.equal(checkName('Marko Marković').ok, true);
+});
+
+test('normalize maps micro sign and Greek mu to u', () => {
+  assert.notEqual(normalize('Μ'), 'u', 'capital Greek mu looks like M: not mapped');
+  assert.equal(normalize('µm'), 'um');
+  assert.equal(normalize('μm'), 'um');
+  assert.equal(normalize('µs'), 'us');
 });
 
 test('bug speed schedule', () => {

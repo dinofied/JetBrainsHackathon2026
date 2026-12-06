@@ -2,7 +2,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { normalize, compact } = require('../text');
-const { isInappropriate } = require('../moderation');
+const { allowedByListed } = require('../moderation');
 const { matchListed } = require('./match');
 const { MellumBackend, MellumChatBackend } = require('./mellum');
 const { UnmatchedLog } = require('../unmatched');
@@ -51,7 +51,7 @@ class AnswerJudge {
     if (!normalize(text)) return done({ verdict: 'incorrect', matched: null, rarity: 0, source: 'empty' });
 
     const match = matchListed(question, text);
-    if (match?.how !== 'exact' && isInappropriate(text)) {
+    if (match?.how !== 'exact' && !allowedByListed(text, match?.answer)) {
       return done({ verdict: 'rejected', matched: null, rarity: 0, source: 'filter' });
     }
 
