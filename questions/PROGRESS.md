@@ -13,7 +13,7 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
   runtime from ~/edge-case-live/server/data/admin-token.txt, else this checkout's server/data/; or pass -TokenFile). NEVER copy the token into any tracked file (the repo is public).
 - Git: work on a `thinker/<topic>` branch and open a PR into main (never push to main). On the shared host checkout only: do not touch git, the Coordinator commits.
 
-## In progress: easier question set (branch thinker/question-rework, draft PR #20, stacked on #11)
+## In progress: easier question set (branch thinker/question-rework, PR #20, stacked on #11)
 User request 2026-12-06 (players reacted badly to correct answers that weren't accepted):
 - The user marked main's 200 questions in a text file (not committed): `-` = remove, `+` = make a lot easier or delete,
   unmarked = keep (and bring back if #11 had cut it). #11's 49 new questions stay. Result: 189 questions.
@@ -24,9 +24,11 @@ User request 2026-12-06 (players reacted badly to correct answers that weren't a
   tools-apitool.
 - Answers typed as descriptions are aliases ("division by zero" → ZeroDivisionError, "list files" → ls), done for
   errors, commands, functions, SQL, HTML, DOM events, headers, keys, file types, patterns.
-- Maximizing answers: lists were already broad, so additions are mostly everyday answers (rarity 1-4). Done so far:
-  the ~60 shortest lists (by answer count). **Next:** continue with the longer lists (hw-smarthome-001 and up in
-  answer-count order), then a final judge check, PROGRESS, and mark PR #20 ready.
+- Maximizing answers: done for all 189 questions (2026-12-06). Lists were already broad, so additions are mostly
+  everyday answers (rarity 1-4) plus descriptions; closed sets (primes, elements, keywords, SI prefixes) were already
+  complete. Each pass was checked for lost answers and wrong additions were dropped. Checked with the real judge:
+  "array out of bounds" → IndexError, "division by zero" → ZeroDivisionError, "change directory" → cd. Tests 44/44.
+- **Next:** reviews on PR #20 (merges after #11). During the event, triage the unmatched-answers log as usual.
 - Typo tolerance is a server change, PR #18 (2 typos for 4+ letter answers), so typo aliases are rarely needed now.
 - server.test.js: the real-questions HTTP status checks skip when web-httpstatus-001 is gone (needs Architect OK).
 
