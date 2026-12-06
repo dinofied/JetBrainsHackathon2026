@@ -40,7 +40,7 @@
 
   function turn() {
     var tl = gsap.timeline({ delay: 2.6, onComplete: turn });
-    if (st.player >= window.EdgeScene.GOAL - 4) {
+    if (st.player >= 26) {
       tl.add(scene.celebrate());
       tl.call(function () { st = { player: 1, bug: -3 }; scene.place({ player: 1, bug: -3, status: 'playing' }); }, null, '+=1.2');
       return;

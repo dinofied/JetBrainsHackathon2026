@@ -8,7 +8,7 @@ If you need a change to anything in "Shared contracts", message the Coordinator 
 JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor scans it, opens the
 **Edge Case** website on their phone, types a name, and plays.
 
-- Player (avatar: **Kodee**, the Kotlin mascot) starts at step **0**. Goal: reach step **23** → win.
+- Player (avatar: **Kodee**, the Kotlin mascot) starts at step **0**. Goal: reach step **30** → win.
 - A big **bug** starts at step **-5** and hunts the player. If the bug reaches the player's step → player is eaten.
 - Each turn: the player gets one **technical question with many valid answers** (answerable by a typical
   tech student, e.g. "Name a programming language with garbage collection").
@@ -25,7 +25,7 @@ JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor sca
 1. Server issues question, records deadline = now + 30s.
 2. Player submits. A wrong or rejected answer before the deadline is answered with `retry: true` and the turn stays open;
    the player may submit again. A correct answer ends the turn. Deadline passes without one → `timeout`.
-3. Player moves by rarity (0 on timeout). If player ≥ 23 → **won**, stop.
+3. Player moves by rarity (0 on timeout). If player ≥ 30 → **won**, stop.
 4. Bug moves by the schedule above. If bug ≥ player → **eaten**, stop.
 5. Next turn. A question is never repeated within one run.
 
@@ -151,7 +151,7 @@ You build the phone-first frontend in `/web` in **JavaScript**. It must:
 - Have screens for name entry, the question with a 30-second countdown and an answer input, the move result
   (verdict, rarity, steps), win, and eaten. Use the HTTP API above, and treat the server as the source of truth for
   positions and deadlines.
-- Show a track from step -5 to 23 that Kodee runs along, with the bug chasing behind.
+- Show a track from step -5 to 30 that Kodee runs along, with the bug chasing behind.
 - Art direction: flat, bold, saturated, in the spirit of Kurzgesagt. Use no gradients that fade colors out, and nothing
   that looks AI-generated. Pick one themed region that the track runs through, such as a circuit-board jungle or a
   server-farm canyon. The background should be detailed and make sense for that world, for example with landmarks at milestones.

@@ -14,7 +14,7 @@ const { createApp } = require('../src/app');
 const FIXTURE = path.join(__dirname, '..', 'fixtures', 'questions.sample.json');
 const quiet = { info() {}, warn() {}, error() {} };
 const baseConfig = {
-  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 23, playerStart: 0, bugStart: -5,
+  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 30, playerStart: 0, bugStart: -5,
   gameTtlMs: 3600_000, webDir: path.join(__dirname, 'nowhere'),
 };
 
@@ -169,13 +169,13 @@ function makeGames(now, judgeFn) {
   return new GameManager({ questions: store(), judge, config: baseConfig, log: quiet, now: () => now.t, random: () => (seq++ * 0.37) % 1 });
 }
 
-test('game: full flow, win at 23, never repeats', async () => {
+test('game: full flow, win at 30, never repeats', async () => {
   const now = { t: 1_000_000 };
   const games = makeGames(now, async () => ({ verdict: 'correct', matched: 'X', rarity: 6, source: 't' }));
   const g = games.create('Ana');
   const seen = new Set();
   let res;
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     const q = games.question(g.id);
     assert.deepEqual(games.question(g.id), q, 'question is stable until answered');
     assert.ok(!seen.has(q.questionId), 'no repeats');
@@ -184,11 +184,11 @@ test('game: full flow, win at 23, never repeats', async () => {
     res = await games.answer(g.id, q.questionId, 'x');
     now.t += 5000;
   }
-  // 4 * 6 = 24 ≥ 23 → won on turn 4; bug doesn't move on the winning turn.
+  // 5 * 6 = 30 → won on turn 5; bug doesn't move on the winning turn.
   assert.equal(res.state.status, 'won');
-  assert.equal(res.state.player, 24);
+  assert.equal(res.state.player, 30);
   assert.equal(res.bugMoved, 0);
-  assert.equal(res.state.bug, -5 + 2 + 2 + 2);
+  assert.equal(res.state.bug, -5 + 2 + 2 + 2 + 3);
   assert.throws(() => games.question(g.id), /game_over/);
 });
 

@@ -17,7 +17,7 @@
   var H = 420;            // world height (view units)
   var GROUND = 334;       // y of the running surface
   var STEP = 80;          // view units per step
-  var MIN_STEP = -5, GOAL = 23;
+  var MIN_STEP = -5, GOAL = 30;
   var X0 = 150;           // x of step MIN_STEP
   var WORLD_W = X0 + (GOAL - MIN_STEP) * STEP + 360;
   var KODEE_H = 104;      // drawn height of Kodee (rig is 150 units, feet at y=139)
@@ -289,16 +289,17 @@
       '</g>';
     s += signPost(20, '20', C.orange);
 
-    // 21–22: promenade lamps before the finish
-    for (var l = 21; l < GOAL; l++) {
+    // 25: promenade lamps
+    for (var l = 22; l <= 28; l += 2) {
       var lx = sx(l) + 40;
       s += '<g transform="translate(' + lx + ',' + G + ')"><rect x="-3" y="-120" width="6" height="120" fill="' + C.ink + '"/>' +
         '<circle cx="0" cy="-128" r="20" fill="' + C.yellow + '" opacity="0.25"/><circle cx="0" cy="-128" r="10" fill="' + C.yellow + '"/>' +
         '<rect x="-10" y="-142" width="20" height="6" rx="3" fill="' + C.ink + '"/></g>';
     }
+    s += signPost(25, '25', C.teal);
 
-    // GOAL: Tolbukhin-style lighthouse at the island's tip — the finish
-    var c30 = sx(GOAL) + 90;
+    // 30: Tolbukhin-style lighthouse at the island's tip — the finish
+    var c30 = sx(30) + 90;
     s += '<g transform="translate(' + c30 + ',' + G + ')">' +
       '<path class="beam" d="M0,-262 L-420,-330 L-420,-230z" fill="' + C.yellow + '" opacity="0.28"/>' +
       '<path d="M-46,0 L-30,-230 L30,-230 L46,0z" fill="' + C.white + '"/>' +
@@ -308,7 +309,7 @@
       '<path d="M-30,-276 L0,-300 L30,-276z" fill="' + C.pink + '"/><rect x="-6" y="-30" width="12" height="30" rx="6" fill="' + C.ink + '"/>' +
       '</g>';
     // finish flag + checkered line
-    var f = sx(GOAL);
+    var f = sx(30);
     s += '<g transform="translate(' + f + ',' + G + ')"><rect x="-3" y="-120" width="6" height="120" fill="' + C.ink + '"/>' +
       '<g class="flag"><rect x="3" y="-120" width="56" height="36" fill="' + C.white + '" stroke="' + C.ink + '" stroke-width="3"/>' +
       '<g fill="' + C.ink + '"><rect x="3" y="-120" width="14" height="12"/><rect x="31" y="-120" width="14" height="12"/><rect x="17" y="-108" width="14" height="12"/><rect x="45" y="-108" width="14" height="12"/><rect x="3" y="-96" width="14" height="12"/><rect x="31" y="-96" width="14" height="12"/></g></g>' +
@@ -319,8 +320,8 @@
   function scenery() {
     // Trees and shrubs between landmarks (behind the path).
     var s = '';
-    var avoid = [[-6, -2], [-0.8, 0.8], [1.5, 5.8], [8.5, 11.5], [13.5, 17], [19, GOAL + 3]];
-    for (var st = -6; st <= GOAL + 3; st += 0.9) {
+    var avoid = [[-6, -2], [-0.8, 0.8], [1.5, 5.8], [8.5, 11.5], [13.5, 17], [19, 21], [29, 33]];
+    for (var st = -6; st <= 33; st += 0.9) {
       var bad = avoid.some(function (r) { return st >= r[0] && st <= r[1]; });
       var r = rnd();
       if (bad || r < 0.25) continue;
@@ -353,7 +354,7 @@
     s += '<rect x="0" y="' + (H - 18) + '" width="' + WORLD_W + '" height="18" fill="' + C.seaNear + '"/>';
     for (var wx = 0; wx < WORLD_W; wx += 70) s += '<rect x="' + (wx + 10) + '" y="' + (H - 13) + '" width="34" height="4" rx="2" fill="' + C.seaLine + '"/>';
     // bollards every 5 steps
-    for (st = -5; st <= GOAL; st += 5) {
+    for (st = -5; st <= 30; st += 5) {
       s += '<rect x="' + (sx(st) + STEP / 2 - 6) + '" y="' + (GROUND + 30) + '" width="12" height="16" rx="3" fill="' + C.ink + '"/>';
     }
     return s;
