@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#170F3D">
   <title>Edge Case</title>
   <link rel="icon" href="assets/kodee/kodee-regular.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 <body>
 <div id="app">
@@ -37,6 +37,7 @@
       <div class="hud-name" id="hud-name">Kodee</div>
       <div class="hud-turn">Question <b id="hud-turn">1</b></div>
       <div class="hud-gap" id="hud-gap" title="Steps between you and the bug">Bug −5</div>
+      <button id="restart-go" class="hud-btn" type="button" aria-label="Restart with new questions" title="Restart with new questions">↻</button>
     </header>
     <div class="minimap" aria-hidden="true">
       <div class="mm-track"><div class="mm-danger" id="mm-danger"></div></div>
@@ -61,6 +62,7 @@
           <button id="answer-go" class="btn btn-primary btn-send" type="submit" aria-label="Submit answer">Go</button>
         </div>
         <p class="a-feedback" id="a-feedback" aria-live="assertive" hidden></p>
+        <button id="skip-go" class="link-btn" type="button">Skip question <span>(costs a turn, the bug still moves)</span></button>
       </form>
 
       <!-- result state -->
@@ -99,10 +101,10 @@
   <div id="toast" class="toast" role="status" hidden></div>
 </div>
 
-<script src="vendor/gsap.min.js?v=15"></script>
-<script src="js/mock.js?v=15"></script>
-<script src="js/api.js?v=15"></script>
-<script src="js/scene.js?v=15"></script>
-<script src="js/app.js?v=15"></script>
+<script src="vendor/gsap.min.js?v=16"></script>
+<script src="js/mock.js?v=16"></script>
+<script src="js/api.js?v=16"></script>
+<script src="js/scene.js?v=16"></script>
+<script src="js/app.js?v=16"></script>
 </body>
 </html>

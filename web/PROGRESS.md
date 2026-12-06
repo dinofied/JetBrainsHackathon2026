@@ -178,7 +178,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=15` (tv files have their own `?v=`:
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=16` (tv files have their own `?v=`:
    tv.css v=5, tv.js v=8, qrcode.js v=2). Never reuse a number across branches: cached forever.
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
@@ -236,6 +236,14 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `GOAL = 23` in `scene.js`, `app.js`, `mock.js`. Track, lighthouse, FINISH flag, bollards and scenery follow GOAL;
   signpost 25 removed, promenade lamps moved to 21–22. Texts in `index.html`, `tv/index.html` and the end screen say 23.
   TV demo celebrates at GOAL - 4.
+
+## Change 2026-12-06: skip and restart buttons (PR from feature/skip-and-restart, user's request)
+- **Skip question** link under the answer field (`#skip-go`): `POST …/skip`; shows the result card with verdict
+  "Skipped" (Kodee +0, the bug moves). Disabled while an answer is being judged.
+- **↻ restart** button in the HUD (`#restart-go`): asks for confirmation, then `POST …/abandon` and creates a new game
+  with the same name (`newGame()` in `app.js`, shared with the name form). Late responses from the old game are ignored
+  (`game.id`/`game.question` checks, `game.epoch`). Disabled once the run has ended. The mock (`?mock=1`) supports both.
+- Asset version bumped to `?v=14` (after merging main incl. win at 23; now v=16 after #14). Needs a check on a real phone (button sizes, the confirm dialog).
 
 ## Change 2026-12-06: rate limits and the countdown after a reload (branch worker/handle-rate-limits, PR #14)
 - **429/503:** `api.js` waits `Retry-After` (default 2 s, max 10 s) and retries up to 3 times, with a

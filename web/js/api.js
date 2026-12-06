@@ -72,6 +72,10 @@
     answer: function (id, questionId, answer) {
       return http('POST', '/api/game/' + encodeURIComponent(id) + '/answer', { questionId: questionId, answer: answer });
     },
+    skip: function (id, questionId) {
+      return http('POST', '/api/game/' + encodeURIComponent(id) + '/skip', { questionId: questionId });
+    },
+    abandon: function (id) { return http('POST', '/api/game/' + encodeURIComponent(id) + '/abandon', {}); },
     /** Call with a received question; returns ms left on the client's clock. */
     syncDeadline: function (deadline, fresh) {
       // Fallback for an older server without serverNow: a fresh question should have ~30 s.
