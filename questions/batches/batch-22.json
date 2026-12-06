@@ -854,7 +854,7 @@
     },
     {
       "id": "tech-mascot-001",
-      "text": "Name an animal that is a tech logo, mascot or code name (like a penguin).",
+      "text": "Name an animal used as a tech logo, mascot or codename (e.g. penguin).",
       "category": "general",
       "answers": [
         { "text": "Penguin", "aliases": ["tux", "linux penguin", "linux"], "rarity": 1 },

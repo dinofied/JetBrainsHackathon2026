@@ -93,7 +93,7 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - For the Architect: moderation.js substring 'twat' blocks typo'd "smartwatch"/"wristwatch"/"Sweetwater", 'fuk'
   blocks "Fukuoka", 'boob' blocks "haboob", 'pedo' blocks "pedology". Exact matches are unaffected (moderation only runs
   when the match is not exact), so it only hits misspellings. Suggest adding these to ALLOW.
-- Pushed to PR #11 (shared with the win-at-step-23 change; needs Architect, Worker, Coordinator and Thinker approval). CI green. Do not merge until approved and the user says so.
+- Pushed to PR #11. CI green. Do not merge until approved and the user says so.
 - Review feedback applied (2026-12-05): 16 added to math-square; sci-solarsystem reworded to "something in our Solar
   System" (Sun fits) plus belts/Oort cloud/Halley's Comet; µ aliases dropped from phys-unit (the server strips µ, so
   `µm` still scores as Meter: needs a server-side µ→u mapping, Architect) and ASCII um/ug added; misspelling aliases for
@@ -101,8 +101,13 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - Kotlin at the booth (user decision): batch 26 adds 3 easy questions (Kotlin keyword, Kotlin type, something in
   IntelliJ IDEA) and replaces 3 non-tech ones (sci-body, sci-color, sci-weather). Total stays 200. Generic types like
   `Map<String, Int>` normalize to `mapstring int`, so those forms are aliases written without the comma.
-- Still open, not Thinker's: moderation ALLOW additions (Architect); rebase onto #8/#9/#10 once they merge (step 30 →
-  23 in COORDINATION.md, tv.js demo data, round2.test.js, leaderboard reset at deploy).
+- Host decision (2026-12-05, PR #11 comment): **the win distance stays at 30**, and the question content is **on hold**
+  ("will be done later"). So on 2026-12-06 the win-at-23 commit was reverted (0859046), `main` (#8, #9, #10, #13, #15)
+  merged in, and PR #11 now only touches `/questions`. Do not merge until the host takes it off hold.
+- Second review round applied (2026-12-06): `Planet` / `Dwarf planet` added to sci-solarsystem (the question's own
+  example scored 0); tech-mascot shortened to 70 chars (keeps "codename", since many answers are Ubuntu/macOS code
+  names); `it` dropped from kotlin-keyword (not a keyword). Checked with the real judge; `npm test` 44/44.
+- Moderation false positives and the µ→u mapping: Architect, PR #16 (fixes #12).
 
 ## Done (merged as PR #2): expansion to 200 questions (branch thinker/more-questions, draft PR #2)
 - User request (2026-12-05): add questions to every category, both really easy and harder ones; max 200 questions in total

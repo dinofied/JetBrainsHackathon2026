@@ -73,7 +73,6 @@
         { "text": "field", "aliases": [], "rarity": 4 },
         { "text": "value", "aliases": [], "rarity": 4 },
         { "text": "typeof", "aliases": [], "rarity": 4 },
-        { "text": "it", "aliases": [], "rarity": 4 },
         { "text": "file", "aliases": [], "rarity": 5 },
         { "text": "dynamic", "aliases": [], "rarity": 5 },
         { "text": "delegate", "aliases": [], "rarity": 5 },

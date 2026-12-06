@@ -12628,7 +12628,9 @@
         { "text": "Mercury", "aliases": [], "rarity": 2 },
         { "text": "Neptune", "aliases": [], "rarity": 2 },
         { "text": "Uranus", "aliases": [], "rarity": 2 },
+        { "text": "Planet", "aliases": ["a planet", "planets"], "rarity": 1 },
         { "text": "Moon", "aliases": ["the moon", "luna"], "rarity": 2 },
+        { "text": "Dwarf planet", "aliases": ["a dwarf planet", "dwarf planets"], "rarity": 2 },
         { "text": "Pluto", "aliases": [], "rarity": 2 },
         { "text": "Sun", "aliases": ["the sun", "sol"], "rarity": 3 },
         { "text": "Titan", "aliases": [], "rarity": 3 },
@@ -19496,7 +19498,7 @@
     },
     {
       "id": "tech-mascot-001",
-      "text": "Name an animal that is a tech logo, mascot or code name (like a penguin).",
+      "text": "Name an animal used as a tech logo, mascot or codename (e.g. penguin).",
       "category": "general",
       "answers": [
         { "text": "Penguin", "aliases": ["tux", "linux penguin", "linux"], "rarity": 1 },
@@ -26127,7 +26129,6 @@
         { "text": "field", "aliases": [], "rarity": 4 },
         { "text": "value", "aliases": [], "rarity": 4 },
         { "text": "typeof", "aliases": [], "rarity": 4 },
-        { "text": "it", "aliases": [], "rarity": 4 },
         { "text": "file", "aliases": [], "rarity": 5 },
         { "text": "dynamic", "aliases": [], "rarity": 5 },
         { "text": "delegate", "aliases": [], "rarity": 5 },
