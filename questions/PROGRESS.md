@@ -32,6 +32,17 @@ User request 2026-12-06 (players reacted badly to correct answers that weren't a
 - Typo tolerance is a server change, PR #18 (2 typos for 4+ letter answers), so typo aliases are rarely needed now.
 - server.test.js: the real-questions HTTP status checks skip when web-httpstatus-001 is gone (needs Architect OK).
 
+## Live demo question set (branch thinker/demo-questions, 2026-12-06)
+- User request: a fixed question set for a 4-minute live presentation that shows every feature, WITHOUT changing the game.
+- `questions/demo/`: `make-demo.js` copies 7 questions from questions.json (all with fun facts, 3 with JetBrains
+  bonus answers) into `demo/questions.json`. `run-demo.ps1` starts the normal server on port 8081 with
+  QUESTIONS_FILE, DATA_DIR, UNMATCHED_FILE and VERDICT_CACHE_FILE pointed at the demo (data in server/data/demo, ignored),
+  so the booth game, its board and the triage log are untouched. `CHEATSHEET.md` is the presenter script;
+  `CHEATSHEET.pdf` (2 pages, A4) is the printable version, made from `cheatsheet.html` with Edge (command in its header).
+- Checked: every planned answer and typo with the real judge; full run against a live demo server (name STFU rejected,
+  banana retry, typo match, skip, JetBrains bonus, win on turn 6, encore eaten on turn 3, both on the board, /api/info uses 8081).
+- PR #34. Next: review. If a demo question is removed from questions.json, make-demo.js fails: pick another and update CHEATSHEET.md.
+
 ## Current state and next steps (2026-12-06, wrap-up)
 - On main: 189 questions, all reviewed. Merged today: #11 and #20 (easier questions), #18 (typo matching), #19 (JetBrains bonus).
 - Branch thinker/jetbrains-overlay-fix: jetbrains.json pointed at 14 bonus and 32 fun-fact question ids that #20 removed,

@@ -1,0 +1,7607 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "os-linuxcmd-001",
+      "text": "Name a Linux terminal command.",
+      "category": "os",
+      "answers": [
+        {
+          "text": "ls",
+          "aliases": [
+            "ll",
+            "list",
+            "list files",
+            "list directory",
+            "list folder",
+            "show files",
+            "directory listing",
+            "list directory contents",
+            "dir"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "cd",
+          "aliases": [
+            "change directory",
+            "change folder",
+            "go to folder",
+            "change dir",
+            "move into folder",
+            "open folder"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "sudo",
+          "aliases": [
+            "super user do",
+            "run as root",
+            "admin",
+            "root",
+            "run as admin"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "mkdir",
+          "aliases": [
+            "make dir",
+            "make directory",
+            "create directory",
+            "create folder",
+            "make folder",
+            "new folder"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "rm",
+          "aliases": [
+            "remove",
+            "delete",
+            "delete file",
+            "remove file",
+            "erase"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "cat",
+          "aliases": [
+            "print file",
+            "show file",
+            "read file",
+            "concatenate",
+            "display file contents"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "grep",
+          "aliases": [
+            "grap",
+            "search",
+            "search text",
+            "search in files",
+            "find text",
+            "pattern search",
+            "regex search"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "echo",
+          "aliases": [
+            "print",
+            "print text",
+            "say"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "pwd",
+          "aliases": [
+            "print working directory",
+            "current directory",
+            "where am i",
+            "show current folder"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "cp",
+          "aliases": [
+            "copy",
+            "copy file",
+            "copy files"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "mv",
+          "aliases": [
+            "move",
+            "move file",
+            "rename file"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "touch",
+          "aliases": [
+            "create file",
+            "new file",
+            "create empty file"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "chmod",
+          "aliases": [
+            "change mode",
+            "change permissions",
+            "file permissions",
+            "permissions",
+            "make executable"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "ssh",
+          "aliases": [
+            "secure shell",
+            "remote login",
+            "connect to server"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "man",
+          "aliases": [
+            "manual",
+            "manual page",
+            "help page",
+            "man page"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "apt",
+          "aliases": [
+            "apt-get",
+            "apt get",
+            "apt install",
+            "install package",
+            "package manager"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "ping",
+          "aliases": [
+            "check connection",
+            "test connection",
+            "network test"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "clear",
+          "aliases": [
+            "clear screen",
+            "clean screen",
+            "cls"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "nano",
+          "aliases": [
+            "text editor",
+            "edit file",
+            "editor"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "vim",
+          "aliases": [
+            "vi",
+            "nvim",
+            "neovim"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "rmdir",
+          "aliases": [
+            "remove directory",
+            "delete directory",
+            "delete folder",
+            "remove empty folder"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "reboot",
+          "aliases": [
+            "restart",
+            "reboot computer"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "shutdown",
+          "aliases": [
+            "turn off"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "top",
+          "aliases": [
+            "task manager",
+            "system monitor",
+            "cpu usage"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "ps",
+          "aliases": [
+            "processes",
+            "process status",
+            "list processes",
+            "running processes"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "kill",
+          "aliases": [
+            "killall",
+            "pkill",
+            "kill process",
+            "stop process",
+            "end process",
+            "terminate process"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "find",
+          "aliases": [
+            "find files",
+            "search files",
+            "locate files"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "chown",
+          "aliases": [
+            "change owner",
+            "change ownership"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "tar",
+          "aliases": [
+            "archive",
+            "tarball",
+            "compress",
+            "extract"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "curl",
+          "aliases": [
+            "http request",
+            "fetch url"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "wget",
+          "aliases": [
+            "download",
+            "download file",
+            "web get"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "head",
+          "aliases": [
+            "first lines",
+            "show first lines",
+            "beginning of file"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "tail",
+          "aliases": [
+            "last lines",
+            "show last lines",
+            "end of file",
+            "follow log"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "sed",
+          "aliases": [
+            "stream editor",
+            "replace text",
+            "find and replace"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "whoami",
+          "aliases": [
+            "current user",
+            "my username"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "exit",
+          "aliases": [
+            "quit",
+            "logout",
+            "close terminal"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "history",
+          "aliases": [
+            "command history",
+            "previous commands",
+            "history of commands"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "ifconfig",
+          "aliases": [
+            "ip config",
+            "network config",
+            "network interfaces"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "diff",
+          "aliases": [
+            "difference",
+            "compare files",
+            "file difference"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "which",
+          "aliases": [
+            "locate command",
+            "command path",
+            "where is command"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "locate",
+          "aliases": [
+            "locate file"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "stat",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "useradd",
+          "aliases": [
+            "add user",
+            "create user",
+            "new user"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "uptime",
+          "aliases": [
+            "how long running"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "hostname",
+          "aliases": [
+            "computer name"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "tree",
+          "aliases": [
+            "directory tree",
+            "folder tree"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "tmux",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "ssh-keygen",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "sleep",
+          "aliases": [
+            "pause"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "env",
+          "aliases": [
+            "environment",
+            "environment variables"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "source",
+          "aliases": [
+            "run script",
+            "load script"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "who",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "lsblk",
+          "aliases": [
+            "list disks",
+            "list block devices"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "fdisk",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "neofetch",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "yum",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "dnf",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "pacman",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "dpkg",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "iptables",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "ufw",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "git",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "gcc",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "emacs",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "make",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "less",
+          "aliases": [
+            "pager",
+            "scroll file",
+            "view file"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "df",
+          "aliases": [
+            "disk free",
+            "disk space",
+            "free disk space"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "du",
+          "aliases": [
+            "disk usage",
+            "folder size",
+            "directory size"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "awk",
+          "aliases": [
+            "gawk",
+            "text processing",
+            "column processing"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "htop",
+          "aliases": [
+            "interactive process viewer"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "wc",
+          "aliases": [
+            "word count",
+            "count lines",
+            "count words",
+            "line count"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "sort",
+          "aliases": [
+            "sort lines"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "ln",
+          "aliases": [
+            "link",
+            "symlink",
+            "symbolic link",
+            "create link"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "date",
+          "aliases": [
+            "current date",
+            "show date"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "ip",
+          "aliases": [
+            "ip addr",
+            "ip a",
+            "ip address",
+            "show ip"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "systemctl",
+          "aliases": [
+            "services",
+            "start service",
+            "manage services"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "scp",
+          "aliases": [
+            "secure copy",
+            "copy over ssh"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "export",
+          "aliases": [
+            "set variable",
+            "environment variable",
+            "env var"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "alias",
+          "aliases": [
+            "shortcut",
+            "command alias"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "passwd",
+          "aliases": [
+            "password",
+            "change password"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "crontab",
+          "aliases": [
+            "cron",
+            "schedule task",
+            "scheduled jobs"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "free",
+          "aliases": [
+            "free memory",
+            "memory usage",
+            "ram usage"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "zip",
+          "aliases": [
+            "unzip",
+            "gzip",
+            "gunzip",
+            "zip file",
+            "compress files",
+            "extract zip",
+            "unpack zip",
+            "gzip compress"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "su",
+          "aliases": [
+            "switch user",
+            "substitute user"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "docker",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "more",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "uname",
+          "aliases": [
+            "system info",
+            "kernel version",
+            "os name"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "rsync",
+          "aliases": [
+            "sync files",
+            "remote sync"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "xargs",
+          "aliases": [
+            "pass arguments"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "netstat",
+          "aliases": [
+            "ss"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "nmap",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "traceroute",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "jq",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "nc",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "screen",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "printenv",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "info",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "whereis",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "groups",
+          "aliases": [
+            "user groups"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "id",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "last",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "mkfs",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "lscpu",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "lsusb",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "lspci",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "cowsay",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "sl",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "fortune",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "snap",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "rpm",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "file",
+          "aliases": [
+            "file type"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "basename",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "dirname",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "chgrp",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "umask",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "userdel",
+          "aliases": [
+            "delete user",
+            "remove user"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "usermod",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "groupadd",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "hostnamectl",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "poweroff",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "service",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "fsck",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "modprobe",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "sysctl",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "nice",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "pgrep",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "time",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "timeout",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "unset",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "type",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "apropos",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "whatis",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "tldr",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "tac",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "seq",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "bc",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "printf",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "base64",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "md5sum",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "sha256sum",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "gpg",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "openssl",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "sftp",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "ftp",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "telnet",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "route",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "host",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "whois",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "mtr",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "tcpdump",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "nmcli",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "nmtui",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "ethtool",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "fastfetch",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "cmatrix",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "figlet",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "visudo",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "at",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "zypper",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "apk",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "flatpak",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "xdg-open",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "pstree",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "vmstat",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "iostat",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "btop",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "ncdu",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "fzf",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "ripgrep",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "bat",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "shred",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "tee",
+          "aliases": [
+            "split output",
+            "write and print"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "nohup",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "lsof",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "dmesg",
+          "aliases": [
+            "kernel messages",
+            "kernel log"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "uniq",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "mount",
+          "aliases": [
+            "umount",
+            "mount drive",
+            "mount disk",
+            "unmount",
+            "unmount drive"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "dd",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "jobs",
+          "aliases": [
+            "fg",
+            "bg",
+            "background jobs",
+            "list jobs",
+            "background",
+            "foreground"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "dig",
+          "aliases": [
+            "nslookup"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "cut",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "tr",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "watch",
+          "aliases": [
+            "repeat command"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "journalctl",
+          "aliases": [
+            "system logs",
+            "logs"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "cal",
+          "aliases": [
+            "calendar"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "systemd",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "strace",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "yes",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "updatedb",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "realpath",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "readlink",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "halt",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "init",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "blkid",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "parted",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lsmod",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "insmod",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rmmod",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ulimit",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "renice",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "disown",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "set",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "help",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "bzip2",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "xz",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "7z",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "zcat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "nl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "split",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "paste",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "join",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "comm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "column",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "fold",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "fmt",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rev",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "shuf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "expr",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "factor",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "read",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "test",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "true",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "false",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sha1sum",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "cksum",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ssh-copy-id",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "arp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iw",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iwconfig",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "firewall-cmd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ed",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lolcat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "banner",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "script",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "xclip",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "wall",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "write",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mesg",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chroot",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chattr",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lsattr",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "setfacl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "getfacl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sudoedit",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "batch",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "anacron",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "logger",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "logrotate",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rename",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "install",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sync",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "truncate",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mktemp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mkfifo",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "pv",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "fd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "eza",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "exa",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "glances",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iotop",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iftop",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mpstat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sar",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "nproc",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "getconf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "locale",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "timedatectl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "localectl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "loginctl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "systemd-analyze",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "update-alternatives",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ldd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ldconfig",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "objdump",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "readelf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "nm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "strings",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "hexdump",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "xxd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "od",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "gdb",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ltrace",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "perf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "valgrind",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "apt-cache",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "emerge",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "fuser",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "losetup",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "swapon",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "swapoff",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mkswap",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "hwclock",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lshw",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "dmidecode",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "inxi",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sensors",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "acpi",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "upower",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rfkill",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "bluetoothctl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "pactl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "amixer",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "alsamixer",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "pushd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "popd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "dirs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "exec",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "eval",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "wait",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "trap",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "doas",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "pkexec",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "newgrp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chsh",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chfn",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "finger",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lastlog",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "cmp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "patch",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "vimdiff",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iconv",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "dos2unix",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "unix2dos",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "w",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "users",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "groupdel",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "gpasswd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chpasswd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "zless",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "zgrep",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "egrep",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "fgrep",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "unxz",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ar",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "cpio",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rcp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "rlogin",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "wput",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "aria2c",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lftp",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "links",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lynx",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "elinks",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "w3m",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mail",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mutt",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sendmail",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "crond",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "atq",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "atrm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "wodim",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "cdrecord",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mkisofs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "genisoimage",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "kpartx",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lvm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "pvcreate",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "vgcreate",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "lvcreate",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "mdadm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "cryptsetup",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "btrfs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "zfs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "xfs_repair",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "e2fsck",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "tune2fs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "resize2fs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "dumpe2fs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "debugfs",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "badblocks",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "smartctl",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "hdparm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "sdparm",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "nvme",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iperf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "iperf3",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "arping",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "traceroute6",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ping6",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "tracepath",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ipcalc",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "netcat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "socat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ncat",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "telinit",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "runlevel",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "chkconfig",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "update-rc.d",
+          "aliases": [],
+          "rarity": 6
+        }
+      ],
+      "funFact": "JetBrains IDEs have a built-in terminal: press Alt+F12 (Option+F12 on macOS) to open it in your project folder.",
+      "reviewed": true
+    },
+    {
+      "id": "tools-gitcmd-001",
+      "text": "Name a Git subcommand (git ___).",
+      "category": "tools",
+      "answers": [
+        {
+          "text": "commit",
+          "aliases": [
+            "git commit",
+            "comit",
+            "commit -m",
+            "save changes",
+            "save",
+            "record changes",
+            "snapshot",
+            "create commit",
+            "make a commit"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "push",
+          "aliases": [
+            "git push",
+            "psuh",
+            "upload",
+            "upload changes",
+            "send changes",
+            "push changes"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "add",
+          "aliases": [
+            "git add",
+            "add .",
+            "stage changes",
+            "stage files",
+            "add files"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "pull",
+          "aliases": [
+            "git pull",
+            "download changes",
+            "get changes",
+            "pull changes",
+            "update"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "clone",
+          "aliases": [
+            "git clone",
+            "copy repo",
+            "copy repository",
+            "download repo",
+            "clone repository",
+            "clone repo"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "merge",
+          "aliases": [
+            "git merge",
+            "merge branches",
+            "combine branches",
+            "join branches"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "status",
+          "aliases": [
+            "git status",
+            "show status",
+            "see changes"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "checkout",
+          "aliases": [
+            "git checkout",
+            "check out",
+            "chekout",
+            "switch branch",
+            "change branch"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "init",
+          "aliases": [
+            "git init",
+            "initialize",
+            "initialise",
+            "new repo",
+            "create repo",
+            "start repo",
+            "create repository"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "branch",
+          "aliases": [
+            "git branch",
+            "new branch",
+            "create branch",
+            "list branches",
+            "branches"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "rebase",
+          "aliases": [
+            "git rebase",
+            "re base",
+            "rebase -i",
+            "rewrite history",
+            "replay commits"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "fetch",
+          "aliases": [
+            "git fetch",
+            "fetch changes",
+            "download without merging"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "log",
+          "aliases": [
+            "git log",
+            "history",
+            "commit history",
+            "show history",
+            "list commits",
+            "commits"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "stash",
+          "aliases": [
+            "git stash",
+            "stash pop",
+            "stash apply",
+            "save for later",
+            "hide changes",
+            "shelve",
+            "stash changes"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "diff",
+          "aliases": [
+            "git diff",
+            "differences",
+            "show changes",
+            "compare",
+            "difference"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "reset",
+          "aliases": [
+            "git reset",
+            "reset --hard",
+            "undo",
+            "undo commit",
+            "unstage",
+            "go back"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "switch",
+          "aliases": [
+            "git switch",
+            "change branch to"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "cherry-pick",
+          "aliases": [
+            "git cherry-pick",
+            "cherry pick",
+            "cherrypick",
+            "pick commit",
+            "copy commit"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "revert",
+          "aliases": [
+            "git revert",
+            "undo commit safely",
+            "reverse commit",
+            "revert commit"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "remote",
+          "aliases": [
+            "git remote",
+            "remote add",
+            "remotes",
+            "add remote"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "config",
+          "aliases": [
+            "git config",
+            "configure",
+            "settings",
+            "set username",
+            "configuration"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "tag",
+          "aliases": [
+            "git tag",
+            "add tag",
+            "create tag",
+            "version tag",
+            "release tag"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "help",
+          "aliases": [
+            "git help"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "restore",
+          "aliases": [
+            "git restore",
+            "discard changes",
+            "restore file"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "blame",
+          "aliases": [
+            "git blame",
+            "who changed this",
+            "who wrote this line"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "rm",
+          "aliases": [
+            "git rm",
+            "remove file",
+            "delete file"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "show",
+          "aliases": [
+            "git show",
+            "show commit"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "reflog",
+          "aliases": [
+            "git reflog",
+            "ref log",
+            "reference log",
+            "recover lost commits"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "bisect",
+          "aliases": [
+            "git bisect",
+            "find bad commit",
+            "binary search commits"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "submodule",
+          "aliases": [
+            "git submodule",
+            "sub module",
+            "submodules"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "mv",
+          "aliases": [
+            "git mv",
+            "move file",
+            "rename file"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "worktree",
+          "aliases": [
+            "git worktree",
+            "work tree",
+            "worktrees"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "clean",
+          "aliases": [
+            "git clean",
+            "remove untracked files",
+            "delete untracked files"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "gc",
+          "aliases": [
+            "git gc",
+            "garbage collect",
+            "garbage collection",
+            "cleanup"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "shortlog",
+          "aliases": [
+            "git shortlog"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "archive",
+          "aliases": [
+            "git archive",
+            "export repo"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "grep",
+          "aliases": [
+            "git grep",
+            "search code",
+            "search repo"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "describe",
+          "aliases": [
+            "git describe",
+            "describe commit"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "stage",
+          "aliases": [
+            "git stage"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "apply",
+          "aliases": [
+            "git apply",
+            "apply patch"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "am",
+          "aliases": [
+            "git am",
+            "apply mailbox"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "format-patch",
+          "aliases": [
+            "git format-patch",
+            "format patch",
+            "create patch",
+            "make patch"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "rev-parse",
+          "aliases": [
+            "git rev-parse",
+            "rev parse"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ls-files",
+          "aliases": [
+            "git ls-files",
+            "ls files",
+            "list files",
+            "tracked files"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "fsck",
+          "aliases": [
+            "git fsck",
+            "file system check",
+            "check repo"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "prune",
+          "aliases": [
+            "git prune"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "bundle",
+          "aliases": [
+            "git bundle"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "sparse-checkout",
+          "aliases": [
+            "git sparse-checkout",
+            "sparse checkout"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "mergetool",
+          "aliases": [
+            "git mergetool",
+            "merge tool",
+            "resolve conflicts"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "difftool",
+          "aliases": [
+            "git difftool",
+            "diff tool"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "notes",
+          "aliases": [
+            "git notes",
+            "commit notes"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "filter-branch",
+          "aliases": [
+            "git filter-branch",
+            "filter branch"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "lfs",
+          "aliases": [
+            "git lfs",
+            "large file storage"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "cat-file",
+          "aliases": [
+            "git cat-file",
+            "cat file"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "range-diff",
+          "aliases": [
+            "git range-diff"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "request-pull",
+          "aliases": [
+            "git request-pull"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "send-email",
+          "aliases": [
+            "git send-email"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "maintenance",
+          "aliases": [
+            "git maintenance"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "citool",
+          "aliases": [
+            "git citool"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "gui",
+          "aliases": [
+            "git gui"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "instaweb",
+          "aliases": [
+            "git instaweb"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "whatchanged",
+          "aliases": [
+            "git whatchanged"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "annotate",
+          "aliases": [
+            "git annotate"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "cherry",
+          "aliases": [
+            "git cherry"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "count-objects",
+          "aliases": [
+            "git count-objects"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "verify-commit",
+          "aliases": [
+            "git verify-commit"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "verify-tag",
+          "aliases": [
+            "git verify-tag"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "hash-object",
+          "aliases": [
+            "git hash-object"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "update-index",
+          "aliases": [
+            "git update-index"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "update-ref",
+          "aliases": [
+            "git update-ref"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "symbolic-ref",
+          "aliases": [
+            "git symbolic-ref"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "write-tree",
+          "aliases": [
+            "git write-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "read-tree",
+          "aliases": [
+            "git read-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "commit-tree",
+          "aliases": [
+            "git commit-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ls-tree",
+          "aliases": [
+            "git ls-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ls-remote",
+          "aliases": [
+            "git ls-remote"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "rev-list",
+          "aliases": [
+            "git rev-list"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "merge-base",
+          "aliases": [
+            "git merge-base"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "name-rev",
+          "aliases": [
+            "git name-rev"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "for-each-ref",
+          "aliases": [
+            "git for-each-ref"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "show-ref",
+          "aliases": [
+            "git show-ref"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "show-branch",
+          "aliases": [
+            "git show-branch"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "pack-refs",
+          "aliases": [
+            "git pack-refs"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "repack",
+          "aliases": [
+            "git repack"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "fast-export",
+          "aliases": [
+            "git fast-export"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "fast-import",
+          "aliases": [
+            "git fast-import"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "daemon",
+          "aliases": [
+            "git daemon"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "var",
+          "aliases": [
+            "git var"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "column",
+          "aliases": [
+            "git column"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "credential",
+          "aliases": [
+            "git credential"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "check-ignore",
+          "aliases": [
+            "git check-ignore"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "check-attr",
+          "aliases": [
+            "git check-attr"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "interpret-trailers",
+          "aliases": [
+            "git interpret-trailers"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "mailinfo",
+          "aliases": [
+            "git mailinfo"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "mailsplit",
+          "aliases": [
+            "git mailsplit"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "rerere",
+          "aliases": [
+            "git rerere"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "replace",
+          "aliases": [
+            "git replace"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "svn",
+          "aliases": [
+            "git svn"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "p4",
+          "aliases": [
+            "git p4"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "cvsimport",
+          "aliases": [
+            "git cvsimport"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "quiltimport",
+          "aliases": [
+            "git quiltimport"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "version",
+          "aliases": [
+            "git version"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "update-server-info",
+          "aliases": [
+            "git update-server-info"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "upload-pack",
+          "aliases": [
+            "git upload-pack"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "receive-pack",
+          "aliases": [
+            "git receive-pack"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "http-backend",
+          "aliases": [
+            "git http-backend"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "scalar",
+          "aliases": [
+            "git scalar"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "diff-tree",
+          "aliases": [
+            "git diff-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "diff-index",
+          "aliases": [
+            "git diff-index"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "diff-files",
+          "aliases": [
+            "git diff-files"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "merge-tree",
+          "aliases": [
+            "git merge-tree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "merge-file",
+          "aliases": [
+            "git merge-file"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "multi-pack-index",
+          "aliases": [
+            "git multi-pack-index"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "commit-graph",
+          "aliases": [
+            "git commit-graph"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "bugreport",
+          "aliases": [
+            "git bugreport"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "diagnose",
+          "aliases": [
+            "git diagnose"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "show-index",
+          "aliases": [
+            "git show-index"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "unpack-objects",
+          "aliases": [
+            "git unpack-objects"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "verify-pack",
+          "aliases": [
+            "git verify-pack"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "index-pack",
+          "aliases": [
+            "git index-pack"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "prune-packed",
+          "aliases": [
+            "git prune-packed"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "stripspace",
+          "aliases": [
+            "git stripspace"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "hook",
+          "aliases": [
+            "git hook"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "imap-send",
+          "aliases": [
+            "git imap-send"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "archimport",
+          "aliases": [
+            "git archimport"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "cvsserver",
+          "aliases": [
+            "git cvsserver"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "shell",
+          "aliases": [
+            "git shell"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "fmt-merge-msg",
+          "aliases": [
+            "git fmt-merge-msg"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "get-tar-commit-id",
+          "aliases": [
+            "git get-tar-commit-id"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "check-ref-format",
+          "aliases": [
+            "git check-ref-format"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "check-mailmap",
+          "aliases": [
+            "git check-mailmap"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "mktree",
+          "aliases": [
+            "git mktree"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "mktag",
+          "aliases": [
+            "git mktag"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "patch-id",
+          "aliases": [
+            "git patch-id"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "backfill",
+          "aliases": [
+            "git backfill"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "refs",
+          "aliases": [
+            "git refs"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "replay",
+          "aliases": [
+            "git replay"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "flow",
+          "aliases": [
+            "git flow",
+            "git-flow",
+            "gitflow"
+          ],
+          "rarity": 6
+        }
+      ],
+      "funFact": "JetBrains IDEs keep a Local History of your files, so you can get back changes you never committed to Git.",
+      "reviewed": true
+    },
+    {
+      "id": "jb-product-001",
+      "text": "Name a JetBrains product (IDE, tool or language).",
+      "category": "jetbrains",
+      "answers": [
+        {
+          "text": "IntelliJ IDEA",
+          "aliases": [
+            "intellij",
+            "idea",
+            "intelij",
+            "intellj",
+            "intellij idea ultimate",
+            "intellij idea community",
+            "intellij ultimate",
+            "intellij community",
+            "community edition",
+            "ultimate"
+          ],
+          "rarity": 1,
+          "jetbrains": true
+        },
+        {
+          "text": "PyCharm",
+          "aliases": [
+            "py charm",
+            "pycharm community",
+            "pycharm professional",
+            "pycharn"
+          ],
+          "rarity": 1,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin",
+          "aliases": [
+            "kotlin lang",
+            "kotlin language"
+          ],
+          "rarity": 2,
+          "jetbrains": true
+        },
+        {
+          "text": "WebStorm",
+          "aliases": [
+            "web storm",
+            "webstrom"
+          ],
+          "rarity": 2,
+          "jetbrains": true
+        },
+        {
+          "text": "CLion",
+          "aliases": [
+            "c lion"
+          ],
+          "rarity": 2,
+          "jetbrains": true
+        },
+        {
+          "text": "Rider",
+          "aliases": [
+            "jetbrains rider"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "PhpStorm",
+          "aliases": [
+            "php storm",
+            "phpstrom"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "GoLand",
+          "aliases": [
+            "go land"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "DataGrip",
+          "aliases": [
+            "data grip"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains AI Assistant",
+          "aliases": [
+            "ai assistant",
+            "jetbrains ai"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "RubyMine",
+          "aliases": [
+            "ruby mine"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "RustRover",
+          "aliases": [
+            "rust rover"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Fleet",
+          "aliases": [
+            "jetbrains fleet"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Toolbox App",
+          "aliases": [
+            "toolbox",
+            "jetbrains toolbox"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "YouTrack",
+          "aliases": [
+            "you track"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "ReSharper",
+          "aliases": [
+            "re sharper",
+            "r#"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "TeamCity",
+          "aliases": [
+            "team city"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Junie",
+          "aliases": [
+            "jetbrains junie"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Ktor",
+          "aliases": [
+            "k tor"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Mono",
+          "aliases": [
+            "jetbrains mono font"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Aqua",
+          "aliases": [
+            "jetbrains aqua"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "DataSpell",
+          "aliases": [
+            "data spell"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Writerside",
+          "aliases": [
+            "writer side"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Space",
+          "aliases": [
+            "jetbrains space"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Qodana",
+          "aliases": [],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Mellum",
+          "aliases": [],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Code With Me",
+          "aliases": [
+            "codewithme"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Datalore",
+          "aliases": [],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "AppCode",
+          "aliases": [
+            "app code"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Compose Multiplatform",
+          "aliases": [
+            "compose",
+            "jetpack compose multiplatform"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin Multiplatform",
+          "aliases": [
+            "kmp",
+            "kotlin multiplatform mobile",
+            "kmm"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Academy",
+          "aliases": [
+            "hyperskill",
+            "academy"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin Coroutines",
+          "aliases": [
+            "kotlinx.coroutines",
+            "coroutines"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "dotPeek",
+          "aliases": [
+            "dot peek"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "dotTrace",
+          "aliases": [
+            "dot trace"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "dotMemory",
+          "aliases": [
+            "dot memory"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "dotCover",
+          "aliases": [
+            "dot cover"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "MPS",
+          "aliases": [
+            "meta programming system",
+            "jetbrains mps"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Gateway",
+          "aliases": [
+            "jetbrains gateway"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Hub",
+          "aliases": [
+            "jetbrains hub"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Exposed",
+          "aliases": [
+            "kotlin exposed"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Grazie",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "ReSharper C++",
+          "aliases": [
+            "resharper cpp"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Marketplace",
+          "aliases": [
+            "plugin marketplace",
+            "marketplace",
+            "plugins"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Runtime",
+          "aliases": [
+            "jbr"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin Notebook",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Big Data Tools",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Upsource",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "dotUltimate",
+          "aliases": [
+            "dot ultimate"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "IdeaVim",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "kotlinx.serialization",
+          "aliases": [
+            "kotlin serialization"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Dokka",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Amper",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Kover",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Koog",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "PyCharm Edu",
+          "aliases": [
+            "intellij idea edu"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains IDE Services",
+          "aliases": [
+            "ide services"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "CodeCanvas",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Client",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Projector",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "IntelliJ Platform",
+          "aliases": [
+            "intellij platform sdk"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains Air",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin/Wasm",
+          "aliases": [
+            "kotlin wasm"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin/JS",
+          "aliases": [
+            "kotlin js"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Kotlin/Native",
+          "aliases": [
+            "kotlin native"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Mono font",
+          "aliases": [],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Air",
+          "aliases": [],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "TeamCity Cloud",
+          "aliases": [],
+          "rarity": 5,
+          "jetbrains": true
+        }
+      ],
+      "funFact": "JetBrains started in 2000 under the name IntelliJ Software and was renamed JetBrains in 2002.",
+      "reviewed": true
+    },
+    {
+      "id": "kotlin-keyword-001",
+      "text": "Name a Kotlin keyword (like fun or val).",
+      "category": "languages",
+      "answers": [
+        {
+          "text": "fun",
+          "aliases": [
+            "fun interface"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "val",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "var",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "class",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "if",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "else",
+          "aliases": [
+            "else if"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "return",
+          "aliases": [
+            "retrun"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "when",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "for",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "while",
+          "aliases": [
+            "whlie"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "object",
+          "aliases": [
+            "companion object"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "interface",
+          "aliases": [
+            "interace"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "null",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "true",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "false",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "data",
+          "aliases": [
+            "data class"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "import",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "package",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "private",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "public",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "override",
+          "aliases": [
+            "overide"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "is",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "in",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "this",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "as",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "break",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "continue",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "do",
+          "aliases": [
+            "do while"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "super",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "throw",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "try",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "catch",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "finally",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "by",
+          "aliases": [
+            "by lazy"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "constructor",
+          "aliases": [
+            "constuctor"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "init",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "get",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "set",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "where",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "enum",
+          "aliases": [
+            "enum class"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "sealed",
+          "aliases": [
+            "sealed class",
+            "sealed interface"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "open",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "abstract",
+          "aliases": [
+            "abstact"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "protected",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "internal",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "companion",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "lateinit",
+          "aliases": [
+            "lateinit var"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "const",
+          "aliases": [
+            "const val"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "suspend",
+          "aliases": [
+            "suspend fun",
+            "suspned"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "inline",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "out",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "vararg",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "final",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "typealias",
+          "aliases": [
+            "type alias"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "annotation",
+          "aliases": [
+            "annotation class"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "inner",
+          "aliases": [
+            "inner class"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "operator",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "infix",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "tailrec",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "noinline",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "crossinline",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "reified",
+          "aliases": [
+            "reifed"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "external",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "expect",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "actual",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "field",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "value",
+          "aliases": [
+            "value class"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "typeof",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "file",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "dynamic",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "delegate",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "param",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "property",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "receiver",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "setparam",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "context",
+          "aliases": [],
+          "rarity": 6
+        }
+      ],
+      "funFact": "In Kotlin, a String can never be null. To allow null you write String?, and the compiler makes you handle it.",
+      "reviewed": true
+    },
+    {
+      "id": "tools-editor-001",
+      "text": "Name a code editor or IDE.",
+      "category": "tools",
+      "answers": [
+        {
+          "text": "Visual Studio Code",
+          "aliases": [
+            "vs code",
+            "vscode",
+            "visual studio code",
+            "vsc",
+            "ms vscode",
+            "microsoft vs code",
+            "vs-code",
+            "visual studio coed",
+            "visualstudio code"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "IntelliJ IDEA",
+          "aliases": [
+            "intellij",
+            "idea",
+            "intelij",
+            "jetbrains idea",
+            "intelli j",
+            "inteliji",
+            "jetbrains"
+          ],
+          "rarity": 2,
+          "jetbrains": true
+        },
+        {
+          "text": "Vim",
+          "aliases": [
+            "gvim",
+            "vim editor",
+            "vi improved"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Visual Studio",
+          "aliases": [
+            "visual studio 2022",
+            "msvs",
+            "visualstudio",
+            "visual studio community",
+            "ms visual studio",
+            "visual studio 2019",
+            "visual studio enterprise"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "PyCharm",
+          "aliases": [
+            "py charm",
+            "pycharm community",
+            "pycharm professional",
+            "pycarm",
+            "py-charm"
+          ],
+          "rarity": 2,
+          "jetbrains": true
+        },
+        {
+          "text": "Cursor",
+          "aliases": [
+            "cursor ai",
+            "cursor ide",
+            "cursor editor",
+            "cursor.com",
+            "cursor.sh"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Eclipse",
+          "aliases": [
+            "eclipse ide",
+            "eclipce",
+            "eclipse jdt"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Neovim",
+          "aliases": [
+            "nvim",
+            "neo vim",
+            "neo-vim",
+            "lunarvim",
+            "lazyvim",
+            "astronvim"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Sublime Text",
+          "aliases": [
+            "sublime",
+            "sublime text 3",
+            "sublime text 4",
+            "sublimetext",
+            "sublime txt"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Notepad++",
+          "aliases": [
+            "notepad plus plus",
+            "notepad ++",
+            "npp",
+            "notepad plus",
+            "notepad pp",
+            "notepadd++",
+            "notepad+"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Emacs",
+          "aliases": [
+            "gnu emacs",
+            "spacemacs",
+            "doom emacs",
+            "emac",
+            "gnu-emacs"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Nano",
+          "aliases": [
+            "gnu nano",
+            "nano editor",
+            "pico nano"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Android Studio",
+          "aliases": [
+            "androidstudio",
+            "android-studio"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Jupyter Notebook",
+          "aliases": [
+            "jupyter",
+            "jupyterlab",
+            "jupyter lab",
+            "ipython notebook",
+            "ipynb",
+            "jupyter notebooks"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "vi",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "WebStorm",
+          "aliases": [
+            "web storm",
+            "webstorm ide",
+            "web-storm"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Xcode",
+          "aliases": [
+            "x code",
+            "xcode ide",
+            "xcod"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "NetBeans",
+          "aliases": [
+            "net beans",
+            "apache netbeans",
+            "netbean"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Notepad",
+          "aliases": [
+            "windows notepad"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "CLion",
+          "aliases": [
+            "c lion",
+            "clion ide",
+            "c-lion"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Rider",
+          "aliases": [
+            "jetbrains rider"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Atom",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Zed",
+          "aliases": [
+            "zed editor",
+            "zed.dev"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "GoLand",
+          "aliases": [
+            "go land",
+            "goland ide",
+            "go-land"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "PhpStorm",
+          "aliases": [
+            "php storm",
+            "phpstorm ide",
+            "php-storm"
+          ],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "BlueJ",
+          "aliases": [
+            "blue j"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "IDLE",
+          "aliases": [
+            "python idle"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Arduino IDE",
+          "aliases": [
+            "arduino",
+            "arduino ide 2",
+            "arduino software"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Replit",
+          "aliases": [
+            "repl.it",
+            "repl it",
+            "replit ide",
+            "repl.it ide"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "MATLAB",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Google Colab",
+          "aliases": [
+            "colab",
+            "google colaboratory",
+            "colaboratory",
+            "colab notebook",
+            "google collab",
+            "collab"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Google Antigravity",
+          "aliases": [
+            "antigravity"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Windsurf",
+          "aliases": [
+            "codeium windsurf",
+            "windsurf ide",
+            "windsurf editor",
+            "codeium"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Fleet",
+          "aliases": [
+            "jetbrains fleet",
+            "fleet ide"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "DataGrip",
+          "aliases": [
+            "data grip",
+            "data-grip"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "RustRover",
+          "aliases": [
+            "rust rover"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "RubyMine",
+          "aliases": [
+            "ruby mine"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Code::Blocks",
+          "aliases": [
+            "codeblocks",
+            "code blocks"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Brackets",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Spyder",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "RStudio",
+          "aliases": [
+            "r studio",
+            "rstudio ide",
+            "rstudio desktop"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Thonny",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Dev-C++",
+          "aliases": [
+            "dev c++",
+            "devcpp",
+            "dev cpp",
+            "devc++",
+            "dev c plus plus",
+            "bloodshed dev-c++"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Helix",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Kate",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "gedit",
+          "aliases": [
+            "gnome text editor"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Qt Creator",
+          "aliases": [
+            "qtcreator"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Pico",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Dreamweaver",
+          "aliases": [
+            "adobe dreamweaver"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "SQL Server Management Studio",
+          "aliases": [
+            "ssms"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "MySQL Workbench",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "PlatformIO",
+          "aliases": [
+            "platform io"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "TextEdit",
+          "aliases": [
+            "text edit"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Processing",
+          "aliases": [
+            "processing ide",
+            "p5.js editor"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Kaggle Notebooks",
+          "aliases": [
+            "kaggle"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "IntelliJ IDEA Community",
+          "aliases": [
+            "intellij community",
+            "idea community",
+            "intellij ultimate"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        },
+        {
+          "text": "Kiro",
+          "aliases": [
+            "kiro ide",
+            "amazon kiro",
+            "aws kiro"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Lapce",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "TextMate",
+          "aliases": [
+            "text mate"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "BBEdit",
+          "aliases": [
+            "bb edit"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Geany",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Kakoune",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "micro",
+          "aliases": [
+            "micro editor"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ed",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Acme",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Light Table",
+          "aliases": [
+            "lighttable"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Komodo",
+          "aliases": [
+            "komodo edit"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "CodeLite",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Turbo Pascal IDE",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Delphi IDE",
+          "aliases": [
+            "rad studio",
+            "embarcadero"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Lazarus",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Nova",
+          "aliases": [
+            "panic nova"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "CodeSandbox",
+          "aliases": [
+            "code sandbox"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "StackBlitz",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "GitHub Codespaces",
+          "aliases": [
+            "codespaces"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Theia",
+          "aliases": [
+            "eclipse theia"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "VSCodium",
+          "aliases": [
+            "codium"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Aqua",
+          "aliases": [
+            "jetbrains aqua"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "DataSpell",
+          "aliases": [
+            "data spell"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "AppCode",
+          "aliases": [
+            "app code"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Visual Basic 6 IDE",
+          "aliases": [
+            "vb6 ide"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Wing IDE",
+          "aliases": [
+            "wing"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Positron",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Void",
+          "aliases": [
+            "void editor"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "JetBrains Air",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Turbo C++",
+          "aliases": [
+            "turbo c"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Trae",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "AWS Cloud9",
+          "aliases": [
+            "cloud9"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Gitpod",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "UltraEdit",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "TextPad",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "EditPlus",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Firebase Studio",
+          "aliases": [
+            "project idx",
+            "google idx"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Apple Swift Playgrounds",
+          "aliases": [
+            "swift playgrounds",
+            "playgrounds"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Code Composer Studio",
+          "aliases": [
+            "ccs"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Keil",
+          "aliases": [
+            "keil uvision",
+            "uvision",
+            "mdk"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "IAR Embedded Workbench",
+          "aliases": [
+            "iar"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "STM32CubeIDE",
+          "aliases": [
+            "cubeide",
+            "stm32 cube ide"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "MPLAB X",
+          "aliases": [
+            "mplab"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Quartus",
+          "aliases": [
+            "quartus prime"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Vivado",
+          "aliases": [
+            "xilinx vivado"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Eclipse Che",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Visual Studio Code for the Web",
+          "aliases": [
+            "vscode.dev",
+            "github.dev"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "JOE",
+          "aliases": [
+            "joe editor",
+            "joe's own editor"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Mousepad",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Pluma",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Xed",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Leafpad",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Vis",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "PSPad",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Coda",
+          "aliases": [
+            "panic coda"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Aptana Studio",
+          "aliases": [
+            "aptana"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "JDeveloper",
+          "aliases": [
+            "oracle jdeveloper"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "JCreator",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Greenfoot",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "DrJava",
+          "aliases": [
+            "dr java"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Deepnote",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Observable",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Codeanywhere",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Glitch",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "JSFiddle",
+          "aliases": [
+            "js fiddle",
+            "codepen",
+            "jsbin"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Eclipse STS",
+          "aliases": [
+            "sts",
+            "spring tool suite"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Bluefish",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "CodeWarrior",
+          "aliases": [
+            "code warrior",
+            "metrowerks"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Anjuta",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "KDevelop",
+          "aliases": [
+            "k develop"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "MonoDevelop",
+          "aliases": [
+            "mono develop",
+            "xamarin studio"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Visual Studio for Mac",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "SharpDevelop",
+          "aliases": [
+            "sharp develop"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Zend Studio",
+          "aliases": [
+            "zend"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Notepad3",
+          "aliases": [
+            "notepad 3"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Jed",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "PearAI",
+          "aliases": [],
+          "rarity": 6
+        }
+      ],
+      "funFact": "IntelliJ IDEA came out in January 2001 and was one of the first Java IDEs with built-in automated refactorings.",
+      "reviewed": true
+    },
+    {
+      "id": "web-devsite-001",
+      "text": "Name a website programmers use a lot (like GitHub or Stack Overflow).",
+      "category": "programming",
+      "answers": [
+        {
+          "text": "GitHub",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "Stack Overflow",
+          "aliases": [
+            "stackoverflow",
+            "so"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "Google",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "YouTube",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "ChatGPT",
+          "aliases": [],
+          "rarity": 1
+        },
+        {
+          "text": "GitLab",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Bitbucket",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "MDN",
+          "aliases": [
+            "mdn web docs",
+            "mozilla developer network"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "W3Schools",
+          "aliases": [
+            "w3 schools"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "LeetCode",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "HackerRank",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Reddit",
+          "aliases": [
+            "r/programming"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Hacker News",
+          "aliases": [
+            "hn",
+            "ycombinator"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Dev.to",
+          "aliases": [
+            "dev"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Medium",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "freeCodeCamp",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Codecademy",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "GeeksforGeeks",
+          "aliases": [
+            "geeks for geeks",
+            "gfg"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "npm",
+          "aliases": [
+            "npmjs"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "PyPI",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Maven Central",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Docker Hub",
+          "aliases": [
+            "dockerhub"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Kaggle",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Hugging Face",
+          "aliases": [
+            "huggingface"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Claude",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Gemini",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "GitHub Copilot",
+          "aliases": [
+            "copilot"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Perplexity",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "CodePen",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Replit",
+          "aliases": [
+            "repl.it"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "JSFiddle",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "CodeSandbox",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "StackBlitz",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Jira",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Confluence",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Notion",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Slack",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Discord",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Trello",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Figma",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Vercel",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Netlify",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Heroku",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "AWS",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Google Cloud",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Azure",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Cloudflare",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "DigitalOcean",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Kotlinlang.org",
+          "aliases": [
+            "kotlinlang"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "JetBrains",
+          "aliases": [
+            "jetbrains.com"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "Python docs",
+          "aliases": [
+            "python.org"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Wikipedia",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Can I use",
+          "aliases": [
+            "caniuse"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Regex101",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "DevDocs",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Read the Docs",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Codewars",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Codeforces",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Advent of Code",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Project Euler",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Exercism",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Postman",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Swagger",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Sentry",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Datadog",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Grafana",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Product Hunt",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Indie Hackers",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Smashing Magazine",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "CSS-Tricks",
+          "aliases": [
+            "css tricks"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Fireship",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Baeldung",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Real Python",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Hashnode",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "Substack",
+          "aliases": [],
+          "rarity": 3
+        },
+        {
+          "text": "X",
+          "aliases": [
+            "twitter"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "LinkedIn",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Mastodon",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Bluesky",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Twitch",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Gist",
+          "aliases": [
+            "github gist"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Pastebin",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Sourcegraph",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "grep.app",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Libraries.io",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Bundlephobia",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "crates.io",
+          "aliases": [
+            "crates"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "RubyGems",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Packagist",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "NuGet",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "pkg.go.dev",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Godbolt",
+          "aliases": [
+            "compiler explorer"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "JWT.io",
+          "aliases": [
+            "jwt io"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "crontab.guru",
+          "aliases": [
+            "crontab guru"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "explainshell",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "tldr pages",
+          "aliases": [
+            "tldr"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Ray.so",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Carbon",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Excalidraw",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "draw.io",
+          "aliases": [
+            "diagrams.net"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Mermaid Live",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Lucidchart",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Miro",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Dribbble",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Behance",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Unsplash",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Font Awesome",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Google Fonts",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Coolors",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "React docs",
+          "aliases": [
+            "react.dev"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Spring docs",
+          "aliases": [
+            "spring.io"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Oracle Java docs",
+          "aliases": [
+            "javadoc"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "cppreference",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Rust docs",
+          "aliases": [
+            "doc.rust-lang.org",
+            "rust book",
+            "docs.rs"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Go by Example",
+          "aliases": [],
+          "rarity": 4
+        },
+        {
+          "text": "Learn X in Y minutes",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "roadmap.sh",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Refactoring Guru",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Martin Fowler's blog",
+          "aliases": [
+            "martinfowler.com"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Joel on Software",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Coding Horror",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Paul Graham essays",
+          "aliases": [
+            "paulgraham.com"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "The Pragmatic Engineer",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "InfoQ",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "DZone",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "TechCrunch",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "The Verge",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Ars Technica",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Wired",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Slashdot",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Lobsters",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Tildes",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Stack Exchange",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Super User",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Server Fault",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Ask Ubuntu",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Unix & Linux SE",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Arch Wiki",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Gentoo Wiki",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Ubuntu forums",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Spiceworks",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Experts Exchange",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Quora",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Glassdoor",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "levels.fyi",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Blind",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Wellfound",
+          "aliases": [
+            "angellist"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Upwork",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Fiverr",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Toptal",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Remote OK",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "We Work Remotely",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Let's Encrypt",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "SSL Labs",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Have I Been Pwned",
+          "aliases": [
+            "hibp"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "VirusTotal",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Shodan",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "HackerOne",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Bugcrowd",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "CVE",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "OWASP",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Exploit-DB",
+          "aliases": [
+            "exploit db"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Down Detector",
+          "aliases": [
+            "downdetector"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Is It Down",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Speedtest",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "PageSpeed Insights",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "GTmetrix",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Lighthouse",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Web.dev",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Chrome Status",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "TypeScript Playground",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Kotlin Playground",
+          "aliases": [
+            "play.kotlinlang.org"
+          ],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Rust Playground",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Go Playground",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Python Tutor",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Ideone",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "OnlineGDB",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Programiz",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "TutorialsPoint",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "JavaTpoint",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Udemy",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Coursera",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Pluralsight",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Egghead",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Frontend Masters",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Laracasts",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Scrimba",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Brilliant",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Khan Academy",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Wolfram Alpha",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Desmos",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Overleaf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "arXiv",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Papers with Code",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Google Scholar",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Semantic Scholar",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Archive.org",
+          "aliases": [
+            "wayback machine",
+            "internet archive"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Ollama",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "LM Studio",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "OpenRouter",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Anthropic Console",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "OpenAI Platform",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "v0",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Bolt.new",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Lovable",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Cursor",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Windsurf",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Google Search",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Kotlin docs",
+          "aliases": [],
+          "rarity": 4,
+          "jetbrains": true
+        },
+        {
+          "text": "Microsoft Learn",
+          "aliases": [
+            "msdn"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "DigitalOcean tutorials",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "JSON formatter",
+          "aliases": [
+            "jsonlint"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "AWS Console",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "JetBrains Marketplace",
+          "aliases": [
+            "plugins.jetbrains.com"
+          ],
+          "rarity": 5,
+          "jetbrains": true
+        }
+      ],
+      "funFact": "You can run Kotlin in your browser at play.kotlinlang.org, the Kotlin Playground. No install needed.",
+      "reviewed": true
+    },
+    {
+      "id": "lang-any-001",
+      "text": "Name a programming language.",
+      "category": "languages",
+      "answers": [
+        {
+          "text": "Python",
+          "aliases": [
+            "phyton",
+            "pyhton",
+            "pyton",
+            "py",
+            "python3",
+            "python 3",
+            "pythn",
+            "pythin",
+            "python2",
+            "python 2",
+            "pythob",
+            "py thon"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "Java",
+          "aliases": [
+            "jav",
+            "jave",
+            "jva",
+            "java se"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "JavaScript",
+          "aliases": [
+            "js",
+            "java script",
+            "javascipt",
+            "javasript",
+            "ecmascript",
+            "javscript",
+            "java scrip",
+            "jscript",
+            "node",
+            "nodejs",
+            "node.js",
+            "es6"
+          ],
+          "rarity": 1
+        },
+        {
+          "text": "C++",
+          "aliases": [
+            "cpp",
+            "c plus plus",
+            "cplusplus",
+            "c ++",
+            "c plus",
+            "cplus"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "C",
+          "aliases": [
+            "c language"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "C#",
+          "aliases": [
+            "c sharp",
+            "csharp",
+            "c-sharp",
+            "c shaprp",
+            "c sharpe",
+            "c hash",
+            "dotnet c#"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Rust",
+          "aliases": [
+            "rustlang",
+            "rusty",
+            "rust lang",
+            "rst"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Go",
+          "aliases": [
+            "golang",
+            "go lang",
+            "go language",
+            "google go",
+            "go-lang"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "TypeScript",
+          "aliases": [
+            "ts",
+            "type script",
+            "typscript",
+            "type-script",
+            "typesript"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "PHP",
+          "aliases": [
+            "php8",
+            "hypertext preprocessor",
+            "p h p"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "SQL",
+          "aliases": [
+            "sequel",
+            "t-sql",
+            "pl/sql",
+            "structured query language",
+            "mysql",
+            "postgresql",
+            "plsql",
+            "sqlite",
+            "mssql"
+          ],
+          "rarity": 2
+        },
+        {
+          "text": "Kotlin",
+          "aliases": [
+            "kotlen",
+            "kotln",
+            "kotlinn"
+          ],
+          "rarity": 3,
+          "jetbrains": true
+        },
+        {
+          "text": "Swift",
+          "aliases": [
+            "swiftui",
+            "swift lang"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Ruby",
+          "aliases": [
+            "ruby on rails",
+            "rails",
+            "rubby",
+            "ror"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "R",
+          "aliases": [
+            "r language",
+            "rlang",
+            "r programming"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Assembly",
+          "aliases": [
+            "asm",
+            "assembler",
+            "assembly language",
+            "assembly code",
+            "risc-v",
+            "x86 assembly",
+            "arm assembly"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Haskell",
+          "aliases": [
+            "haskel",
+            "haskall"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Dart",
+          "aliases": [
+            "dart lang",
+            "dart language"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Lua",
+          "aliases": [
+            "lua script",
+            "luajit"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "MATLAB",
+          "aliases": [
+            "mat lab"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Bash",
+          "aliases": [
+            "shell script",
+            "sh",
+            "bash script",
+            "bash shell",
+            "bourne again shell",
+            "terminal",
+            "command line"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "COBOL",
+          "aliases": [
+            "cobal"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Scratch",
+          "aliases": [
+            "scratch mit",
+            "mit scratch"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Prolog",
+          "aliases": [
+            "swi-prolog"
+          ],
+          "rarity": 3
+        },
+        {
+          "text": "Scala",
+          "aliases": [
+            "scalla",
+            "scala lang"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Perl",
+          "aliases": [
+            "perl5",
+            "pearl",
+            "perl 5"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Fortran",
+          "aliases": [
+            "fortan",
+            "fortran77",
+            "fortran 90",
+            "fortran90"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Pascal",
+          "aliases": [
+            "turbo pascal",
+            "free pascal"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Objective-C",
+          "aliases": [
+            "objective c",
+            "objc",
+            "obj-c",
+            "objective-c++"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Lisp",
+          "aliases": [
+            "common lisp",
+            "emacs lisp",
+            "elisp",
+            "lisp lang",
+            "clisp",
+            "sbcl"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Elixir",
+          "aliases": [
+            "elixer",
+            "elixir lang"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Julia",
+          "aliases": [
+            "julia lang",
+            "julialang"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Visual Basic",
+          "aliases": [
+            "vb",
+            "vb.net",
+            "vb6",
+            "visual basic .net",
+            "visualbasic",
+            "vbasic",
+            "visual basic 6"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "PowerShell",
+          "aliases": [
+            "power shell",
+            "pwsh",
+            "powershel"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Groovy",
+          "aliases": [
+            "apache groovy"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Clojure",
+          "aliases": [
+            "clojurescript",
+            "cljs"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Brainfuck",
+          "aliases": [
+            "brainf*ck",
+            "bf"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Solidity",
+          "aliases": [
+            "soliditiy"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Arduino",
+          "aliases": [
+            "arduino c"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "WebAssembly",
+          "aliases": [
+            "wasm",
+            "wat"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Batch",
+          "aliases": [
+            "batch file",
+            "bat",
+            "cmd script"
+          ],
+          "rarity": 4
+        },
+        {
+          "text": "Zig",
+          "aliases": [
+            "zig lang",
+            "ziglang"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Erlang",
+          "aliases": [
+            "erlag"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "F#",
+          "aliases": [
+            "f sharp",
+            "fsharp",
+            "f-sharp"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "OCaml",
+          "aliases": [
+            "o caml",
+            "objective caml",
+            "ocamel"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Scheme",
+          "aliases": [
+            "scheme lang"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Ada",
+          "aliases": [
+            "ada lang",
+            "ada 95"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Delphi",
+          "aliases": [
+            "object pascal",
+            "delphy"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "BASIC",
+          "aliases": [
+            "qbasic",
+            "quickbasic",
+            "gwbasic",
+            "gw-basic",
+            "applesoft basic"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Nim",
+          "aliases": [
+            "nim lang",
+            "nimrod"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Crystal",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "D",
+          "aliases": [
+            "dlang",
+            "d language",
+            "d lang"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Mojo",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Gleam",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "GDScript",
+          "aliases": [
+            "gd script",
+            "godot script"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Smalltalk",
+          "aliases": [
+            "small talk",
+            "pharo",
+            "squeak",
+            "smalltalk-80"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Verilog",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "VHDL",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Racket",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "VBA",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "Processing",
+          "aliases": [],
+          "rarity": 5
+        },
+        {
+          "text": "TeX",
+          "aliases": [
+            "latex"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "LabVIEW",
+          "aliases": [
+            "lab view"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "MicroPython",
+          "aliases": [
+            "circuitpython"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Visual Basic Script",
+          "aliases": [
+            "vbscript",
+            "vbs"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "AutoHotkey",
+          "aliases": [
+            "ahk",
+            "auto hotkey"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "GML",
+          "aliases": [
+            "gamemaker language",
+            "game maker language"
+          ],
+          "rarity": 5
+        },
+        {
+          "text": "Carbon",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ALGOL",
+          "aliases": [
+            "algol 60",
+            "algol 68"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "APL",
+          "aliases": [
+            "a programming language"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Simula",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Logo",
+          "aliases": [
+            "turtle",
+            "logo language"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Forth",
+          "aliases": [
+            "fourth"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Eiffel",
+          "aliases": [
+            "eifel"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Modula-2",
+          "aliases": [
+            "modula"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Oberon",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "PL/I",
+          "aliases": [
+            "pl1"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Standard ML",
+          "aliases": [
+            "sml"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Idris",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Agda",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Coq",
+          "aliases": [
+            "rocq"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Lean",
+          "aliases": [
+            "lean 4"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Haxe",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Vala",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "V",
+          "aliases": [
+            "vlang"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Odin",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Hack",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Tcl",
+          "aliases": [
+            "tcl/tk",
+            "tickle"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "AWK",
+          "aliases": [
+            "gawk"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Raku",
+          "aliases": [
+            "perl 6",
+            "perl6"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "CoffeeScript",
+          "aliases": [
+            "coffee script",
+            "coffee-script"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Elm",
+          "aliases": [
+            "elm lang"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "PureScript",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ReasonML",
+          "aliases": [
+            "reason"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ActionScript",
+          "aliases": [
+            "action script"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Apex",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ABAP",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "RPG",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "CUDA",
+          "aliases": [
+            "cuda c"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "GLSL",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Whitespace",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Malbolge",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "LOLCODE",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Befunge",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Chef",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Shakespeare",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Rockstar",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Cobra",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Chapel",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Q#",
+          "aliases": [
+            "q sharp"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Wolfram Language",
+          "aliases": [
+            "mathematica",
+            "wolfram",
+            "wolfram alpha"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "SAS",
+          "aliases": [
+            "sas language"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Stata",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Ballerina",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Jai",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Hare",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Mercury",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Io",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Red",
+          "aliases": [
+            "rebol"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "J",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "K",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Unison",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Roc",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Pony",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Move",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Cairo",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Vyper",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "HolyC",
+          "aliases": [
+            "holy c"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "GNU Octave",
+          "aliases": [
+            "octave"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Luau",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "HLSL",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ReScript",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Q",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "AppleScript",
+          "aliases": [
+            "apple script"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Dylan",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Piet",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "ArnoldC",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Hy",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Squirrel",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "SystemVerilog",
+          "aliases": [
+            "system verilog"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "PostScript",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Ladder Logic",
+          "aliases": [
+            "plc"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "Visual FoxPro",
+          "aliases": [
+            "foxpro"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "ColdFusion",
+          "aliases": [
+            "cfml"
+          ],
+          "rarity": 6
+        },
+        {
+          "text": "HTML",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "CSS",
+          "aliases": [],
+          "rarity": 2
+        },
+        {
+          "text": "Java EE",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Kotlin/JS",
+          "aliases": [],
+          "rarity": 6,
+          "jetbrains": true
+        },
+        {
+          "text": "Bend",
+          "aliases": [],
+          "rarity": 6
+        },
+        {
+          "text": "Rexx",
+          "aliases": [],
+          "rarity": 6
+        }
+      ],
+      "funFact": "Kotlin is named after Kotlin Island near St. Petersburg, just like Java is named after an island. JetBrains created it.",
+      "reviewed": true
+    }
+  ]
+}

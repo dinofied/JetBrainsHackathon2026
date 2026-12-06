@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edge Case – Live demo cheat sheet</title>
+<!-- Source of CHEATSHEET.pdf. Regenerate (Windows, Edge):
+     msedge --headless --no-pdf-header-footer --print-to-pdf="questions\demo\CHEATSHEET.pdf" questions\demo\cheatsheet.html -->
+<style>
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1d1b2e; font-size: 9.6pt; line-height: 1.28; margin: 0; }
+  h1 { font-size: 19pt; margin: 0; letter-spacing: -0.3px; }
+  h2 { font-size: 11.5pt; margin: 10px 0 4px; color: #5b2fd1; text-transform: uppercase; letter-spacing: 0.6px; }
+  .sub { color: #555; margin: 2px 0 0; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 3px solid #7f52ff; padding-bottom: 6px; }
+  .badge { background: #7f52ff; color: #fff; border-radius: 6px; padding: 4px 10px; font-weight: 700; font-size: 10pt; white-space: nowrap; }
+  table { width: 100%; border-collapse: collapse; }
+  th { background: #efe9ff; text-align: left; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.4px; color: #3d2a85; }
+  th, td { padding: 3px 6px; border-bottom: 1px solid #ddd6f3; vertical-align: top; }
+  code, .ans { font-family: Consolas, "Courier New", monospace; font-weight: 700; background: #f4f1fd; border-radius: 3px; padding: 0 3px; font-size: 10pt; }
+  .turn { font-weight: 800; font-size: 12pt; color: #7f52ff; width: 46px; text-align: center; }
+  .say { color: #444; font-style: italic; }
+  .pos { white-space: nowrap; font-family: Consolas, monospace; font-size: 9.5pt; }
+  .jb { background: #ff8a00; color: #fff; border-radius: 3px; padding: 0 4px; font-size: 8.5pt; font-weight: 700; }
+  .box { border: 1.5px solid #ddd6f3; border-radius: 8px; padding: 8px 11px; margin-top: 8px; }
+  .warn { border-color: #ff8a00; background: #fff7ee; }
+  ol, ul { margin: 4px 0; padding-left: 20px; }
+  li { margin: 2px 0; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .page2 { break-before: page; }
+  .small { font-size: 9pt; color: #555; }
+  .key td:first-child { font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Edge Case – Live demo cheat sheet</h1>
+    <p class="sub">4 minutes · one phone · the normal game with only 7 known questions</p>
+  </div>
+  <span class="badge">Kodee wins at step 23</span>
+</header>
+
+<h2>Before you go on stage</h2>
+<div class="two">
+  <div>
+    <ol>
+      <li>On the laptop, in the project folder, start the demo with an empty leaderboard:<br>
+        <code>powershell -ExecutionPolicy Bypass -File questions\demo\run-demo.ps1 -Reset</code></li>
+      <li>Projector: open <code>http://localhost:8081/tv</code></li>
+      <li>Phone on the <b>same Wi-Fi</b> as the laptop. Scan the QR once to test, then close the tab.</li>
+    </ol>
+  </div>
+  <div>
+    <ol start="4">
+      <li>Rehearse the full run once, then repeat step 1 (<code>-Reset</code>) so the board is empty again.</li>
+      <li>Keep a phone-sized browser window open on the laptop at <code>http://localhost:8081</code> as a backup.</li>
+      <li>Keep this sheet next to you: the questions come in <b>random order</b>, so look up each one in the answer table.</li>
+    </ol>
+  </div>
+</div>
+
+<h2>The run, turn by turn</h2>
+<table>
+  <tr><th>Turn</th><th>Do this</th><th>Say / point at</th><th>Kodee / bug</th></tr>
+  <tr><td class="turn">Join</td>
+      <td>Scan the QR on the TV. Type the name <code>STFU</code> → it's refused. Then type your real name.</td>
+      <td class="say">"Anyone at the booth just scans and plays. Rude names are blocked."</td>
+      <td class="pos">0 / -5</td></tr>
+  <tr><td class="turn">1</td>
+      <td>Type <code>banana</code> → "try again". Then the <b>COMMON</b> answer.</td>
+      <td class="say">"30 seconds per question, wrong answers just say try again. A common answer is only 1 step."</td>
+      <td class="pos">1 / -3</td></tr>
+  <tr><td class="turn">2</td>
+      <td>Type the <b>TYPO</b> answer.</td>
+      <td class="say">"Typos are forgiven. And a rare answer is worth up to 6 steps."</td>
+      <td class="pos">7 / -1</td></tr>
+  <tr><td class="turn">3</td>
+      <td>Press <b>Skip</b>.</td>
+      <td class="say">"Stuck? You can skip, but it costs a turn: Kodee stays and the bug keeps coming."</td>
+      <td class="pos">7 / 1</td></tr>
+  <tr><td class="turn">4</td>
+      <td>Type the <b>RARE</b> answer.</td>
+      <td class="say">On a <span class="jb">JB</span> question: "JetBrains answers get +1 bonus step." Point at the fun fact.</td>
+      <td class="pos">13 / 3</td></tr>
+  <tr><td class="turn">5</td>
+      <td>Type the <b>RARE</b> answer.</td>
+      <td class="say">"Every question has many right answers. The rarer yours is, the further Kodee runs."</td>
+      <td class="pos">19 / 5</td></tr>
+  <tr><td class="turn">6</td>
+      <td>Type the <b>RARE</b> answer → Kodee reaches 23 and wins.</td>
+      <td class="say">Point at the TV: "…and you're on the live top 10."</td>
+      <td class="pos">win</td></tr>
+</table>
+<p class="small">Positions are the minimum. With bonus steps you may win on turn 5: just go to the leaderboard. Kodee is always far ahead of the bug, so any question order works.</p>
+
+<h2>Answers: find the question on the phone, type from the column for this turn</h2>
+<table class="key">
+  <tr><th>Question on the phone</th><th>COMMON · turn 1</th><th>TYPO · turn 2</th><th>RARE · turns 4–6</th></tr>
+  <tr><td>Name a Linux terminal command.</td><td><span class="ans">ls</span></td><td><span class="ans">strase</span></td><td><span class="ans">strace</span> 6</td></tr>
+  <tr><td>Name a Git subcommand (git ___).</td><td><span class="ans">commit</span></td><td><span class="ans">worktre</span></td><td><span class="ans">worktree</span> 6</td></tr>
+  <tr><td>Name a JetBrains product (IDE, tool or language). <span class="jb">JB</span></td><td><span class="ans">IntelliJ</span> (1+1)</td><td><span class="ans">Kotlin Notbook</span></td><td><span class="ans">Kotlin Notebook</span> 6+1</td></tr>
+  <tr><td>Name a Kotlin keyword (like fun or val).</td><td><span class="ans">fun</span></td><td><span class="ans">contxt</span></td><td><span class="ans">context</span> 6</td></tr>
+  <tr><td>Name a code editor or IDE. <span class="jb">JB</span></td><td><span class="ans">VS Code</span></td><td><span class="ans">Dataspel</span></td><td><span class="ans">DataSpell</span> 6+1</td></tr>
+  <tr><td>Name a website programmers use a lot (like GitHub or Stack Overflow). <span class="jb">JB</span></td><td><span class="ans">GitHub</span></td><td><span class="ans">Kotlin Playgrond</span></td><td><span class="ans">Kotlin Playground</span> 6+1</td></tr>
+  <tr><td>Name a programming language.</td><td><span class="ans">Python</span></td><td><span class="ans">Simulla</span></td><td><span class="ans">Simula</span> 6</td></tr>
+</table>
+<p class="small">Every one of these was checked with the real answer judge. Capital letters don't matter.</p>
+
+<div class="page2">
+<header>
+  <div>
+    <h1>Talking points &amp; backup plan</h1>
+    <p class="sub">Edge Case – live demo, page 2</p>
+  </div>
+  <span class="badge">Port 8081 = demo · 8080 = booth</span>
+</header>
+
+<h2>Mention, don't show</h2>
+<ul>
+  <li><b>Timeout:</b> no correct answer within 30 seconds = 0 steps. (Showing it means 30 s of silence.)</li>
+  <li><b>The bug speeds up:</b> 2 steps per turn for turns 1–5, then 3, then 4 from turn 11. The demo ends on turn 6, before it speeds up.</li>
+  <li><b>No repeats:</b> a question never comes twice in one game. The real game has 189 questions; the demo has 7.</li>
+  <li><b>Rarity 1–6:</b> every answer is ranked by how rare it is. Ours were reviewed by hand, and answers players typed that weren't on the list are logged so we can add them during the event.</li>
+  <li><b>JetBrains bonus and fun facts:</b> JetBrains answers move one extra step; the result screen shows a JetBrains fun fact.</li>
+</ul>
+
+<h2>Optional encore (+15 s): getting eaten</h2>
+<div class="box">
+  On the phone, start a <b>new game</b> with another name and press <b>Skip three times</b>. The bug moves -3, -1, 1 and
+  eats Kodee on turn 3, with a bug "crash message". The game shows up on the TV board below the winner.
+</div>
+
+<h2>If something goes wrong</h2>
+<table>
+  <tr><th>Problem</th><th>Fix</th></tr>
+  <tr><td>The phone can't open the QR link</td><td>Check the phone is on the laptop's Wi-Fi. If Windows Firewall asks about Node.js, allow it. Otherwise play in the laptop's backup window.</td></tr>
+  <tr><td>"Port already in use" when starting</td><td>The demo is already running, or something else uses 8081. Start with <code>-Port 8082</code> and open <code>localhost:8082/tv</code>.</td></tr>
+  <tr><td>An answer is not accepted</td><td>Check the question on the phone against the table: type the answer from another column of the same row.</td></tr>
+  <tr><td>"Name taken"</td><td>That name was already used from another device (e.g. the laptop backup window). Pick another name, or restart the demo with <code>-Reset</code>.</td></tr>
+  <tr><td>The game got off-script</td><td>Press <b>Restart</b> on the phone and start a new game with a new name. A restarted game doesn't go on the board.</td></tr>
+  <tr><td>The TV shows the booth game, not the demo</td><td>Check the address says <b>8081</b>. The real booth game on 8080 is never affected by the demo.</td></tr>
+</table>
+
+<h2>After the presentation</h2>
+<div class="box">
+  Stop the demo with <b>Ctrl+C</b> in its window. Its leaderboard lives in <code>server\data\demo</code> and is wiped by the next <code>-Reset</code>.
+  If the real questions change, rebuild the demo set with <code>node questions\demo\make-demo.js</code>.
+</div>
+</div>
+
+</body>
+</html>
