@@ -54,7 +54,7 @@
   function now() { return Date.now() + SKEW; }
 
   function norm(s) { return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''); }
-  function bugStepFor(turn) { return turn <= 3 ? 2 : turn <= 6 ? 3 : 4; }
+  function bugStepFor(turn) { return turn <= 5 ? 2 : turn <= 10 ? 3 : 4; } // 2 for turns 1–5, 3 for 6–10, then 4
   function uid() { return Math.random().toString(36).slice(2, 10); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
