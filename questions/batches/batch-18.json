@@ -289,7 +289,14 @@
         { "text": "Okta breach", "aliases": [], "rarity": 6 },
         { "text": "LastPass breach", "aliases": [], "rarity": 6 },
         { "text": "MGM hack", "aliases": [], "rarity": 6 },
-        { "text": "Change Healthcare", "aliases": [], "rarity": 6 }
+        { "text": "Change Healthcare", "aliases": [], "rarity": 6 },
+        { "text": "PlayStation Network hack", "aliases": ["psn outage"], "rarity": 4 },
+        { "text": "Twitter hack", "aliases": ["2020 twitter hack"], "rarity": 4 },
+        { "text": "DNC hack", "aliases": [], "rarity": 5 },
+        { "text": "BonziBuddy", "aliases": [], "rarity": 4 },
+        { "text": "Zotob", "aliases": [], "rarity": 6 },
+        { "text": "Sircam", "aliases": [], "rarity": 6 },
+        { "text": "Agobot", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

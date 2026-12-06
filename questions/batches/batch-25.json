@@ -777,7 +777,12 @@
         { "text": "Stud finder", "aliases": [], "rarity": 5 },
         { "text": "Metal detector", "aliases": [], "rarity": 5 },
         { "text": "Ultrasound", "aliases": [], "rarity": 5 },
-        { "text": "Thermocouple", "aliases": [], "rarity": 5 }
+        { "text": "Thermocouple", "aliases": [], "rarity": 5 },
+        { "text": "Manometer", "aliases": [], "rarity": 5 },
+        { "text": "Beaker", "aliases": [], "rarity": 3 },
+        { "text": "Tally counter", "aliases": [], "rarity": 5 },
+        { "text": "Weather station", "aliases": [], "rarity": 4 },
+        { "text": "Calorimeter", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

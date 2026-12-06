@@ -210,7 +210,7 @@
         { "text": "Vivado", "aliases": ["xilinx vivado"], "rarity": 6 },
         { "text": "Eclipse Che", "aliases": [], "rarity": 6 },
         { "text": "Visual Studio Code for the Web", "aliases": ["vscode.dev", "github.dev"], "rarity": 6 },
-        { "text": "JOE", "aliases": ["joe editor"], "rarity": 6 },
+        { "text": "JOE", "aliases": ["joe editor", "joe\u0027s own editor"], "rarity": 6 },
         { "text": "Mousepad", "aliases": [], "rarity": 6 },
         { "text": "Pluma", "aliases": [], "rarity": 6 },
         { "text": "Xed", "aliases": [], "rarity": 6 },
@@ -237,7 +237,9 @@
         { "text": "Visual Studio for Mac", "aliases": [], "rarity": 6 },
         { "text": "SharpDevelop", "aliases": ["sharp develop"], "rarity": 6 },
         { "text": "Zend Studio", "aliases": ["zend"], "rarity": 6 },
-        { "text": "Notepad3", "aliases": ["notepad 3"], "rarity": 6 }
+        { "text": "Notepad3", "aliases": ["notepad 3"], "rarity": 6 },
+        { "text": "Jed", "aliases": [], "rarity": 6 },
+        { "text": "PearAI", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

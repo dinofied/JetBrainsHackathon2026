@@ -1051,7 +1051,12 @@
         { "text": "Mob", "aliases": ["smart mob", "smart mobs"], "rarity": 6 },
         { "text": "Drugs", "aliases": ["smart drugs"], "rarity": 6 },
         { "text": "Labels", "aliases": ["smart labels"], "rarity": 6 },
-        { "text": "Weapon", "aliases": [], "rarity": 6 }
+        { "text": "Weapon", "aliases": [], "rarity": 6 },
+        { "text": "Cookie", "aliases": [], "rarity": 3 },
+        { "text": "Aleck", "aliases": ["alec"], "rarity": 4 },
+        { "text": "Kid", "aliases": [], "rarity": 5 },
+        { "text": "Shopper", "aliases": [], "rarity": 5 },
+        { "text": "Investment", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -1348,7 +1353,7 @@
         { "text": "Fridge", "aliases": ["refrigerator"], "rarity": 1 },
         { "text": "Washing machine", "aliases": ["washer"], "rarity": 1 },
         { "text": "Microwave", "aliases": ["microwave oven"], "rarity": 1 },
-        { "text": "Oven", "aliases": ["stove", "cooker"], "rarity": 1 },
+        { "text": "Oven", "aliases": ["stove", "cooker", "gas stove", "electric stove"], "rarity": 1 },
         { "text": "Dishwasher", "aliases": [], "rarity": 1 },
         { "text": "Vacuum cleaner", "aliases": ["vacuum", "hoover"], "rarity": 1 },
         { "text": "Toaster", "aliases": [], "rarity": 1 },
@@ -1367,7 +1372,7 @@
         { "text": "Mixer", "aliases": ["stand mixer", "hand mixer"], "rarity": 2 },
         { "text": "Food processor", "aliases": [], "rarity": 2 },
         { "text": "Rice cooker", "aliases": [], "rarity": 2 },
-        { "text": "Cooktop", "aliases": ["hob", "stovetop", "induction hob"], "rarity": 2 },
+        { "text": "Cooktop", "aliases": ["hob", "stovetop", "induction hob", "induction cooktop"], "rarity": 2 },
         { "text": "Slow cooker", "aliases": ["crock pot", "crockpot"], "rarity": 3 },
         { "text": "Pressure cooker", "aliases": ["instant pot"], "rarity": 3 },
         { "text": "Juicer", "aliases": [], "rarity": 3 },
@@ -1467,7 +1472,11 @@
         { "text": "Bidet seat", "aliases": ["washlet"], "rarity": 6 },
         { "text": "Kotatsu", "aliases": [], "rarity": 6 },
         { "text": "Plate warmer", "aliases": [], "rarity": 6 },
-        { "text": "Egg incubator", "aliases": [], "rarity": 6 }
+        { "text": "Egg incubator", "aliases": [], "rarity": 6 },
+        { "text": "Washer dryer", "aliases": [], "rarity": 3 },
+        { "text": "Air cooler", "aliases": [], "rarity": 4 },
+        { "text": "Carpet cleaner", "aliases": [], "rarity": 4 },
+        { "text": "Window cleaning robot", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

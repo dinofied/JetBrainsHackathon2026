@@ -858,7 +858,7 @@
       "category": "general",
       "answers": [
         { "text": "Penguin", "aliases": ["tux", "linux penguin", "linux"], "rarity": 1 },
-        { "text": "Fox", "aliases": ["firefox", "firefox fox"], "rarity": 1 },
+        { "text": "Fox", "aliases": ["firefox", "firefox fox", "gitlab"], "rarity": 1 },
         { "text": "Bird", "aliases": ["twitter", "twitter bird", "bluebird", "blue bird"], "rarity": 1 },
         { "text": "Snake", "aliases": ["python"], "rarity": 1 },
         { "text": "Whale", "aliases": ["docker", "docker whale", "moby dock"], "rarity": 2 },
