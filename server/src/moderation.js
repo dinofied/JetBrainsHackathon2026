@@ -6,6 +6,8 @@
 
 const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i', '|': 'i' };
 
+const { editDistance } = require('./text');
+
 // Serbian Cyrillic (plus a few Russian letters) to Latin, without diacritics (č, ć → c; š → s; ž → z).
 const CYRILLIC = {
   а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', ђ: 'đ', е: 'e', ж: 'z', з: 'z', и: 'i', ј: 'j', к: 'k', л: 'l', љ: 'lj',
@@ -86,7 +88,8 @@ function allowedByListed(text, answer) {
   if (!hits.length) return true;
   if (!answer) return false;
   const inListed = new Set(bannedHits([answer.text, ...(answer.aliases || [])].join(' ')));
-  return hits.every((h) => inListed.has(h));
+  // A typo can respell the listed term itself (Brainfuck → Brainfuk): within 1 edit of a listed term counts too.
+  return hits.every((h) => inListed.has(h) || [...inListed].some((l) => editDistance(h, l) <= 1));
 }
 
 /** Validates a player name. Returns { ok, name, reason }. */
