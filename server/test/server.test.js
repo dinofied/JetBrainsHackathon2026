@@ -199,7 +199,7 @@ test('game: wrong answers before the deadline let you try again; only time runni
   const q = games.question(g.id);
   const r1 = await games.answer(g.id, q.questionId, 'nope');
   assert.deepEqual(r1, { verdict: 'incorrect', matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
-    retry: true, deadline: q.deadline, state: { player: 0, bug: -5, turn: 0, status: 'playing' } });
+    retry: true, deadline: q.deadline, serverNow: now.t, state: { player: 0, bug: -5, turn: 0, status: 'playing' } });
   assert.deepEqual(games.question(g.id), q, 'same question stays open');
   now.t += 10_000;
   assert.equal((await games.answer(g.id, q.questionId, 'still nope')).retry, true);
