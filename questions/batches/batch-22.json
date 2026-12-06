@@ -875,7 +875,14 @@
         { "text": "Yak shaving", "aliases": ["yak"], "rarity": 6 },
         { "text": "Rubber duck", "aliases": ["rubber duck debugging"], "rarity": 6 },
         { "text": "Bikeshed", "aliases": ["bikeshedding"], "rarity": 6 },
-        { "text": "Gremlin", "aliases": [], "rarity": 6 }
+        { "text": "Gremlin", "aliases": [], "rarity": 6 },
+        { "text": "Ram", "aliases": [], "rarity": 3 },
+        { "text": "Wizard", "aliases": [], "rarity": 4 },
+        { "text": "Ribbon", "aliases": [], "rarity": 4 },
+        { "text": "Dock", "aliases": [], "rarity": 4 },
+        { "text": "Hang", "aliases": [], "rarity": 4 },
+        { "text": "Dump", "aliases": [], "rarity": 4 },
+        { "text": "Mouse pad", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -1519,7 +1526,9 @@
         { "text": "iPhone 5c", "aliases": [], "rarity": 5 },
         { "text": "Apple Interactive Television Box", "aliases": [], "rarity": 6 },
         { "text": "Apple Network Server", "aliases": [], "rarity": 6 },
-        { "text": "Macintosh TV", "aliases": [], "rarity": 6 }
+        { "text": "Macintosh TV", "aliases": [], "rarity": 6 },
+        { "text": "iPhone 16", "aliases": ["iphone 15", "iphone 17", "iphone 14"], "rarity": 2 },
+        { "text": "Polishing cloth", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

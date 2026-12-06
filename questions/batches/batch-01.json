@@ -69,8 +69,8 @@
       "category": "os",
       "answers": [
         { "text": "ls", "aliases": ["ll", "list", "list files", "list directory", "list folder", "show files", "directory listing", "list directory contents", "dir"], "rarity": 1 },
-        { "text": "cd", "aliases": ["change directory", "change folder", "go to folder", "change dir", "move into folder"], "rarity": 1 },
-        { "text": "sudo", "aliases": ["super user do", "run as root", "admin", "root"], "rarity": 2 },
+        { "text": "cd", "aliases": ["change directory", "change folder", "go to folder", "change dir", "move into folder", "open folder"], "rarity": 1 },
+        { "text": "sudo", "aliases": ["super user do", "run as root", "admin", "root", "run as admin"], "rarity": 2 },
         { "text": "mkdir", "aliases": ["make dir", "make directory", "create directory", "create folder", "make folder", "new folder"], "rarity": 2 },
         { "text": "rm", "aliases": ["remove", "delete", "delete file", "remove file", "erase"], "rarity": 2 },
         { "text": "cat", "aliases": ["print file", "show file", "read file", "concatenate", "display file contents"], "rarity": 2 },

@@ -469,7 +469,7 @@
         { "text": "Pet", "aliases": ["pets", "mount", "horse"], "rarity": 2 },
         { "text": "Mana", "aliases": ["magic"], "rarity": 2 },
         { "text": "Spell", "aliases": ["spells", "scroll"], "rarity": 2 },
-        { "text": "Ring", "aliases": ["rings"], "rarity": 2 },
+        { "text": "Ring", "aliases": ["rings", "gold rings"], "rarity": 2 },
         { "text": "Banana", "aliases": ["bananas"], "rarity": 2 },
         { "text": "Pickaxe", "aliases": ["pick axe"], "rarity": 2 },
         { "text": "Axe", "aliases": [], "rarity": 2 },
@@ -716,8 +716,7 @@
         { "text": "Spray", "aliases": [], "rarity": 4 },
         { "text": "Banner", "aliases": [], "rarity": 4 },
         { "text": "Trading card", "aliases": [], "rarity": 4 },
-        { "text": "Rupee", "aliases": [], "rarity": 3 },
-        { "text": "Ring (Sonic)", "aliases": ["gold rings"], "rarity": 3 }
+        { "text": "Rupee", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     },
