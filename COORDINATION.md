@@ -102,6 +102,12 @@ All JSON. Base path `/api`.
   The response is `{ verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0, retry: true, deadline, state }` with
   `state` unchanged and the same question still open. A wrong answer that arrives after `deadline` (in the grace period)
   ends the turn as `timeout`. Only `correct` and `timeout` ever end a turn.
+- **Server clock (2026-12-06):** every response that carries a `deadline` also carries `serverNow` (the server's epoch ms
+  when it sent the response): `GET …/question`, the `question` in `GET /api/game/:id`, and the retry response. Phone
+  clocks can be off by many seconds, so the client sets `offset = serverNow - Date.now()` on **every** such response
+  (including right after a page refresh) and counts down to `deadline - (Date.now() + offset)`. It never guesses the offset
+  from "a new question has 30 s". If a retry response has a later `deadline` than the one shown (the server restarted
+  mid-turn), the client switches to it and keeps the turn open.
 - On a winning turn the bug does not move (`bugMoved` = 0).
 - Errors: `{ "error": "<code>" }` with a 4xx/5xx status: 400 `name_rejected` (+ `verdict`, `reason`), 404 `game_not_found`,
   409 `game_over` (+ `state`), 409 `stale_question` (+ `state`), 409 `already_answering`, 503 `no_questions`.
@@ -140,9 +146,10 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 - `archive/results-<time>.jsonl` holds old boards after a reset. Nothing is deleted.
 
 **Restart rules**
-- After a restart every game continues where it was. An open question keeps its question but gets a new deadline:
-  `max(old deadline, restart time + 30 s)`, so nobody loses a turn to downtime. Clients always use the deadline from the
-  latest server response.
+- After a restart every game continues where it was. An open question keeps its question and gets the deadline
+  `max(old deadline, restart time + 10 s)` (config `RESTORE_MIN_MS`): time left is kept, and an answer lost in the
+  downtime can still be resent, but nobody gets a fresh 30 s (changed 2026-12-06: it used to be `restart time + 30 s`).
+  Clients always use the deadline from the latest server response.
 - A question that was being judged when the server stopped is open again (no stuck `already_answering`).
 - Phones need no change: their retry loop resends the answer once the server is back.
 
@@ -305,3 +312,30 @@ Done when: tests pass; by hand, a game survives stopping and restarting the serv
    `PORT`. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
 
 Done when: the TV looks right at 1920×1080 and 1280×720, both mocked and against the Architect's server.
+
+## Timer fix (2026-12-06)
+
+Two bugs, one per side. Contract: "Server clock" under API clarifications and the "Restart rules".
+1. **Refresh shows extra time** (a friend saw +30 s on his phone): the phone corrects its clock only when a new question
+   arrives, and a page refresh loses that correction. A phone 30 s behind the host laptop then shows 30 s too many, and
+   answers typed in that extra time come back as `timeout`.
+2. **Server restart gives a fresh 30 s:** `restore()` sets `max(old deadline, now + 30 s)`, and the phone never hears
+   about the new deadline: its countdown sits at 0 and re-POSTs every 250 ms (75 requests in a 20 s test) until the
+   server's new deadline passes.
+
+### Brief: Architect, timer fix (`/server`, branch `architect/timer-sync`)
+1. Add `serverNow: Date.now()` (from the GameManager's `now()`) to `GET …/question`, to the `question` in
+   `GET /api/game/:id`, and to the retry response of `POST …/answer`.
+2. `restore()`: deadline = `max(old deadline, now + config.restoreMinMs)` (`RESTORE_MIN_MS`, default 10 000).
+3. Tests: `serverNow` is present on all three; a restart with more than 10 s left keeps the deadline; with less, or after the deadline,
+   it gives restart + 10 s; update the existing restart round-trip test. Update `server/PROGRESS.md`.
+
+### Brief: Worker, timer fix (`/web`, branch `worker/timer-sync`)
+1. `js/api.js`: set the clock offset from `serverNow` on every response that has it (question, `GET /api/game/:id`
+   question, retry). Keep the old "a fresh question has ~30 s" guess only when `serverNow` is missing (older server).
+2. `js/app.js` `tryAgain`: if `res.deadline` is later than the current question's deadline, adopt it, clear `timedOut`,
+   re-enable the input and restart the countdown, instead of resending every 250 ms. The countdown ring's 30 s total stays.
+3. `js/mock.js`: send `serverNow` too.
+4. Test: with the phone clock faked 30 s behind (e.g. override `Date.now` in the console, or the mock with a skew), a
+   refresh mid-question shows the same seconds as before it. Stop and restart the server mid-question: the phone
+   continues with the restored deadline. Bump `?v=`. Update `web/PROGRESS.md`.
