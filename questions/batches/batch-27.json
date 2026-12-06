@@ -2354,7 +2354,7 @@
         { "text": "Terser", "aliases": [], "rarity": 5 },
         { "text": "Lightning CSS", "aliases": ["lightningcss"], "rarity": 5 },
         { "text": "PostCSS", "aliases": [], "rarity": 5 },
-        { "text": "Sass compiler", "aliases": ["sass", "dart sass"], "rarity": 5 },
+        { "text": "Sass compiler", "aliases": ["sass", "dart sass", "scss"], "rarity": 5 },
         { "text": "Webpack Encore", "aliases": ["encore"], "rarity": 5 },
         { "text": "Laravel Mix", "aliases": ["mix"], "rarity": 5 },
         { "text": "Rsbuild", "aliases": [], "rarity": 5 },
@@ -2546,7 +2546,7 @@
         { "text": "GB18030", "aliases": [], "rarity": 4 },
         { "text": "Big5", "aliases": [], "rarity": 4 },
         { "text": "Shift JIS", "aliases": ["sjis", "shift_jis"], "rarity": 4 },
-        { "text": "EUC-JP", "aliases": [], "rarity": 4 },
+        { "text": "EUC-JP", "aliases": ["euc"], "rarity": 4 },
         { "text": "EUC-KR", "aliases": [], "rarity": 4 },
         { "text": "ISO-2022-JP", "aliases": [], "rarity": 4 },
         { "text": "KOI8-R", "aliases": ["koi8"], "rarity": 4 },
@@ -2594,7 +2594,9 @@
         { "text": "BCDIC", "aliases": [], "rarity": 5 },
         { "text": "FIELDATA", "aliases": [], "rarity": 6 },
         { "text": "Sixbit", "aliases": [], "rarity": 6 },
-        { "text": "Radix-50", "aliases": ["rad50"], "rarity": 6 }
+        { "text": "Radix-50", "aliases": ["rad50"], "rarity": 6 },
+        { "text": "Binary", "aliases": [], "rarity": 2 },
+        { "text": "Octal", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     }

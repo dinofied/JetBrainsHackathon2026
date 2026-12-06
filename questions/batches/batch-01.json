@@ -464,7 +464,7 @@
       "text": "Name a JetBrains product (IDE, tool or language).",
       "category": "jetbrains",
       "answers": [
-        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "intellj", "intellij idea ultimate", "intellij idea community", "intellij ultimate", "intellij community"], "rarity": 1 },
+        { "text": "IntelliJ IDEA", "aliases": ["intellij", "idea", "intelij", "intellj", "intellij idea ultimate", "intellij idea community", "intellij ultimate", "intellij community", "community edition", "ultimate"], "rarity": 1 },
         { "text": "PyCharm", "aliases": ["py charm", "pycharm community", "pycharm professional", "pycharn"], "rarity": 1 },
         { "text": "Kotlin", "aliases": ["kotlin lang", "kotlin language"], "rarity": 2 },
         { "text": "WebStorm", "aliases": ["web storm", "webstrom"], "rarity": 2 },
@@ -495,7 +495,7 @@
         { "text": "AppCode", "aliases": ["app code"], "rarity": 5 },
         { "text": "Compose Multiplatform", "aliases": ["compose", "jetpack compose multiplatform"], "rarity": 5 },
         { "text": "Kotlin Multiplatform", "aliases": ["kmp", "kotlin multiplatform mobile", "kmm"], "rarity": 5 },
-        { "text": "JetBrains Academy", "aliases": ["hyperskill"], "rarity": 5 },
+        { "text": "JetBrains Academy", "aliases": ["hyperskill", "academy"], "rarity": 5 },
         { "text": "Kotlin Coroutines", "aliases": ["kotlinx.coroutines", "coroutines"], "rarity": 5 },
         { "text": "dotPeek", "aliases": ["dot peek"], "rarity": 6 },
         { "text": "dotTrace", "aliases": ["dot trace"], "rarity": 6 },
@@ -507,7 +507,7 @@
         { "text": "Exposed", "aliases": ["kotlin exposed"], "rarity": 6 },
         { "text": "Grazie", "aliases": [], "rarity": 6 },
         { "text": "ReSharper C++", "aliases": ["resharper cpp"], "rarity": 6 },
-        { "text": "JetBrains Marketplace", "aliases": ["plugin marketplace"], "rarity": 6 },
+        { "text": "JetBrains Marketplace", "aliases": ["plugin marketplace", "marketplace", "plugins"], "rarity": 6 },
         { "text": "JetBrains Runtime", "aliases": ["jbr"], "rarity": 6 },
         { "text": "Kotlin Notebook", "aliases": [], "rarity": 6 },
         { "text": "Big Data Tools", "aliases": [], "rarity": 6 },
@@ -528,7 +528,10 @@
         { "text": "JetBrains Air", "aliases": [], "rarity": 6 },
         { "text": "Kotlin/Wasm", "aliases": ["kotlin wasm"], "rarity": 6 },
         { "text": "Kotlin/JS", "aliases": ["kotlin js"], "rarity": 6 },
-        { "text": "Kotlin/Native", "aliases": ["kotlin native"], "rarity": 6 }
+        { "text": "Kotlin/Native", "aliases": ["kotlin native"], "rarity": 6 },
+        { "text": "Mono font", "aliases": [], "rarity": 4 },
+        { "text": "Air", "aliases": [], "rarity": 4 },
+        { "text": "TeamCity Cloud", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

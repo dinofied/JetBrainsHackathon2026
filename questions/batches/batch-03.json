@@ -407,7 +407,7 @@
         { "text": "HMAC", "aliases": ["hmac-sha256"], "rarity": 4 },
         { "text": "Blowfish", "aliases": ["blow fish"], "rarity": 4 },
         { "text": "Vigenère cipher", "aliases": ["vigenere", "vigenère", "vigenere cipher", "vignere", "vigenre"], "rarity": 4 },
-        { "text": "One-time pad", "aliases": ["one time pad", "vernam cipher", "vernam"], "rarity": 4 },
+        { "text": "One-time pad", "aliases": ["one time pad", "vernam cipher", "vernam", "otp"], "rarity": 4 },
         { "text": "Enigma", "aliases": ["enigma cipher", "enigma machine"], "rarity": 4 },
         { "text": "Substitution cipher", "aliases": ["substitution", "monoalphabetic cipher"], "rarity": 4 },
         { "text": "XOR cipher", "aliases": ["xor", "xor encryption"], "rarity": 4 },
@@ -455,7 +455,8 @@
         { "text": "A5/1", "aliases": ["a5"], "rarity": 6 },
         { "text": "TEA", "aliases": ["xtea", "tiny encryption algorithm"], "rarity": 6 },
         { "text": "Skein", "aliases": ["threefish"], "rarity": 6 },
-        { "text": "GOST", "aliases": ["streebog", "kuznyechik"], "rarity": 6 }
+        { "text": "GOST", "aliases": ["streebog", "kuznyechik"], "rarity": 6 },
+        { "text": "PGP", "aliases": ["gpg", "gnupg", "openpgp"], "rarity": 4 }
       ],
       "reviewed": true
     },
