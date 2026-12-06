@@ -11,6 +11,7 @@ const { UnmatchedLog } = require('../unmatched');
  * The one interface the game uses to check answers:
  *   judge.judge(question, answerText) -> Promise<{ verdict, matched, rarity, source, ms, detail }>
  * verdict: 'correct' | 'incorrect' | 'rejected'. rarity is 1–6 for correct answers, else 0.
+ * jetbrains: true when the matched listed answer is a JetBrains one (the game then adds one step).
  *
  * Pipeline:
  *   1. Normalize. Exact or alias match against the Thinker's list is fast and certain.
@@ -125,7 +126,7 @@ class AnswerJudge {
       return {
         // A fallback result is only cached when there is no Mellum at all; if Mellum just hiccupped,
         // the next identical answer gets a proper Mellum verdict (which is then cached for good).
-        verdict: 'correct', matched: match.answer.text, rarity, source, cacheable: source !== 'fallback' || !this.backend,
+        verdict: 'correct', matched: match.answer.text, rarity, jetbrains: match.answer.jetbrains === true, source, cacheable: source !== 'fallback' || !this.backend,
         detail: { how: match.how, reference: ref, mellum: assessed?.raw ?? null },
       };
     }
