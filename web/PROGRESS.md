@@ -277,3 +277,4 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - Answer row order is now input, **Skip**, **Go**. Enter still submits (Skip is `type="button"`).
 - At 600 px and wider, `.screen-name` is `position: fixed` across the whole window, so its scroll bar sits at the far
   right edge on laptops instead of beside the 560 px column. Side padding keeps the content centred. `style.css?v=22`.
+- Result card: the **Bug** steps tile is now left of the **Kodee** tile (markup order only).
