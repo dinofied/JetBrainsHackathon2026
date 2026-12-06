@@ -252,3 +252,17 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - **Countdown after a reload (host's bug):** the helper's HTTP `Date`-header clock estimate was dropped when merging
   main: main (#24–#26) now syncs the offset from `serverNow` on every deadline response, which fixes the same bug
   exactly. The display cap at 30 s in `app.js` stays.
+
+## Change 2026-12-06: UI update (branch worker/ui-update, host's request via Coordinator)
+- **Skip** is now a red button beside **Go** in the answer row (same `.btn-send` shape and size, `.btn-skip` = pink).
+  Removed the old "Skip question" link. Placeholder shortened to "Answer" so the input fits next to two buttons at 360 px.
+- **Step bubbles in the scene** replace the HUD "Bug N steps behind" pill: a speech-bubble tag above Kodee (white) and the
+  bug (pink) shows each one's step, follows the character, and counts tiles as it moves (`stepTag()`, rendered in
+  `Scene.render`). Anchors: `KODEE_TAG_Y`, `BUG_TAG_X`, `BUG_TAG_Y` in `scene.js`; the bug values must match the
+  bug drawing. `app.js` tolerates the missing `#hud-gap`.
+- TV: already on the 23-step track via `EdgeScene.GOAL` (finish, landmarks, demo); checked at 1523x784.
+- **New bug (Artist, `artist/bug-redesign` 8d43f3d, merged here):** `bugSVG()` redrawn centred on x=0 like Kodee (same
+  class names, so the GSAP rig works), `C.bugShine`, render at GROUND+2 scale 0.9, `Scene.prototype.bugX(step)` with
+  `BUG_REACH = 72` (stands on its tile, waits one bite behind Kodee), `eat()` lunges and stays, camera margin -75.
+  The TV uses it automatically via `new EdgeScene.Scene(host)`. Bug bubble realigned: `BUG_TAG_X = 0`, `BUG_TAG_Y = -112`.
+- Assets `?v=18` (index + tv). Checked on a local server (port 8099) at 360 px phone width and TV size with the new bug.
