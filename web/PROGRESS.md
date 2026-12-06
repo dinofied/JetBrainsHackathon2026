@@ -237,3 +237,11 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `GOAL = 23` in `scene.js`, `app.js`, `mock.js`. Track, lighthouse, FINISH flag, bollards and scenery follow GOAL;
   signpost 25 removed, promenade lamps moved to 21–22. Texts in `index.html`, `tv/index.html` and the end screen say 23.
   TV demo celebrates at GOAL - 4.
+
+## Change 2026-12-06: skip and restart buttons (PR from feature/skip-and-restart, user's request)
+- **Skip question** link under the answer field (`#skip-go`): `POST …/skip`; shows the result card with verdict
+  "Skipped" (Kodee +0, the bug moves). Disabled while an answer is being judged.
+- **↻ restart** button in the HUD (`#restart-go`): asks for confirmation, then `POST …/abandon` and creates a new game
+  with the same name (`newGame()` in `app.js`, shared with the name form). Late responses from the old game are ignored
+  (`game.id`/`game.question` checks, `game.epoch`). Disabled once the run has ended. The mock (`?mock=1`) supports both.
+- Asset version bumped to `?v=14` (after merging main incl. win at 23). Needs a check on a real phone (button sizes, the confirm dialog).

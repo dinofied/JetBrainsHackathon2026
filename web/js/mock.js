@@ -142,14 +142,20 @@
       var c = g.current || nextQuestion(g); // same question until answered (refresh-safe)
       return { questionId: c.questionId, text: c.q.text, deadline: c.deadline, serverNow: now() };
     },
-    answer: function (id, body) {
+    abandon: function (id) {
+      var g = games[id];
+      if (!g || g.state.status !== 'playing') return { abandoned: false };
+      delete games[id];
+      return { abandoned: true };
+    },
+    answer: function (id, body, skip) {
       var g = games[id]; if (!g) throw err(404, 'game_not_found');
       if (g.state.status !== 'playing') throw err(409, 'game_over', g.state);
       var c = g.current;
       if (!c || !body || body.questionId !== c.questionId) throw err(409, 'stale_question', g.state);
-      var r = now() > c.deadline + 500 /* grace for network */ ? { verdict: 'timeout' } : judge(c.q, body.answer);
+      var r = now() > c.deadline + 500 /* grace for network */ ? { verdict: 'timeout' } : skip ? { verdict: 'skipped' } : judge(c.q, body.answer);
       var s = g.state;
-      if (r.verdict !== 'correct' && r.verdict !== 'timeout') {
+      if (r.verdict !== 'correct' && r.verdict !== 'timeout' && r.verdict !== 'skipped') {
         // Same rule as the server: before the deadline a wrong answer means "try again"; after it, a timeout.
         if (now() < c.deadline) {
           return { verdict: r.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
@@ -193,6 +199,8 @@
       if (method === 'POST' && path === '/api/game') return routes.createGame(body);
       if (method === 'GET' && (m = path.match(/^\/api\/game\/([^/]+)\/question$/))) return routes.getQuestion(m[1]);
       if (method === 'POST' && (m = path.match(/^\/api\/game\/([^/]+)\/answer$/))) return routes.answer(m[1], body);
+      if (method === 'POST' && (m = path.match(/^\/api\/game\/([^/]+)\/skip$/))) return routes.answer(m[1], body, true);
+      if (method === 'POST' && (m = path.match(/^\/api\/game\/([^/]+)\/abandon$/))) return routes.abandon(m[1]);
       if (method === 'GET' && (m = path.match(/^\/api\/game\/([^/]+)$/))) return routes.getGame(m[1]);
       throw err(404, 'not found');
     }
