@@ -13,16 +13,28 @@ function nameKey(name) {
   return String(name ?? '').trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+/** How long a run took (ms). Results missing a start time count as slowest. */
+function durationOf(r) {
+  return Number.isFinite(r.startedAt) && Number.isFinite(r.finishedAt) ? r.finishedAt - r.startedAt : Infinity;
+}
+
 /**
- * Ranking: winners first (fewer turns first), then everyone else (higher step first); ties go to the earlier finishedAt.
- * Negative when `a` ranks above `b`.
+ * Ranking: winners first (fewer turns, then less time from start to win), then everyone else (more turns survived,
+ * then higher step). Remaining ties go to the earlier finishedAt. Negative when `a` ranks above `b`.
  */
 function compareResults(a, b) {
   const aw = a.status === 'won';
   const bw = b.status === 'won';
   if (aw !== bw) return aw ? -1 : 1;
-  if (aw && a.turns !== b.turns) return a.turns - b.turns;
-  if (!aw && a.step !== b.step) return b.step - a.step;
+  if (aw) {
+    if (a.turns !== b.turns) return a.turns - b.turns;
+    const ad = durationOf(a);
+    const bd = durationOf(b);
+    if (ad !== bd) return ad < bd ? -1 : 1;
+  } else {
+    if (a.turns !== b.turns) return b.turns - a.turns;
+    if (a.step !== b.step) return b.step - a.step;
+  }
   return a.finishedAt - b.finishedAt;
 }
 

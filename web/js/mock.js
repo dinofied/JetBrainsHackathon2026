@@ -67,13 +67,13 @@
     return e;
   }
 
-  // Board as in COORDINATION.md "Ranking": best finished run per player, winners first (fewer turns), then higher step.
+  // Board as in COORDINATION.md "Ranking": best finished run per player, winners first (fewer turns, then faster), then the rest (more turns, then higher step).
   function board() {
     var best = {};
     Object.keys(games).forEach(function (id) {
       var g = games[id], s = g.state;
       if (s.status === 'playing') return;
-      var r = { playerId: g.playerId || id, won: s.status === 'won', turns: s.turn, step: Math.min(GOAL, s.player), at: g.finishedAt || 0 };
+      var r = { playerId: g.playerId || id, won: s.status === 'won', turns: s.turn, step: Math.min(GOAL, s.player), at: g.finishedAt || 0, ms: (g.finishedAt || 0) - (g.createdAt || 0) };
       var b = best[r.playerId];
       if (!b || better(r, b)) best[r.playerId] = r;
     });
@@ -81,8 +81,9 @@
   }
   function better(a, b) {
     if (a.won !== b.won) return a.won;
-    if (a.won && a.turns !== b.turns) return a.turns < b.turns;
-    if (a.step !== b.step) return a.step > b.step;
+    if (a.turns !== b.turns) return a.won ? a.turns < b.turns : a.turns > b.turns;
+    if (a.won && a.ms !== b.ms) return a.ms < b.ms;
+    if (!a.won && a.step !== b.step) return a.step > b.step;
     return a.at < b.at;
   }
 
@@ -121,7 +122,7 @@
       });
       if (taken) throw err(409, 'name_taken', null, { name: name });
       var id = uid();
-      games[id] = { name: name, playerId: playerId, used: [], current: null,
+      games[id] = { name: name, playerId: playerId, used: [], current: null, createdAt: now(),
         state: { player: START_PLAYER, bug: START_BUG, turn: 0, status: 'playing' } };
       return { gameId: id, playerId: playerId, state: clone(games[id].state) };
     },

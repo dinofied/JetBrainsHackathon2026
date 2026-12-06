@@ -33,16 +33,18 @@ function manager({ now, storage, leaderboard, judge }) {
   });
 }
 
-test('ranking: winners by fewer turns, then by step, ties by earlier finish', () => {
+test('ranking: winners by fewer turns, then less time; the rest by more turns, then step; ties by earlier finish', () => {
   const b = new Leaderboard({ startedAt: 0 });
   b.add(result('Slow winner', 'won', 23, 12, 100));
   b.add(result('Fast winner', 'won', 23, 8, 300));
   b.add(result('Tied fast late', 'won', 23, 8, 400));
-  b.add(result('Close', 'eaten', 25, 9, 50));
-  b.add(result('Far', 'eaten', 12, 5, 10));
-  b.add(result('Close late', 'eaten', 25, 7, 60));
+  b.add({ ...result('Quickest', 'won', 23, 8, 5000), startedAt: 4500 }); // same turns, 500 ms instead of 1000
+  b.add(result('Long run', 'eaten', 12, 9, 50));
+  b.add(result('Short run far', 'eaten', 20, 5, 10));
+  b.add(result('Mid run', 'eaten', 18, 7, 60));
+  b.add(result('Mid run less far', 'eaten', 15, 7, 20));
   assert.deepEqual(b.entries().map((e) => e.name),
-    ['Fast winner', 'Tied fast late', 'Slow winner', 'Close', 'Close late', 'Far']);
+    ['Quickest', 'Fast winner', 'Tied fast late', 'Slow winner', 'Long run', 'Mid run', 'Mid run less far', 'Short run far']);
   assert.deepEqual(b.entries(2).map((e) => e.rank), [1, 2]);
   assert.deepEqual(Object.keys(b.entries()[0]).sort(), ['finishedAt', 'name', 'rank', 'status', 'step', 'turns']);
 });

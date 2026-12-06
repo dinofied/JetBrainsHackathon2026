@@ -182,12 +182,12 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 
 **Ranking.** One entry per player (`playerId`), showing their best run and the name from that run.
 Old results without a `playerId` count as their own player (use the `gameId`).
-1. Winners first, fewer turns first.
-2. Then everyone else, higher `step` first.
+1. Winners first: fewer turns first, then less time from start to win (`finishedAt - startedAt`) first.
+2. Then everyone else: more turns first (survived longer), then higher `step` first.
 3. Ties: earlier `finishedAt` first.
 
 **HTTP API additions**
-- `GET /api/leaderboard?limit=10` (limit 1–50, default 10) →
+- `GET /api/leaderboard?limit=10` (limit 1–1000, default 10; a large limit returns every player) →
   ```json
   {
     "version": 42,
