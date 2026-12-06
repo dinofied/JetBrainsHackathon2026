@@ -22,6 +22,7 @@
     timer: $('timer'), timerFg: $('timer-fg'), timerText: $('timer-text'),
     result: $('result'), rVerdict: $('r-verdict'), rAnswer: $('r-answer'), rRarity: $('r-rarity'), rPips: $('r-pips'),
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
+    rBonus: $('r-bonus'), rFact: $('r-fact'), rFactText: $('r-fact-text'),
     panelMsg: $('panel-msg'),
     endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), againGo: $('again-go'), confetti: $('confetti'),
     toast: $('toast')
@@ -222,6 +223,7 @@
     ui.rRarityLabel.textContent = RARITY[r] || '';
     ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
     ui.rKodee.textContent = '+' + res.playerMoved;
+    showExtras(res);
     ui.rBug.textContent = '+' + res.bugMoved;
     ui.nextGo.disabled = true;
     ui.nextGo.textContent = 'Next question';
@@ -346,6 +348,13 @@
     });
   }
 
+  // JetBrains answers move one extra step; every finished turn may carry a JetBrains fun fact for its question.
+  function showExtras(res) {
+    ui.rBonus.hidden = !(res.verdict === 'correct' && res.jetbrainsBonus > 0);
+    ui.rFactText.textContent = res.funFact || '';
+    ui.rFact.hidden = !res.funFact;
+  }
+
   function showResultStatic(res) {
     ui.rVerdict.textContent = VERDICT[res.verdict] || res.verdict;
     ui.rVerdict.className = 'r-verdict ' + res.verdict;
@@ -355,6 +364,7 @@
     for (var i = 0; i < ui.rPips.children.length; i++) ui.rPips.children[i].style.background = i < r ? RARITY_COLOR[r] : '';
     ui.rRarityLabel.textContent = RARITY[r] || ''; ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
     ui.rKodee.textContent = '+' + res.playerMoved; ui.rBug.textContent = '+' + res.bugMoved;
+    showExtras(res);
     ui.nextGo.disabled = false;
     panel('result');
   }
