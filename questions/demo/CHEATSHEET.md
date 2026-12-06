@@ -1,5 +1,7 @@
 # Live demo: presenter cheat sheet (about 4 minutes)
 
+Printable version for the presenter: `CHEATSHEET.pdf` (2 pages, made from `cheatsheet.html`).
+
 The demo is the normal game with only 7 questions loaded, on its own port and with its own leaderboard.
 Rules and code are unchanged (Kodee starts at 0, the bug at -5, win at step 23). The questions come in random
 order, so the plan below works **by turn number**, and the table tells you what to type for whichever question appears.
