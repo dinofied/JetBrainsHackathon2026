@@ -191,7 +191,10 @@
         { "text": "Sherpa", "aliases": [], "rarity": 5 },
         { "text": "Uber Copter", "aliases": [], "rarity": 6 },
         { "text": "Blade", "aliases": [], "rarity": 6 },
-        { "text": "Voom", "aliases": [], "rarity": 6 }
+        { "text": "Voom", "aliases": [], "rarity": 6 },
+        { "text": "Uber One", "aliases": [], "rarity": 6 },
+        { "text": "Lufthansa app", "aliases": ["airline app"], "rarity": 4 },
+        { "text": "Car rental app", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
@@ -265,7 +268,7 @@
         { "text": "Classified ads", "aliases": ["classifieds"], "rarity": 3 },
         { "text": "Real estate site", "aliases": ["real estate", "property site"], "rarity": 3 },
         { "text": "Car sales site", "aliases": ["car site"], "rarity": 3 },
-        { "text": "Event site", "aliases": ["events", "ticketing site", "tickets"], "rarity": 3 },
+        { "text": "Event site", "aliases": ["events", "ticketing site", "tickets", "ticket site"], "rarity": 3 },
         { "text": "Wedding website", "aliases": [], "rarity": 3 },
         { "text": "Memorial website", "aliases": [], "rarity": 3 },
         { "text": "Personal blog", "aliases": [], "rarity": 3 },
@@ -285,7 +288,7 @@
         { "text": "API site", "aliases": ["api"], "rarity": 3 },
         { "text": "Sports site", "aliases": ["sports"], "rarity": 3 },
         { "text": "Betting site", "aliases": ["betting", "sportsbook"], "rarity": 3 },
-        { "text": "Casino site", "aliases": ["online casino"], "rarity": 3 },
+        { "text": "Casino site", "aliases": ["online casino", "gambling site"], "rarity": 3 },
         { "text": "Lottery site", "aliases": [], "rarity": 3 },
         { "text": "Health site", "aliases": ["medical site"], "rarity": 3 },
         { "text": "Telemedicine site", "aliases": [], "rarity": 3 },
@@ -373,7 +376,15 @@
         { "text": "Homestead page", "aliases": [], "rarity": 5 },
         { "text": "Bulletin board system", "aliases": ["bbs"], "rarity": 6 },
         { "text": "Gopher site", "aliases": ["gopher"], "rarity": 6 },
-        { "text": "MUD", "aliases": [], "rarity": 6 }
+        { "text": "MUD", "aliases": [], "rarity": 6 },
+        { "text": "Shopping site", "aliases": [], "rarity": 1 },
+        { "text": "Music streaming site", "aliases": [], "rarity": 3 },
+        { "text": "AI chatbot", "aliases": [], "rarity": 3 },
+        { "text": "Food delivery site", "aliases": [], "rarity": 4 },
+        { "text": "Documentation site", "aliases": [], "rarity": 4 },
+        { "text": "Code hosting site", "aliases": [], "rarity": 4 },
+        { "text": "Coding challenge site", "aliases": [], "rarity": 5 },
+        { "text": "Video call site", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -421,7 +432,7 @@
         { "text": "Exercism", "aliases": [], "rarity": 2 },
         { "text": "The Odin Project", "aliases": ["odin project"], "rarity": 2 },
         { "text": "CS50", "aliases": ["harvard cs50"], "rarity": 2 },
-        { "text": "MIT OpenCourseWare", "aliases": ["ocw", "opencourseware"], "rarity": 2 },
+        { "text": "MIT OpenCourseWare", "aliases": ["ocw", "opencourseware", "mit ocw"], "rarity": 2 },
         { "text": "Udacity", "aliases": [], "rarity": 2 },
         { "text": "Pluralsight", "aliases": [], "rarity": 2 },
         { "text": "DataCamp", "aliases": [], "rarity": 2 },
@@ -632,7 +643,13 @@
         { "text": "Vedantu", "aliases": [], "rarity": 6 },
         { "text": "Toppr", "aliases": [], "rarity": 6 },
         { "text": "Zuoyebang", "aliases": [], "rarity": 6 },
-        { "text": "Yuanfudao", "aliases": [], "rarity": 6 }
+        { "text": "Yuanfudao", "aliases": [], "rarity": 6 },
+        { "text": "Google", "aliases": [], "rarity": 3 },
+        { "text": "StudySmarter", "aliases": [], "rarity": 5 },
+        { "text": "Lingoda", "aliases": [], "rarity": 5 },
+        { "text": "Seterra", "aliases": [], "rarity": 5 },
+        { "text": "GeoGuessr", "aliases": [], "rarity": 5 },
+        { "text": "BBC Bitesize", "aliases": ["bitesize"], "rarity": 4 }
       ],
       "reviewed": true
     },
@@ -864,7 +881,11 @@
         { "text": "Superpoke", "aliases": [], "rarity": 6 },
         { "text": "Top 8", "aliases": ["top friends"], "rarity": 6 },
         { "text": "Wall post", "aliases": [], "rarity": 6 },
-        { "text": "Scrap", "aliases": [], "rarity": 6 }
+        { "text": "Scrap", "aliases": [], "rarity": 6 },
+        { "text": "Live chat", "aliases": [], "rarity": 4 },
+        { "text": "Sponsored post", "aliases": [], "rarity": 4 },
+        { "text": "Nickname", "aliases": [], "rarity": 3 },
+        { "text": "Two-factor login", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -901,7 +922,7 @@
         { "text": "Nintendo DS", "aliases": ["ds", "3ds"], "rarity": 2 },
         { "text": "Raspberry Pi", "aliases": [], "rarity": 2 },
         { "text": "Arduino", "aliases": [], "rarity": 2 },
-        { "text": "Oculus Quest", "aliases": ["meta quest", "quest"], "rarity": 2 },
+        { "text": "Oculus Quest", "aliases": ["meta quest", "quest", "oculus rift"], "rarity": 2 },
         { "text": "Vision Pro", "aliases": ["apple vision pro"], "rarity": 2 },
         { "text": "Steam Deck", "aliases": [], "rarity": 2 },
         { "text": "Nokia 3310", "aliases": ["3310"], "rarity": 2 },
@@ -931,7 +952,7 @@
         { "text": "iMac", "aliases": [], "rarity": 2 },
         { "text": "iMac G3", "aliases": [], "rarity": 2 },
         { "text": "Apple II", "aliases": ["apple 2"], "rarity": 2 },
-        { "text": "Galaxy Fold", "aliases": ["z fold", "galaxy z fold"], "rarity": 2 },
+        { "text": "Galaxy Fold", "aliases": ["z fold", "galaxy z fold", "galaxy flip"], "rarity": 2 },
         { "text": "Galaxy Note", "aliases": ["note"], "rarity": 3 },
         { "text": "OnePlus", "aliases": ["one plus"], "rarity": 3 },
         { "text": "Kinect", "aliases": [], "rarity": 3 },
@@ -950,7 +971,7 @@
         { "text": "HomePod", "aliases": [], "rarity": 3 },
         { "text": "AirTag", "aliases": [], "rarity": 3 },
         { "text": "Tile", "aliases": [], "rarity": 3 },
-        { "text": "Meta Ray-Ban", "aliases": ["ray-ban meta", "ray ban stories"], "rarity": 3 },
+        { "text": "Meta Ray-Ban", "aliases": ["ray-ban meta", "ray ban stories", "meta glasses"], "rarity": 3 },
         { "text": "Rabbit R1", "aliases": [], "rarity": 3 },
         { "text": "Humane AI Pin", "aliases": ["ai pin"], "rarity": 3 },
         { "text": "Flipper Zero", "aliases": [], "rarity": 3 },
@@ -1126,7 +1147,14 @@
         { "text": "Kenbak-1", "aliases": [], "rarity": 6 },
         { "text": "Simon (1950)", "aliases": [], "rarity": 6 },
         { "text": "Honeywell Kitchen Computer", "aliases": [], "rarity": 6 },
-        { "text": "Datapoint 2200", "aliases": [], "rarity": 6 }
+        { "text": "Datapoint 2200", "aliases": [], "rarity": 6 },
+        { "text": "Nintendo Switch 2", "aliases": ["switch 2"], "rarity": 3 },
+        { "text": "Xbox Series X", "aliases": [], "rarity": 3 },
+        { "text": "Galaxy S", "aliases": ["galaxy s24", "galaxy s25"], "rarity": 3 },
+        { "text": "Tesla Cybertruck", "aliases": [], "rarity": 3 },
+        { "text": "Starlink dish", "aliases": [], "rarity": 4 },
+        { "text": "Rubik\u0027s Cube", "aliases": [], "rarity": 5 },
+        { "text": "Sony Walkman", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     },
@@ -1239,7 +1267,7 @@
         { "text": "pandas", "aliases": [], "rarity": 3 },
         { "text": "scikit-learn", "aliases": ["sklearn"], "rarity": 3 },
         { "text": "Ollama", "aliases": [], "rarity": 3 },
-        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community"], "rarity": 3 },
+        { "text": "IntelliJ IDEA Community", "aliases": ["intellij community", "intellij"], "rarity": 3 },
         { "text": "Eclipse", "aliases": [], "rarity": 3 },
         { "text": "NetBeans", "aliases": [], "rarity": 3 },
         { "text": "Qt", "aliases": [], "rarity": 3 },
@@ -1631,7 +1659,10 @@
         { "text": "Inferno", "aliases": [], "rarity": 6 },
         { "text": "Oberon", "aliases": [], "rarity": 6 },
         { "text": "Smalltalk-80", "aliases": ["smalltalk"], "rarity": 6 },
-        { "text": "Squeak", "aliases": [], "rarity": 6 }
+        { "text": "Squeak", "aliases": [], "rarity": 6 },
+        { "text": "Chrome", "aliases": [], "rarity": 5 },
+        { "text": "Bitcoin", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin compiler", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -1829,7 +1860,12 @@
         { "text": "Kikaider", "aliases": [], "rarity": 6 },
         { "text": "Ghost in the Shell: Arise", "aliases": [], "rarity": 6 },
         { "text": "Ergo Proxy", "aliases": [], "rarity": 6 },
-        { "text": "Texhnolyze", "aliases": [], "rarity": 6 }
+        { "text": "Texhnolyze", "aliases": [], "rarity": 6 },
+        { "text": "Avatar", "aliases": [], "rarity": 5 },
+        { "text": "Pluribus", "aliases": [], "rarity": 6 },
+        { "text": "BlackBerry", "aliases": [], "rarity": 5 },
+        { "text": "Tetris", "aliases": [], "rarity": 5 },
+        { "text": "AlphaGo", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -2053,7 +2089,9 @@
         { "text": "Silicon Hollow", "aliases": [], "rarity": 5 },
         { "text": "Yaba", "aliases": [], "rarity": 6 },
         { "text": "Konza", "aliases": [], "rarity": 6 },
-        { "text": "Hi-Tech City", "aliases": [], "rarity": 6 }
+        { "text": "Hi-Tech City", "aliases": [], "rarity": 6 },
+        { "text": "Washington", "aliases": [], "rarity": 5 },
+        { "text": "Armonk", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
@@ -2076,7 +2114,7 @@
         { "text": "Float", "aliases": ["floating point", "double", "decimal"], "rarity": 2 },
         { "text": "Comment", "aliases": ["comments"], "rarity": 2 },
         { "text": "Input", "aliases": ["user input"], "rarity": 2 },
-        { "text": "Output", "aliases": ["print", "printing"], "rarity": 2 },
+        { "text": "Output", "aliases": ["print", "printing", "print statement"], "rarity": 2 },
         { "text": "Return", "aliases": ["return value"], "rarity": 2 },
         { "text": "Parameter", "aliases": ["parameters", "argument", "arguments", "args"], "rarity": 2 },
         { "text": "Recursion", "aliases": ["recursive"], "rarity": 2 },
@@ -2113,7 +2151,7 @@
         { "text": "Assignment", "aliases": [], "rarity": 2 },
         { "text": "Declaration", "aliases": [], "rarity": 2 },
         { "text": "Initialization", "aliases": ["initialisation"], "rarity": 2 },
-        { "text": "Switch statement", "aliases": ["switch", "case"], "rarity": 2 },
+        { "text": "Switch statement", "aliases": ["switch", "case", "when"], "rarity": 2 },
         { "text": "Break", "aliases": [], "rarity": 2 },
         { "text": "Continue", "aliases": [], "rarity": 2 },
         { "text": "Iteration", "aliases": ["iterate"], "rarity": 2 },
@@ -2127,10 +2165,10 @@
         { "text": "Equality", "aliases": [], "rarity": 3 },
         { "text": "Modulo", "aliases": ["modulus", "mod", "remainder"], "rarity": 3 },
         { "text": "Version control", "aliases": ["git"], "rarity": 3 },
-        { "text": "Testing", "aliases": ["unit test", "unit testing", "tests"], "rarity": 3 },
+        { "text": "Testing", "aliases": ["unit test", "unit testing", "tests", "test"], "rarity": 3 },
         { "text": "Pseudocode", "aliases": ["pseudo code"], "rarity": 3 },
         { "text": "Flowchart", "aliases": ["flow chart"], "rarity": 3 },
-        { "text": "Source code", "aliases": ["code"], "rarity": 3 },
+        { "text": "Source code", "aliases": ["code", "coding"], "rarity": 3 },
         { "text": "Program", "aliases": [], "rarity": 3 },
         { "text": "Script", "aliases": [], "rarity": 3 },
         { "text": "Main function", "aliases": ["main"], "rarity": 3 },
@@ -2231,7 +2269,7 @@
         { "text": "For-each loop", "aliases": ["foreach", "for each"], "rarity": 4 },
         { "text": "Range", "aliases": [], "rarity": 4 },
         { "text": "Slice", "aliases": ["slicing"], "rarity": 4 },
-        { "text": "Length", "aliases": [], "rarity": 4 },
+        { "text": "Length", "aliases": ["size"], "rarity": 4 },
         { "text": "Matrix", "aliases": ["2d array"], "rarity": 4 },
         { "text": "Random", "aliases": ["random number"], "rarity": 4 },
         { "text": "Seed", "aliases": [], "rarity": 4 },
@@ -2340,7 +2378,10 @@
         { "text": "Thunk", "aliases": [], "rarity": 5 },
         { "text": "Y combinator", "aliases": [], "rarity": 6 },
         { "text": "Church encoding", "aliases": [], "rarity": 6 },
-        { "text": "Duff\u0027s device", "aliases": [], "rarity": 6 }
+        { "text": "Duff\u0027s device", "aliases": [], "rarity": 6 },
+        { "text": "Else", "aliases": ["else if"], "rarity": 2 },
+        { "text": "True", "aliases": ["false"], "rarity": 2 },
+        { "text": "Copy and paste", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -2390,7 +2431,7 @@
         { "text": "REST", "aliases": ["rest api", "api"], "rarity": 2 },
         { "text": "GraphQL", "aliases": [], "rarity": 2 },
         { "text": "WebAssembly", "aliases": ["wasm"], "rarity": 2 },
-        { "text": "Kotlin", "aliases": [], "rarity": 2 },
+        { "text": "Kotlin", "aliases": ["kotlin multiplatform"], "rarity": 2 },
         { "text": "Go", "aliases": ["golang"], "rarity": 2 },
         { "text": "Spring", "aliases": ["spring boot"], "rarity": 2 },
         { "text": "Express", "aliases": ["express.js"], "rarity": 2 },
@@ -2607,7 +2648,13 @@
         { "text": "Marquee tag", "aliases": [], "rarity": 6 },
         { "text": "Blink tag", "aliases": [], "rarity": 6 },
         { "text": "VRML", "aliases": [], "rarity": 6 },
-        { "text": "Shockwave", "aliases": [], "rarity": 6 }
+        { "text": "Shockwave", "aliases": [], "rarity": 6 },
+        { "text": "Compose Multiplatform", "aliases": [], "rarity": 5 },
+        { "text": "Rust", "aliases": [], "rarity": 5 },
+        { "text": "Framer", "aliases": [], "rarity": 5 },
+        { "text": "Domain", "aliases": [], "rarity": 4 },
+        { "text": "Hosting", "aliases": ["web hosting"], "rarity": 3 },
+        { "text": "Browser", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     }
