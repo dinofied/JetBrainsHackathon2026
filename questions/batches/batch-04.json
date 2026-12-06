@@ -310,7 +310,7 @@
         { "text": "Smishing", "aliases": ["sms phishing", "text phishing"], "rarity": 5 },
         { "text": "Log4Shell", "aliases": ["log4j", "log4j vulnerability", "log4shell vulnerability", "cve-2021-44228"], "rarity": 5 },
         { "text": "Heartbleed", "aliases": ["heart bleed", "openssl heartbleed"], "rarity": 5 },
-        { "text": "Vishing", "aliases": [], "rarity": 5 },
+        { "text": "Vishing", "aliases": ["voice phishing"], "rarity": 5 },
         { "text": "Whaling", "aliases": [], "rarity": 5 },
         { "text": "Spectre", "aliases": [], "rarity": 5 },
         { "text": "Meltdown", "aliases": [], "rarity": 5 },
@@ -424,7 +424,17 @@
         { "text": "Boot sector virus", "aliases": [], "rarity": 6 },
         { "text": "DNS rebinding", "aliases": ["dns rebind"], "rarity": 6 },
         { "text": "JWT tampering", "aliases": ["jwt none algorithm", "alg none"], "rarity": 6 },
-        { "text": "OAuth misconfiguration", "aliases": [], "rarity": 6 }
+        { "text": "OAuth misconfiguration", "aliases": [], "rarity": 6 },
+        { "text": "Hacking", "aliases": [], "rarity": 2 },
+        { "text": "Identity theft", "aliases": [], "rarity": 3 },
+        { "text": "Wi-Fi sniffing", "aliases": [], "rarity": 4 },
+        { "text": "Unpatched software", "aliases": [], "rarity": 4 },
+        { "text": "Open port", "aliases": [], "rarity": 4 },
+        { "text": "Exposed API key", "aliases": ["leaked secrets", "hardcoded password"], "rarity": 4 },
+        { "text": "Deserialization", "aliases": [], "rarity": 5 },
+        { "text": "Format string", "aliases": [], "rarity": 6 },
+        { "text": "Malvertising", "aliases": [], "rarity": 5 },
+        { "text": "Token theft", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

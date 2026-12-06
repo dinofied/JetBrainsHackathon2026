@@ -1422,7 +1422,17 @@
         { "text": "URLConnection", "aliases": [], "rarity": 6 },
         { "text": "MemorySegment", "aliases": [], "rarity": 6 },
         { "text": "Arena", "aliases": [], "rarity": 6 },
-        { "text": "Linker", "aliases": [], "rarity": 6 }
+        { "text": "Linker", "aliases": [], "rarity": 6 },
+        { "text": "List", "aliases": [], "rarity": 2 },
+        { "text": "Map", "aliases": [], "rarity": 2 },
+        { "text": "Set", "aliases": [], "rarity": 2 },
+        { "text": "Queue", "aliases": ["deque"], "rarity": 3 },
+        { "text": "Comparator", "aliases": ["comparable"], "rarity": 3 },
+        { "text": "Runnable", "aliases": [], "rarity": 3 },
+        { "text": "NullPointerException", "aliases": [], "rarity": 3 },
+        { "text": "IOException", "aliases": [], "rarity": 3 },
+        { "text": "Future", "aliases": [], "rarity": 4 },
+        { "text": "Point", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

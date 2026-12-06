@@ -380,7 +380,25 @@
         { "text": "Diagram", "aliases": [], "rarity": 6 },
         { "text": "Kotlin Bytecode", "aliases": ["show kotlin bytecode"], "rarity": 6 },
         { "text": "Duplicates", "aliases": [], "rarity": 6 },
-        { "text": "Sequence Diagram", "aliases": [], "rarity": 6 }
+        { "text": "Sequence Diagram", "aliases": [], "rarity": 6 },
+        { "text": "Syntax highlighting", "aliases": [], "rarity": 2 },
+        { "text": "Code generation", "aliases": [], "rarity": 3 },
+        { "text": "Error highlighting", "aliases": ["red squiggles"], "rarity": 3 },
+        { "text": "Light bulb", "aliases": [], "rarity": 3 },
+        { "text": "Files", "aliases": [], "rarity": 3 },
+        { "text": "Toolbar", "aliases": [], "rarity": 3 },
+        { "text": "Main menu", "aliases": ["menu"], "rarity": 3 },
+        { "text": "Split editor", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin", "aliases": [], "rarity": 3 },
+        { "text": "Java", "aliases": [], "rarity": 3 },
+        { "text": "Tests", "aliases": ["test runner"], "rarity": 3 },
+        { "text": "GitHub", "aliases": [], "rarity": 3 },
+        { "text": "Code cleanup", "aliases": [], "rarity": 4 },
+        { "text": "Generate getters and setters", "aliases": [], "rarity": 4 },
+        { "text": "Clipboard history", "aliases": [], "rarity": 5 },
+        { "text": "Welcome screen", "aliases": [], "rarity": 4 },
+        { "text": "IdeaVim", "aliases": ["vim mode"], "rarity": 4 },
+        { "text": "Jupyter notebooks", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     }

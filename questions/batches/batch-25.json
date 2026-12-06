@@ -110,7 +110,7 @@
         { "text": "Sunspot", "aliases": ["sunspots"], "rarity": 3 },
         { "text": "Solar flare", "aliases": ["flares"], "rarity": 3 },
         { "text": "Corona", "aliases": [], "rarity": 3 },
-        { "text": "Aurora", "aliases": [], "rarity": 3 },
+        { "text": "Aurora", "aliases": ["northern lights"], "rarity": 3 },
         { "text": "Magnetosphere", "aliases": [], "rarity": 3 },
         { "text": "Van Allen belts", "aliases": [], "rarity": 3 },
         { "text": "Heliosphere", "aliases": [], "rarity": 3 },
@@ -180,7 +180,17 @@
         { "text": "Photon sphere", "aliases": [], "rarity": 5 },
         { "text": "Primordial black hole", "aliases": [], "rarity": 5 },
         { "text": "Boltzmann brain", "aliases": [], "rarity": 6 },
-        { "text": "Magnetic monopole", "aliases": [], "rarity": 6 }
+        { "text": "Magnetic monopole", "aliases": [], "rarity": 6 },
+        { "text": "Solar system", "aliases": [], "rarity": 2 },
+        { "text": "Blue giant", "aliases": [], "rarity": 5 },
+        { "text": "Black dwarf", "aliases": [], "rarity": 6 },
+        { "text": "Open cluster", "aliases": [], "rarity": 6 },
+        { "text": "Gas giant", "aliases": [], "rarity": 4 },
+        { "text": "Ice giant", "aliases": [], "rarity": 5 },
+        { "text": "Trojan", "aliases": [], "rarity": 6 },
+        { "text": "Ring", "aliases": [], "rarity": 3 },
+        { "text": "Spacecraft", "aliases": ["spaceship"], "rarity": 3 },
+        { "text": "Mir", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -367,7 +377,15 @@
         { "text": "Paleoclimatology", "aliases": [], "rarity": 5 },
         { "text": "Cryptozoology", "aliases": [], "rarity": 6 },
         { "text": "Thanatology", "aliases": [], "rarity": 6 },
-        { "text": "Tribophysics", "aliases": [], "rarity": 6 }
+        { "text": "Tribophysics", "aliases": [], "rarity": 6 },
+        { "text": "Science", "aliases": [], "rarity": 6 },
+        { "text": "Space science", "aliases": [], "rarity": 3 },
+        { "text": "Health science", "aliases": [], "rarity": 4 },
+        { "text": "History", "aliases": [], "rarity": 5 },
+        { "text": "Philosophy", "aliases": [], "rarity": 5 },
+        { "text": "Climate science", "aliases": [], "rarity": 4 },
+        { "text": "Information science", "aliases": [], "rarity": 5 },
+        { "text": "Quantum computing", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
@@ -550,7 +568,6 @@
         { "text": "Solve", "aliases": [], "rarity": 4 },
         { "text": "Graphing", "aliases": ["graph"], "rarity": 4 },
         { "text": "Function", "aliases": [], "rarity": 3 },
-        { "text": "Variable", "aliases": [], "rarity": 3 },
         { "text": "Equation", "aliases": [], "rarity": 3 },
         { "text": "Inequality", "aliases": [], "rarity": 4 },
         { "text": "Matrix", "aliases": [], "rarity": 4 },
@@ -563,7 +580,8 @@
         { "text": "Caret", "aliases": [], "rarity": 4 },
         { "text": "Increment", "aliases": ["decrement"], "rarity": 4 },
         { "text": "Bitwise AND", "aliases": ["bitwise or"], "rarity": 4 },
-        { "text": "Bit shift", "aliases": ["shift left"], "rarity": 5 }
+        { "text": "Bit shift", "aliases": ["shift left"], "rarity": 5 },
+        { "text": "Variable", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     },

@@ -397,7 +397,7 @@
         { "text": "Overheating", "aliases": ["overheat", "too hot", "hot"], "rarity": 1 },
         { "text": "Dead battery", "aliases": ["battery dies", "battery dead", "low battery", "flat battery"], "rarity": 1 },
         { "text": "Bug", "aliases": ["bugs", "glitch", "glitches"], "rarity": 2 },
-        { "text": "No internet", "aliases": ["no wifi", "wifi not working", "internet down", "no connection", "connection lost", "disconnected", "offline"], "rarity": 2 },
+        { "text": "No internet", "aliases": ["no wifi", "wifi not working", "internet down", "no connection", "connection lost", "disconnected", "offline", "wifi down"], "rarity": 2 },
         { "text": "Won\u0027t turn on", "aliases": ["wont turn on", "wont boot", "won\u0027t boot", "doesn\u0027t start", "no power", "dead"], "rarity": 2 },
         { "text": "Hard drive failure", "aliases": ["hard drive crash", "disk failure", "hdd failure", "drive failure", "broken hard drive", "dead hard drive"], "rarity": 2 },
         { "text": "Data loss", "aliases": ["lost files", "deleted files", "lost data", "lost my files"], "rarity": 2 },
@@ -558,7 +558,14 @@
         { "text": "Halt and catch fire", "aliases": ["hcf"], "rarity": 6 },
         { "text": "Bus error", "aliases": [], "rarity": 6 },
         { "text": "Triple fault", "aliases": [], "rarity": 6 },
-        { "text": "Moth in a relay", "aliases": ["moth"], "rarity": 6 }
+        { "text": "Moth in a relay", "aliases": ["moth"], "rarity": 6 },
+        { "text": "Black screen", "aliases": [], "rarity": 2 },
+        { "text": "Low storage", "aliases": [], "rarity": 2 },
+        { "text": "Battery drain", "aliases": [], "rarity": 3 },
+        { "text": "Won\u0027t charge", "aliases": [], "rarity": 3 },
+        { "text": "Account locked", "aliases": [], "rarity": 4 },
+        { "text": "Compiler error", "aliases": ["build failed"], "rarity": 4 },
+        { "text": "Burnt out", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
