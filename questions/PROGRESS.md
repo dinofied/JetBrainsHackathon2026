@@ -13,7 +13,7 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
   runtime from ~/edge-case-live/server/data/admin-token.txt, else this checkout's server/data/; or pass -TokenFile). NEVER copy the token into any tracked file (the repo is public).
 - Git: work on a `thinker/<topic>` branch and open a PR into main (never push to main). On the shared host checkout only: do not touch git, the Coordinator commits.
 
-## In progress: easier question set (branch thinker/question-rework, PR #20, stacked on #11)
+## Done (merged as PR #20): easier question set (branch thinker/question-rework)
 User request 2026-12-06 (players reacted badly to correct answers that weren't accepted):
 - The user marked main's 200 questions in a text file (not committed): `-` = remove, `+` = make a lot easier or delete,
   unmarked = keep (and bring back if #11 had cut it). #11's 49 new questions stay. Result: 189 questions.
@@ -28,11 +28,23 @@ User request 2026-12-06 (players reacted badly to correct answers that weren't a
   everyday answers (rarity 1-4) plus descriptions; closed sets (primes, elements, keywords, SI prefixes) were already
   complete. Each pass was checked for lost answers and wrong additions were dropped. Checked with the real judge:
   "array out of bounds" → IndexError, "division by zero" → ZeroDivisionError, "change directory" → cd. Tests 44/44.
-- **Next:** reviews on PR #20 (merges after #11). During the event, triage the unmatched-answers log as usual.
+- Merged into main 2026-12-06 (#11, #20). During the event, triage the unmatched-answers log as usual.
 - Typo tolerance is a server change, PR #18 (2 typos for 4+ letter answers), so typo aliases are rarely needed now.
 - server.test.js: the real-questions HTTP status checks skip when web-httpstatus-001 is gone (needs Architect OK).
 
-## JetBrains bonus + fun facts (2026-12-06, branch thinker/jetbrains-bonus)
+## Current state and next steps (2026-12-06, wrap-up)
+- On main: 189 questions, all reviewed. Merged today: #11 and #20 (easier questions), #18 (typo matching), #19 (JetBrains bonus).
+- Branch thinker/jetbrains-overlay-fix: jetbrains.json pointed at 14 bonus and 32 fun-fact question ids that #20 removed,
+  so only 26 questions had a bonus and 52 had a fact. Dropped the dead ids, moved 16 orphaned facts to the questions that
+  took over their topic (e.g. coroutines fact → os-concept-001, Local History → tech-menuaction-001, HTTP Client →
+  web-apistyle-001, Qodana → sec-tool-001), added bonus answers that already exist in the lists (Qodana, Kotlinlang.org,
+  JetBrains.com, Kotlin developer, Kotlin Gradle Plugin, IdeaVim, Convert Java to Kotlin, ...). data-viz-001 lost its
+  bonus: it now asks for a chart type, so Lets-Plot/Kandy are not answers. Result: 30 bonus questions (150 answers),
+  68 fun facts, no skipped ids. Tests 54/54.
+- Next: (1) PR review and merge, then the host runs tools/deploy-live.ps1. (2) During the event: triage.ps1 on the
+  unmatched-answers log. (3) Optional: completeness pass on open-ended questions. Rewards (PRs #21-#23) are not a Thinker topic.
+
+## Done (merged as PR #19): JetBrains bonus + fun facts (branch thinker/jetbrains-bonus)
 - User request: JetBrains answers score +1 step (uncapped, so a rarity-6 one is 7), and JetBrains fun facts on related
   questions, shown on the phone's result screen after the turn. The user approved editing /server, /web and the contract for this.
 - Data: `questions/jetbrains.json` (overlay, see README). On main: 161 bonus answers on 30 questions, 76 fun facts.
@@ -40,7 +52,7 @@ User request 2026-12-06 (players reacted badly to correct answers that weren't a
   on main and apply once those PRs merge (just rebuild).
 - Code: build.ps1 merges the overlay (`"jetbrains": true` on answers, `"funFact"` on questions). Server adds
   `jetbrainsBonus` and `funFact` to turn results. Web shows a "+1 JetBrains bonus" chip and a fun-fact box. Mock does the same.
-- Next: PR review by the host/Architect/Worker; test the fact box on a small phone; when merging after PR #11 or the rework, rebuild questions.json.
+- Merged. Overlay ids were fixed afterwards on thinker/jetbrains-overlay-fix (see "Current state"). Still to check: the fact box on a small phone.
 
 ## How it works
 - Source of truth: `batches/batch-NN.json` (10 questions each, same question schema as COORDINATION.md, wrapped in `{ "questions": [...] }`).
@@ -61,6 +73,7 @@ User request 2026-12-06 (players reacted badly to correct answers that weren't a
   different thing into their own answer; remove aliases equal to the canonical text or too generic. Then `reviewed: true`.
 
 ## Status
+Historical (before the #20 rework): many ids below were removed or merged since. The source of truth is batches/*.json.
 | Batch | IDs | Reviewed |
 |---|---|---|
 | 01 | lang-gc-001, os-linuxcmd-001, web-httpstatus-001, jb-product-001, algo-sort-001, tools-gitcmd-001, data-dbms-001, web-jsfw-001, net-protocol-001, algo-ds-001 | YES |
