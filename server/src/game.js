@@ -46,7 +46,11 @@ class GameManager {
     this.saveTimer = null;
   }
 
-  /** Restores saved games after a restart. An open question gets a fresh deadline so nobody loses a turn to downtime. */
+  /**
+   * Restores saved games after a restart. An open question keeps its deadline, but always has at least `restoreMinMs`
+   * (10 s) left after the restart, so an answer that failed during the downtime can still be resent in time. Nobody
+   * gets a fresh 30 s either.
+   */
   restore(saved) {
     const t = this.now();
     for (const s of saved || []) {
@@ -56,7 +60,7 @@ class GameManager {
         // Not `resolving`: a question that was being judged when the server stopped is open again.
         game.current = {
           questionId: s.current.questionId, text: s.current.text,
-          deadline: Math.max(s.current.deadline, t + this.config.answerWindowMs), resolving: false,
+          deadline: Math.max(s.current.deadline, t + (this.config.restoreMinMs ?? 10_000)), resolving: false,
           attempts: s.current.attempts || 0,
         };
       }
@@ -191,7 +195,7 @@ class GameManager {
     if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
     if (!game.current) game.current = this.issue(game);
     const { questionId, text, deadline } = game.current;
-    return { questionId, text, deadline };
+    return { questionId, text, deadline, serverNow: this.now() };
   }
 
   issue(game) {
@@ -266,13 +270,49 @@ class GameManager {
           `${judged.verdict} (${judged.source}), try again`);
         return {
           verdict: judged.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
-          retry: true, deadline: cur.deadline, state: this.state(game),
+          retry: true, deadline: cur.deadline, serverNow: this.now(), state: this.state(game),
         };
       }
       judged = { ...judged, verdict: 'timeout', matched: null, rarity: 0, source: `deadline_${judged.verdict}` };
     }
     // Game could have been cleaned up mid-judge; it's still in memory via `game`, so just resolve it.
     return publicResult(this.resolve(game, judged, answerText), game, this);
+  }
+
+  /**
+   * The player gives up on the open question. It costs a whole turn: Kodee moves 0 and the bug moves as usual
+   * (same as a timeout, but at once and with verdict `skipped`). Idempotent like answer() for a repeated request.
+   */
+  skip(id, questionId) {
+    const game = this.games.get(id);
+    if (!game) throw new HttpError(404, 'game_not_found');
+    if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
+    const cur = game.current;
+    if (!cur || cur.questionId !== questionId) {
+      const last = game.lastResult;
+      if (last && last.questionId === questionId) return publicResult(last, game, this);
+      throw new HttpError(409, 'stale_question', { state: this.state(game) });
+    }
+    if (cur.resolving) throw new HttpError(409, 'already_answering');
+    const late = this.now() > cur.deadline + this.config.deadlineGraceMs;
+    const judged = late
+      ? { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }
+      : { verdict: 'skipped', matched: null, rarity: 0, source: 'skip' };
+    return publicResult(this.resolve(game, judged, ''), game, this);
+  }
+
+  /**
+   * The player restarts: the game in progress is dropped without a board entry, which also frees the name for the
+   * new game. A finished game is left alone (its result is already on the board).
+   */
+  abandon(id) {
+    const game = this.games.get(id);
+    if (!game) return { abandoned: false };
+    if (game.status !== 'playing') return { abandoned: false, state: this.state(game) };
+    this.games.delete(id);
+    this.changed();
+    this.log.info?.(`[game] ${id} abandoned at turn ${game.turn}`);
+    return { abandoned: true };
   }
 
   findQuestionFallback(id) {
@@ -283,7 +323,9 @@ class GameManager {
   resolve(game, judged, answerText) {
     const cur = game.current;
     const turn = game.turn + 1;
-    const playerMoved = judged.verdict === 'correct' ? judged.rarity : 0;
+    // A JetBrains answer moves one extra step on top of its rarity (so up to 7).
+    const jetbrainsBonus = judged.verdict === 'correct' && judged.jetbrains === true ? 1 : 0;
+    const playerMoved = judged.verdict === 'correct' ? judged.rarity + jetbrainsBonus : 0;
     game.player += playerMoved;
     let bugMoved = 0;
     if (game.player >= this.config.winStep) {
@@ -302,6 +344,7 @@ class GameManager {
       verdict: judged.verdict,
       matched: judged.matched ?? null,
       rarity: judged.verdict === 'correct' ? judged.rarity : 0,
+      jetbrainsBonus,
       playerMoved,
       bugMoved,
       source: judged.source,
@@ -349,8 +392,11 @@ function publicResult(r, game, mgr) {
     verdict: r.verdict,
     matched: r.matched,
     rarity: r.rarity,
+    jetbrainsBonus: r.jetbrainsBonus || 0,
     playerMoved: r.playerMoved,
     bugMoved: r.bugMoved,
+    // Shown after every finished turn, whatever the verdict. null when the question has none.
+    funFact: mgr.questions.get(r.questionId)?.funFact ?? null,
     state: mgr.state(game),
   };
 }

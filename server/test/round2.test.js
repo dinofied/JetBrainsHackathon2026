@@ -15,7 +15,7 @@ const { createApp } = require('../src/app');
 const FIXTURE = path.join(__dirname, '..', 'fixtures', 'questions.sample.json');
 const quiet = { info() {}, warn() {}, error() {} };
 const config = {
-  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 30, playerStart: 0, bugStart: -5,
+  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 23, playerStart: 0, bugStart: -5,
   gameTtlMs: 3600_000, liveIdleMs: 120_000, webDir: path.join(__dirname, 'nowhere'), port: 8080, publicUrl: '',
 };
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ec-data-'));
@@ -35,9 +35,9 @@ function manager({ now, storage, leaderboard, judge }) {
 
 test('ranking: winners by fewer turns, then by step, ties by earlier finish', () => {
   const b = new Leaderboard({ startedAt: 0 });
-  b.add(result('Slow winner', 'won', 30, 12, 100));
-  b.add(result('Fast winner', 'won', 30, 8, 300));
-  b.add(result('Tied fast late', 'won', 30, 8, 400));
+  b.add(result('Slow winner', 'won', 23, 12, 100));
+  b.add(result('Fast winner', 'won', 23, 8, 300));
+  b.add(result('Tied fast late', 'won', 23, 8, 400));
   b.add(result('Close', 'eaten', 25, 9, 50));
   b.add(result('Far', 'eaten', 12, 5, 10));
   b.add(result('Close late', 'eaten', 25, 7, 60));
@@ -92,7 +92,7 @@ test('names: name_taken for another player (board or game still playing), not fo
 test('results.jsonl: broken last line skipped, duplicate gameId counts once', () => {
   const dir = tmpDir();
   const storage = new JsonFileStorage(dir, { log: quiet });
-  storage.appendResult(result('Ana', 'won', 30, 9, 100, 'same'));
+  storage.appendResult(result('Ana', 'won', 23, 9, 100, 'same'));
   storage.appendResult(result('Ana', 'eaten', 3, 2, 200, 'same'));
   storage.appendResult(result('Bo', 'eaten', 12, 6, 300));
   fs.appendFileSync(path.join(dir, 'results.jsonl'), '{"v":1,"gameId":"half","na');
@@ -107,7 +107,7 @@ test('results.jsonl: broken last line skipped, duplicate gameId counts once', ()
   assert.deepEqual(storage.loadResults().map((r) => r.name), ['Ana', 'Ana', 'Bo', 'Cy']);
 });
 
-test('restart round trip: a new GameManager on the same data continues the game with a new deadline', async () => {
+test('restart round trip: a new GameManager on the same data continues the game; the deadline is kept, but at least now + 10 s', async () => {
   const dir = tmpDir();
   const now = { t: 1_000_000 };
   const storage = new JsonFileStorage(dir, { log: quiet });
@@ -125,7 +125,7 @@ test('restart round trip: a new GameManager on the same data continues the game 
   assert.equal(g2.restore(await storage.loadGames()), 1);
   const again = g2.question(game.id);
   assert.equal(again.questionId, open.questionId, 'same question after the restart');
-  assert.equal(again.deadline, now.t + 30_000, 'deadline = max(old, restart + 30 s)');
+  assert.equal(again.deadline, now.t + 10_000, 'deadline ran out during the downtime: restart + 10 s, not a fresh 30 s');
   assert.deepEqual(g2.state(g2.get(game.id)), { player: 6, bug: -3, turn: 1, status: 'playing' });
   const r = await g2.answer(game.id, again.questionId, 'x');
   assert.equal(r.verdict, 'correct', 'no stuck already_answering');
@@ -133,14 +133,55 @@ test('restart round trip: a new GameManager on the same data continues the game 
   assert.notEqual(next.questionId, open.questionId);
   assert.ok(g2.get(game.id).used.has(open.questionId), 'used questions survive');
 
-  // A short restart also gets a full 30 s from the restart, never less than the old deadline.
+  // A short restart with time left keeps the deadline exactly.
   g2.flush();
   now.t += 5_000;
   const g3 = manager({ now, storage, leaderboard: new Leaderboard({ startedAt: 0 }) });
   g3.restore(storage.loadGames());
-  const d3 = g3.question(game.id).deadline;
-  assert.equal(d3, now.t + 30_000);
-  assert.ok(d3 >= next.deadline);
+  assert.equal(g3.question(game.id).deadline, next.deadline);
+
+  // A restart with 3 s left: at least 10 s after the restart.
+  now.t = next.deadline - 3_000;
+  const g3b = manager({ now, storage, leaderboard: new Leaderboard({ startedAt: 0 }) });
+  g3b.restore(storage.loadGames());
+  assert.equal(g3b.question(game.id).deadline, now.t + 10_000);
+
+  // RESTORE_MIN_MS is configurable.
+  now.t = next.deadline + 60_000;
+  const g4 = new GameManager({
+    questions: new QuestionStore(FIXTURE, { log: quiet }), judge: { judge: async () => ({}) },
+    config: { ...config, restoreMinMs: 4_000 }, log: quiet, now: () => now.t,
+  });
+  g4.restore(storage.loadGames());
+  assert.equal(g4.question(game.id).deadline, now.t + 4_000);
+});
+
+test('serverNow on GET …/question, the question in GET /api/game/:id, and the retry response', async () => {
+  const now = { t: 1_700_000_000_000 };
+  const games = manager({ now, judge: async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }) });
+  const judge = { mode: 'fake', backendHealthy: null, stats: {}, cache: new Map() };
+  const server = createApp({ games, judge, questions: games.questions, config: { ...config, adminToken: '' }, log: quiet });
+  await new Promise((r) => server.listen(0, '127.0.0.1', r));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const call = async (method, p, body) => (await fetch(base + p,
+    { method, headers: { 'content-type': 'application/json' }, body: body && JSON.stringify(body) })).json();
+  try {
+    const { gameId } = await call('POST', '/api/game', { name: 'Clock' });
+    const q = await call('GET', `/api/game/${gameId}/question`);
+    assert.equal(q.serverNow, now.t);
+    assert.equal(q.deadline - q.serverNow, 30_000);
+    now.t += 12_000;
+    const g = await call('GET', `/api/game/${gameId}`);
+    assert.equal(g.question.serverNow, now.t, 'serverNow after a page refresh');
+    assert.equal(g.question.deadline, q.deadline);
+    now.t += 1_000;
+    const r = await call('POST', `/api/game/${gameId}/answer`, { questionId: q.questionId, answer: 'nope' });
+    assert.equal(r.retry, true);
+    assert.equal(r.serverNow, now.t);
+    assert.equal(r.deadline - r.serverNow, 17_000);
+  } finally {
+    server.close();
+  }
 });
 
 test('game end appends one result and updates the board; rank on GET /api/game/:id', async () => {
@@ -150,7 +191,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, storage, leaderboard });
   const g = games.create('Ana', 'phone-aaaaaaaaaaaaa');
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     await games.answer(g.id, games.question(g.id).questionId, 'x');
     now.t += 1000;
   }
@@ -158,7 +199,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const lines = storage.loadResults();
   assert.equal(lines.length, 1);
   assert.deepEqual({ ...lines[0], startedAt: 0, finishedAt: 0 },
-    { v: 1, gameId: g.id, playerId: 'phone-aaaaaaaaaaaaa', name: 'Ana', status: 'won', step: 30, turns: 5, startedAt: 0, finishedAt: 0 });
+    { v: 1, gameId: g.id, playerId: 'phone-aaaaaaaaaaaaa', name: 'Ana', status: 'won', step: 23, turns: 4, startedAt: 0, finishedAt: 0 });
   assert.equal(games.rank(g), 1);
 
   // Restored finished game that never reached results.jsonl (crash between writes) is added once.
@@ -172,7 +213,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   assert.equal(storage.loadResults().length, 1);
 });
 
-test('step is capped at 30 and eaten games land on the board', async () => {
+test('step is capped at the win step (23) and eaten games land on the board', async () => {
   const now = { t: 0 };
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, leaderboard, judge: async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }) });
@@ -188,9 +229,9 @@ test('step is capped at 30 and eaten games land on the board', async () => {
 
   const won = manager({ now, leaderboard, judge: async () => ({ verdict: 'correct', matched: 'X', rarity: 6, source: 't' }) });
   const w = won.create('Cy');
-  w.player = 28;
+  w.player = 21;
   await won.answer(w.id, won.question(w.id).questionId, 'x');
-  assert.equal(leaderboard.entries()[0].step, 30);
+  assert.equal(leaderboard.entries()[0].step, 23);
 });
 
 test('wrong tries are saved (attempts survive a restart); rejected and late rude answers never reach games.json', async () => {
@@ -232,7 +273,7 @@ test('reset archives the board and starts an empty one; nothing is deleted', () 
   const dir = tmpDir();
   const storage = new JsonFileStorage(dir, { log: quiet });
   storage.loadBoardMeta();
-  storage.appendResult(result('Ana', 'won', 30, 9, 100));
+  storage.appendResult(result('Ana', 'won', 23, 9, 100));
   const archived = storage.archiveResults(Date.UTC(2026, 11, 5, 14, 30));
   assert.equal(archived, 'archive/results-2026-12-05T14-30-00-000Z.jsonl');
   assert.match(fs.readFileSync(path.join(dir, archived), 'utf8'), /"Ana"/);

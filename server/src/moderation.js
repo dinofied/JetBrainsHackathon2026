@@ -3,7 +3,6 @@
 // conservative: Mellum also gets an "appropriate?" signal, but this list is the guaranteed layer.
 // English plus a few other languages, and Serbian in full (Latin or Cyrillic, with or without diacritics).
 
-const { editDistance, typoBudget } = require('./text');
 
 const LEET = { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '5': 's', '7': 't', '8': 'b', '@': 'a', '$': 's', '!': 'i', '|': 'i' };
 
@@ -32,14 +31,14 @@ const WHOLE_WORD = ['ass', 'fag', 'tit', 'hoe', 'nig', 'cum', 'kkk', 'stfu', 'sp
   'picka', 'picke', 'picku', 'picko', 'pickica', 'pickice', 'sise', 'sisice', 'kreten', 'kreteni', 'debil', 'debili',
   'crnja', 'crnje', 'crnju', 'crnjo', 'crncuga', 'ustasa', 'ustase', 'ustasi', 'ustasha', 'cetnik', 'cetnici'];
 // Innocent words that contain a banned substring (tech terms, places, names). Inside a word they are cleared before
-// the substring check. A word within a typo or two of one of them (plurals, misspellings) is cleared too, but only of
-// banned substrings the allowed word itself contains, so "fuckuoka" is still rejected.
+// the substring check. Exact spellings only: typo tolerance here let `anal` (ianal) and `cockit` (cockpit) through.
+// Typos of listed answers (IndexOutOfBoundsExeption, Brainfuk) are handled in the judge: see allowedByListed().
 const ALLOW = ['cocktail', 'peacock', 'hancock', 'dickens', 'scunthorpe', 'analy', 'analog', 'canal', 'banal',
   'sussex', 'essex', 'middlesex', 'sextant', 'sexagesimal', 'therapist', 'shitake', 'shiitake',
   'cockpit', 'cockroach', 'hitchcock', 'babcock', 'penistone', 'pedometer', 'torpedo', 'pedosphere',
-  'smartwatch', 'wristwatch', 'sweetwater', 'sextillion', 'sexdecillion', 'sexy', 'dickman', 'typedoc', 'basex',
+  'smartwatch', 'wristwatch', 'sweetwater', 'sextillion', 'sexdecillion', 'dickman', 'typedoc', 'basex',
   'ianal', 'fukuoka', 'pedology', 'pedolog', 'pedersen', 'pederson',
-  'twatch', 'sexception', 'sexp', 'kurchatov']; // nightwatch/stopwatch, ...BoundsException, s-expressions
+  'twatch', 'kurchatov']; // nightwatch, stopwatch
 
 function deleet(s) {
   return s.replace(/[0134578@$!|]/g, (c) => LEET[c] || c);
@@ -52,30 +51,42 @@ function fold(text) {
   return base.includes('đ') ? [base.replace(/đ/g, 'dj'), base.replace(/đ/g, 'd')] : [base];
 }
 
-/** True if this word still contains a banned substring after the allow list is applied. */
-function badWord(w) {
+/** Banned substrings this word still contains after the allow list is applied. */
+function wordHits(w) {
   const cleared = ALLOW.reduce((acc, ok) => acc.split(ok).join('_'), w);
-  const hits = SUBSTRING.filter((bad) => cleared.includes(bad));
-  if (!hits.length) return false;
-  // Plurals and typos of an allowed word: smartwatches, sextilion, tipedocs, Fukoka.
-  const stem = w.replace(/e?s$/, '');
-  return !ALLOW.some((ok) => ok.length >= 5 && hits.every((bad) => ok.includes(bad))
-    && Math.min(editDistance(w, ok), editDistance(stem, ok)) <= Math.max(1, typoBudget(ok.length)));
+  return SUBSTRING.filter((bad) => cleared.includes(bad));
 }
 
-function check(raw) {
+/** Every banned term in one folded spelling: whole words, then substrings. */
+function hitsIn(raw) {
   const words = raw.split(/[^a-z]+/).filter(Boolean);
-  if (words.some((w) => WHOLE_WORD.includes(w))) return true;
-  // Check each word, and runs of single letters squashed together ("f u c k", "f.u.c.k"). Only single
-  // letters are joined so that innocent phrases like "bash it" are not glued into a hit.
-  const squashed = raw.split(/[^a-z]+/).map((w) => (w.length === 1 ? w : ' ')).join('').replace(/\s+/g, ' ');
+  // Also runs of single letters squashed together ("f u c k", "f.u.c.k"). Only single letters are joined so that
+  // innocent phrases like "bash it" are not glued into a hit.
+  const squashed = raw.split(/[^a-z]+/).map((w) => (w.length === 1 ? w : ' ')).join('').replace(/s+/g, ' ');
   words.push(...squashed.split(' ').filter((w) => w.length > 2));
-  if (words.some((w) => WHOLE_WORD.includes(w))) return true;
-  return words.some(badWord);
+  return [...new Set([...words.filter((w) => WHOLE_WORD.includes(w)), ...words.flatMap(wordHits)])];
+}
+
+/** Banned terms found in the text (empty if it is clean). Strict: used for names, which show on the TV. */
+function bannedHits(text) {
+  return [...new Set(fold(text).flatMap(hitsIn))];
 }
 
 function isInappropriate(text) {
-  return fold(text).some(check);
+  return bannedHits(text).length > 0;
+}
+
+/**
+ * For answers only: an input that matched a listed answer as a typo or variant is fine if every banned term it hits
+ * also appears in that listed answer (the reviewed list brought the term in, not the player): IndexOutOfBoundsExeption,
+ * Brainfuk, smartwatches. A typo that ADDS a term the answer doesn't have is still rejected.
+ */
+function allowedByListed(text, answer) {
+  const hits = bannedHits(text);
+  if (!hits.length) return true;
+  if (!answer) return false;
+  const inListed = new Set(bannedHits([answer.text, ...(answer.aliases || [])].join(' ')));
+  return hits.every((h) => inListed.has(h));
 }
 
 /** Validates a player name. Returns { ok, name, reason }. */
@@ -88,4 +99,4 @@ function checkName(name) {
   return { ok: true, name: clean };
 }
 
-module.exports = { isInappropriate, checkName };
+module.exports = { isInappropriate, allowedByListed, bannedHits, checkName };

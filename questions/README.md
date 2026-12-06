@@ -36,6 +36,18 @@ Calibration rules:
 - Answers must be unambiguously correct for the question as worded. Borderline answers are left out
   (Mellum can still accept them at runtime) rather than listed with a wrong rarity.
 
+## JetBrains bonus and fun facts (`jetbrains.json`)
+`jetbrains.json` sits next to the batches, and `build.ps1` merges it into `questions.json`:
+- `bonus`: question id → the answer texts (exactly as written in the batch) that are a JetBrains product, technology
+  (Kotlin, Ktor, Exposed, kotlinx…), person or place (Kotlin Island). `"*"` means every answer (`jb-product-001`).
+  A correct one moves **rarity + 1** steps (so up to 7). Rate the rarity as usual: the bonus is added on top.
+  Third-party Kotlin tools (Koin, MockK, Kotest), Google's Android Studio and Jetpack Compose, and Gradle get no bonus.
+  Generic IDE features (refactorings like Rename, keywords) get no bonus either. Only named JetBrains things do.
+- `funFacts`: question id → one JetBrains fun fact related to the question (at most 200 characters, so it fits the
+  phone). The phone shows it after the turn, whatever the result. Only write facts you can verify, with no prices or counts that go stale.
+- Ids or answers that are not in the current question set are skipped with a note in the build output, so the file
+  works on branches that cut or add questions. Check the notes for typos after editing.
+
 ## Aliases
 - All lowercase. Include abbreviations, common alternative names, and common misspellings / typos
   (e.g. `"javascript"` → `"js"`, `"java script"`, `"javascipt"`).

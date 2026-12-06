@@ -11,6 +11,17 @@
   var TIMEOUT_MS = 15000;
 
   function http(method, path, body) {
+    var sent = Date.now();
+    return send(method, path, body).then(function (data) {
+      var q = data && data.question;
+      var serverNow = data && typeof data.serverNow === 'number' ? data.serverNow : q && typeof q.serverNow === 'number' ? q.serverNow : null;
+      // The server stamped serverNow somewhere between our send and receive: assume the middle.
+      if (serverNow !== null) { clockOffset = serverNow - (sent + Date.now()) / 2; synced = true; }
+      return data;
+    });
+  }
+
+  function send(method, path, body) {
     if (useMock) return window.EdgeMock.request(method, path, body ? JSON.parse(JSON.stringify(body)) : undefined);
     var ctrl = 'AbortController' in window ? new AbortController() : null;
     var timer = ctrl && setTimeout(function () { ctrl.abort(); }, TIMEOUT_MS);
@@ -33,10 +44,11 @@
     }).finally(function () { if (timer) clearTimeout(timer); });
   }
 
-  // Server clock offset: deadlines are server epoch ms; phones' clocks can be off.
-  // Estimated from the HTTP Date header would need CORS exposure, so we estimate from the
-  // first question: assume the deadline was set ~30s before we received it.
+  // Server clock offset: deadlines are server epoch ms and phone clocks can be off by many seconds.
+  // Set from serverNow on every response that has it (question, GET /api/game/:id question, retry),
+  // so it is also right straight after a page refresh. See COORDINATION.md "Server clock".
   var clockOffset = 0; // serverNow - clientNow
+  var synced = false;  // true once a response carried serverNow
 
   window.EdgeApi = {
     isMock: useMock,
@@ -50,9 +62,14 @@
     answer: function (id, questionId, answer) {
       return http('POST', '/api/game/' + encodeURIComponent(id) + '/answer', { questionId: questionId, answer: answer });
     },
-    /** Call with a freshly received question; returns ms left on the client's clock. */
+    skip: function (id, questionId) {
+      return http('POST', '/api/game/' + encodeURIComponent(id) + '/skip', { questionId: questionId });
+    },
+    abandon: function (id) { return http('POST', '/api/game/' + encodeURIComponent(id) + '/abandon', {}); },
+    /** Call with a received question; returns ms left on the client's clock. */
     syncDeadline: function (deadline, fresh) {
-      if (fresh) {
+      // Fallback for an older server without serverNow: a fresh question should have ~30 s.
+      if (fresh && !synced) {
         var leftIfSynced = deadline - Date.now();
         // A fresh question should have ~30s. If the phone clock is way off, correct for it.
         if (leftIfSynced > 31000 || leftIfSynced < 25000) clockOffset = deadline - 30000 - Date.now();

@@ -6,7 +6,7 @@
  */
 function normalize(s) {
   return String(s ?? '')
-    .replace(/[µμΜ]/g, 'u') // micro sign and Greek mu: "µm" → "um"
+    .replace(/[µμ]/g, 'u') // micro sign and Greek mu: "µm" → "um"
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
@@ -47,12 +47,14 @@ function editDistance(a, b) {
   return d[n][m];
 }
 
-/** How many typos we tolerate for a key of this length. Short names need an exact match. */
+/** How many typos we tolerate for a listed answer of this length. Very short names need an exact match. */
 function typoBudget(len) {
-  // Agreed with the Thinker: never fuzzy ≤4 chars, ≤1 edit for 5–8, ≤2 for ≥9.
-  if (len <= 4) return 0;
-  if (len <= 8) return 1;
-  return 2;
+  // Thinker's rule (2026-12-06, to make the game easier): exact for ≤3 chars, up to 2 edits for ≥4.
+  // matchListed() adds limits on the second edit. A tie between two answers still matches nothing.
+  return len <= 3 ? 0 : 2;
 }
 
-module.exports = { normalize, compact, editDistance, typoBudget };
+/** Shortest typed text that is fuzzy-matched at all ("lin" yes, "li" no). */
+const MIN_FUZZY_INPUT = 3;
+
+module.exports = { normalize, compact, editDistance, typoBudget, MIN_FUZZY_INPUT };

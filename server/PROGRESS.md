@@ -10,6 +10,18 @@ Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm
 on startup the server uses `ADMIN_TOKEN`, else `server/data/admin-token.txt` (override with `ADMIN_TOKEN_FILE`), else it
 generates a random token into that file and logs the path, never the value (`src/admin-token.js`).
 
+## Timer fix (2026-12-06, branch `architect/timer-sync`, contract in PR #24)
+DONE (45 tests pass)
+- `serverNow` (the GameManager's `now()`) on `GET …/question`, on `question` in `GET /api/game/:id`, and on the retry
+  response of `POST …/answer`. Phones set their clock offset from it on every such response, so a page refresh no longer
+  shows extra time when the phone's clock is behind (the Worker's half is `worker/timer-sync`).
+- `restore()`: deadline = `max(old deadline, now + restoreMinMs)` (`RESTORE_MIN_MS`, default 10 000): the old deadline
+  when plenty of time is left, else at least 10 s after the restart, so an answer that failed during the downtime can
+  still be resent in time (contract e38524b in #24). It used to be `max(old, now + 30 s)`, a fresh 30 s the phone never
+  heard about, so phones sat at 0 re-POSTing every 250 ms.
+- Tests: restart round trip updated (ran out → +10 s; 3 s left → +10 s; ~25 s left → same deadline; `restoreMinMs`
+  configurable); new HTTP test for `serverNow` on all three responses.
+
 ## Round 2: leaderboard, saved games, join URL (2026-12-05, branch `architect/leaderboard`)
 Contract: COORDINATION.md "Leaderboard, saved games and join URL" (incl. the playerId change, commit e983fb9).
 
@@ -25,7 +37,8 @@ DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, 
   (any of their runs, not only the best one).
 - GameManager: `storage` + `leaderboard` deps (both optional; old tests run without them). `changed()` debounces
   `flush()` (games.json) to ≤ `SAVE_DELAY_MS` (1 s); `flush()` also on SIGINT/SIGTERM/SIGHUP/SIGBREAK.
-  `restore(saved)`: `used` array → Set, open question gets `max(old deadline, now + 30 s)` and `resolving: false`;
+  `restore(saved)`: `used` array → Set, open question gets `max(old deadline, now + RESTORE_MIN_MS)`
+  (10 s; since 2026-12-06, before that now + 30 s) and `resolving: false`;
   a finished game with `recorded: false` (crash between the two writes) is added to the board once. `record()` on game
   end appends the result line. `live()` and `rank()` for the API. `create(name, playerId)` → 409 `name_taken` if the
   name is on the board or in a game still playing under another playerId.
@@ -90,7 +103,7 @@ DONE
 - Thinker agreed (A: exhaustive closed-set lists at rarity 6, B: extra "hunter" reviewer, D: shared dictionaries
   inlined at build time, so no schema change). For C they read `data/unmatched.jsonl` (one
   `{"questionId","normalized","verdict","ts"}` per line; raw answer deliberately omitted per the Coordinator) or the aggregated
-  `data/unmatched.json`, via their `questions/triage.ps1`. Their typo thresholds were adopted (≤4 never, 5–8 → 1, ≥9 → 2),
+  `data/unmatched.json`, via their `questions/triage.ps1`. Their typo thresholds were adopted (≤4 never, 5–8 → 1, ≥9 → 2; replaced 2026-12-06, see below),
   and leading git/aws/amazon/npm/docker/kubectl/the/a/an get dropped.
 
 IN PROGRESS / WAITING
@@ -164,6 +177,7 @@ npm test
 Env vars: PORT (8080), HOST (0.0.0.0), QUESTIONS_FILE, WEB_DIR, JUDGE (fallback|mellum), ADMIN_TOKEN, UNMATCHED_FILE,
 MELLUM_STYLE (chat|completion), MELLUM_MODEL (mellum-instruct|mellum-4b), OLLAMA_URL, MELLUM_TIMEOUT_MS (8000),
 ANSWER_WINDOW_MS (30000), DEADLINE_GRACE_MS (1500), VERDICT_CACHE_FILE, DATA_DIR (server/data), SAVE_DELAY_MS (1000),
+RESTORE_MIN_MS (10000),
 PUBLIC_URL (join address for a tunnel/hosting). One-click booth start: double-click `start-booth.cmd` at the repo root.
 The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows judge mode, stats, question count/file.
 
@@ -203,15 +217,37 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
   `[rejected answer hidden]` (review point 3 on PR #7).
 - Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
 
-## Change 2026-12-06: moderation fixes + Serbian (issue #12, branch architect/moderation-fixes)
-- False positives fixed: ALLOW now has smartwatch, wristwatch, sweetwater, sextillion, sexdecillion, sexy, dickman,
-  typedoc, basex, ianal, fukuoka, pedology/pedolog, plus twatch (nightwatch, stopwatch), sexception (…BoundsException),
-  sexp, kurchatov, pedersen. A word within 1–2 edits of an allowed word (plurals, typos: smartwatches, sextilion,
-  tipedocs, Fukoka) is cleared too, but only of banned parts the allowed word itself contains ("fuckuoka" stays rejected).
+## Change 2026-12-05: win at step 23 instead of 30 (from thinker/easy-questions, user's request; needs Architect approval)
+- `config.winStep` 30 → 23. Bug schedule and start positions unchanged. Test "full flow" now wins on turn 4 at step 24.
+
+## Change 2026-12-06: looser typo matching (Thinker PR, needs Architect approval)
+- Goal from the Thinker: an easier game. Answers of 4+ letters now accept up to **2 typos** (before: 0 for ≤4, 1 for 5–8),
+  and the typed text only needs **3+ characters** (before: 5+), so `lin` → Linux, `kotl` → Kotlin, `jav` → Java.
+- Guard on the second typo: the first letter must be right, and the text must be 5+ characters or the start of the answer.
+  Without it, plain 2 typos accepted 5.4% of plausible wrong guesses (`Rust` → Ruby, `iOS` → BIOS); with it, 1.7%
+  (today 0.3%). Measured with answers from other questions in the same category as the wrong guesses.
+- Unchanged: ≤3-letter answers, numbers and `EXACT_ONLY` words are exact; ties between two answers match nothing.
+- Code: `typoBudget()` and `MIN_FUZZY_INPUT` in `src/text.js`, the guard in `src/judge/match.js`. Tests in `server.test.js`.
+
+## Change 2026-12-06: skip a question, restart a run (PR from feature/skip-and-restart, user's request)
+- `POST /api/game/:id/skip {questionId}` → `GameManager.skip()`: resolves the open turn with verdict `skipped`
+  (source `skip`), Kodee 0, the bug moves as usual. After the deadline it is a `timeout`. Same stale/idempotent handling
+  as `answer()`. Rate-limited like `/answer`.
+- `POST /api/game/:id/abandon` → `GameManager.abandon()`: deletes a game still `playing` (no board entry, name freed,
+  gone from `live()` and games.json). Finished or unknown games: `{ abandoned: false }`. Rate-limited like `POST /api/game`.
+- Tests: `test/skip-restart.test.js`. Contract: "HTTP API" in COORDINATION.md.
+
+## Change 2026-12-06: moderation fixes + Serbian (issue #12, PR #16)
+- Names are checked **strictly** (they show on the TV): exact allow list only, no typo tolerance.
+- Answers: a typo or variant of a listed answer passes if every banned term it hits is also in that listed answer
+  (`allowedByListed()` in `moderation.js`, used by the judge). Fixes IndexOutOfBoundsExeption, Brainfuk, smartwatches
+  and every other list-based false positive at once. A typo that adds a term the answer lacks is still rejected.
+- ALLOW gained smartwatch, wristwatch, sweetwater, sextillion, sexdecillion, dickman, typedoc, basex, ianal, fukuoka,
+  pedology/pedolog, pedersen/pederson, twatch, kurchatov, as exact substrings. No `sexy`/`sexp` (exact list answers
+  skip the filter anyway) and no typo tolerance: the first version let anal, cockit, ssex, bsex, herapist, SexyBoy and
+  sexpics through (PR #16 review; all tested now).
 - Serbian: Cyrillic is transliterated to Latin, diacritics folded (č ć→c, š→s, ž→z, đ→dj and d, both checked).
-  Serbian roots added to SUBSTRING (jeb*, kurac/kurc, pizd, govn, sranj, kurv, drolj, supak, drka, peder, siptar, balij,
-  cigan) and WHOLE_WORD (picka…, sise, kreten, debil, crnja…, ustasa…, cetnik…) so picket/pickup/debilitate/Crnjanski pass.
-- `normalize()` maps µ (U+00B5) and μ/Μ to "u", so "µm" matches the alias "um".
-- Still flagged in questions.json (exact answers skip the filter, so only typos of them are hit): Brainfuck, Bitchat,
-  8008 (leet "boob"), "galaxy a55" (leet "ass"). Left as is on purpose.
-- 47 tests passing.
+  Roots in SUBSTRING (jeb*, kurac/kurc, pizd, govn, sranj, kurv, drolj, supak, drka, peder, siptar, balij, cigan) and
+  WHOLE_WORD (picka…, sise, kreten, debil, crnja…, ustasa…, cetnik…), so picket/pickup/debilitate/Crnjanski pass.
+  Accepted: ~28 rare typo variants of list answers are newly blocked (Thinker review).
+- `normalize()` maps µ (micro sign) and μ to "u", so "µm" matches the alias "um".

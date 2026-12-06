@@ -43,6 +43,7 @@
         { "text": "9", "aliases": ["nine"], "rarity": 1 },
         { "text": "25", "aliases": ["twenty five"], "rarity": 1 },
         { "text": "100", "aliases": ["one hundred", "hundred"], "rarity": 1 },
+        { "text": "16", "aliases": ["sixteen"], "rarity": 1 },
         { "text": "36", "aliases": ["thirty six"], "rarity": 2 },
         { "text": "49", "aliases": ["forty nine"], "rarity": 2 },
         { "text": "64", "aliases": ["sixty four"], "rarity": 2 },
