@@ -25,7 +25,7 @@
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
     rBonus: $('r-bonus'), rFact: $('r-fact'), rFactText: $('r-fact-text'),
     panelMsg: $('panel-msg'),
-    endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), againGo: $('again-go'), confetti: $('confetti'),
+    endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), endError: $('end-error'), againGo: $('again-go'), confetti: $('confetti'),
     toast: $('toast')
   };
 
@@ -349,12 +349,47 @@
     ui.endText.textContent = won
       ? 'Kodee reached the lighthouse in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Nice edge cases!'
       : 'Kodee got to step ' + state.player + ' of ' + GOAL + ' in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
+    showBugError(won);
     showRank(game.id);
     show(ui.sEnd);
     gsap.fromTo('.end-card > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' });
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (won && !reduced) confetti();
     else if (reduced) { /* static end screen */ } else gsap.fromTo(ui.endImg, { rotation: -6 }, { rotation: 6, duration: 0.12, repeat: 7, yoyo: true, ease: 'sine.inOut', onComplete: function () { gsap.set(ui.endImg, { rotation: 0 }); } });
+  }
+
+  // When the bug wins, show a random "crash" it caused: the error line, then its stack frames.
+  var BUG_ERRORS = [
+    ['kotlin.KotlinNullPointerException: Kodee was null after all', 'at Bug.eat(Island.kt:23)'],
+    ['java.lang.NullPointerException: Cannot invoke "Kodee.run()" because "kodee" is null', 'at Island.nextTurn(Island.kt:42)'],
+    ['kotlin.UninitializedPropertyAccessException: lateinit property escape has not been initialized', 'at Kodee.getEscape(Kodee.kt:7)'],
+    ['java.lang.StackOverflowError: the bug kept calling itself', 'at Bug.chase(Bug.kt:1)', 'at Bug.chase(Bug.kt:1)', 'at Bug.chase(Bug.kt:1)'],
+    ['java.lang.OutOfMemoryError: Java heap space (the bug ate it all)', 'at Bug.digest(Bug.kt:404)'],
+    ['java.util.ConcurrentModificationException: Kodee moved while the bug was iterating', 'at Bug.hunt(Bug.kt:13)'],
+    ['java.lang.ArrayIndexOutOfBoundsException: Index 23 out of bounds for length 23', 'at Island.path(Island.kt:23)'],
+    ['java.lang.ClassCastException: class Kodee cannot be cast to class Lunch', 'at Bug.eat(Bug.kt:5)'],
+    ['kotlinx.coroutines.TimeoutCancellationException: Timed out waiting for 30000 ms', 'at Kodee.answer(Quiz.kt:30)'],
+    ['java.lang.IllegalStateException: Check failed: kodee.isAlive', 'at Island.check(Island.kt:99)'],
+    ['Segmentation fault (core dumped)', '$ ./kodee --run-faster'],
+    ["TypeError: Cannot read properties of undefined (reading 'kodee')", 'at bug.js:1:1337'],
+    ['panic: runtime error: invalid memory address or nil pointer dereference', 'goroutine 1 [running]: main.escape()'],
+    ["thread 'main' panicked: called `Option::unwrap()` on a `None` value", 'src/kodee.rs:23:5'],
+    ["KeyError: 'kodee'", 'File "island.py", line 23, in escape'],
+    ['Fatal error: Uncaught Error: Call to a member function run() on null', 'in island.php:23'],
+    ['HTTP 404 Not Found: Kodee not found', 'GET /island/kodee'],
+    ['HTTP 500 Internal Server Error', 'X-Eaten-By: bug'],
+    ['Error: container kodee exited with code 137 (OOMKilled)', 'kubectl describe pod kodee'],
+    ['Process finished with exit code 1', '1 warning ignored, 1 Kodee eaten']
+  ];
+  function showBugError(won) {
+    ui.endError.hidden = won;
+    if (won) return;
+    var e = BUG_ERRORS[Math.floor(Math.random() * BUG_ERRORS.length)];
+    ui.endError.textContent = e[0];
+    var trace = document.createElement('span');
+    trace.className = 'trace';
+    trace.textContent = e.slice(1).map(function (f) { return '\n    ' + f; }).join('');
+    ui.endError.appendChild(trace);
   }
 
   // "You're #4 on the board!": the server adds `rank` to GET /api/game/:id once the game is over.
