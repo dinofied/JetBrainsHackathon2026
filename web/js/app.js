@@ -57,6 +57,7 @@
   }
   function isBusy(e) { return e && (e.status === 429 || (e.status === 503 && code(e) !== 'no_questions')); }
   api.onBusy = function () { toast('Busy, retrying…', 2500); };
+  function stepsText(n) { n = n || 0; return '+' + n + (n === 1 ? ' step' : ' steps'); }
   function code(e) { return (e && e.data && e.data.error) || (e && e.message) || 'error'; }
   function isNetwork(e) { return !e || !e.status; }
 
@@ -297,9 +298,9 @@
     for (var i = 0; i < pips.length; i++) pips[i].style.background = i < r ? RARITY_COLOR[r] : '';
     ui.rRarityLabel.textContent = RARITY[r] || '';
     ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
-    ui.rKodee.textContent = '+' + res.playerMoved;
+    ui.rKodee.textContent = stepsText(res.playerMoved);
     showExtras(res);
-    ui.rBug.textContent = '+' + res.bugMoved;
+    ui.rBug.textContent = stepsText(res.bugMoved);
     ui.nextGo.disabled = true;
     ui.nextGo.textContent = 'Next question';
     panel('result');
@@ -443,7 +444,7 @@
     ui.rRarity.hidden = !r;
     for (var i = 0; i < ui.rPips.children.length; i++) ui.rPips.children[i].style.background = i < r ? RARITY_COLOR[r] : '';
     ui.rRarityLabel.textContent = RARITY[r] || ''; ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
-    ui.rKodee.textContent = '+' + res.playerMoved; ui.rBug.textContent = '+' + res.bugMoved;
+    ui.rKodee.textContent = stepsText(res.playerMoved); ui.rBug.textContent = stepsText(res.bugMoved);
     showExtras(res);
     ui.nextGo.disabled = false;
     panel('result');

@@ -266,3 +266,9 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
   `BUG_REACH = 72` (stands on its tile, waits one bite behind Kodee), `eat()` lunges and stays, camera margin -75.
   The TV uses it automatically via `new EdgeScene.Scene(host)`. Bug bubble realigned: `BUG_TAG_X = 0`, `BUG_TAG_Y = -112`.
 - Assets `?v=18` (index + tv). Checked on a local server (port 8099) at 360 px phone width and TV size with the new bug.
+
+## Change 2026-12-06: result steps read as words (branch worker/result-steps, host's request)
+- The two result bubbles now say "+2 steps", "+1 step", "+0 steps" for Kodee and the bug (`stepsText()` in `app.js`,
+  also in the reload path). Font 28 → 26 px with `nowrap` so "+0 steps" fits at 360 px.
+- `mock.js` bug schedule follows the server change: 2 steps for turns 1–5, 3 for 6–10, then 4.
+- Assets `?v=19` (index + tv).
