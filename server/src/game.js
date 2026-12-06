@@ -33,7 +33,7 @@ function bugSpeed(turn) {
  */
 class GameManager {
   constructor({ questions, judge, config, log = console, now = () => Date.now(), random = Math.random,
-    storage = null, leaderboard = null }) {
+    storage = null, leaderboard = null, rewards = null }) {
     this.questions = questions;
     this.judge = judge;
     this.config = config;
@@ -42,6 +42,7 @@ class GameManager {
     this.random = random;
     this.storage = storage;
     this.leaderboard = leaderboard;
+    this.rewards = rewards;
     this.games = new Map();
     this.saveTimer = null;
   }
@@ -60,6 +61,8 @@ class GameManager {
           attempts: s.current.attempts || 0,
         };
       }
+      // Ended before its reward was saved (crash within the 1 s save delay): pick up a pin or plushie already reserved.
+      if (game.status !== 'playing' && !game.reward && this.rewards) game.reward = this.rewards.forGame(game.id);
       this.games.set(game.id, game);
       // A game that ended but whose result line was lost (crash between the two writes) still reaches the board.
       if (game.status !== 'playing' && !game.recorded) this.record(game);
@@ -119,6 +122,34 @@ class GameManager {
     } catch (e) {
       onError(e);
     }
+  }
+
+  /** Picks the game's reward once it is over (contract: "Rewards"). Never changes afterwards. */
+  award(game) {
+    if (!this.rewards || game.reward) return;
+    try {
+      game.reward = this.rewards.award({
+        gameId: game.id, playerId: game.playerId, name: game.name, status: game.status,
+        step: Math.min(game.player, this.config.winStep), turns: game.turn,
+      });
+    } catch (e) {
+      // A reward problem must never break the game's end screen.
+      this.log.error?.(`[game] could not pick reward for ${game.id}: ${e.stack || e}`);
+    }
+  }
+
+  /** The reward as the phone sees it once the game is over, else undefined. */
+  rewardOf(game) {
+    if (game.status === 'playing' || !this.rewards || !game.reward) return undefined;
+    return this.rewards.view(game.reward);
+  }
+
+  /** An answer response; the one that ends the game also carries the reward. */
+  publicResult(r, game) {
+    const out = publicResult(r, game, this);
+    const reward = this.rewardOf(game);
+    if (reward) out.reward = reward;
+    return out;
   }
 
   /** Games still playing and active in the last `liveIdleMs` (2 min), most recently active first. */
@@ -231,15 +262,14 @@ class GameManager {
     if (!cur || cur.questionId !== questionId) {
       // Most likely the deadline passed and the turn was already resolved as a timeout.
       const last = game.lastResult;
-      if (last && last.questionId === questionId) return publicResult(last, game, this);
+      if (last && last.questionId === questionId) return this.publicResult(last, game);
       throw new HttpError(409, 'stale_question', { state: this.state(game) });
     }
     if (cur.resolving) throw new HttpError(409, 'already_answering');
 
     if (receivedAt > cur.deadline + this.config.deadlineGraceMs) {
-      return publicResult(
-        this.resolve(game, { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }, answerText),
-        game, this);
+      return this.publicResult(
+        this.resolve(game, { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }, answerText), game);
     }
 
     cur.resolving = true;
@@ -272,7 +302,7 @@ class GameManager {
       judged = { ...judged, verdict: 'timeout', matched: null, rarity: 0, source: `deadline_${judged.verdict}` };
     }
     // Game could have been cleaned up mid-judge; it's still in memory via `game`, so just resolve it.
-    return publicResult(this.resolve(game, judged, answerText), game, this);
+    return this.publicResult(this.resolve(game, judged, answerText), game);
   }
 
   findQuestionFallback(id) {
@@ -310,7 +340,10 @@ class GameManager {
     };
     game.lastResult = result;
     game.history.push(result);
-    if (game.status !== 'playing') this.record(game);
+    if (game.status !== 'playing') {
+      this.award(game);
+      this.record(game);
+    }
     this.changed();
     // Answer text is never logged (players type free text, which may be personal).
     this.log.info?.(`[game] ${game.id} turn ${turn}: ${result.verdict} r${result.rarity} ` +

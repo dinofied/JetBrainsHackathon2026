@@ -10,6 +10,8 @@ function int(name, def) {
   return v === undefined || v === '' ? def : Number.parseInt(v, 10);
 }
 
+const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(SERVER_DIR, 'data');
+
 const SAMPLE_QUESTIONS = path.join(SERVER_DIR, 'fixtures', 'questions.sample.json');
 
 /** Candidate files in priority order; the store uses the first with at least one reviewed question. */
@@ -41,7 +43,9 @@ module.exports = {
   bugStart: -5,
   gameTtlMs: int('GAME_TTL_MS', 2 * 60 * 60 * 1000),
   // Board and saved games (results.jsonl, games.json, board.json, archive/). Gitignored.
-  dataDir: process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(SERVER_DIR, 'data'),
+  dataDir: DATA_DIR,
+  // Pin and plushie stock and booth hours (contract: "Rewards"). Gitignored; created with defaults on first start.
+  rewardsFile: process.env.REWARDS_FILE ? path.resolve(process.env.REWARDS_FILE) : path.join(DATA_DIR, 'rewards.json'),
   // games.json is written at most this long after a change.
   saveDelayMs: int('SAVE_DELAY_MS', 1_000),
   // Games with no activity for this long drop out of the TV's "running now" list and the `playing` total.

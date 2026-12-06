@@ -12,12 +12,15 @@ const path = require('node:path');
  *   archiveResults(now)    -> moves the board away, starts an empty one; returns the archive's path relative to the data dir
  *   loadGames()            -> saved games (plain objects, see GameManager.serialize)
  *   saveGames(games)       -> replace all saved games
+ *   loadRewardEvents()     -> reward ledger events, in file order (broken lines skipped)
+ *   appendRewardEvent(e)   -> append one reward event (reserved / given)
  *
  * JSON version, all in `dir` (server/data, gitignored):
  *   results.jsonl  one line per finished game (append-only)
  *   board.json     { startedAt } of the current board
  *   games.json     { v, savedAt, games: [...] }, written atomically (temp file + rename)
  *   archive/results-<time>.jsonl  old boards after a reset; nothing is deleted
+ *   rewards-ledger.jsonl  pin and plushie reservations and hand-overs (append-only; a board reset doesn't touch it)
  */
 class JsonFileStorage {
   constructor(dir, { log = console, now = () => Date.now() } = {}) {
@@ -27,12 +30,30 @@ class JsonFileStorage {
     this.resultsFile = path.join(dir, 'results.jsonl');
     this.boardFile = path.join(dir, 'board.json');
     this.gamesFile = path.join(dir, 'games.json');
+    this.rewardsFile = path.join(dir, 'rewards-ledger.jsonl');
   }
 
   loadResults() {
+    return this.readLines(this.resultsFile, (r) => typeof r.gameId === 'string');
+  }
+
+  appendResult(result) {
+    this.appendLine(this.resultsFile, result);
+  }
+
+  loadRewardEvents() {
+    return this.readLines(this.rewardsFile, (e) => typeof e.event === 'string' && typeof e.code === 'string');
+  }
+
+  appendRewardEvent(event) {
+    this.appendLine(this.rewardsFile, event);
+  }
+
+  /** JSON lines of `file` that pass `valid`, in file order; unreadable lines are skipped with a warning. */
+  readLines(file, valid) {
     let raw;
     try {
-      raw = fs.readFileSync(this.resultsFile, 'utf8');
+      raw = fs.readFileSync(file, 'utf8');
     } catch {
       return [];
     }
@@ -42,31 +63,31 @@ class JsonFileStorage {
       if (!line.trim()) continue;
       try {
         const r = JSON.parse(line);
-        if (r && typeof r === 'object' && typeof r.gameId === 'string') out.push(r);
+        if (r && typeof r === 'object' && valid(r)) out.push(r);
         else skipped++;
       } catch {
         skipped++; // half-written line after a crash
       }
     }
-    if (skipped) this.log.warn?.(`[storage] skipped ${skipped} unreadable line(s) in ${path.basename(this.resultsFile)}`);
+    if (skipped) this.log.warn?.(`[storage] skipped ${skipped} unreadable line(s) in ${path.basename(file)}`);
     return out;
   }
 
-  appendResult(result) {
+  appendLine(file, obj) {
     fs.mkdirSync(this.dir, { recursive: true });
     // A crash mid-write can leave a line without its newline; start on a fresh line so the next entry stays readable.
     let prefix = '';
     try {
-      const size = fs.statSync(this.resultsFile).size;
+      const size = fs.statSync(file).size;
       if (size > 0) {
-        const fd = fs.openSync(this.resultsFile, 'r');
+        const fd = fs.openSync(file, 'r');
         const b = Buffer.alloc(1);
         fs.readSync(fd, b, 0, 1, size - 1);
         fs.closeSync(fd);
         if (b[0] !== 0x0a) prefix = '\n';
       }
     } catch { /* no file yet */ }
-    fs.appendFileSync(this.resultsFile, prefix + JSON.stringify(result) + '\n');
+    fs.appendFileSync(file, prefix + JSON.stringify(obj) + '\n');
   }
 
   loadBoardMeta() {
