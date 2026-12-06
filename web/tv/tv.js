@@ -46,15 +46,12 @@
   function showTarget(target) {
     var urlEl = $('url');
     if (target !== join.target) { drawQR(target); join.target = target; }
-    urlEl.className = 'tv-url' + (join.list.length > 1 ? ' cycle' : '');
-    urlEl.textContent = target.replace(/^https?:\/\//, '').replace(/\/$/, '');
+    // The address itself is not printed under the QR code; only the localhost warning is shown.
+    urlEl.className = 'tv-url';
+    urlEl.textContent = '';
     if (isLocal(target)) {
       urlEl.className += ' warn';
-      urlEl.textContent += ' — phones can’t open localhost: open this page via the LAN IP or add ?url=http://<LAN-IP>:8080';
-    } else if (join.list.length > 1) {
-      var hint = document.createElement('small');
-      hint.textContent = 'address ' + (join.list.indexOf(target) + 1) + ' of ' + join.list.length + ' · click to switch';
-      urlEl.appendChild(hint);
+      urlEl.textContent = 'Phones can’t open localhost: open this page via the LAN IP or add ?url=http://<LAN-IP>:8080';
     }
   }
 

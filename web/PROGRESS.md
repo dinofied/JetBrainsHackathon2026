@@ -88,8 +88,9 @@ with the input still enabled, then a correct answer; `name_taken`; won game → 
 
 **TV details (`tv/tv.js`)**
 - QR: `?url=` wins and skips the API. Else `GET /api/info`; list = `joinUrl` + `candidates` (deduped). The saved
-  choice (localStorage `edgecase.tv.joinUrl`, try/catch) is used if it is still in the list. Clicking the URL under
-  the QR cycles through the list (shows "address 1 of 3 · click to switch" only when there are several). Refresh
+  choice (localStorage `edgecase.tv.joinUrl`, try/catch) is used if it is still in the list. The address is no longer
+  printed under the QR (2026-12-06, user request): only the localhost warning shows there, so click-to-cycle is gone
+  (force an address with `?url=`). Refresh
   every 60 s; while `/api/info` has never answered, retry every 5 s and show `location.origin` meanwhile. The red
   localhost warning appears only when the chosen address is localhost.
 - Board: `GET /api/leaderboard?limit=10` every 3 s (next poll starts after the previous one ends, 5 s timeout).
@@ -179,7 +180,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
    1-year immutable (index.html itself is no-cache + ETag). Currently `v=16` (tv files have their own `?v=`:
-   tv.css v=5, tv.js v=8, qrcode.js v=2). Never reuse a number across branches: cached forever.
+   tv.css v=6, tv.js v=9, qrcode.js v=2). Never reuse a number across branches: cached forever.
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
