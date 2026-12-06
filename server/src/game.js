@@ -46,7 +46,11 @@ class GameManager {
     this.saveTimer = null;
   }
 
-  /** Restores saved games after a restart. An open question gets a fresh deadline so nobody loses a turn to downtime. */
+  /**
+   * Restores saved games after a restart. An open question keeps its deadline, but always has at least `restoreMinMs`
+   * (10 s) left after the restart, so an answer that failed during the downtime can still be resent in time. Nobody
+   * gets a fresh 30 s either.
+   */
   restore(saved) {
     const t = this.now();
     for (const s of saved || []) {
@@ -56,7 +60,7 @@ class GameManager {
         // Not `resolving`: a question that was being judged when the server stopped is open again.
         game.current = {
           questionId: s.current.questionId, text: s.current.text,
-          deadline: Math.max(s.current.deadline, t + this.config.answerWindowMs), resolving: false,
+          deadline: Math.max(s.current.deadline, t + (this.config.restoreMinMs ?? 10_000)), resolving: false,
           attempts: s.current.attempts || 0,
         };
       }
@@ -191,7 +195,7 @@ class GameManager {
     if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
     if (!game.current) game.current = this.issue(game);
     const { questionId, text, deadline } = game.current;
-    return { questionId, text, deadline };
+    return { questionId, text, deadline, serverNow: this.now() };
   }
 
   issue(game) {
@@ -266,7 +270,7 @@ class GameManager {
           `${judged.verdict} (${judged.source}), try again`);
         return {
           verdict: judged.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
-          retry: true, deadline: cur.deadline, state: this.state(game),
+          retry: true, deadline: cur.deadline, serverNow: this.now(), state: this.state(game),
         };
       }
       judged = { ...judged, verdict: 'timeout', matched: null, rarity: 0, source: `deadline_${judged.verdict}` };
