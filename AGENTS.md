@@ -118,6 +118,8 @@ unmatched-answers log is in the same folder.
 | Leaderboard, saved games, `/api/info`, one-click `start-booth.cmd` | Architect | round 2, in progress |
 | TV: QR from `/api/info`, live top 10, "running now" prototype (`?live=1`) | Worker | round 2, in progress |
 | Highlight animation for a new top-10 entry on `/tv` | Worker | backlog |
+| Rewards: stickers for everyone, pins and Kodee plushies released through the day, claim codes, `/staff` page (contract: "Rewards" in `COORDINATION.md`) | Architect + Worker | round 3, contract written |
+| Real plushie/pin counts and booth hours for `server/data/rewards.json` (defaults: 10 plushies, 100 pins, 10:00–18:00) | user | on the day |
 | "Running now" strip on `/tv`: keep or drop after seeing the prototype | user | after round 2 |
 | Operator page: reset button, event name, stats (replaces the reset endpoint for non-technical staff) | Architect + Worker | backlog |
 | Public address: free tunnel (ngrok fixed domain / Cloudflare Tunnel) via `PUBLIC_URL`, or hosting. Vercel would need a hosted DB for games and the board | Coordinator | backlog |

@@ -187,6 +187,66 @@ Old results without a `playerId` count as their own player (use the `gameId`).
 - `POST /api/admin/leaderboard/reset` (admin token, same as `/api/admin/unmatched`) archives `results.jsonl` and
   starts an empty board → `{ "archived": "archive/results-<time>.jsonl" }`. Games in progress continue and land on the new board.
 
+### Rewards (decided 2026-12-06)
+Round 3 work. Briefs: "Round 3" at the end of this file. Every finished game earns **one** physical reward, picked by the
+server when the game ends. Stickers are plentiful; JetBrains pins go to most winners; Kodee plushies are scarce. Pins and plushies
+are **released evenly through the day**, so the stock lasts until closing whatever the win rate turns out to be.
+`winStep` below is the server's win step (23 after the easier-questions change, 30 before it).
+
+**Tiers** (best first; each player gets the best one they qualify for that is available):
+| Tier | Who qualifies | Stock |
+|---|---|---|
+| `plushie` | won in **≤ `plushie.maxTurns` turns** (default 7), and no plushie for this player today | released through the day |
+| `pin` | won, and no pin for this player today | generous (default 100/day), released through the day as a safety net |
+| `sticker2` (2 stickers) | won, or reached step `stickerBonusStep` (default 15) | unlimited |
+| `sticker` | every finished game (won or eaten) | unlimited |
+
+If a player qualifies for a plushie but none is free, they get a pin; if no pin is free either, `sticker2`.
+"Player" means `playerId`, as on the board. "Today" means the server's local date.
+
+**Config: `server/data/rewards.json`** (gitignored, set on the day by the host). The server creates it with these
+defaults if it is missing, reloads it when it changes, and keeps the last good config if the file doesn't parse:
+```json
+{ "opensAt": "10:00", "closesAt": "18:00",
+  "plushie": { "perDay": 10, "maxTurns": 7 },
+  "pin": { "perDay": 100 },
+  "stickerBonusStep": 15,
+  "claimMinutes": 30 }
+```
+
+**Release schedule** (same rule for pins and plushies): `unlocked = ceil(perDay × elapsed / (closesAt − opensAt))`,
+clamped to 0…`perDay`. Before `opensAt` nothing is unlocked; from `closesAt` on everything is. With the defaults the
+first plushie is free at 10:00 and one more unlocks every 48 min; a pin unlocks about every 5 min. `available = unlocked − given − reserved` (today's counts),
+so anything not handed out early stays available later.
+
+**Claim codes.** A pin or plushie is **reserved** the moment the game ends, so two winners at the same second can't both
+get the last one. It comes with a 4-character code (alphabet without `0 O 1 I`, unique for the day). Staff mark the code
+**given** when they hand the item over. A reservation not given within `claimMinutes` **expires** and goes back to the
+pool. Stickers have no code; the phone screen is enough.
+Every reservation, hand-over and expiry is appended to `server/data/rewards-ledger.jsonl`; the server rebuilds today's
+counts from it at startup, so rewards survive restarts. A leaderboard reset does not touch rewards.
+
+**HTTP API additions**
+- The game-ending answer response and `GET /api/game/:id` (once the game is over) include `reward`:
+  ```json
+  "reward": { "tier": "plushie", "code": "K7QF", "status": "reserved", "expiresAt": 1764938100000, "missed": null }
+  ```
+  `code`, `status` (`reserved | given | expired`) and `expiresAt` are `null` for stickers. `missed` is the better tier the
+  player qualified for but didn't get, or `null`: `{ "tier": "plushie", "reason": "stock" | "already_got", "nextUnlockAt": 1764937200000 }`
+  (`nextUnlockAt` only for `stock`). The reward is chosen once and never changes, except `status`.
+- `GET /api/leaderboard` adds `rewards` (and `version` changes when it changes, including when an item unlocks):
+  ```json
+  "rewards": {
+    "open": true,
+    "plushie": { "left": 7, "available": 1, "nextUnlockAt": 1764937200000, "maxTurns": 7 },
+    "pin": { "left": 81, "available": 2, "nextUnlockAt": null }
+  }
+  ```
+  `left` = `perDay − given − reserved` today. `nextUnlockAt` is `null` once everything is unlocked. `open` is false outside the hours.
+- `GET /api/admin/rewards` (admin token) → `{ "config", "today": { "plushie": { "unlocked", "reserved", "given" }, "pin": {…} }, "claims": [ { "code", "tier", "name", "status", "reservedAt" } ] }`, newest first.
+- `POST /api/admin/rewards/claim` (admin token) `{ "code": "k7qf" }` (case-insensitive) → `{ "code": "K7QF", "tier": "plushie", "name": "Ana", "status": "given" }`.
+  Errors: 404 `code_not_found`, 409 `already_given`, 410 `expired`.
+
 ---
 
 ## Brief: Architect (server)
@@ -305,3 +365,36 @@ Done when: tests pass; by hand, a game survives stopping and restarting the serv
    `PORT`. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
 
 Done when: the TV looks right at 1920×1080 and 1280×720, both mocked and against the Architect's server.
+
+---
+
+## Round 3: rewards (2026-12-06)
+
+Goal: every visitor leaves with something, and the scarce prizes last the whole day. The contract is "Rewards" under
+Shared contracts. Branches from `coordinator/rewards-contract`: the Architect on `architect/rewards`, the Worker on
+`worker/rewards`. Same rules as round 2: commit and push only your branch, the user merges. Merge order: contract PR →
+Architect PR → Worker PR. If `thinker/easy-questions` (win step 23) isn't merged yet, read the win step from config, never hard-code 30 or 23.
+
+### Brief: Architect, round 3 (`/server`)
+1. **Rewards module**: config load/reload/defaults, release schedule, tier choice at game end, reservation + code,
+   expiry, ledger append and rebuild at startup. Inject the clock so tests can move time.
+2. **API**: `reward` on the game-ending response and on `GET /api/game/:id`; `rewards` on `/api/leaderboard`;
+   `GET /api/admin/rewards`; `POST /api/admin/rewards/claim`.
+3. **Tests** (`node --test`): schedule (before opening, opening minute, mid-day, after closing); fall-back plushie → pin →
+   `sticker2`; `maxTurns` boundary; one plushie and one pin per player per day; two winners racing for the last plushie;
+   expiry returns stock; claim errors; ledger survives a restart; a new day starts from zero; a broken `rewards.json` keeps the last good config.
+4. Update `server/PROGRESS.md`.
+
+### Brief: Worker, round 3 (`/web`)
+1. **Phone end screen: reward card.** Big, clear item name and picture ("Kodee plushie!", "JetBrains pin", "2 stickers",
+   "Sticker"). For pins and plushies, the code in large type and "Show this at the booth within 30 min". If `missed` is set,
+   one line, e.g. "Won in 9 turns: win in 7 or fewer for a plushie" or "Next plushie unlocks in 14 min, play again!".
+2. **TV:** one line under the board from `rewards`, readable from the aisle: "Win → JetBrains pin · win in ≤7 turns → Kodee plushie · 7 left
+   today · next in 14 min". Hide the parts that don't apply (none left, or closed).
+3. **Staff page `/staff`:** asks for the admin token once (localStorage in try/catch), then a code field with a big
+   "Given" button, the result (tier + name, or the error in plain words), today's pin and plushie counts, and recent claims.
+   It must work on a staff phone.
+4. Mock (`?mock=1`) implements `reward`, `rewards` and the claim endpoint. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
+
+Done when: a plushie, pin and sticker game each show the right card on a phone, the TV line updates, and a code can be
+marked given from `/staff`, both mocked and against the Architect's server.
