@@ -664,9 +664,7 @@
         { "text": "Impedance", "aliases": [], "rarity": 4 },
         { "text": "Reactance", "aliases": [], "rarity": 5 },
         { "text": "Radiation", "aliases": [], "rarity": 4 },
-        { "text": "Thermal energy", "aliases": [], "rarity": 3 },
-        { "text": "Light", "aliases": [], "rarity": 5 },
-        { "text": "Sound", "aliases": [], "rarity": 5 }
+        { "text": "Thermal energy", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     },

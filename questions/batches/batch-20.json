@@ -882,7 +882,11 @@
         { "text": "IAST", "aliases": [], "rarity": 6 },
         { "text": "Dependency scanning", "aliases": ["sca"], "rarity": 6 },
         { "text": "Secret scanning", "aliases": [], "rarity": 6 },
-        { "text": "Infrastructure testing", "aliases": [], "rarity": 6 }
+        { "text": "Infrastructure testing", "aliases": [], "rarity": 6 },
+        { "text": "Behavior-driven development", "aliases": [], "rarity": 4 },
+        { "text": "User testing", "aliases": [], "rarity": 3 },
+        { "text": "Playtesting", "aliases": [], "rarity": 4 },
+        { "text": "Game testing", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     }

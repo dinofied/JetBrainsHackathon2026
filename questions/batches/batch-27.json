@@ -2183,7 +2183,10 @@
         { "text": "Migrate to Virtual Machines", "aliases": ["migrate for compute engine"], "rarity": 6 },
         { "text": "Database Migration Service", "aliases": [], "rarity": 6 },
         { "text": "Storage Transfer Service", "aliases": [], "rarity": 6 },
-        { "text": "Transfer Appliance", "aliases": [], "rarity": 6 }
+        { "text": "Transfer Appliance", "aliases": [], "rarity": 6 },
+        { "text": "Google Cloud Console", "aliases": ["console"], "rarity": 4 },
+        { "text": "gcloud CLI", "aliases": ["gcloud", "cloud sdk"], "rarity": 4 },
+        { "text": "Gemini Code Assist", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },

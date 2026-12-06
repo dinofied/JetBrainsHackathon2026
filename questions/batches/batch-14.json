@@ -508,7 +508,14 @@
         { "text": "SPC", "aliases": [], "rarity": 6 },
         { "text": "NSF", "aliases": [], "rarity": 6 },
         { "text": "VGM", "aliases": [], "rarity": 6 },
-        { "text": "PSF", "aliases": [], "rarity": 6 }
+        { "text": "PSF", "aliases": [], "rarity": 6 },
+        { "text": "VOB", "aliases": [], "rarity": 4 },
+        { "text": "ASF", "aliases": [], "rarity": 5 },
+        { "text": "M4B", "aliases": [], "rarity": 5 },
+        { "text": "M2TS", "aliases": [], "rarity": 5 },
+        { "text": "BRAW", "aliases": ["blackmagic raw"], "rarity": 6 },
+        { "text": "R3D", "aliases": ["redcode"], "rarity": 6 },
+        { "text": "DVD-Video", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

@@ -674,13 +674,13 @@
       "category": "ai",
       "answers": [
         { "text": "ChatGPT", "aliases": ["chat gpt", "chatgtp", "chat-gpt", "chat gtp", "chatgp", "chat gp", "chat-gtp", "chatgpt 4", "gpt chat", "openai", "open ai", "chat gpt 4", "chatgbt", "chat gbt", "chat gpt-4"], "rarity": 1 },
-        { "text": "Claude", "aliases": ["claude ai", "claude opus", "claude sonnet", "claude haiku", "anthropic claude", "claud", "clade", "cloud ai", "claude 3", "claude 3.5", "claude 4", "claude code", "claude opus 4", "claude sonnet 4", "claude 2", "claude instant", "anthropic"], "rarity": 1 },
+        { "text": "Claude", "aliases": ["claude ai", "claude opus", "claude sonnet", "claude haiku", "anthropic claude", "claud", "clade", "cloud ai", "claude 3", "claude 3.5", "claude 4", "claude code", "claude opus 4", "claude sonnet 4", "claude 2", "claude instant", "anthropic", "opus", "sonnet", "haiku"], "rarity": 1 },
         { "text": "Gemini", "aliases": ["google gemini", "gemini pro", "gemini flash", "gemeni", "gemini 2", "gemini ai", "gemini 1.5", "gemini ultra", "gemini advanced", "jemini", "gemni", "geminy", "google ai"], "rarity": 1 },
-        { "text": "GPT-4", "aliases": ["gpt4", "gpt 4", "gpt-4o", "gpt4o", "gpt-4.1", "gpt", "gpt 4o", "gpt-4 turbo", "gpt4-turbo", "gpt 3.5", "gpt-3.5-turbo", "gpt 5", "gpt-5.1", "gpt-5.2", "gpt4.5", "gpt-4.5", "gpt-4o mini", "o1-preview", "o1-mini", "o3-mini", "openai gpt"], "rarity": 2 },
+        { "text": "GPT-4", "aliases": ["gpt4", "gpt 4", "gpt-4o", "gpt4o", "gpt-4.1", "gpt", "gpt 4o", "gpt-4 turbo", "gpt4-turbo", "gpt 3.5", "gpt-3.5-turbo", "gpt 5", "gpt-5.1", "gpt-5.2", "gpt4.5", "gpt-4.5", "gpt-4o mini", "o1-preview", "o1-mini", "o3-mini", "openai gpt", "4o"], "rarity": 2 },
         { "text": "Llama", "aliases": ["llama 2", "llama 3", "llama2", "llama3", "meta llama", "lama", "llama 4", "llama.cpp", "llamma", "llama 3.1", "llama 3.2", "llama 3.3", "llama-2", "llama-3", "llama 1"], "rarity": 2 },
         { "text": "Microsoft Copilot", "aliases": ["copilot", "bing chat", "bing ai", "ms copilot", "windows copilot", "copilot ai", "bing"], "rarity": 2 },
         { "text": "GitHub Copilot", "aliases": ["git hub copilot", "gh copilot", "github co-pilot", "copilot x", "github copilot chat"], "rarity": 2 },
-        { "text": "DeepSeek", "aliases": ["deep seek", "deepseek r1", "deepseek-r1", "deepseek v3", "deepseek ai", "deep-seek", "deepseek chat", "deepseek coder", "deepseek-v3", "deepseek v2", "deepseak", "deep sek"], "rarity": 2 },
+        { "text": "DeepSeek", "aliases": ["deep seek", "deepseek r1", "deepseek-r1", "deepseek v3", "deepseek ai", "deep-seek", "deepseek chat", "deepseek coder", "deepseek-v3", "deepseek v2", "deepseak", "deep sek", "r1"], "rarity": 2 },
         { "text": "GPT-5", "aliases": ["gpt5"], "rarity": 2 },
         { "text": "Mistral", "aliases": ["mistral ai", "mixtral", "le chat", "mistral large", "codestral", "mistrel", "mistral 7b", "mistral-7b", "mixtral 8x7b", "pixtral", "mistral nemo"], "rarity": 3 },
         { "text": "Grok", "aliases": ["xai grok", "grock", "grok 2", "grok 3", "grok 4", "grok-2", "grok-3", "x ai", "xai", "grok ai"], "rarity": 3 },
@@ -783,7 +783,8 @@
         { "text": "Mitsuku", "aliases": ["kuki"], "rarity": 6 },
         { "text": "InstructGPT", "aliases": ["instruct gpt"], "rarity": 6 },
         { "text": "text-davinci-003", "aliases": ["davinci", "text davinci"], "rarity": 6 },
-        { "text": "Duet AI", "aliases": ["duet"], "rarity": 6 }
+        { "text": "Duet AI", "aliases": ["duet"], "rarity": 6 },
+        { "text": "OpenAI o3", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     }

@@ -737,7 +737,7 @@
         { "text": "Bose", "aliases": [], "rarity": 1 },
         { "text": "JBL", "aliases": [], "rarity": 1 },
         { "text": "Apple AirPods", "aliases": ["airpods", "beats", "beats by dre"], "rarity": 2 },
-        { "text": "Samsung", "aliases": ["galaxy buds"], "rarity": 2 },
+        { "text": "Samsung", "aliases": ["galaxy buds", "samsung galaxy buds"], "rarity": 2 },
         { "text": "Sennheiser", "aliases": [], "rarity": 2 },
         { "text": "Marshall", "aliases": [], "rarity": 2 },
         { "text": "Sonos", "aliases": [], "rarity": 2 },
@@ -845,7 +845,17 @@
         { "text": "Xiaomi", "aliases": [], "rarity": 6 },
         { "text": "Huawei FreeBuds", "aliases": ["freebuds"], "rarity": 6 },
         { "text": "OnePlus Buds", "aliases": [], "rarity": 6 },
-        { "text": "Google Pixel Buds", "aliases": ["pixel buds"], "rarity": 6 }
+        { "text": "Google Pixel Buds", "aliases": ["pixel buds"], "rarity": 6 },
+        { "text": "Apple", "aliases": [], "rarity": 2 },
+        { "text": "Monster", "aliases": [], "rarity": 4 },
+        { "text": "Altec Lansing", "aliases": [], "rarity": 5 },
+        { "text": "LG", "aliases": [], "rarity": 4 },
+        { "text": "Vizio", "aliases": [], "rarity": 5 },
+        { "text": "EarFun", "aliases": [], "rarity": 5 },
+        { "text": "Tozo", "aliases": [], "rarity": 5 },
+        { "text": "QCY", "aliases": [], "rarity": 6 },
+        { "text": "Haylou", "aliases": [], "rarity": 6 },
+        { "text": "Tronsmart", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
@@ -1231,7 +1241,16 @@
         { "text": "Grooveshark", "aliases": [], "rarity": 6 },
         { "text": "Rdio", "aliases": [], "rarity": 6 },
         { "text": "Winamp", "aliases": [], "rarity": 6 },
-        { "text": "Last.fm", "aliases": [], "rarity": 6 }
+        { "text": "Last.fm", "aliases": [], "rarity": 6 },
+        { "text": "Facebook Watch", "aliases": [], "rarity": 5 },
+        { "text": "Rhapsody", "aliases": [], "rarity": 5 },
+        { "text": "Groove Music", "aliases": [], "rarity": 5 },
+        { "text": "Popcorn Time", "aliases": [], "rarity": 5 },
+        { "text": "Stremio", "aliases": [], "rarity": 5 },
+        { "text": "BritBox", "aliases": [], "rarity": 5 },
+        { "text": "Acorn TV", "aliases": [], "rarity": 6 },
+        { "text": "MagentaTV", "aliases": [], "rarity": 5 },
+        { "text": "ViX", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     }
