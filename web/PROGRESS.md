@@ -272,3 +272,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
   also in the reload path). Font 28 → 26 px with `nowrap` so "+0 steps" fits at 360 px.
 - `mock.js` bug schedule follows the server change: 2 steps for turns 1–5, 3 for 6–10, then 4.
 - Assets `?v=19` (index + tv).
+
+## Change 2026-12-06: Skip left of Go, scroll bar at the window edge (user's request)
+- Answer row order is now input, **Skip**, **Go**. Enter still submits (Skip is `type="button"`).
+- At 600 px and wider, `.screen-name` is `position: fixed` across the whole window, so its scroll bar sits at the far
+  right edge on laptops instead of beside the 560 px column. Side padding keeps the content centred. `style.css?v=22`.
