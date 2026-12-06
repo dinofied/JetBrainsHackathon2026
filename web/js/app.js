@@ -376,6 +376,7 @@
     ["thread 'main' panicked: called `Option::unwrap()` on a `None` value", 'src/kodee.rs:23:5'],
     ["KeyError: 'kodee'", 'File "island.py", line 23, in escape'],
     ['Fatal error: Uncaught Error: Call to a member function run() on null', 'in island.php:23'],
+    ['HTTP 404 Not Found: Kodee not found', 'GET /island/kodee'],
     ['HTTP 500 Internal Server Error', 'X-Eaten-By: bug'],
     ['Error: container kodee exited with code 137 (OOMKilled)', 'kubectl describe pod kodee'],
     ['Process finished with exit code 1', '1 warning ignored, 1 Kodee eaten']
