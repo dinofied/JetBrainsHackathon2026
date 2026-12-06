@@ -18,7 +18,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROLES = ['coordinator', 'architect', 'worker', 'thinker'];
+const ROLES = ['coordinator', 'architect', 'worker', 'thinker', 'artist'];
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 function projectTranscriptDir() {
