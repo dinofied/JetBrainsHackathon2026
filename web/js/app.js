@@ -10,6 +10,15 @@
   var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
   var VERDICT = { correct: 'Correct!', incorrect: 'Not quite', rejected: 'Rejected', timeout: "Time's up!" };
+  // Prizes (contract "Rewards"): the server picks one per finished game.
+  var PRIZE = {
+    plushie: { name: 'Kodee plushie!', img: 'assets/kodee/kodee-regular.svg' },
+    pin: { name: 'JetBrains pin', icon: '📌' },
+    sticker2: { name: '2 stickers', icon: '✨' },
+    sticker: { name: 'A sticker', icon: '✨' }
+  };
+  var PRIZE_SHORT = { plushie: 'Kodee plushie', pin: 'JetBrains pin' };
+  var REWARD_POLL_MS = 10000;
 
   var $ = function (id) { return document.getElementById(id); };
   var ui = {
@@ -24,10 +33,12 @@
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
     panelMsg: $('panel-msg'),
     endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), againGo: $('again-go'), confetti: $('confetti'),
+    reward: $('reward'), rewardIcon: $('reward-icon'), rewardName: $('reward-name'), rewardCode: $('reward-code'),
+    rewardHow: $('reward-how'), rewardMissed: $('reward-missed'),
     toast: $('toast')
   };
 
-  var game = { id: null, name: '', state: null, question: null, answering: false, timerRaf: 0, timedOut: false };
+  var game = { id: null, name: '', state: null, question: null, answering: false, timerRaf: 0, timedOut: false, reward: null };
   var scene = null;
   // A player is this phone: the server issues a playerId with the first game and we send it with every new game,
   // so the name stays ours on the board. If storage fails (private mode), it lasts for this page load.
@@ -259,9 +270,9 @@
   });
 
   // ---------- end ----------
+  // The finished game stays in localStorage until "Play again", so a reload brings back a prize code not yet collected.
   function endScreen(state) {
     stopTimer();
-    localStorage.removeItem(LS_GAME);
     var won = state.status === 'won';
     ui.sEnd.classList.toggle('won', won);
     ui.sEnd.classList.toggle('eaten', !won);
@@ -271,7 +282,7 @@
     ui.endText.textContent = won
       ? 'Kodee reached the lighthouse in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Nice edge cases!'
       : 'Kodee got to step ' + state.player + ' of 30 in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
-    showRank(game.id);
+    showExtras(game.id);
     show(ui.sEnd);
     gsap.fromTo('.end-card > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' });
     var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -279,16 +290,85 @@
     else if (reduced) { /* static end screen */ } else gsap.fromTo(ui.endImg, { rotation: -6 }, { rotation: 6, duration: 0.12, repeat: 7, yoyo: true, ease: 'sine.inOut', onComplete: function () { gsap.set(ui.endImg, { rotation: 0 }); } });
   }
 
-  // "You're #4 on the board!": the server adds `rank` to GET /api/game/:id once the game is over.
-  function showRank(id) {
+  // "You're #4 on the board!" and the prize: the server adds `rank` and `reward` to GET /api/game/:id once the game is over.
+  var rewardTimer = 0;
+  function showExtras(id) {
     ui.endRank.hidden = true;
+    clearTimeout(rewardTimer);
+    showReward(null);
     if (!id) return;
     api.getGame(id).then(function (res) {
-      if (!res || !res.rank || game.id !== id) return;
-      ui.endRank.textContent = 'You’re #' + res.rank + ' on the board!';
-      ui.endRank.hidden = false;
-      gsap.fromTo(ui.endRank, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' });
-    }).catch(function () { /* no rank, no line */ });
+      if (!res || game.id !== id) return;
+      if (res.rank) {
+        ui.endRank.textContent = 'You’re #' + res.rank + ' on the board!';
+        ui.endRank.hidden = false;
+        gsap.fromTo(ui.endRank, { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2.2)' });
+      }
+      if (res.reward) {
+        showReward(res.reward);
+        gsap.fromTo(ui.reward, { y: 30, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.5, ease: 'back.out(2)' });
+        pollReward(id);
+      }
+    }).catch(function () { /* no rank, no prize card */ });
+  }
+
+  // While a code waits for the staff, refresh it: "Collected" once handed over, minutes left otherwise.
+  function pollReward(id) {
+    clearTimeout(rewardTimer);
+    var r = game.reward;
+    if (!r || !r.code || r.status !== 'reserved') return;
+    rewardTimer = setTimeout(function () {
+      if (game.id !== id || ui.sEnd.hidden) return;
+      api.getGame(id).then(function (res) {
+        if (game.id !== id) return;
+        if (res && res.reward) showReward(res.reward);
+        pollReward(id);
+      }, function () { pollReward(id); });
+    }, REWARD_POLL_MS);
+  }
+
+  function showReward(r) {
+    game.reward = r;
+    ui.sEnd.classList.toggle('has-reward', !!r);
+    ui.reward.hidden = !r;
+    if (!r) return;
+    var prize = PRIZE[r.tier] || { name: r.tier, icon: '🎁' };
+    ui.rewardIcon.textContent = '';
+    if (prize.img) {
+      var img = document.createElement('img');
+      img.src = prize.img; img.alt = '';
+      ui.rewardIcon.appendChild(img);
+    } else ui.rewardIcon.textContent = prize.icon;
+    ui.rewardName.textContent = prize.name;
+    ui.reward.classList.toggle('given', r.status === 'given');
+    ui.reward.classList.toggle('expired', r.status === 'expired');
+    ui.rewardCode.hidden = !r.code;
+    ui.rewardCode.textContent = r.code || '';
+    if (!r.code) ui.rewardHow.textContent = 'Show this screen at the booth to get it.';
+    else if (r.status === 'given') ui.rewardHow.textContent = 'Collected. Enjoy!';
+    else if (r.status === 'expired') ui.rewardHow.textContent = 'This code has expired. Ask the booth staff.';
+    else {
+      var min = Math.max(1, Math.ceil((r.expiresAt - api.serverNow()) / 60000));
+      ui.rewardHow.textContent = 'Show this code at the booth within ' + min + ' min.';
+    }
+    var missed = missedText(r.missed);
+    ui.rewardMissed.hidden = !missed;
+    ui.rewardMissed.textContent = missed;
+  }
+
+  function missedText(m) {
+    if (!m) return '';
+    var name = PRIZE_SHORT[m.tier] || m.tier;
+    if (m.reason === 'too_slow') return 'Win in ' + m.maxTurns + ' questions or fewer to get a Kodee plushie!';
+    if (m.reason === 'already_got') return 'You already got a ' + name + ' today, so here’s the next prize.';
+    if (m.reason === 'stock') {
+      if (!m.nextUnlockAt) return 'No ' + name + 's left today, sorry!';
+      var min = Math.ceil((m.nextUnlockAt - api.serverNow()) / 60000);
+      return min > 0
+        ? 'Every ' + name + ' is taken right now. The next one unlocks in ' + min + ' min. Play again!'
+        : 'A new ' + name + ' just unlocked. Play again!';
+    }
+    return '';
   }
 
   function confetti() {
@@ -306,7 +386,9 @@
   }
 
   ui.againGo.addEventListener('click', function () {
-    game.id = null; game.state = null;
+    try { localStorage.removeItem(LS_GAME); } catch (e) { /* no storage */ }
+    clearTimeout(rewardTimer);
+    game.id = null; game.state = null; game.reward = null;
     ui.confetti.innerHTML = '';
     showName();
     ui.nameInput.focus();
@@ -333,7 +415,12 @@
     api.getGame(id).then(function (res) {
       var st = res.state;
       game.id = id; game.state = st; game.name = res.name || localStorage.getItem(LS_NAME) || 'Player';
-      if (st.status !== 'playing') { localStorage.removeItem(LS_GAME); showName(); return; }
+      if (st.status !== 'playing') {
+        // A prize code still waiting for the staff comes back after a reload; otherwise start fresh.
+        var r = res.reward;
+        if (r && r.code && r.status === 'reserved') { endScreen(st); return; }
+        localStorage.removeItem(LS_GAME); showName(); return;
+      }
       startGameScreen(st);
       if (res.question) showQuestion(res.question, false);
       else if (res.lastResult && st.turn > 0) {

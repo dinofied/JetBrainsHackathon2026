@@ -41,10 +41,18 @@
   var TAKEN = ['alex'];
   var PLAYER_ID = /^[A-Za-z0-9_-]{16,64}$/;
 
+  // Rewards (COORDINATION.md "Rewards"), simplified: only 2 plushies in stock so the "stock" path shows up quickly,
+  // pins unlimited, one of each per player. Codes can be marked given from /staff?mock=1 in the same browser.
+  var REWARDS = { plushieStock: 2, maxTurns: 7, stickerBonusStep: 15, claimMinutes: 30 };
+  var CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
   // Persist across page reloads so the refresh/reconnect path can be tested against the mock.
-  var games = {};
+  var games = {}, claims = {};
   try { games = JSON.parse(localStorage.getItem("edgecase.mockGames") || "{}"); } catch (e) { games = {}; }
-  function save() { try { localStorage.setItem("edgecase.mockGames", JSON.stringify(games)); } catch (e) {} }
+  try { claims = JSON.parse(localStorage.getItem("edgecase.mockClaims") || "{}"); } catch (e) { claims = {}; }
+  function save() {
+    try { localStorage.setItem("edgecase.mockGames", JSON.stringify(games)); localStorage.setItem("edgecase.mockClaims", JSON.stringify(claims)); } catch (e) {}
+  }
 
   function norm(s) { return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''); }
   function bugStepFor(turn) { return turn <= 3 ? 2 : turn <= 6 ? 3 : 4; }
@@ -77,6 +85,42 @@
     if (a.won && a.turns !== b.turns) return a.turns < b.turns;
     if (a.step !== b.step) return a.step > b.step;
     return a.at < b.at;
+  }
+
+  function claimStatus(c) { return c.givenAt ? 'given' : Date.now() > c.expiresAt ? 'expired' : 'reserved'; }
+  function holding(tier, filter) {
+    return Object.keys(claims).filter(function (k) {
+      var c = claims[k];
+      return c.tier === tier && claimStatus(c) !== 'expired' && (!filter || filter(c));
+    }).length;
+  }
+
+  /** Picks the reward once, when the game ends: plushie (fast win) → pin (win) → 2 stickers → 1 sticker. */
+  function award(g, id) {
+    var s = g.state, won = s.status === 'won', pid = g.playerId || id;
+    var stickers = won || s.player >= REWARDS.stickerBonusStep ? 'sticker2' : 'sticker';
+    if (!won) return { tier: stickers, code: null, missed: null };
+    var missed = null;
+    var tiers = ['plushie', 'pin'];
+    for (var i = 0; i < tiers.length; i++) {
+      var tier = tiers[i];
+      if (tier === 'plushie' && s.turn > REWARDS.maxTurns) { missed = { tier: tier, reason: 'too_slow', maxTurns: REWARDS.maxTurns }; continue; }
+      if (holding(tier, function (c) { return c.playerId === pid; })) { missed = missed || { tier: tier, reason: 'already_got' }; continue; }
+      if (tier === 'plushie' && holding('plushie') >= REWARDS.plushieStock) {
+        missed = missed || { tier: tier, reason: 'stock', nextUnlockAt: Date.now() + 20 * 60e3 }; continue;
+      }
+      var code;
+      do { code = ''; for (var j = 0; j < 4; j++) code += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)]; } while (claims[code]);
+      claims[code] = { code: code, tier: tier, playerId: pid, name: g.name, reservedAt: Date.now(),
+        expiresAt: Date.now() + REWARDS.claimMinutes * 60e3, givenAt: null };
+      return { tier: tier, code: code, missed: missed };
+    }
+    return { tier: stickers, code: null, missed: missed };
+  }
+  function rewardView(r) {
+    if (!r) return null;
+    var c = r.code && claims[r.code];
+    return { tier: r.tier, code: c ? c.code : null, status: c ? claimStatus(c) : null, expiresAt: c ? c.expiresAt : null, missed: r.missed || null };
   }
 
   function nextQuestion(g) {
@@ -122,6 +166,7 @@
         var pid = g.playerId || id, rank = null;
         board().forEach(function (r, i) { if (r.playerId === pid) rank = i + 1; });
         out.rank = rank;
+        if (g.reward) out.reward = rewardView(g.reward);
       }
       if (g.current && g.state.status === "playing") out.question = { questionId: g.current.questionId, text: g.current.q.text, deadline: g.current.deadline };
       return out;
@@ -158,12 +203,37 @@
       }
       s.turn += 1;
       g.current = null;
-      if (s.status !== 'playing') g.finishedAt = Date.now();
+      if (s.status !== 'playing') { g.finishedAt = Date.now(); g.reward = award(g, id); }
       g.lastResult = {
         verdict: r.verdict, matched: r.verdict === "correct" ? r.matched : null, rarity: r.verdict === "correct" ? r.rarity : 0,
         playerMoved: playerMoved, bugMoved: bugMoved, state: clone(s)
       };
-      return clone(g.lastResult);
+      var out = clone(g.lastResult);
+      if (g.reward) out.reward = rewardView(g.reward); // only the answer that ends the game carries it
+      return out;
+    },
+    adminRewards: function () {
+      var list = Object.keys(claims).map(function (k) { return claims[k]; }).sort(function (a, b) { return b.reservedAt - a.reservedAt; });
+      var count = function (tier, st) { return list.filter(function (c) { return c.tier === tier && claimStatus(c) === st; }).length; };
+      return {
+        config: { opensAt: '10:00', closesAt: '18:00', plushie: { perDay: REWARDS.plushieStock, maxTurns: REWARDS.maxTurns }, pin: { perDay: 100 },
+          stickerBonusStep: REWARDS.stickerBonusStep, claimMinutes: REWARDS.claimMinutes },
+        today: {
+          plushie: { unlocked: REWARDS.plushieStock, reserved: count('plushie', 'reserved'), given: count('plushie', 'given') },
+          pin: { unlocked: 100, reserved: count('pin', 'reserved'), given: count('pin', 'given') }
+        },
+        claims: list.map(function (c) { return { code: c.code, tier: c.tier, name: c.name, status: claimStatus(c), reservedAt: c.reservedAt }; })
+      };
+    },
+    claim: function (body) {
+      if (!body || typeof body.code !== 'string') throw err(400, 'code_required');
+      var c = claims[body.code.trim().toUpperCase()];
+      if (!c) throw err(404, 'code_not_found');
+      var st = claimStatus(c);
+      if (st === 'given') throw err(409, 'already_given');
+      if (st === 'expired') throw err(410, 'expired');
+      c.givenAt = Date.now();
+      return { code: c.code, tier: c.tier, name: c.name, status: 'given' };
     }
   };
 
@@ -181,6 +251,8 @@
       if (method === 'GET' && (m = path.match(/^\/api\/game\/([^/]+)\/question$/))) return routes.getQuestion(m[1]);
       if (method === 'POST' && (m = path.match(/^\/api\/game\/([^/]+)\/answer$/))) return routes.answer(m[1], body);
       if (method === 'GET' && (m = path.match(/^\/api\/game\/([^/]+)$/))) return routes.getGame(m[1]);
+      if (method === 'GET' && path === '/api/admin/rewards') return routes.adminRewards();
+      if (method === 'POST' && path === '/api/admin/rewards/claim') return routes.claim(body);
       throw err(404, 'not found');
     }
   }
