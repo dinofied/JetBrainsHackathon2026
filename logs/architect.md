@@ -653,3 +653,228 @@ At startup the server looks for the token in this order:
 All 17 tests pass, including a new one for this. I also tried it on port 8099: the token was generated and the admin page accepted it. The live server on 8080 wasn't touched, and the token the Coordinator copied to the live copy keeps working.
 
 I've told the Coordinator (Gupta) the changed files are ready to commit; they handle the push, and the live server picks it up from there.
+
+
+---
+
+## 2026-12-05 — session `a0ba6394` — Tara
+
+_2026-12-05T17:53:37.308Z → 2026-12-05T18:06:42.517Z_
+
+**User:**
+
+> You are the Architect for Edge Case, round 2. Work only in E:\slipstream-architect on branch architect/leaderboard. Read AGENTS.md, COORDINATION.md (especially "Leaderboard, saved games and join URL" and "Brief: Architect, round 2") and server/PROGRESS.md, then implement that brief. Only edit /server and start-booth.cmd. Commit and push only your branch: never push to main, never merge. Send contract questions to the Coordinator session jetbrains-hakaton-slipstream-a9, and message it when your branch is pushed and the tests pass. Update server/PROGRESS.md after every meaningful step.
+
+_tool: Bash — Check architect worktree state and layout_  
+_tool: Bash — Read coordination contract and server progress_  
+_tool: Bash — Read server source files_  
+_tool: Bash — Read tests and atomic-write helper_  
+_tool: Bash — Check web folder, tools and existing appends_  
+_tool: Bash — Read atomic write code and deploy script usage_
+
+**Agent:**
+
+Reading done; now designing the storage module. Quick check on how the live deploy stops the server (affects shutdown save).
+
+_tool: Bash — Check how deploy script stops server_  
+_tool: Write — E:\slipstream-architect\server\src\storage.js_
+
+**Agent:**
+
+Noted the Coordinator's heads-up: identity goes in one swappable `identityOf()` function. Writing the leaderboard now.
+
+_tool: Write — E:\slipstream-architect\server\src\leaderboard.js_  
+_tool: Write — E:\slipstream-architect\server\src\info.js_
+
+**Agent:**
+
+Now wiring persistence and results into GameManager.
+
+_tool: Bash — Add persistence, results and live list to GameManager_
+
+**Agent:**
+
+Now the HTTP routes.
+
+_tool: Bash — Add leaderboard, info, reset routes and health totals_
+
+**Agent:**
+
+Now config and startup.
+
+_tool: Bash — Wire storage and leaderboard into config and startup_
+
+**Agent:**
+
+Clean up the double blank line, then write the round 2 tests.
+
+_tool: Bash — Run existing tests after changes_  
+_tool: Write — E:\slipstream-architect\server\test\round2.test.js_  
+_tool: Bash — Run all server tests_
+
+**Agent:**
+
+The last assertion was my mistake: `max(old, restart + 30 s)` always gives at least restart + 30 s. Fixing the test.
+
+_tool: Bash — Fix test expectation and rerun tests_
+
+**Agent:**
+
+26/26 passing. Committing this checkpoint, then merging the Coordinator's final contract (playerId).
+
+_tool: Bash — Commit checkpoint, merge contract, show updated contract_
+
+**Agent:**
+
+Contract merged. Implementing playerId identity and name uniqueness.
+
+_tool: Bash — Switch identity to playerId, add name_taken, run tests_
+
+**Agent:**
+
+Expected failures (tests still assume name identity). Updating them and adding the contract's new tests.
+
+_tool: Bash — Update tests for playerId contract and rerun_  
+_tool: Bash — Locate syntax error in test file_  
+_tool: Bash — Fix quote in test name and rerun_
+
+**Agent:**
+
+The failing case is the test's fault: phone-aaa's " ana " game is still playing, so blocking "Ana" after the reset is correct. Fixing the test.
+
+_tool: Bash — Fix name test and rerun_
+
+**Agent:**
+
+Tests green (27). Now `start-booth.cmd`.
+
+_tool: Bash — Write start-booth.cmd with CRLF line endings_
+
+**Agent:**
+
+Now the manual "done when" check: real server on a spare port with a scratch data dir, hard-killed mid-question (like `deploy-live.ps1` does) and restarted.
+
+_tool: Bash — Start server, hard-kill mid-question, restart and continue_
+
+**Agent:**
+
+Game survived a hard kill: same question, deadline moved to restart + 30 s, and answering worked. Now finishing the game and checking the board survives a restart.
+
+_tool: Bash — Finish game, restart, check board, info and reset_  
+_tool: PowerShell — Run start-booth.cmd twice on a spare port_  
+_tool: Bash — Inspect booth script output and server state_
+
+**Agent:**
+
+The server came up but the script is still waiting, so the health check isn't succeeding. Stopping it and testing the check by itself.
+
+_tool: Bash — Kill stuck windows, test health command alone_
+
+**Agent:**
+
+Understood, no broad kill by window title. I'll stop only my own background task and test the health check on its own.
+
+_tool: ToolSearch — select:TaskStop_  
+_tool: Bash — Test the health-check line in isolation_
+
+**Agent:**
+
+The check times out on `localhost` (likely IPv6 `::1` first while the server listens on IPv4 only). Trying `127.0.0.1`.
+
+_tool: Bash — Retry health check against 127.0.0.1_  
+_tool: TaskStop_
+
+**Agent:**
+
+Fixed by checking health on `127.0.0.1` (the browser still opens `localhost:…/tv`). Stopping my 8097 test server by its PID, then rerunning the script end to end.
+
+_tool: Bash — Patch health URL in script, stop 8097 test server_  
+_tool: Bash — Normalize script to CRLF line endings_  
+_tool: PowerShell — Run booth script fresh, then again while running_  
+_tool: PowerShell — Run booth script fresh, then again while running_
+
+**Agent:**
+
+Script works: starts the server, waits for health (~5 s), opens `/tv`, and detects an already-running server. Stopping my 8097 test server.
+
+_tool: Bash — Stop the 8097 test server by PID_
+
+**Agent:**
+
+Now updating `server/PROGRESS.md`.
+
+_tool: Bash — Update server PROGRESS.md for round 2_  
+_tool: Bash — Run tests, commit and push architect branch_
+
+**Agent:**
+
+Pushed. Messaging the Coordinator.
+
+_tool: ToolSearch — select:SendMessage_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Architect: architect/leaderboard is pushed (f550fe9, includes your e983fb9 contract merge) and all 27 server tests pass (17 old + 10 new).
+> Done: JSON storage module behind an interface; leaderboard with identityOf() = playerId || gameId in one place; name_taken (board + game still playing, same player allowed, reset frees names); playerId issued when missing/invalid; games saved and restored; GET /api/leaderboard, GET /api/info, POST /api/admin/leaderboard/reset, rank on GET /api/game/:id, board totals in /api/health; start-booth.cmd.
+> Checked by hand on a spare port: I hard-killed the server mid-question (Stop-Process -Force, as deploy-live does), and after the restart it served the same question with deadline = restart + 30 s and answering worked. The board survived another restart, and reset archived the board and emptied it. start-booth.cmd cold-started the server, waited for health (~5 s) and opened /tv, and on a second run it noticed the server was already up.
+> Decisions, so you can confirm or overrule:
+> (1) totals.playing counts the same games as `live` (playing and active in the last 2 min), so abandoned games don't inflate it.
+> (2) A name belongs to the first player who used it on this board, in any of their runs, not only the best one.
+> (3) /api/info adds a 4th fallback, { joinUrl: "http://localhost:PORT/", source: "localhost" }, only when no LAN address exists, so the TV can show its localhost warning. It also honours x-forwarded-proto for the request address.
+> (4) If a gameId appears twice in results.jsonl, the first line wins.
+> (5) boardStartedAt is kept in server/data/board.json.
+> Suggestions outside /server:
+> (a) add `*.cmd text eol=crlf` to .gitattributes, because the file is CRLF in my checkout but git normalizes it.
+> (b) deploy-live.ps1 uses Stop-Process -Force, so the shutdown flush never runs. At most 1 s of game changes is lost (result lines are written immediately). A graceful stop would avoid even that.
+> Worker can test against it with: cd E:\slipstream-architect\server; $env:WEB_DIR='E:\slipstream-worker\web'; $env:PORT='8090'; npm start
+
+**Agent:**
+
+Round 2 of the Architect brief is done. The `architect/leaderboard` branch is pushed (commit `f550fe9`), all 27 server tests pass (17 old, 10 new), and the Coordinator has been told.
+
+**What I built**
+- **Saved data** (`server/src/storage.js`): the board and all games are kept as JSON files in `server/data/`, behind a small interface so a hosted database could replace them later.
+- **Restarts:** after a restart every game continues. An open question keeps its question and gets a fresh 30 s deadline, and a question that was being judged when the server stopped is open again.
+- **Leaderboard** (`server/src/leaderboard.js`): ranked as the contract says. A broken last line in the results file is skipped, and a game recorded twice counts once.
+- **Players and names:** midway through, the Coordinator changed the contract so players are tracked by a `playerId` the phone keeps. I merged that change and built it:
+  - The board keeps one entry per player, decided in one function (`identityOf`).
+  - The server issues a new `playerId` when the phone's is missing or invalid.
+  - A name another player already has returns 409 `name_taken`. The same player can reuse their name, and a board reset frees all names.
+- **Endpoints:** `GET /api/leaderboard` (its `version` changes only when the content does), `GET /api/info` (the join address for the QR code: `PUBLIC_URL`, then the address the request came in on, then the best LAN address with virtual adapters last), `POST /api/admin/leaderboard/reset`, `rank` on `GET /api/game/:id`, and board totals in `/api/health`.
+- **`start-booth.cmd`:** double-click to run. It checks Node 20+ is installed (if not, a plain message with the nodejs.org link), starts the server in a window titled "Edge Case server", waits until it answers, then opens `/tv`. If the server is already running it just opens `/tv`.
+
+**Checked by hand on spare ports (8097 and 8098), with scratch data**
+- I force-killed the server mid-question, the same way `deploy-live.ps1` stops it. After the restart it showed the same question with a new deadline, and answering worked.
+- The board survived another restart, and a reset archived the old board and started an empty one.
+- `start-booth.cmd` started the server and opened `/tv` in about 5 s. Run again while the server was up, it opened `/tv` without starting a second one. The first version hung because its health check on `localhost` timed out, so the script now checks `127.0.0.1` and the browser still opens `localhost`.
+
+**Things to know**
+- My test run of `start-booth.cmd` opened `localhost:8097/tv` in your browser and left an "Edge Case server" window open. I stopped the server inside it, but the window itself is still open: please close it. A broader kill by window title was blocked by the permission check, so I left it.
+- I sent the Coordinator five small judgement calls to confirm. The one most likely to matter: the "playing" total on the TV counts only games active in the last 2 minutes, so abandoned games don't inflate it.
+- I also suggested two changes outside my folder:
+  - Add `*.cmd text eol=crlf` to `.gitattributes`, so the `.cmd` file keeps Windows line endings on every machine.
+  - `deploy-live.ps1` force-kills the server, so up to 1 s of game changes can be lost on a deploy. Finished results are written immediately and are never lost.
+- I didn't export the session log to `logs/architect.md`. The round 2 brief asks for it, but this session may only edit `/server` and `start-booth.cmd`. I can do it if you allow that file.
+
+**Agent:**
+
+Fixing the `version` counter first.
+
+_tool: Bash — Fix version start, merge contract branch, check cmd eol, test_
+
+**Agent:**
+
+`start-booth.cmd` diffs cleanly (stored LF, checked out CRLF by the new rule). Committing and pushing the fix.
+
+_tool: Bash — Commit and push version fix_
+
+**Sent to `uds:\\.\pipe\LOCAL\cc-msg-[id]`:**
+
+> Architect: the version fix is pushed to architect/leaderboard (66228da). boardVersion now starts at Date.now(), the HTTP test asserts it, and all 27 tests pass. I merged coordinator/leaderboard-contract again (f8b2dd9, including .gitattributes). start-booth.cmd is clean: stored as LF, checked out as CRLF, with no diff. Next I'm exporting my session log to logs/architect.md. I won't open a PR.
+
+**Agent:**
+
+Now the session log export, which the round 2 brief asks every role to do.
+
+_tool: Bash — List session transcripts for export_  
+_tool: Bash — Find this session transcript and existing log tail_

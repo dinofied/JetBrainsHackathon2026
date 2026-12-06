@@ -17,10 +17,10 @@ function ensureAdminToken(file, { envToken = process.env.ADMIN_TOKEN, log = cons
   try {
     fs.mkdirSync(path.dirname(file), { recursive: true });
     fs.writeFileSync(file, token + '\n', { mode: 0o600 });
-    log.info?.(`[admin] generated a new admin token in ${file}`);
+    log.info?.(`[admin] generated a new admin token in data/${path.basename(file)}`);
     return token;
   } catch (e) {
-    log.warn?.(`[admin] could not write ${file} (${e.message}); admin endpoints disabled`);
+    log.warn?.(`[admin] could not write data/${path.basename(file)} (${e.code || 'error'}); admin endpoints disabled`);
     return '';
   }
 }

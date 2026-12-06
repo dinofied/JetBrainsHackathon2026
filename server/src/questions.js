@@ -1,5 +1,6 @@
 'use strict';
 const fs = require('node:fs');
+const path = require('node:path');
 const crypto = require('node:crypto');
 const { normalize, compact } = require('./text');
 
@@ -41,18 +42,19 @@ class QuestionStore {
         const raw = fs.readFileSync(file, 'utf8').replace(/^﻿/, '');
         const parsed = parse(JSON.parse(raw));
         if (!parsed.length) {
-          errors.push(`${file}: no reviewed questions`);
+          errors.push(`${shortName(file)}: no reviewed questions`);
           continue;
         }
         this.questions = parsed;
         this.byId = new Map(parsed.map((q) => [q.id, q]));
-        if (file !== this.file || errors.length) this.log.info?.(`[questions] using ${file}`);
-        this.log.info?.(`[questions] loaded ${parsed.length} reviewed questions from ${file}`);
+        // Log the file name only, not the full path (it contains the home folder).
+        this.log.info?.(`[questions] loaded ${parsed.length} reviewed questions from ${shortName(file)}`);
         this.file = file;
         this.lastError = errors.length ? errors.join('; ') : null;
         return;
       } catch (e) {
-        errors.push(`${file}: ${e.message}`);
+        // JSON parse messages don't contain paths; fs errors do, so keep only the error code for those.
+        errors.push(`${shortName(file)}: ${e.code || e.message}`);
       }
     }
     this.lastError = errors.join('; ') || 'no questions file found';
@@ -102,6 +104,11 @@ function parse(doc) {
     out.push({ id: q.id, text: q.text, category: q.category || 'misc', answers, keys, hash });
   }
   return out;
+}
+
+/** "questions/questions.json": parent folder + file name, never the full path. */
+function shortName(f) {
+  return `${path.basename(path.dirname(f))}/${path.basename(f)}`;
 }
 
 function mtime(f) {

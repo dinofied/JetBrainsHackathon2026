@@ -108,7 +108,7 @@ All JSON. Base path `/api`.
 - `GET …/question` returns the same open question until it is answered, so a refresh is safe. After the deadline
   (30s + 1.5s grace), a POST for that question returns the `timeout` result. A GET resolves the timeout and issues the next question.
 - Added fields: `GET /api/game/:id` also returns `name`, `lastResult` (same shape as the answer response) and `question`
-  if one is open. `GET /api/health` exists for debugging.
+  if one is open. `GET /api/health` is public and returns counts only: `{ ok, questions, board: { games, wins, playing, players, boardStartedAt }, now }`. Judge stats, paths and active games are in `GET /api/admin/health` (admin token in the `x-admin-token` header only; `?token=` is not accepted).
 
 ### DECISION 2026-12-05: ship without Mellum (downloads stopped; the booth needs only Node)
 Token budget: keep lean. The Thinker reviews the remaining questions to reach 50, then does a completeness pass on
@@ -126,6 +126,66 @@ blocklist on the server.
 Mellum, running on the server, decides the final rarity (1–6) of every accepted answer, listed or not. It is given the
 question and the Thinker's answer list with reference rarities. Cache verdicts per (question, normalized answer) so the
 same answer always scores the same.
+
+### Leaderboard, saved games and join URL (decided 2026-12-05)
+Round 2 work. Briefs: "Round 2" at the end of this file.
+
+**Saved data.** Everything lives in `server/data/` (gitignored) and survives restarts:
+- `results.jsonl` is the current board. The server appends one JSON line when a game ends (won or eaten):
+  `{ "v": 1, "gameId": "…", "playerId": "…", "name": "Ana", "status": "won", "step": 30, "turns": 9, "startedAt": 1764936000000, "finishedAt": 1764936300000 }`.
+  `step` is Kodee's final step, capped at 30. Lines that don't parse (a half-written line after a crash) are skipped.
+  A `gameId` that appears twice counts once.
+- `games.json` holds every game in memory. It is rewritten atomically (temp file + rename) at most 1 s after each
+  change and on shutdown, and loaded at startup.
+- `archive/results-<time>.jsonl` holds old boards after a reset. Nothing is deleted.
+
+**Restart rules**
+- After a restart every game continues where it was. An open question keeps its question but gets a new deadline:
+  `max(old deadline, restart time + 30 s)`, so nobody loses a turn to downtime. Clients always use the deadline from the
+  latest server response.
+- A question that was being judged when the server stopped is open again (no stuck `already_answering`).
+- Phones need no change: their retry loop resends the answer once the server is back.
+
+**Players and names.** A player is a phone, not a name.
+- `POST /api/game` takes an optional `playerId`: `{ "name": "Ana", "playerId": "…" }`. If it is missing or invalid
+  (anything other than 16–64 characters of `A–Z a–z 0–9 _ -`), the server makes a new one. The response always includes
+  it: `{ "gameId", "playerId", "state" }`. The phone saves it in localStorage and sends it with every new game.
+- A name belongs to one player per board. Names are compared trimmed, case-insensitive, with runs of spaces collapsed.
+  If the name is already on the current board, or in a game still playing, under a *different* `playerId`, the server
+  answers 409 `name_taken` (+ `name`). The same player can reuse their own name. A reset frees all names.
+- Known limits, accepted for a booth: another phone or a private window counts as a new player.
+
+**Ranking.** One entry per player (`playerId`), showing their best run and the name from that run.
+Old results without a `playerId` count as their own player (use the `gameId`).
+1. Winners first, fewer turns first.
+2. Then everyone else, higher `step` first.
+3. Ties: earlier `finishedAt` first.
+
+**HTTP API additions**
+- `GET /api/leaderboard?limit=10` (limit 1–50, default 10) →
+  ```json
+  {
+    "version": 42,
+    "boardStartedAt": 1764936000000,
+    "totals": { "games": 57, "wins": 6, "playing": 2 },
+    "entries": [ { "rank": 1, "name": "Ana", "status": "won", "step": 30, "turns": 9, "finishedAt": 1764936300000 } ],
+    "live": [ { "name": "Marko", "player": 18, "bug": 16, "turn": 7 } ]
+  }
+  ```
+  `version` changes whenever anything in the response changes, so a client can skip redrawing when it hasn't.
+  `live` lists up to 5 games still playing, most recently active first; games idle for over 2 minutes are left out.
+- `GET /api/game/:id` also returns `"rank"` once the game is over: that player's position on the current board, or `null`.
+- `GET /api/info` →
+  `{ "joinUrl": "http://192.168.1.23:8080/", "candidates": ["http://192.168.1.23:8080/", "http://172.29.80.1:8080/"], "source": "public_url" }`.
+  `joinUrl` is the address phones should open (the QR code). The server picks it in this order:
+  1. `PUBLIC_URL` (env), when set: a tunnel or a hosted deploy. `source: "public_url"`.
+  2. The address the request came in on, if it isn't localhost, `127.x` or `::1`. `source: "request"`.
+  3. The best LAN IPv4 address. Prefer real Wi-Fi/Ethernet adapters; put virtual adapters (vEthernet, WSL, Hyper-V,
+     VirtualBox, VMware, Docker, Tailscale) and `169.254.x` last. `source: "lan"`.
+
+  `candidates` lists every usable URL in that order.
+- `POST /api/admin/leaderboard/reset` (admin token, same as `/api/admin/unmatched`) archives `results.jsonl` and
+  starts an empty board → `{ "archived": "archive/results-<time>.jsonl" }`. Games in progress continue and land on the new board.
 
 ---
 
@@ -181,3 +241,67 @@ You build the question database in `/questions/questions.json` using the schema 
   Deliver **at least 50 reviewed questions**. Within one game a question is never repeated, so more questions means longer games stay fresh.
 - Contacts: the **Architect** reads your file. Send schema changes through the Coordinator. Write a short
   `/questions/README.md` with your rarity guidelines.
+
+---
+
+## Round 2: leaderboard, saved games, live TV (2026-12-05)
+
+Goal: the board and every game in progress survive a restart; the booth TV shows the QR code and a live top 10; nobody
+types an IP address. This covers the judging points "crashes and restarts without losing state", "stats view" and
+"one-click start". The contract is "Leaderboard, saved games and join URL" under Shared contracts.
+
+**How this round runs**
+- Where it runs: the live game is hosted on dinofied's laptop (the host laptop in `AGENTS.md`), started with
+  `start-booth.cmd` or updated with `tools/deploy-live.ps1`. Development machines only run the server briefly to test,
+  and stop it afterwards.
+- The Coordinator answers contract questions and reviews branches. Don't change `COORDINATION.md` yourself.
+- Each role works on its own branch, both created from `coordinator/leaderboard-contract`: the Architect on
+  `architect/leaderboard`, the Worker on `worker/tv-leaderboard`. If several agents share one machine, give each its
+  own git worktree. Commit and push only your branch. Never push to `main` and never merge: the user merges PRs after review.
+- Merge order: contract PR → Architect PR → Worker PR.
+- When done, push, tell the Coordinator, and export your session log to `logs/<role>.md` (see README).
+
+### Brief: Architect, round 2 (`/server`, plus `start-booth.cmd` at the repo root)
+1. **Storage module** behind a small interface (methods may return promises), so a hosted database (e.g. Redis, if we
+   move to Vercel) can replace the JSON files later without touching game code. JSON version: append results with
+   `appendFileSync`; write `games.json` debounced and atomically (temp + rename, one retry on Windows `EPERM`, as the
+   verdict cache does); load both at startup.
+2. **Leaderboard** kept in memory: rebuilt from `results.jsonl` at startup, updated on every game end. Ranking as in the contract.
+3. **Save and restore games** (`used` Set → array; restore rules as in the contract). The 2 h sweep still applies.
+4. **Endpoints:** `GET /api/leaderboard`, `GET /api/info`, `POST /api/admin/leaderboard/reset`, `rank` on
+   `GET /api/game/:id`, `playerId` and 409 `name_taken` on `POST /api/game`. Add board totals to `/api/health`.
+5. **`start-booth.cmd`** at the repo root (you own this one file this round). Double-click to run: checks Node is
+   installed (if not, a plain message with the nodejs.org link), starts the server in its own window titled
+   "Edge Case server", waits until `/api/health` answers, then opens `http://localhost:8080/tv` in the default browser.
+6. **Tests** (`node --test`): ranking, ties and best-run-per-player; `playerId` issued when missing or invalid;
+   `name_taken` for another player's name (on the board and in a game still playing), but not for the same player; restart round trip (a new GameManager on the same
+   data continues a game with a new deadline); a broken last line is skipped; a duplicate `gameId` counts once;
+   reset archives; `/api/info` order incl. `PUBLIC_URL` and the request address. Existing tests stay green.
+7. Update `server/PROGRESS.md`.
+
+Done when: tests pass; by hand, a game survives stopping and restarting the server mid-question, and the board survives a restart.
+
+### Brief: Worker, round 2 (`/web`, mainly `/tv`)
+1. **QR address:** `?url=` override first; otherwise `GET /api/info` → `joinUrl`. Refresh it every 60 s and redraw the
+   QR if it changed (the IP can change when Wi-Fi reconnects). With several `candidates`, clicking the URL under the QR
+   cycles through them, and the choice is remembered in localStorage (wrapped in try/catch). If `/api/info` fails,
+   fall back to `location.origin` as today. Show the localhost warning only when nothing better exists.
+2. **Layout** (landscape 1920×1080, readable from 10 m): title, QR card and a Top 10 panel. Large type (rows around
+   44 px or more at 1080p). Long names are cut with "…". Winners show a trophy and turns ("🏆 9 turns"); everyone else
+   shows "step 17". Footer: "57 games played · 6 escaped the bug". Empty board: "Be the first on the board!". Keep the
+   demo chase in the background.
+3. **Updates:** poll `GET /api/leaderboard` every 3 s and redraw only when `version` changes. On errors keep the last
+   board and show a small "reconnecting" dot. Never a blank screen.
+4. **"Running now" prototype**, only with `?live=1`: up to 5 rows from `live`, e.g. "Marko · step 18 · bug 2 behind".
+   The user decides after seeing it.
+5. **Not this round:** the highlight animation for a new top-10 entry (backlog).
+6. **Phone name screen** (`js/app.js`, `js/api.js`, `js/mock.js`): send the saved `playerId` with `POST /api/game`
+   and save the one the server returns (localStorage in try/catch; if storage fails, keep it for this page load).
+   On 409 `name_taken` show "Alex is already on the board. Add an initial, like Alex P." and keep the name field
+   focused. The mock implements `name_taken` too.
+7. **Stretch, only when 1–4 and 6 are done:** the phone end screen shows "You're #4 on the board!" from `rank`.
+8. Until the Architect's endpoints exist, use a TV mock (`/tv?mock=1`) with the contract's shapes. Then test against
+   the real server: from the Architect's checkout run the server with `WEB_DIR=<path to your /web>` and a free
+   `PORT`. Bump `?v=` on changed assets. Update `web/PROGRESS.md`.
+
+Done when: the TV looks right at 1920×1080 and 1280×720, both mocked and against the Architect's server.
