@@ -11,7 +11,7 @@ A visitor scans it, opens the game on their phone, types a name and plays. Kodee
 with many valid answers** (e.g. "Name a Linux command") and has **30 seconds**. The rarer the answer, the further Kodee
 moves: rarity **1–6** = **1–6 steps**. A wrong or rejected answer says "try again" and the player keeps answering until
 the 30 seconds run out; no correct answer in time moves him 0 steps. After each turn the bug moves 2 steps per
-turn for turns 1–3, 3 for turns 4–6, then 4 per turn. If the bug reaches Kodee, it eats him. There is no fixed number of turns, and
+turn for turns 1–5, 3 for turns 6–10, then 4 per turn. If the bug reaches Kodee, it eats him. There is no fixed number of turns, and
 questions never repeat within one game. Full rules: `COORDINATION.md`.
 
 ## Roles and ownership

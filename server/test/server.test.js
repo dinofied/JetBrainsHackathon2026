@@ -148,7 +148,7 @@ test('normalize maps micro sign and Greek mu to u', () => {
 });
 
 test('bug speed schedule', () => {
-  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 8, 20].map(bugSpeed), [2, 2, 2, 3, 3, 3, 4, 4, 4]);
+  assert.deepEqual([1, 2, 3, 4, 5, 6, 7, 10, 11, 20].map(bugSpeed), [2, 2, 2, 2, 2, 3, 3, 3, 4, 4]);
 });
 
 test('parse Mellum completions', () => {

@@ -21,8 +21,8 @@ class HttpError extends Error {
 
 /** Bug speed for the given (1-based) turn: 2,2,2,3,3,3,4,4,… */
 function bugSpeed(turn) {
-  if (turn <= 3) return 2;
-  if (turn <= 6) return 3;
+  if (turn <= 5) return 2;
+  if (turn <= 10) return 3;
   return 4;
 }
 

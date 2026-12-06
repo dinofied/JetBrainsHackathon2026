@@ -18,7 +18,7 @@ JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor sca
 - **JetBrains bonus (2026-12-06):** a correct answer that is a JetBrains product, technology, person or place
   (marked `"jetbrains": true` in the list) moves **one extra step**: rarity 3 → 4 steps, rarity 6 → 7 steps.
 - **JetBrains fun facts (2026-12-06):** a question can carry one JetBrains fun fact, shown on the phone after the turn.
-- After the player moves, the bug moves: **2 steps/turn for turns 1–3, 3 steps/turn for turns 4–6, 4 steps/turn from turn 7 on.**
+- After the player moves, the bug moves: **2 steps/turn for turns 1–5, 3 steps/turn for turns 6–10, 4 steps/turn from turn 11 on.**
 - No fixed number of turns. Game ends on win or eaten.
 - Answers are checked by the JetBrains **Mellum** model running on the server. It decides whether the answer is
   correct (including mistyped or unlisted answers) **and decides its rarity (1–6)**, using the Thinker's answer list as

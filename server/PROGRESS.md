@@ -194,7 +194,7 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 
 ## Decisions (and why)
 - **Node, zero deps**: nothing to install at the booth except Node.
-- **state.turn = turns completed**; bug speed by the turn being resolved (1–3→2, 4–6→3, 7+→4); no bug move on a winning turn.
+- **state.turn = turns completed**; bug speed by the turn being resolved (1–5→2, 6–10→3, 11+→4; slowed 2026-12-06, host decision); no bug move on a winning turn.
 - **Deadline** issue+30s, +1.5s grace for phone latency; judging time doesn't count. Expired questions resolve lazily as
   `timeout` on the next GET; a late POST returns that result. GET /question is idempotent while open.
 - **Out of questions** → repeats allowed (never the previous one) rather than ending the game.
