@@ -8,7 +8,8 @@
   var START_PLAYER = 0, START_BUG = -5, GOAL = 30, ANSWER_MS = 30000;
 
   var QUESTIONS = [
-    { id: 'm-gc', text: 'Name a programming language with garbage collection.', answers: [
+    { id: 'm-gc', text: 'Name a programming language with garbage collection.', jetbrainsAnswers: ['Kotlin'],
+      funFact: 'Kotlin is named after Kotlin Island near St. Petersburg.', answers: [
       ['Java', 1], ['Python', 1], ['JavaScript', 1, 'js'], ['C#', 2, 'csharp', 'c sharp'], ['Go', 2, 'golang'],
       ['Kotlin', 2, 'kt'], ['Ruby', 3], ['Scala', 4], ['Haskell', 4], ['OCaml', 5, 'caml'], ['Erlang', 5], ['Nim', 6]] },
     { id: 'm-http', text: 'Name an HTTP status code.', answers: [
@@ -17,7 +18,8 @@
     { id: 'm-linux', text: 'Name a Linux command.', answers: [
       ['ls', 1], ['cd', 1], ['grep', 2], ['cat', 2], ['sudo', 2], ['chmod', 3], ['awk', 4], ['sed', 4],
       ['top', 3], ['tee', 5], ['nohup', 5], ['strace', 6], ['xargs', 5]] },
-    { id: 'm-ide', text: 'Name a JetBrains IDE.', answers: [
+    { id: 'm-ide', text: 'Name a JetBrains IDE.', jetbrains: true,
+      funFact: 'Press Shift twice in any JetBrains IDE to open Search Everywhere.', answers: [
       ['IntelliJ IDEA', 1, 'intellij', 'idea'], ['PyCharm', 1], ['WebStorm', 2], ['CLion', 3], ['GoLand', 3],
       ['Rider', 3], ['PhpStorm', 3], ['DataGrip', 4], ['RubyMine', 4], ['RustRover', 5], ['Aqua', 6], ['Fleet', 5]] },
     { id: 'm-sort', text: 'Name a sorting algorithm.', answers: [
@@ -100,7 +102,10 @@
     for (var i = 0; i < q.answers.length; i++) {
       var a = q.answers[i];
       var names = [a[0]].concat(a.slice(2)).map(norm);
-      if (names.indexOf(n) >= 0) return { verdict: 'correct', matched: a[0], rarity: a[1] };
+      if (names.indexOf(n) >= 0) {
+        var jb = q.jetbrains || (q.jetbrainsAnswers || []).indexOf(a[0]) >= 0;
+        return { verdict: 'correct', matched: a[0], rarity: a[1], jetbrainsBonus: jb ? 1 : 0 };
+      }
     }
     return { verdict: 'incorrect' };
   }
@@ -152,7 +157,8 @@
         }
         r = { verdict: 'timeout' };
       }
-      var playerMoved = r.verdict === 'correct' ? r.rarity : 0;
+      var bonus = r.verdict === 'correct' ? (r.jetbrainsBonus || 0) : 0;
+      var playerMoved = r.verdict === 'correct' ? r.rarity + bonus : 0;
       var bugMoved = 0;
       s.player += playerMoved;
       if (s.player >= GOAL) { s.status = 'won'; }
@@ -166,7 +172,7 @@
       if (s.status !== 'playing') g.finishedAt = now();
       g.lastResult = {
         verdict: r.verdict, matched: r.verdict === "correct" ? r.matched : null, rarity: r.verdict === "correct" ? r.rarity : 0,
-        playerMoved: playerMoved, bugMoved: bugMoved, state: clone(s)
+        jetbrainsBonus: bonus, playerMoved: playerMoved, bugMoved: bugMoved, funFact: c.q.funFact || null, state: clone(s)
       };
       return clone(g.lastResult);
     }

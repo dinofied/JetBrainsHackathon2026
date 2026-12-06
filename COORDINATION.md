@@ -15,6 +15,9 @@ JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor sca
 - The player has **30 seconds** to answer. The answer's **rarity** decides how far they move:
   **1 step (most common) … 6 steps (rarest)**. A wrong or rejected answer shows "try again" and the turn stays open:
   the player can keep answering until the 30 seconds run out. No correct answer in time → 0 steps.
+- **JetBrains bonus (2026-12-06):** a correct answer that is a JetBrains product, technology, person or place
+  (marked `"jetbrains": true` in the list) moves **one extra step**: rarity 3 → 4 steps, rarity 6 → 7 steps.
+- **JetBrains fun facts (2026-12-06):** a question can carry one JetBrains fun fact, shown on the phone after the turn.
 - After the player moves, the bug moves: **2 steps/turn for turns 1–3, 3 steps/turn for turns 4–6, 4 steps/turn from turn 7 on.**
 - No fixed number of turns. Game ends on win or eaten.
 - Answers are checked by the JetBrains **Mellum** model running on the server. It decides whether the answer is
@@ -25,7 +28,7 @@ JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor sca
 1. Server issues question, records deadline = now + 30s.
 2. Player submits. A wrong or rejected answer before the deadline is answered with `retry: true` and the turn stays open;
    the player may submit again. A correct answer ends the turn. Deadline passes without one → `timeout`.
-3. Player moves by rarity (0 on timeout). If player ≥ 30 → **won**, stop.
+3. Player moves by rarity, +1 for a JetBrains answer (0 on timeout). If player ≥ 30 → **won**, stop.
 4. Bug moves by the schedule above. If bug ≥ player → **eaten**, stop.
 5. Next turn. A question is never repeated within one run.
 
@@ -60,9 +63,10 @@ only `COORDINATION.md` and your `PROGRESS.md`. Usage limits can cut you off at a
       "category": "languages",
       "answers": [
         { "text": "Java",   "aliases": ["java"],          "rarity": 1 },
-        { "text": "Kotlin", "aliases": ["kt"],            "rarity": 2 },
+        { "text": "Kotlin", "aliases": ["kt"],            "rarity": 2, "jetbrains": true },
         { "text": "OCaml",  "aliases": ["ocaml", "caml"], "rarity": 5 }
       ],
+      "funFact": "Kotlin is named after Kotlin Island near St. Petersburg.",
       "reviewed": true
     }
   ]
@@ -71,6 +75,9 @@ only `COORDINATION.md` and your `PROGRESS.md`. Usage limits can cut you off at a
 - `rarity`: integer 1–6, the Thinker's **reference rating**. 1 = most people would say it; 6 = very few would.
   Mellum makes the final rarity call at runtime; this value is its guide and the fallback if Mellum is unavailable.
 - `aliases`: lowercase alternative spellings / abbreviations.
+- `jetbrains` (optional, default false): a JetBrains answer. A correct match moves rarity + 1 steps. Mellum-accepted
+  unlisted answers never get the bonus. The Thinker sets it in `questions/jetbrains.json`; `build.ps1` merges it in.
+- `funFact` (optional, at most 200 characters): a JetBrains fun fact related to the question. Also from `questions/jetbrains.json`.
 - Only `reviewed: true` questions are served.
 - Server should reload the file without a restart (watch the file or reload per game start).
 
@@ -85,8 +92,10 @@ All JSON. Base path `/api`.
     "verdict": "correct | incorrect | rejected | timeout",
     "matched": "Kotlin",
     "rarity": 2,
-    "playerMoved": 2,
+    "jetbrainsBonus": 1,
+    "playerMoved": 3,
     "bugMoved": 2,
+    "funFact": "Kotlin is named after Kotlin Island near St. Petersburg.",
     "state": { "player": 7, "bug": 1, "turn": 4, "status": "playing | won | eaten" }
   }
   ```
@@ -97,6 +106,9 @@ All JSON. Base path `/api`.
 **API clarifications (confirmed 2026-12-05):**
 - Server: `cd server && npm start` (Mellum judge) or `JUDGE=fallback npm start`, on port 8080. The server also serves `/web/dist` (or `/web`) as static files, and `/api/*` is open to other origins (CORS).
 - `state.turn` = number of turns completed (0 at start). While a question is open, show `turn + 1`.
+- **JetBrains (2026-12-06):** `jetbrainsBonus` is 1 when the matched answer is a JetBrains one (then `playerMoved` = `rarity` + 1), else 0.
+  `funFact` is the question's fun fact (or null) on every result that ends the turn, whatever the verdict, and on `lastResult`.
+  Retry responses carry neither.
 - If the verdict is not `correct`: `matched` = null, `rarity` = 0, `playerMoved` = 0. For an unlisted answer that is accepted, `matched` = what the player typed.
 - **Retry (2026-12-05):** a wrong (`incorrect`) or `rejected` answer received before `deadline` does not end the turn.
   The response is `{ verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0, retry: true, deadline, state }` with
