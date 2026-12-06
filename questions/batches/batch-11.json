@@ -295,7 +295,7 @@
         { "text": "Android 12", "aliases": [], "rarity": 3 },
         { "text": "Android 11", "aliases": [], "rarity": 3 },
         { "text": "Android 10", "aliases": ["android q"], "rarity": 3 },
-        { "text": "Android Pie", "aliases": ["android 9", "pie"], "rarity": 3 },
+        { "text": "Android Pie", "aliases": ["android 9", "pie", "android 4"], "rarity": 3 },
         { "text": "Android Oreo", "aliases": ["android 8", "oreo"], "rarity": 3 },
         { "text": "Android Nougat", "aliases": ["android 7", "nougat"], "rarity": 3 },
         { "text": "Android Marshmallow", "aliases": ["android 6", "marshmallow"], "rarity": 3 },
@@ -335,7 +335,7 @@
         { "text": "iOS 4", "aliases": ["ios4"], "rarity": 5 },
         { "text": "iPhone OS 3", "aliases": ["iphone os"], "rarity": 5 },
         { "text": "Windows NT", "aliases": ["nt", "windows nt 4.0"], "rarity": 5 },
-        { "text": "Windows Server", "aliases": ["windows server 2022", "windows server 2019", "windows server 2016"], "rarity": 5 },
+        { "text": "Windows Server", "aliases": ["windows server 2022", "windows server 2019", "windows server 2016", "windows server 2025"], "rarity": 5 },
         { "text": "Windows RT", "aliases": [], "rarity": 5 },
         { "text": "Windows Phone", "aliases": ["windows phone 7", "windows phone 8", "windows mobile"], "rarity": 5 },
         { "text": "Windows CE", "aliases": [], "rarity": 5 },
@@ -354,7 +354,7 @@
         { "text": "System 7", "aliases": [], "rarity": 5 },
         { "text": "System 6", "aliases": [], "rarity": 5 },
         { "text": "Rhapsody", "aliases": [], "rarity": 5 },
-        { "text": "iPadOS", "aliases": [], "rarity": 5 },
+        { "text": "iPadOS", "aliases": ["ipados 18"], "rarity": 5 },
         { "text": "watchOS", "aliases": [], "rarity": 5 },
         { "text": "tvOS", "aliases": [], "rarity": 6 },
         { "text": "visionOS", "aliases": [], "rarity": 6 },
@@ -363,7 +363,11 @@
         { "text": "Android Go", "aliases": [], "rarity": 6 },
         { "text": "Android Automotive", "aliases": [], "rarity": 6 },
         { "text": "Android 1.0", "aliases": ["android 1"], "rarity": 6 },
-        { "text": "Android 17", "aliases": [], "rarity": 6 }
+        { "text": "Android 17", "aliases": [], "rarity": 6 },
+        { "text": "Windows 3.0", "aliases": [], "rarity": 4 },
+        { "text": "Windows 10 Mobile", "aliases": [], "rarity": 5 },
+        { "text": "iPhone OS 1", "aliases": ["iphone os 2"], "rarity": 6 },
+        { "text": "macOS", "aliases": ["mac os x", "os x"], "rarity": 2 }
       ],
       "reviewed": true
     },
@@ -481,7 +485,19 @@
         { "text": "Robocopy", "aliases": [], "rarity": 6 },
         { "text": "Msiexec", "aliases": [], "rarity": 6 },
         { "text": "Winget", "aliases": ["windows package manager"], "rarity": 6 },
-        { "text": "Hyper Terminal", "aliases": ["hyperterminal"], "rarity": 6 }
+        { "text": "Hyper Terminal", "aliases": ["hyperterminal"], "rarity": 6 },
+        { "text": "Recycle Bin", "aliases": ["trash"], "rarity": 3 },
+        { "text": "Start menu", "aliases": ["start"], "rarity": 3 },
+        { "text": "Taskbar", "aliases": [], "rarity": 4 },
+        { "text": "Run dialog", "aliases": ["run"], "rarity": 4 },
+        { "text": "Outlook", "aliases": ["new outlook"], "rarity": 4 },
+        { "text": "Microsoft To Do", "aliases": ["to do"], "rarity": 4 },
+        { "text": "Family Safety", "aliases": [], "rarity": 5 },
+        { "text": "PC Health Check", "aliases": [], "rarity": 5 },
+        { "text": "Calendar", "aliases": [], "rarity": 3 },
+        { "text": "People", "aliases": [], "rarity": 4 },
+        { "text": "3D Builder", "aliases": [], "rarity": 6 },
+        { "text": "Mixed Reality Portal", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
@@ -595,7 +611,12 @@
         { "text": "Image Playground", "aliases": [], "rarity": 6 },
         { "text": "Genmoji", "aliases": [], "rarity": 6 },
         { "text": "Invites", "aliases": [], "rarity": 6 },
-        { "text": "Apple Games", "aliases": ["games"], "rarity": 6 }
+        { "text": "Apple Games", "aliases": ["games"], "rarity": 6 },
+        { "text": "Control Center", "aliases": ["control centre"], "rarity": 3 },
+        { "text": "Notification Center", "aliases": [], "rarity": 4 },
+        { "text": "Dock", "aliases": [], "rarity": 3 },
+        { "text": "Apple Intelligence", "aliases": [], "rarity": 4 },
+        { "text": "Apple Invites", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     }

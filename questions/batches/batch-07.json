@@ -536,7 +536,6 @@
         { "text": "VoLTE", "aliases": [], "rarity": 4 },
         { "text": "eSIM", "aliases": [], "rarity": 4 },
         { "text": "Satellite TV", "aliases": [], "rarity": 4 },
-        { "text": "Remote control", "aliases": ["tv remote"], "rarity": 4 },
         { "text": "Bluetooth 5", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true

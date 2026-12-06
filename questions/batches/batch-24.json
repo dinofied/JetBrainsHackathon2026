@@ -701,7 +701,7 @@
         { "text": "Pinch", "aliases": ["pinch to zoom", "pinch zoom"], "rarity": 2 },
         { "text": "Zoom", "aliases": ["zoom in", "zoom out"], "rarity": 2 },
         { "text": "Double-tap", "aliases": ["double tap"], "rarity": 2 },
-        { "text": "Long press", "aliases": ["press and hold", "long tap", "tap and hold", "hold", "press"], "rarity": 2 },
+        { "text": "Long press", "aliases": ["press and hold", "long tap", "tap and hold", "hold", "press", "push", "click and hold"], "rarity": 2 },
         { "text": "Hover", "aliases": ["mouseover", "mouse over", "hovering"], "rarity": 2 },
         { "text": "Select", "aliases": ["highlight", "selecting"], "rarity": 2 },
         { "text": "Point", "aliases": ["pointing"], "rarity": 2 },
@@ -794,7 +794,11 @@
         { "text": "Pie menu", "aliases": [], "rarity": 5 },
         { "text": "Marking menu", "aliases": [], "rarity": 5 },
         { "text": "Click-through", "aliases": [], "rarity": 6 },
-        { "text": "Focus follows mouse", "aliases": [], "rarity": 6 }
+        { "text": "Focus follows mouse", "aliases": [], "rarity": 6 },
+        { "text": "Touch", "aliases": [], "rarity": 2 },
+        { "text": "Release", "aliases": [], "rarity": 4 },
+        { "text": "Pan", "aliases": [], "rarity": 3 },
+        { "text": "Scroll down", "aliases": ["scroll up"], "rarity": 2 }
       ],
       "reviewed": true
     },
