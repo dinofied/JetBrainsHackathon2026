@@ -146,9 +146,9 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 - `archive/results-<time>.jsonl` holds old boards after a reset. Nothing is deleted.
 
 **Restart rules**
-- After a restart every game continues where it was. An open question keeps its question and its deadline. Only if
-  that deadline ran out during the downtime does it get `restart time + 10 s` (config `RESTORE_MIN_MS`), so nobody loses
-  a turn to downtime but nobody gets a fresh 30 s either (changed 2026-12-06: it used to be `restart time + 30 s`).
+- After a restart every game continues where it was. An open question keeps its question and gets the deadline
+  `max(old deadline, restart time + 10 s)` (config `RESTORE_MIN_MS`): time left is kept, and an answer lost in the
+  downtime can still be resent, but nobody gets a fresh 30 s (changed 2026-12-06: it used to be `restart time + 30 s`).
   Clients always use the deadline from the latest server response.
 - A question that was being judged when the server stopped is open again (no stuck `already_answering`).
 - Phones need no change: their retry loop resends the answer once the server is back.
@@ -326,10 +326,9 @@ Two bugs, one per side. Contract: "Server clock" under API clarifications and th
 ### Brief: Architect, timer fix (`/server`, branch `architect/timer-sync`)
 1. Add `serverNow: Date.now()` (from the GameManager's `now()`) to `GET …/question`, to the `question` in
    `GET /api/game/:id`, and to the retry response of `POST …/answer`.
-2. `restore()`: keep the old deadline; if it already passed, use `now + config.restoreMinMs` (`RESTORE_MIN_MS`,
-   default 10 000).
-3. Tests: `serverNow` is present on all three; a restart with time left keeps the deadline; a restart after the deadline
-   gives 10 s; update the existing restart round-trip test. Update `server/PROGRESS.md`.
+2. `restore()`: deadline = `max(old deadline, now + config.restoreMinMs)` (`RESTORE_MIN_MS`, default 10 000).
+3. Tests: `serverNow` is present on all three; a restart with more than 10 s left keeps the deadline; with less, or after the deadline,
+   it gives restart + 10 s; update the existing restart round-trip test. Update `server/PROGRESS.md`.
 
 ### Brief: Worker, timer fix (`/web`, branch `worker/timer-sync`)
 1. `js/api.js`: set the clock offset from `serverNow` on every response that has it (question, `GET /api/game/:id`
