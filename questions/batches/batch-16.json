@@ -467,7 +467,12 @@
         { "text": "Emil Post", "aliases": ["post"], "rarity": 6 },
         { "text": "Fan Chung", "aliases": [], "rarity": 6 },
         { "text": "Ernst Kummer", "aliases": ["kummer"], "rarity": 6 },
-        { "text": "Eduard Heine", "aliases": ["heine"], "rarity": 6 }
+        { "text": "Eduard Heine", "aliases": ["heine"], "rarity": 6 },
+        { "text": "G. H. Hardy", "aliases": [], "rarity": 5 },
+        { "text": "Andrey Markov", "aliases": ["markov"], "rarity": 5 },
+        { "text": "Pafnuty Chebyshev", "aliases": ["chebyshev"], "rarity": 5 },
+        { "text": "John Venn", "aliases": ["venn"], "rarity": 4 },
+        { "text": "Lewis Carroll", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

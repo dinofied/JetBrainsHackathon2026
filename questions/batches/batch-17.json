@@ -246,7 +246,7 @@
         { "text": "Gauss", "aliases": [], "rarity": 5 },
         { "text": "Maxwell", "aliases": [], "rarity": 5 },
         { "text": "Oersted", "aliases": [], "rarity": 5 },
-        { "text": "Torr", "aliases": ["mmhg"], "rarity": 5 },
+        { "text": "Torr", "aliases": ["mmhg", "millimeters of mercury"], "rarity": 5 },
         { "text": "Psi", "aliases": ["pounds per square inch"], "rarity": 5 },
         { "text": "BTU", "aliases": ["british thermal unit"], "rarity": 5 },
         { "text": "Therm", "aliases": [], "rarity": 5 },
@@ -272,7 +272,9 @@
         { "text": "Mil", "aliases": ["thou"], "rarity": 6 },
         { "text": "Smoot", "aliases": [], "rarity": 6 },
         { "text": "Jiffy", "aliases": [], "rarity": 6 },
-        { "text": "Lustrum", "aliases": [], "rarity": 6 }
+        { "text": "Lustrum", "aliases": [], "rarity": 6 },
+        { "text": "Pixel", "aliases": [], "rarity": 4 },
+        { "text": "Diopter", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -344,7 +346,7 @@
         { "text": "Rudolf Clausius", "aliases": ["clausius"], "rarity": 4 },
         { "text": "Josiah Willard Gibbs", "aliases": ["gibbs"], "rarity": 4 },
         { "text": "Hermann von Helmholtz", "aliases": ["helmholtz"], "rarity": 4 },
-        { "text": "Joseph John Thomson", "aliases": ["j.j. thomson", "jj thomson"], "rarity": 4 },
+        { "text": "Joseph John Thomson", "aliases": ["j.j. thomson", "jj thomson", "thomson"], "rarity": 4 },
         { "text": "James Chadwick", "aliases": ["chadwick"], "rarity": 4 },
         { "text": "Satyendra Nath Bose", "aliases": ["bose"], "rarity": 4 },
         { "text": "Subrahmanyan Chandrasekhar", "aliases": ["chandrasekhar"], "rarity": 4 },
@@ -787,7 +789,7 @@
         { "text": "Stokes\u0027 law", "aliases": ["stokes law"], "rarity": 5 },
         { "text": "Poiseuille\u0027s law", "aliases": [], "rarity": 5 },
         { "text": "Torricelli\u0027s law", "aliases": [], "rarity": 5 },
-        { "text": "Coriolis effect", "aliases": [], "rarity": 5 },
+        { "text": "Coriolis effect", "aliases": ["coriolis"], "rarity": 5 },
         { "text": "Compton effect", "aliases": ["compton scattering"], "rarity": 5 },
         { "text": "Zeeman effect", "aliases": [], "rarity": 5 },
         { "text": "Stark effect", "aliases": [], "rarity": 5 },
@@ -833,7 +835,8 @@
         { "text": "Dulong-Petit law", "aliases": [], "rarity": 6 },
         { "text": "Moseley\u0027s law", "aliases": [], "rarity": 6 },
         { "text": "Titius-Bode law", "aliases": [], "rarity": 6 },
-        { "text": "Gauss\u0027s law for magnetism", "aliases": [], "rarity": 6 }
+        { "text": "Gauss\u0027s law for magnetism", "aliases": [], "rarity": 6 },
+        { "text": "Inertia", "aliases": ["law of inertia"], "rarity": 2 }
       ],
       "reviewed": true
     },

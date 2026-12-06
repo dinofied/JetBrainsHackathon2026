@@ -954,7 +954,16 @@
         { "text": "IconJar", "aliases": [], "rarity": 6 },
         { "text": "Eagle", "aliases": [], "rarity": 6 },
         { "text": "Pureref", "aliases": [], "rarity": 6 },
-        { "text": "Milanote", "aliases": [], "rarity": 6 }
+        { "text": "Milanote", "aliases": [], "rarity": 6 },
+        { "text": "Meitu", "aliases": [], "rarity": 5 },
+        { "text": "Remini", "aliases": [], "rarity": 5 },
+        { "text": "MyPaint", "aliases": [], "rarity": 6 },
+        { "text": "Pinta", "aliases": [], "rarity": 6 },
+        { "text": "draw.io", "aliases": ["diagrams.net"], "rarity": 4 },
+        { "text": "Lucidchart", "aliases": [], "rarity": 5 },
+        { "text": "Visio", "aliases": [], "rarity": 5 },
+        { "text": "PowerPoint", "aliases": [], "rarity": 4 },
+        { "text": "Microsoft Publisher", "aliases": ["publisher"], "rarity": 5 }
       ],
       "reviewed": true
     },

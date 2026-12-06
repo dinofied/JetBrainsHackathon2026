@@ -977,7 +977,19 @@
         { "text": "HTTP/1.0", "aliases": ["http 1.0"], "rarity": 6 },
         { "text": "SOCKS", "aliases": ["socks5"], "rarity": 6 },
         { "text": "WebDAV", "aliases": [], "rarity": 6 },
-        { "text": "CalDAV", "aliases": ["carddav"], "rarity": 6 }
+        { "text": "CalDAV", "aliases": ["carddav"], "rarity": 6 },
+        { "text": "SMTPS", "aliases": [], "rarity": 5 },
+        { "text": "NetBEUI", "aliases": [], "rarity": 6 },
+        { "text": "ISDN", "aliases": [], "rarity": 5 },
+        { "text": "Thread", "aliases": [], "rarity": 5 },
+        { "text": "Z-Wave", "aliases": [], "rarity": 5 },
+        { "text": "Tor", "aliases": ["onion routing"], "rarity": 5 },
+        { "text": "ActivityPub", "aliases": [], "rarity": 5 },
+        { "text": "Matrix", "aliases": [], "rarity": 5 },
+        { "text": "AT Protocol", "aliases": ["atproto"], "rarity": 6 },
+        { "text": "MCP", "aliases": ["model context protocol"], "rarity": 5 },
+        { "text": "LSP", "aliases": ["language server protocol"], "rarity": 5 },
+        { "text": "IKEv2", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

@@ -516,7 +516,7 @@
         { "text": "Leadwerks", "aliases": [], "rarity": 6 },
         { "text": "Dunia", "aliases": ["dunia engine"], "rarity": 6 },
         { "text": "Disrupt", "aliases": ["disrupt engine"], "rarity": 6 },
-        { "text": "Fortnite UEFN", "aliases": ["uefn", "unreal editor for fortnite"], "rarity": 6 },
+        { "text": "Fortnite UEFN", "aliases": ["uefn", "unreal editor for fortnite", "fortnite creative"], "rarity": 6 },
         { "text": "Gideros", "aliases": [], "rarity": 6 },
         { "text": "Marmalade", "aliases": ["marmalade sdk"], "rarity": 6 },
         { "text": "App Game Kit", "aliases": ["agk", "appgamekit"], "rarity": 6 },
@@ -564,7 +564,15 @@
         { "text": "4A Engine", "aliases": [], "rarity": 6 },
         { "text": "Real Virtuality", "aliases": ["enfusion"], "rarity": 6 },
         { "text": "HPL Engine", "aliases": ["hpl"], "rarity": 6 },
-        { "text": "Diesel", "aliases": ["diesel engine"], "rarity": 6 }
+        { "text": "Diesel", "aliases": ["diesel engine"], "rarity": 6 },
+        { "text": "Havok", "aliases": [], "rarity": 5 },
+        { "text": "PhysX", "aliases": [], "rarity": 5 },
+        { "text": "Box2D", "aliases": [], "rarity": 5 },
+        { "text": "Dreams", "aliases": [], "rarity": 5 },
+        { "text": "Chrome Engine", "aliases": [], "rarity": 6 },
+        { "text": "Pyxel", "aliases": [], "rarity": 6 },
+        { "text": "TIC-80", "aliases": [], "rarity": 6 },
+        { "text": "Ink", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     }

@@ -952,7 +952,7 @@
         { "text": "Elektro", "aliases": [], "rarity": 5 },
         { "text": "Kismet", "aliases": [], "rarity": 5 },
         { "text": "Digit", "aliases": [], "rarity": 5 },
-        { "text": "Figure 01", "aliases": [], "rarity": 5 },
+        { "text": "Figure 01", "aliases": ["figure"], "rarity": 5 },
         { "text": "Lunokhod", "aliases": [], "rarity": 5 },
         { "text": "Canadarm", "aliases": [], "rarity": 5 },
         { "text": "Robonaut", "aliases": [], "rarity": 5 },
@@ -963,7 +963,16 @@
         { "text": "Mike", "aliases": ["the moon is a harsh mistress"], "rarity": 6 },
         { "text": "Proteus", "aliases": [], "rarity": 6 },
         { "text": "Cog", "aliases": [], "rarity": 6 },
-        { "text": "Leonardo", "aliases": [], "rarity": 6 }
+        { "text": "Leonardo", "aliases": [], "rarity": 6 },
+        { "text": "General Grievous", "aliases": ["grievous"], "rarity": 5 },
+        { "text": "Battle droid", "aliases": [], "rarity": 5 },
+        { "text": "Clank", "aliases": [], "rarity": 5 },
+        { "text": "Metal Sonic", "aliases": [], "rarity": 5 },
+        { "text": "R.O.B.", "aliases": ["rob"], "rarity": 5 },
+        { "text": "HK-47", "aliases": [], "rarity": 6 },
+        { "text": "Tachikoma", "aliases": [], "rarity": 6 },
+        { "text": "ChatGPT", "aliases": [], "rarity": 3 },
+        { "text": "Claude", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     }

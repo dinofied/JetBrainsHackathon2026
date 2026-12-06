@@ -564,7 +564,7 @@
         { "text": "Facebook", "aliases": ["fb", "face book"], "rarity": 1 },
         { "text": "Instagram", "aliases": ["insta", "ig"], "rarity": 1 },
         { "text": "TikTok", "aliases": ["tik tok", "douyin"], "rarity": 1 },
-        { "text": "X", "aliases": ["twitter", "x.com"], "rarity": 2 },
+        { "text": "X", "aliases": ["twitter", "x.com", "tweet"], "rarity": 2 },
         { "text": "YouTube", "aliases": ["you tube", "yt"], "rarity": 2 },
         { "text": "Snapchat", "aliases": ["snap", "snap chat"], "rarity": 2 },
         { "text": "LinkedIn", "aliases": ["linked in"], "rarity": 2 },
@@ -695,7 +695,11 @@
         { "text": "Likee", "aliases": [], "rarity": 6 },
         { "text": "ShareChat", "aliases": [], "rarity": 6 },
         { "text": "Koo", "aliases": [], "rarity": 6 },
-        { "text": "Taringa", "aliases": [], "rarity": 6 }
+        { "text": "Taringa", "aliases": [], "rarity": 6 },
+        { "text": "Yelp", "aliases": [], "rarity": 5 },
+        { "text": "Wattpad", "aliases": [], "rarity": 5 },
+        { "text": "Fandom", "aliases": [], "rarity": 6 },
+        { "text": "Glassdoor", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
