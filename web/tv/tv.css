@@ -57,6 +57,23 @@ body.idle .tv-fs, body.fs .tv-fs { display: none; }
 .tv-live .st { display: block; font-size: 2.2vh; font-weight: 800; color: #D9CCFF; }
 .tv-live .close .st b { color: var(--pink); }
 
+/* Prizes (contract "Rewards"): under the steps, readable from the aisle. With the card shown the steps tighten up,
+   so the card ends level with the QR card and stays clear of the chase along the bottom. */
+.tv-side.has-prize .tv-steps { gap: 1.2vh; }
+.tv-side.has-prize .tv-steps li { font-size: 2.8vh; }
+.tv-side.has-prize .tv-steps i { flex-basis: 4.4vh; height: 4.4vh; }
+.tv-prize {
+  margin-top: 2vh; padding: 1.1vh 1.6vh; color: var(--ink);
+  background: var(--yellow); border: 0.6vh solid var(--ink); border-radius: 2vh; box-shadow: 0 0.8vh 0 var(--ink);
+}
+.tv-prize h3 { margin: 0; font-size: 1.9vh; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.tv-prize .pz { display: flex; align-items: center; gap: 1.2vh; margin-top: 0.6vh; }
+.tv-prize .pz-i { flex: 0 0 4.4vh; height: 4.4vh; display: grid; place-items: center; font-size: 3.2vh; line-height: 1; }
+.tv-prize .pz-i img { width: 100%; height: 100%; }
+.tv-prize .pz-t { font-size: 2.6vh; font-weight: 800; line-height: 1.15; min-width: 0; }
+.tv-prize .pz-t b { font-weight: 900; }
+.tv-prize .pz-t small { display: block; font-size: 2vh; font-weight: 800; color: var(--purple-d); }
+
 /* ---------- Top 10 ---------- */
 .tv-board {
   position: fixed; right: 3vw; top: 4vh; width: 44vw; z-index: 2;

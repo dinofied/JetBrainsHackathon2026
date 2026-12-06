@@ -138,9 +138,44 @@
     $('steps').hidden = live.length > 0;
   }
 
+  // Prize card from `rewards` (contract "Rewards"). Redrawn on every poll so "next in N min" counts down.
+  function drawPrize(rw) {
+    var box = $('prize');
+    box.textContent = '';
+    var rows = [];
+    if (rw && rw.open !== false) {
+      var p = rw.plushie;
+      if (p && p.left > 0) {
+        var note = plural(p.left, 'plushie', 'plushies') + ' left today';
+        if (p.available > 0) note += ' · one is free now!';
+        else if (p.nextUnlockAt) note += ' · next in ' + Math.max(1, Math.ceil((p.nextUnlockAt - Date.now()) / 60e3)) + ' min';
+        rows.push({ img: '../assets/kodee/kodee-regular.svg', when: 'Win in ≤' + p.maxTurns + ' questions', what: 'Kodee plushie', note: note });
+      }
+      if (rw.pin && rw.pin.left > 0) rows.push({ icon: '📌', when: 'Win', what: 'JetBrains pin' });
+      rows.push({ icon: '✨', when: 'Everyone', what: 'a sticker' });
+    }
+    box.hidden = !rows.length || !rw;
+    box.parentNode.classList.toggle('has-prize', !box.hidden);
+    if (box.hidden) return;
+    box.appendChild(el('h3', '', 'Prizes'));
+    rows.forEach(function (r) {
+      var row = el('div', 'pz');
+      var icon = el('span', 'pz-i', r.icon);
+      if (r.img) { var img = document.createElement('img'); img.src = r.img; img.alt = ''; icon.appendChild(img); }
+      row.appendChild(icon);
+      var t = el('span', 'pz-t');
+      t.appendChild(el('b', '', r.when));
+      t.appendChild(document.createTextNode(' → ' + r.what));
+      if (r.note) t.appendChild(el('small', '', r.note));
+      row.appendChild(t);
+      box.appendChild(row);
+    });
+  }
+
   function pollBoard() {
     getJSON('/api/leaderboard?limit=10').then(function (b) {
       $('dot').hidden = true;
+      drawPrize(b.rewards);
       var key = b.version + '|' + JSON.stringify([b.entries, b.totals, b.live]);
       if (key !== lastKey) { lastKey = key; drawBoard(b); }
     }, function () {
@@ -237,7 +272,7 @@
   function makeMock(kind) {
     var names = ['Ana', 'Marko', 'Jelena', 'Priya', 'Tomasz', 'Maximilian-Alexander von Hohenzollern-Sigmaringen', 'Li Wei',
       'Sofía', 'Kwame', 'Olga', 'Dev', 'Noor', 'Hannes', 'Yuki', 'Bea', 'Ravi'];
-    var results = [], live = [], version = 1, t0 = Date.now() - 3600e3, n = 0;
+    var results = [], live = [], version = 1, t0 = Date.now() - 3600e3, n = 0, nextPlushie = Date.now() + 14 * 60e3;
     function addResult() {
       var won = Math.random() < 0.3;
       results.push({ name: names[n++ % names.length] + (n > names.length ? ' ' + Math.ceil(n / names.length) : ''),
@@ -265,7 +300,9 @@
           version: version, boardStartedAt: t0,
           totals: { games: results.length, wins: results.filter(function (r) { return r.status === 'won'; }).length, playing: live.length },
           entries: sorted.slice(0, 10).map(function (r, i) { return { rank: i + 1, name: r.name, status: r.status, step: r.step, turns: r.turns, finishedAt: r.finishedAt }; }),
-          live: live.map(function (g) { return { name: g.name, player: g.player, bug: g.bug, turn: g.turn }; })
+          live: live.map(function (g) { return { name: g.name, player: g.player, bug: g.bug, turn: g.turn }; }),
+          rewards: { open: true, plushie: { left: 7, available: 0, nextUnlockAt: nextPlushie, maxTurns: 7 },
+            pin: { left: 81, available: 3, nextUnlockAt: Date.now() + 4 * 60e3 } }
         };
       }
     };

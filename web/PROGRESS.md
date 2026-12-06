@@ -1,6 +1,6 @@
 # /web — Worker progress (Edge Case phone frontend)
 
-Last updated: 2026-12-05
+Last updated: 2026-12-06
 
 ## Start here (new owner of /web)
 - Repo: github.com/dinofied/JetBrainsHackathon2026 (public). Roles, ownership and git workflow: `AGENTS.md` at the
@@ -34,6 +34,33 @@ to force it globally, set `var LIMBS = false;` in `js/scene.js` and bump `?v=`.
 - GSAP 3.15.1: GreenSock standard no-charge license (`vendor/GSAP-README.md`).
 - qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
 - Bug, Kotlin Island world, UI: original work for this project.
+
+## Round 3: rewards (2026-12-06, branch `worker/rewards`)
+Contract: COORDINATION.md "Rewards". Built by the Coordinator session at the user's request, on top of `architect/rewards`.
+
+DONE (checked against a real server with real games, screenshots at 390×844, 360×640, 1920×1080, 1280×720)
+- **Phone prize card** (`index.html` `#reward`, `js/app.js` `showExtras/showReward/missedText/pollReward`): rank and
+  `reward` come from one `GET /api/game/:id` at game end. Item name + picture (Kodee svg for the plushie, emoji for
+  pin and stickers), the code in large monospace type, "Show this code at the booth within N min", and one line for
+  `missed` (too_slow / already_got / stock). While the code is `reserved` the card re-checks every 10 s, so it turns
+  into "Collected. Enjoy!" when staff hand it over. `.screen-end.has-reward` shrinks Kodee so it all fits on short phones.
+- **Reload keeps the prize:** `endScreen` no longer clears `edgecase.gameId`; "Play again" does. On boot a finished game
+  whose code is still `reserved` shows the end screen again; anything else goes to the name screen as before.
+- **TV prize card** (`tv/index.html` `#prize`, `drawPrize` in `tv/tv.js`): plushie row (≤N questions, left today,
+  "free now" or "next in N min", redrawn on every 3 s poll so it counts down), pin row, "Everyone → a sticker". Hidden
+  when `rewards` is missing or `open` is false. `.tv-side.has-prize` tightens the steps so the card ends level with the
+  QR card, clear of the chase.
+- **Staff page `/staff`** (`staff/index.html|css|js`): token form (stored in localStorage `edgecase.staffToken`, in
+  try/catch), big code field (uppercased, 4 characters), "Hand it over ✓", plain-words errors (unknown code, already
+  given, expired, offline, wrong token → back to the form), plushie/pin tiles and today's codes (tap a waiting one to
+  fill the field). Refreshes every 10 s.
+- **Mocks:** `js/mock.js` implements `reward` (2 plushies only, so the stock path is easy to reach), the admin list
+  and claim; `/staff?mock=1` and `/?mock=1` share codes in the same browser. `/tv?mock=1` includes `rewards`.
+- Asset versions bumped: style.css v12, app.js/mock.js v11, tv.css v5, tv.js v7.
+
+NEXT
+- Test the prize card and `/staff` on real iPhone and Android phones.
+- "Reach step 30" texts on the name screen and TV tagline change with the win-step-23 PR (`thinker/easy-questions`).
 
 ## Current directive (2026-12-05): round 2
 Implement "Brief: Worker, round 2" in `COORDINATION.md` (contract: "Leaderboard, saved games and join URL").

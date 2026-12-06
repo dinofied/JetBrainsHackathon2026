@@ -124,7 +124,7 @@ body {
 .panel-msg { background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: var(--radius); padding: 18px; font-weight: 800; text-align: center; }
 
 /* ---------- end screen ---------- */
-.screen-end { background: var(--night); align-items: center; justify-content: center; padding: 20px; }
+.screen-end { background: var(--night); align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
 .screen-end.won { background: var(--teal); }
 .screen-end.won .end-title { color: var(--ink); }
 .screen-end.won .end-text { color: var(--ink); }
@@ -137,6 +137,29 @@ body {
   background: var(--yellow); border: 4px solid var(--ink); border-radius: 14px; box-shadow: 0 4px 0 var(--ink);
 }
 .end-text { font-size: 18px; font-weight: 700; margin: 0 0 22px; line-height: 1.35; color: #F0EAFF; }
+/* Prize card (contract "Rewards"): staff read the code off the phone, so it is big and high-contrast. */
+.screen-end.has-reward { justify-content: flex-start; }
+.screen-end.has-reward .end-img { max-width: 130px; }
+.screen-end.has-reward .end-title { font-size: 34px; }
+.screen-end.has-reward .end-text { margin-bottom: 14px; font-size: 16px; }
+@media (max-height: 700px) { .screen-end.has-reward .end-img { max-width: 84px; } .screen-end.has-reward .end-title { font-size: 28px; } }
+.reward {
+  margin: 0 0 20px; padding: 14px 16px; text-align: center; color: var(--ink);
+  background: var(--cream); border: 4px solid var(--ink); border-radius: var(--radius); box-shadow: 0 8px 0 var(--ink);
+}
+.reward-head { font-size: 13px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--purple-d); }
+.reward-item { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 2px; font-size: 26px; font-weight: 900; line-height: 1.1; }
+.reward-icon { flex: 0 0 auto; font-size: 34px; line-height: 1; }
+.reward-icon img { width: 52px; height: 52px; display: block; }
+.reward-code {
+  margin: 10px auto 4px; padding: 8px 12px; max-width: 260px;
+  font: 900 52px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace; letter-spacing: .18em;
+  color: var(--white); background: var(--ink); border-radius: 14px;
+}
+.reward-how { margin: 8px 0 0; font-size: 16px; font-weight: 800; line-height: 1.3; }
+.reward.given .reward-code { background: var(--green); color: var(--ink); text-decoration: line-through; }
+.reward.expired .reward-code { background: #9AA3B8; text-decoration: line-through; }
+.reward-missed { margin: 10px 0 0; padding-top: 10px; border-top: 3px dashed #CFC4F0; font-size: 15px; font-weight: 800; line-height: 1.3; color: var(--purple-d); }
 .confetti { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 1; }
 .confetti i { position: absolute; top: -20px; width: 12px; height: 18px; border: 2px solid var(--ink); border-radius: 2px; }
 

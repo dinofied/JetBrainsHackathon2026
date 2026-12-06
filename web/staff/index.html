@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#170F3D">
+  <meta name="robots" content="noindex">
+  <title>Edge Case — Staff</title>
+  <link rel="icon" href="../assets/kodee/kodee-regular.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/style.css?v=12">
+  <link rel="stylesheet" href="../staff/staff.css?v=1">
+</head>
+<!-- Booth staff page, served at /staff: hand out pins and plushies by claim code (contract "Rewards" in COORDINATION.md).
+     Needs the admin token (server/data/admin-token.txt). ?mock=1 uses the in-browser mock, shared with the phone's ?mock=1. -->
+<body class="staff">
+  <header class="st-head">
+    <h1 class="logo st-logo">EDGE<span>CASE</span></h1>
+    <p class="st-sub">Prize desk</p>
+  </header>
+
+  <form id="login" class="card st-card" autocomplete="off" hidden>
+    <label class="label" for="token">Staff token</label>
+    <input id="token" class="input" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" required>
+    <p id="login-error" class="form-error" role="alert" hidden></p>
+    <button class="btn btn-primary st-gap" type="submit">Open</button>
+    <p class="st-hint">The token is in <code>server/data/admin-token.txt</code> on the booth laptop.</p>
+  </form>
+
+  <main id="main" hidden>
+    <form id="claim" class="card st-card" autocomplete="off">
+      <label class="label" for="code">Prize code on the player’s phone</label>
+      <input id="code" class="input st-code" maxlength="4" autocapitalize="characters" autocorrect="off" spellcheck="false"
+        enterkeyhint="done" placeholder="K7QF" required>
+      <button id="give" class="btn btn-primary st-gap" type="submit">Hand it over ✓</button>
+      <p id="result" class="st-result" role="status" hidden></p>
+    </form>
+
+    <section class="st-stock" id="stock" aria-label="Today"></section>
+
+    <section class="card st-card">
+      <h2 class="st-h2">Today’s codes <i class="st-dot" id="dot" title="Reconnecting…" hidden></i></h2>
+      <ul class="st-claims" id="claims"></ul>
+      <p class="st-empty" id="empty" hidden>No pins or plushies won yet.</p>
+    </section>
+
+    <button id="logout" class="st-link" type="button">Sign out</button>
+  </main>
+
+  <script src="../js/mock.js?v=11"></script>
+  <script src="../staff/staff.js?v=1"></script>
+</body>
+</html>
