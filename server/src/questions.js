@@ -87,6 +87,7 @@ function parse(doc) {
         text: a.text.trim(),
         aliases: Array.isArray(a.aliases) ? a.aliases.filter((x) => typeof x === 'string') : [],
         rarity: clampRarity(a.rarity),
+        jetbrains: a.jetbrains === true, // JetBrains answer: moves one extra step
       }));
     if (!answers.length) continue;
     // Lookup keys: normalized text/aliases, and their space-free form.
@@ -99,9 +100,10 @@ function parse(doc) {
       }
     }
     const hash = crypto.createHash('sha1')
-      .update(JSON.stringify([q.text, answers.map((a) => [a.text, a.aliases, a.rarity])]))
+      .update(JSON.stringify([q.text, answers.map((a) => [a.text, a.aliases, a.rarity, a.jetbrains])]))
       .digest('hex').slice(0, 10);
-    out.push({ id: q.id, text: q.text, category: q.category || 'misc', answers, keys, hash });
+    const funFact = typeof q.funFact === 'string' && q.funFact.trim() ? q.funFact.trim().slice(0, 300) : null;
+    out.push({ id: q.id, text: q.text, category: q.category || 'misc', funFact, answers, keys, hash });
   }
   return out;
 }

@@ -76,7 +76,11 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
       // Extra (beyond the contract): the last turn's result, so a client that missed it
       // (refresh, timeout resolved server-side) can still show what happened.
       if (game.lastResult) out.lastResult = publicResult(game.lastResult, game, games);
-      if (game.current) out.question = { questionId: game.current.questionId, text: game.current.text, deadline: game.current.deadline };
+      if (game.current) {
+        out.question = {
+          questionId: game.current.questionId, text: game.current.text, deadline: game.current.deadline, serverNow: games.now(),
+        };
+      }
       const rank = games.rank(game);
       if (rank !== undefined) out.rank = rank;
       return [200, out];

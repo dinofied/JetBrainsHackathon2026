@@ -39,6 +39,45 @@ foreach ($f in (Get-ChildItem $batchDir -Filter 'batch-*.json' | Sort-Object Nam
     }
 }
 
+# JetBrains extras (jetbrains.json): +1 step for JetBrains answers, and one fun fact per question.
+# Ids or answers that are not in this question set are skipped with a note (other branches cut or rename questions).
+$jbFile = Join-Path $root 'jetbrains.json'
+$notes = New-Object System.Collections.ArrayList
+$bonusCount = 0
+$factCount = 0
+if (Test-Path $jbFile) {
+    try { $jb = [System.IO.File]::ReadAllText($jbFile, [System.Text.Encoding]::UTF8) | ConvertFrom-Json } catch { [void]$errors.Add("jetbrains.json: invalid JSON: $_"); $jb = $null }
+    if ($jb) {
+        $byId = @{}
+        foreach ($q in $all) { $byId[$q.id] = $q }
+        foreach ($p in @($jb.bonus.PSObject.Properties)) {
+            $q = $byId[$p.Name]
+            if (-not $q) { [void]$notes.Add("bonus: no question '$($p.Name)'"); continue }
+            $all_ = ($p.Value -is [string]) -and $p.Value -eq '*'
+            if (-not $all_ -and $p.Value -is [string]) { [void]$errors.Add("jetbrains.json bonus / $($p.Name): use a list of answers or `"*`"") ; continue }
+            $wanted = @{}
+            if (-not $all_) { foreach ($t in @($p.Value)) { $wanted[$t.ToLowerInvariant().Trim()] = $t } }
+            foreach ($a in $q.answers) {
+                $k = $a.text.ToLowerInvariant().Trim()
+                if ($all_ -or $wanted.ContainsKey($k)) {
+                    $a | Add-Member -NotePropertyName jetbrains -NotePropertyValue $true -Force
+                    $bonusCount++
+                    $wanted.Remove($k)
+                }
+            }
+            foreach ($t in $wanted.Values) { [void]$notes.Add("bonus / $($p.Name): no answer '$t'") }
+        }
+        foreach ($p in @($jb.funFacts.PSObject.Properties)) {
+            $q = $byId[$p.Name]
+            if (-not $q) { [void]$notes.Add("funFacts: no question '$($p.Name)'"); continue }
+            $fact = [string]$p.Value
+            if (-not $fact.Trim() -or $fact.Length -gt 200) { [void]$errors.Add("jetbrains.json funFacts / $($p.Name): must be 1-200 characters (has $($fact.Length))"); continue }
+            $q | Add-Member -NotePropertyName funFact -NotePropertyValue $fact.Trim() -Force
+            $factCount++
+        }
+    }
+}
+
 if ($errors.Count -gt 0) {
     $errors | ForEach-Object { Write-Host "ERROR: $_" -ForegroundColor Red }
     Write-Host "Build FAILED, questions.json not written." -ForegroundColor Red
@@ -63,9 +102,11 @@ for ($i = 0; $i -lt $all.Count; $i++) {
         $a = $ans[$j]
         $al = (@($a.aliases) | Where-Object { $null -ne $_ } | ForEach-Object { Esc $_ }) -join ', '
         $comma = if ($j -lt $ans.Count - 1) { ',' } else { '' }
-        [void]$sb.AppendLine("        { `"text`": $(Esc $a.text), `"aliases`": [$al], `"rarity`": $($a.rarity) }$comma")
+        $jbField = if ($a.jetbrains -eq $true) { ', "jetbrains": true' } else { '' }
+        [void]$sb.AppendLine("        { `"text`": $(Esc $a.text), `"aliases`": [$al], `"rarity`": $($a.rarity)$jbField }$comma")
     }
     [void]$sb.AppendLine('      ],')
+    if ($q.funFact) { [void]$sb.AppendLine("      `"funFact`": $(Esc $q.funFact),") }
     [void]$sb.AppendLine("      `"reviewed`": $(([string]$q.reviewed).ToLower())")
     $comma = if ($i -lt $all.Count - 1) { ',' } else { '' }
     [void]$sb.AppendLine("    }$comma")
@@ -80,6 +121,8 @@ Move-Item -Force $tmp $out
 
 $reviewed = @($all | Where-Object { $_.reviewed }).Count
 Write-Host "OK: $($all.Count) questions written ($reviewed reviewed) -> $out"
+Write-Host "JetBrains: $bonusCount bonus answers, $factCount fun facts"
+foreach ($n in $notes) { Write-Host "  note (jetbrains.json): $n skipped" -ForegroundColor DarkYellow }
 foreach ($q in $all) {
     $hist = 1..6 | ForEach-Object { $r = $_; @($q.answers | Where-Object { $_.rarity -eq $r }).Count }
     Write-Host ("  {0,-22} answers={1,3}  by rarity 1-6: {2}  reviewed={3}" -f $q.id, @($q.answers).Count, ($hist -join '/'), $q.reviewed)
