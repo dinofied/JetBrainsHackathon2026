@@ -46,12 +46,17 @@
   try { games = JSON.parse(localStorage.getItem("edgecase.mockGames") || "{}"); } catch (e) { games = {}; }
   function save() { try { localStorage.setItem("edgecase.mockGames", JSON.stringify(games)); } catch (e) {} }
 
+  // The mock's "server clock". ?skew=30 runs it 30 s ahead of the phone (a phone clock that is behind),
+  // so the serverNow sync can be tested without a second machine.
+  var SKEW = (parseFloat(new URLSearchParams(location.search).get("skew")) || 0) * 1000;
+  function now() { return Date.now() + SKEW; }
+
   function norm(s) { return String(s || '').toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.!?]+$/, ''); }
   function bugStepFor(turn) { return turn <= 3 ? 2 : turn <= 6 ? 3 : 4; }
   function uid() { return Math.random().toString(36).slice(2, 10); }
   function clone(o) { return JSON.parse(JSON.stringify(o)); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function latency() { return wait(150 + Math.random() * 450); }
+  function latency() { return wait(75 + Math.random() * 225); } // each way
 
   function err(status, code, state, extra) {
     // Same shape as the real server: status + {"error": code, state?, ...extra}
@@ -84,7 +89,7 @@
     if (!pool.length) { g.used = []; pool = QUESTIONS.slice(); } // mock only: tiny list, so recycle
     var q = pool[Math.floor(Math.random() * pool.length)];
     g.used.push(q.id);
-    g.current = { questionId: q.id + '-' + g.state.turn, q: q, deadline: Date.now() + ANSWER_MS };
+    g.current = { questionId: q.id + '-' + g.state.turn, q: q, deadline: now() + ANSWER_MS };
     return g.current;
   }
 
@@ -123,27 +128,27 @@
         board().forEach(function (r, i) { if (r.playerId === pid) rank = i + 1; });
         out.rank = rank;
       }
-      if (g.current && g.state.status === "playing") out.question = { questionId: g.current.questionId, text: g.current.q.text, deadline: g.current.deadline };
+      if (g.current && g.state.status === "playing") out.question = { questionId: g.current.questionId, text: g.current.q.text, deadline: g.current.deadline, serverNow: now() };
       return out;
     },
     getQuestion: function (id) {
       var g = games[id]; if (!g) throw err(404, 'game_not_found');
       if (g.state.status !== 'playing') throw err(409, 'game_over', g.state);
       var c = g.current || nextQuestion(g); // same question until answered (refresh-safe)
-      return { questionId: c.questionId, text: c.q.text, deadline: c.deadline };
+      return { questionId: c.questionId, text: c.q.text, deadline: c.deadline, serverNow: now() };
     },
     answer: function (id, body) {
       var g = games[id]; if (!g) throw err(404, 'game_not_found');
       if (g.state.status !== 'playing') throw err(409, 'game_over', g.state);
       var c = g.current;
       if (!c || !body || body.questionId !== c.questionId) throw err(409, 'stale_question', g.state);
-      var r = Date.now() > c.deadline + 500 /* grace for network */ ? { verdict: 'timeout' } : judge(c.q, body.answer);
+      var r = now() > c.deadline + 500 /* grace for network */ ? { verdict: 'timeout' } : judge(c.q, body.answer);
       var s = g.state;
       if (r.verdict !== 'correct' && r.verdict !== 'timeout') {
         // Same rule as the server: before the deadline a wrong answer means "try again"; after it, a timeout.
-        if (Date.now() < c.deadline) {
+        if (now() < c.deadline) {
           return { verdict: r.verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0,
-            retry: true, deadline: c.deadline, state: clone(s) };
+            retry: true, deadline: c.deadline, serverNow: now(), state: clone(s) };
         }
         r = { verdict: 'timeout' };
       }
@@ -158,7 +163,7 @@
       }
       s.turn += 1;
       g.current = null;
-      if (s.status !== 'playing') g.finishedAt = Date.now();
+      if (s.status !== 'playing') g.finishedAt = now();
       g.lastResult = {
         verdict: r.verdict, matched: r.verdict === "correct" ? r.matched : null, rarity: r.verdict === "correct" ? r.rarity : 0,
         playerMoved: playerMoved, bugMoved: bugMoved, state: clone(s)
@@ -169,9 +174,11 @@
 
   /** Route a contract call: (method, path, body) -> Promise<json>. */
   function request(method, path, body) {
+    var out;
     return latency().then(function () {
-      try { return route(method, path, body); } finally { save(); }
-    });
+      try { out = route(method, path, body); } finally { save(); }
+      return latency();
+    }).then(function () { return out; });
   }
 
   function route(method, path, body) {
@@ -185,5 +192,15 @@
     }
   }
 
-  window.EdgeMock = { request: request, _games: games, _questions: QUESTIONS };
+  // Console helper: what a server restart does to open turns (COORDINATION.md "Restart rules"): the old
+  // deadline stays, or now + 10 s if it already passed.
+  function restart() {
+    Object.keys(games).forEach(function (k) {
+      var c = games[k].current;
+      if (c && c.deadline <= now()) c.deadline = now() + 10000;
+    });
+    save();
+  }
+
+  window.EdgeMock = { request: request, restart: restart, _games: games, _questions: QUESTIONS };
 })();

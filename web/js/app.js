@@ -190,14 +190,21 @@
   function tryAgain(q, answer, res) {
     game.answering = false;
     if (game.question !== q) return;
+    var reopened = false;
+    if (res.deadline > q.deadline) {
+      // The server restarted mid-turn and gave this turn a new deadline: switch to it and keep the turn open
+      // (instead of re-sending the timeout every 250 ms until the new deadline passes).
+      q.deadline = res.deadline;
+      if (game.timedOut) { game.timedOut = false; reopened = true; ui.aInput.disabled = false; startTimer(); }
+    }
     if (game.timedOut || api.serverNow() >= q.deadline) {
       // The countdown ended while this answer was being judged: ask the server for the timeout result.
       game.timedOut = true;
       setTimeout(function () { if (game.question === q) submit(); }, 250);
       return;
     }
-    ui.aFeedback.textContent = res.verdict === 'rejected'
-      ? 'That answer doesn’t count. Try again!'
+    ui.aFeedback.textContent = reopened && !answer ? 'Back online. You have a few more seconds!'
+      : res.verdict === 'rejected' ? 'That answer doesn’t count. Try again!'
       : '“' + answer + '” is wrong. Try again!';
     ui.aFeedback.hidden = false;
     if (ui.aInput.value.trim() === answer) ui.aInput.value = '';
