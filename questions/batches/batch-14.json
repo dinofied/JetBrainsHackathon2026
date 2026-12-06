@@ -373,7 +373,21 @@
         { "text": "Reduce", "aliases": [], "rarity": 6 },
         { "text": "Deflate64", "aliases": ["enhanced deflate"], "rarity": 6 },
         { "text": "PPMd", "aliases": [], "rarity": 6 },
-        { "text": "UPX", "aliases": [], "rarity": 6 }
+        { "text": "UPX", "aliases": [], "rarity": 6 },
+        { "text": "WinZip", "aliases": [], "rarity": 3 },
+        { "text": "MPEG", "aliases": ["mpeg-4", "mp4"], "rarity": 3 },
+        { "text": "GIF", "aliases": [], "rarity": 4 },
+        { "text": "Lossless compression", "aliases": ["lossless"], "rarity": 3 },
+        { "text": "Lossy compression", "aliases": ["lossy"], "rarity": 3 },
+        { "text": "Pied Piper", "aliases": ["middle out", "middle-out compression"], "rarity": 5 },
+        { "text": "WavPack", "aliases": [], "rarity": 5 },
+        { "text": "Monkey\u0027s Audio", "aliases": ["ape"], "rarity": 6 },
+        { "text": "Lempel-Ziv", "aliases": [], "rarity": 4 },
+        { "text": "Ogg", "aliases": [], "rarity": 4 },
+        { "text": "Zip64", "aliases": [], "rarity": 6 },
+        { "text": "CRUSH", "aliases": [], "rarity": 6 },
+        { "text": "tar.xz", "aliases": ["txz"], "rarity": 4 },
+        { "text": "tar.bz2", "aliases": ["tbz"], "rarity": 4 }
       ],
       "reviewed": true
     },
