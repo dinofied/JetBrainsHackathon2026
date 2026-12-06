@@ -130,6 +130,10 @@ body {
 .r-move span { font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
 .r-move-kodee { background: var(--purple); color: var(--white); }
 .r-move-bug { background: var(--pink); color: var(--white); }
+.r-bonus { display: inline-block; margin: -4px 0 10px; padding: 3px 10px; border: 3px solid var(--ink); border-radius: 999px; background: var(--yellow); color: var(--ink); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; }
+.r-fact { margin: 0 0 12px; padding: 8px 10px; border: 3px dashed var(--ink); border-radius: 12px; background: var(--cream); color: var(--ink); font-size: 13px; font-weight: 700; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
+.r-fact b { display: block; margin-bottom: 2px; font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .08em; color: var(--purple); }
+.compact .r-fact { font-size: 12px; padding: 6px 8px; margin-bottom: 8px; }
 .panel-msg { background: var(--cream); color: var(--ink); border: 4px solid var(--ink); border-radius: var(--radius); padding: 18px; font-weight: 800; text-align: center; }
 
 /* ---------- end screen ---------- */

@@ -30,7 +30,7 @@ test('skip: costs a turn (Kodee 0, bug moves), next question is new, repeat requ
   const g = games.create('Sky');
   const q1 = games.question(g.id);
   const r = games.skip(g.id, q1.questionId);
-  assert.deepEqual(r, { verdict: 'skipped', matched: null, rarity: 0, playerMoved: 0, bugMoved: 2,
+  assert.deepEqual(r, { verdict: 'skipped', matched: null, rarity: 0, jetbrainsBonus: 0, playerMoved: 0, bugMoved: 2, funFact: null,
     state: { player: 0, bug: -3, turn: 1, status: 'playing' } });
   assert.deepEqual(games.skip(g.id, q1.questionId), r, 'idempotent');
   const q2 = games.question(g.id);

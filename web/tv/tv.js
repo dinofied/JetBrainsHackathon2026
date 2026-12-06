@@ -159,7 +159,7 @@
 
   function turn() {
     var tl = gsap.timeline({ delay: 2.6, onComplete: turn });
-    if (st.player >= 26) {
+    if (st.player >= window.EdgeScene.GOAL - 4) {
       tl.add(scene.celebrate());
       tl.call(function () { st = { player: 1, bug: -3 }; scene.place({ player: 1, bug: -3, status: 'playing' }); }, null, '+=1.2');
       return;
@@ -241,7 +241,7 @@
     function addResult() {
       var won = Math.random() < 0.3;
       results.push({ name: names[n++ % names.length] + (n > names.length ? ' ' + Math.ceil(n / names.length) : ''),
-        status: won ? 'won' : 'eaten', step: won ? 30 : rand(3, 28), turns: rand(7, 16), finishedAt: t0 + n * 60e3 });
+        status: won ? 'won' : 'eaten', step: won ? window.EdgeScene.GOAL : rand(3, window.EdgeScene.GOAL - 2), turns: rand(7, 16), finishedAt: t0 + n * 60e3 });
       version++;
     }
     if (kind !== 'empty') for (var i = 0; i < 12; i++) addResult();
