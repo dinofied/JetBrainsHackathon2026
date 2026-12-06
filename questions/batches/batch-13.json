@@ -6,9 +6,9 @@
       "category": "devops",
       "answers": [
         { "text": "VirtualBox", "aliases": ["virtual box", "oracle virtualbox", "vbox"], "rarity": 1 },
-        { "text": "VMware", "aliases": ["vmware workstation", "vm ware"], "rarity": 1 },
+        { "text": "VMware", "aliases": ["vmware workstation", "vm ware", "workstation"], "rarity": 1 },
         { "text": "Hyper-V", "aliases": ["hyperv", "hyper v"], "rarity": 2 },
-        { "text": "VMware ESXi", "aliases": ["esxi", "vsphere", "vmware vsphere"], "rarity": 2 },
+        { "text": "VMware ESXi", "aliases": ["esxi", "vsphere", "vmware vsphere", "vcenter"], "rarity": 2 },
         { "text": "KVM", "aliases": ["kernel-based virtual machine"], "rarity": 2 },
         { "text": "QEMU", "aliases": [], "rarity": 2 },
         { "text": "Docker", "aliases": [], "rarity": 2 },
@@ -76,7 +76,18 @@
         { "text": "Android Emulator", "aliases": [], "rarity": 5 },
         { "text": "Genymotion", "aliases": [], "rarity": 5 },
         { "text": "BlueStacks", "aliases": [], "rarity": 5 },
-        { "text": "Anbox", "aliases": ["waydroid"], "rarity": 5 }
+        { "text": "Anbox", "aliases": ["waydroid"], "rarity": 5 },
+        { "text": "Virtual machine", "aliases": ["vm", "virtual machines"], "rarity": 2 },
+        { "text": "HyperKit", "aliases": [], "rarity": 6 },
+        { "text": "xhyve", "aliases": [], "rarity": 6 },
+        { "text": "Microsoft Azure", "aliases": ["azure vm"], "rarity": 4 },
+        { "text": "Amazon EC2", "aliases": ["ec2", "aws ec2"], "rarity": 4 },
+        { "text": "Google Compute Engine", "aliases": [], "rarity": 5 },
+        { "text": "Docker Desktop", "aliases": [], "rarity": 3 },
+        { "text": "Citrix", "aliases": [], "rarity": 4 },
+        { "text": "Sandboxie", "aliases": [], "rarity": 6 },
+        { "text": "QubesOS", "aliases": ["qubes"], "rarity": 5 },
+        { "text": "Hyper-V Manager", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
