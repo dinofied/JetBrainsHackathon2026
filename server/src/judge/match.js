@@ -1,5 +1,5 @@
 'use strict';
-const { normalize, compact, editDistance, typoBudget } = require('../text');
+const { normalize, compact, editDistance, typoBudget, MIN_FUZZY_INPUT } = require('../text');
 
 // Short or common-English aliases: these only ever match exactly, never fuzzily ("found" = 302 but "fount" ≠ 302).
 const EXACT_ONLY = new Set(['ok', 'found', 'go', 'r', 'd', 'ip', 'rm', 'map', 'try', 'access', 'space', 'hub',
@@ -53,15 +53,19 @@ function matchListed(question, input) {
 
   // Typo tolerance on the full input only, and only when unambiguous.
   const c = compact(vs[0]);
-  if (c.length >= 5 && !/^\d+$/.test(c)) {
+  if (c.length >= MIN_FUZZY_INPUT && !/^\d+$/.test(c)) {
     let best = null;
     let tie = false;
     for (const [key, answer] of question.keys) {
       if (key.includes(' ') || EXACT_ONLY.has(key) || /^\d+$/.test(key)) continue;
-      const budget = Math.min(typoBudget(key.length), typoBudget(c.length));
+      // The budget follows the listed answer's length, so a short input can still reach a longer answer.
+      const budget = typoBudget(key.length);
       if (!budget || Math.abs(key.length - c.length) > budget) continue;
       const d = editDistance(c, key);
       if (d > budget) continue;
+      // A second typo needs the first letter right, and the text 5+ chars or the start of the answer
+      // ("kotl" → Kotlin, "lin" → Linux), so a different short name ("Rust" ≠ Ruby) doesn't score.
+      if (d >= 2 && (c[0] !== key[0] || (c.length < 5 && !key.startsWith(c)))) continue;
       if (!best || d < best.distance) {
         best = { answer, how: 'typo', distance: d };
         tie = false;

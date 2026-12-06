@@ -52,7 +52,16 @@ test('normalize and match: exact, alias, typo, digits', () => {
   const t = matchListed(q, 'Kotiln');
   assert.equal(t.how, 'typo');
   assert.equal(t.answer.text, 'Kotlin');
-  assert.equal(matchListed(q, 'Rust'), null);
+  assert.equal(matchListed(q, 'Rust'), null, 'a different name 2 edits away (Ruby) does not score');
+  // Two typos on answers of 4+ letters: a short start of the answer, or 5+ chars with the first letter right.
+  assert.equal(matchListed(q, 'Kotl').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Kotlni').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Pythn').answer.text, 'Python');
+  assert.equal(matchListed(q, 'Ktoiln').answer.text, 'Kotlin');
+  assert.equal(matchListed(q, 'Jav').answer.text, 'Java');
+  assert.equal(matchListed(q, 'Ja'), null, 'two letters never fuzzy-match');
+  assert.equal(matchListed(q, 'Lotlin').answer.text, 'Kotlin', 'one typo may be anywhere');
+  assert.equal(matchListed(q, 'Lotlni'), null, 'two typos need the first letter right');
   const http = store().get('http-status-001');
   assert.equal(matchListed(http, '404').answer.text, '404');
   assert.equal(matchListed(http, '405'), null, '405 must not fuzzy-match 404');
