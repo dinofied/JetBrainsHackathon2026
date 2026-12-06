@@ -106,7 +106,7 @@
       var li = el('li', 'tv-row' + (won ? ' won' : ''));
       li.appendChild(el('b', 'rk', String(e.rank)));
       li.appendChild(el('span', 'nm', e.name)).title = e.name;
-      li.appendChild(el('span', 'st', won ? '🏆 ' + plural(e.turns, 'turn', 'turns') : 'step ' + e.step));
+      li.appendChild(el('span', 'st', won ? '🏆 ' + plural(e.turns, 'turn', 'turns') : plural(e.turns, 'turn', 'turns') + ' · step ' + e.step));
       rows.appendChild(li);
     });
     $('empty').hidden = entries.length > 0;
@@ -241,7 +241,7 @@
     function addResult() {
       var won = Math.random() < 0.3;
       results.push({ name: names[n++ % names.length] + (n > names.length ? ' ' + Math.ceil(n / names.length) : ''),
-        status: won ? 'won' : 'eaten', step: won ? window.EdgeScene.GOAL : rand(3, window.EdgeScene.GOAL - 2), turns: rand(7, 16), finishedAt: t0 + n * 60e3 });
+        status: won ? 'won' : 'eaten', step: won ? window.EdgeScene.GOAL : rand(3, window.EdgeScene.GOAL - 2), turns: rand(7, 16), startedAt: t0 + n * 60e3 - rand(120, 400) * 1e3, finishedAt: t0 + n * 60e3 });
       version++;
     }
     if (kind !== 'empty') for (var i = 0; i < 12; i++) addResult();
@@ -257,8 +257,10 @@
       board: function () {
         var sorted = results.slice().sort(function (a, b) {
           if ((a.status === 'won') !== (b.status === 'won')) return a.status === 'won' ? -1 : 1;
-          if (a.status === 'won' && a.turns !== b.turns) return a.turns - b.turns;
-          if (a.step !== b.step) return b.step - a.step;
+          var aw = a.status === 'won';
+          if (a.turns !== b.turns) return aw ? a.turns - b.turns : b.turns - a.turns;
+          if (aw && a.finishedAt - a.startedAt !== b.finishedAt - b.startedAt) return (a.finishedAt - a.startedAt) - (b.finishedAt - b.startedAt);
+          if (!aw && a.step !== b.step) return b.step - a.step;
           return a.finishedAt - b.finishedAt;
         });
         return {

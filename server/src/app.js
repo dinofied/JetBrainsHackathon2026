@@ -98,7 +98,7 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
     }],
     ['GET', new RegExp('^/api/leaderboard/?$'), async (_req, _m, url) => {
       const raw = Number.parseInt(url.searchParams.get('limit') ?? '', 10);
-      const n = Number.isFinite(raw) ? Math.min(50, Math.max(1, raw)) : 10;
+      const n = Number.isFinite(raw) ? Math.min(1000, Math.max(1, raw)) : 10;
       const body = {
         boardStartedAt: leaderboard ? leaderboard.startedAt : null,
         totals: boardTotals(),
