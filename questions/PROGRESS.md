@@ -3,7 +3,7 @@
 Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + brief) first, then this file.
 
 ## Quick start (new Thinker)
-- State: 200 questions (batches 01-08, 11-26; 09 and 10 were removed), all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
+- State: 189 questions after the 2026-12-06 rework (batches 01-08, 11-27), all `reviewed: true`, in `questions.json`. The live server runs from the deploy clone ~/edge-case-live; edits go live only after a PR is merged into main AND the host runs tools/deploy-live.ps1. Mellum is NOT used:
   the answer lists are the only scoring reference, so an unlisted correct answer scores 0. Completeness is the priority.
 - Edit only `batches/batch-NN.json` (never `questions.json` by hand), then run `build.ps1`. Easiest way to edit: write an
   ops file (syntax in the header of `apply-ops.ps1`; examples in `ops/`) and run
@@ -12,6 +12,23 @@ Read `../AGENTS.md` (roles, git workflow) and `../COORDINATION.md` (schema + bri
 - During the event: `triage.ps1` lists unmatched player answers (needs the server running; it reads the admin token at
   runtime from ~/edge-case-live/server/data/admin-token.txt, else this checkout's server/data/; or pass -TokenFile). NEVER copy the token into any tracked file (the repo is public).
 - Git: work on a `thinker/<topic>` branch and open a PR into main (never push to main). On the shared host checkout only: do not touch git, the Coordinator commits.
+
+## In progress: easier question set (branch thinker/question-rework, draft PR #20, stacked on #11)
+User request 2026-12-06 (players reacted badly to correct answers that weren't accepted):
+- The user marked main's 200 questions in a text file (not committed): `-` = remove, `+` = make a lot easier or delete,
+  unmarked = keep (and bring back if #11 had cut it). #11's 49 new questions stay. Result: 189 questions.
+- `+` decisions (user approved): reworded java-framework ("anything from the Java world"), jb-refactoring ("a way to
+  refactor or clean up code"), tools-githost ("a website developers use to share or store code"), web-apistyle
+  ("something used to build or call a web API"), data-viz ("a type of chart or graph", new list). jb-toolwindow merged
+  into jb-intellij; lang-kotlinkw merged into kotlin-keyword (duplicate). Deleted java-annotation, web-nodemodule,
+  tools-apitool.
+- Answers typed as descriptions are aliases ("division by zero" → ZeroDivisionError, "list files" → ls), done for
+  errors, commands, functions, SQL, HTML, DOM events, headers, keys, file types, patterns.
+- Maximizing answers: lists were already broad, so additions are mostly everyday answers (rarity 1-4). Done so far:
+  the ~60 shortest lists (by answer count). **Next:** continue with the longer lists (hw-smarthome-001 and up in
+  answer-count order), then a final judge check, PROGRESS, and mark PR #20 ready.
+- Typo tolerance is a server change, PR #18 (2 typos for 4+ letter answers), so typo aliases are rarely needed now.
+- server.test.js: the real-questions HTTP status checks skip when web-httpstatus-001 is gone (needs Architect OK).
 
 ## How it works
 - Source of truth: `batches/batch-NN.json` (10 questions each, same question schema as COORDINATION.md, wrapped in `{ "questions": [...] }`).
