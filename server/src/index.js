@@ -7,6 +7,7 @@ const { GameManager } = require('./game');
 const { createApp } = require('./app');
 const { JsonFileStorage } = require('./storage');
 const { Leaderboard } = require('./leaderboard');
+const { Rewards } = require('./rewards');
 const { lanUrls } = require('./info');
 
 const { ensureAdminToken } = require('./admin-token');
@@ -17,8 +18,9 @@ const questions = new QuestionStore(config.pickQuestionsFile, { log });
 const judge = createJudge(config, log);
 const storage = new JsonFileStorage(config.dataDir, { log });
 const leaderboard = new Leaderboard();
-const games = new GameManager({ questions, judge, config, log, storage, leaderboard });
-const server = createApp({ games, judge, questions, config, log, leaderboard, storage });
+const rewards = new Rewards({ file: config.rewardsFile, storage, log });
+const games = new GameManager({ questions, judge, config, log, storage, leaderboard, rewards });
+const server = createApp({ games, judge, questions, config, log, leaderboard, storage, rewards });
 
 setInterval(() => games.sweep(), 60_000).unref();
 
@@ -27,9 +29,11 @@ async function start() {
   const meta = await storage.loadBoardMeta();
   leaderboard.reset(meta.startedAt);
   for (const r of await storage.loadResults()) leaderboard.add(r);
+  // Rewards before games, so a restored game that ended can find a pin or plushie already reserved for it.
+  const claims = await rewards.load();
   const restored = games.restore(await storage.loadGames());
   log.info(`[server] data: ${rel(config.dataDir)} (board: ${leaderboard.games} games, ${leaderboard.best.size} players; ` +
-    `restored ${restored} games, ${games.live(Infinity).length} active)`);
+    `restored ${restored} games, ${games.live(Infinity).length} active; ${claims} reward claims)`);
   server.listen(config.port, config.host, onListening);
 }
 

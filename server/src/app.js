@@ -19,7 +19,7 @@ const MIME = {
 const MAX_URL = 2048;
 const ID_RE = '([A-Za-z0-9_-]{1,32})';
 
-function createApp({ games, judge, questions, config, log = console, leaderboard = null, storage = null }) {
+function createApp({ games, judge, questions, config, log = console, leaderboard = null, storage = null, rewards = null }) {
   // GET /api/leaderboard `version`: bumped whenever the response for a given limit differs from the last one served.
   // Starts at the process start time, so a TV never sees a version from before a restart again.
   let boardVersion = Date.now();
@@ -79,6 +79,8 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
       if (game.current) out.question = { questionId: game.current.questionId, text: game.current.text, deadline: game.current.deadline };
       const rank = games.rank(game);
       if (rank !== undefined) out.rank = rank;
+      const reward = games.rewardOf(game);
+      if (reward) out.reward = reward;
       return [200, out];
     }],
     ['GET', new RegExp('^/api/leaderboard/?$'), async (_req, _m, url) => {
@@ -89,6 +91,7 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
         totals: boardTotals(),
         entries: leaderboard ? leaderboard.entries(n) : [],
         live: games.live(5),
+        ...(rewards ? { rewards: rewards.summary() } : {}),
       };
       const json = JSON.stringify(body);
       let memo = lastBoard.get(n);
@@ -119,6 +122,23 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
       leaderboard.reset(now);
       log.info?.(`[board] reset; old board archived to ${archived}`);
       return [200, { archived }]; // relative to the data folder, e.g. "archive/results-….jsonl"
+    }],
+    ['GET', new RegExp('^/api/admin/rewards/?$'), async (req) => {
+      requireAdmin(req, config);
+      if (!rewards) throw new HttpError(503, 'no_rewards');
+      return [200, rewards.admin()];
+    }],
+    ['POST', new RegExp('^/api/admin/rewards/claim/?$'), async (req) => {
+      requireAdmin(req, config);
+      if (!rewards) throw new HttpError(503, 'no_rewards');
+      const body = await readJson(req);
+      if (typeof body.code !== 'string' || body.code.length > 16) throw new HttpError(400, 'code_required');
+      try {
+        return [200, rewards.claim(body.code)];
+      } catch (e) {
+        if (e.status) throw new HttpError(e.status, e.code);
+        throw e;
+      }
     }],
     ['GET', new RegExp('^/api/admin/unmatched/?$'), async (req, _m, url) => {
       requireAdmin(req, config);

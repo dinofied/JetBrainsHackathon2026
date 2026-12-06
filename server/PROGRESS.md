@@ -10,6 +10,33 @@ Fresh setup on a new machine: install Node ≥ 20, `cd server && npm test && npm
 on startup the server uses `ADMIN_TOKEN`, else `server/data/admin-token.txt` (override with `ADMIN_TOKEN_FILE`), else it
 generates a random token into that file and logs the path, never the value (`src/admin-token.js`).
 
+## Round 3: rewards (2026-12-06, branch `architect/rewards`)
+Contract: COORDINATION.md "Rewards". Built by the Coordinator session at the user's request.
+
+DONE (54 tests pass, 10 of them in `test/rewards.test.js`)
+- `src/rewards.js` `Rewards`: config `server/data/rewards.json` (`REWARDS_FILE` overrides; created with `DEFAULTS` when
+  missing; partial files merged with the defaults; re-read when its mtime changes, checked at most every 2 s; a broken
+  file is ignored with one warning and the last good config kept). `schedule(tier, t)`: first item at `opensAt`, then
+  one every (close − open) / perDay, all from `closesAt`; days and hours are server local time. `award(game)` picks the
+  tier once per game (plushie → pin → sticker2 fallback, one plushie and one pin per player per day, expired
+  reservations don't count) and reserves pins/plushies with a 4-character code (no 0/O/1/I). `claim(code)` →
+  given / 404 `code_not_found` / 409 `already_given` / 410 `expired`. `summary()` for the board, `admin()` for staff.
+- Ledger: `rewards-ledger.jsonl` via `storage.loadRewardEvents/appendRewardEvent` (`reserved` and `given` lines;
+  expiry follows from `expiresAt`, so it needs no line). `readLines/appendLine` are now shared with `results.jsonl`.
+- GameManager: `rewards` dep (optional). `award(game)` runs on game end before `record()`; the stored
+  `{ tier, code, missed }` lives on the game (saved in games.json); `rewardOf(game)` gives the live view. A restored
+  game that ended without a saved reward picks up its reservation (`rewards.forGame`). A reward error is logged and
+  never breaks the end screen.
+- API: `reward` on the game-ending answer response and on `GET /api/game/:id` (top level only, not inside
+  `lastResult`); `rewards` on `/api/leaderboard` (changes `version` when an item unlocks); `GET /api/admin/rewards`;
+  `POST /api/admin/rewards/claim`. Startup loads the ledger before restoring games.
+- `missed.reason` has a third value beyond the first contract draft: `too_slow` (+ `maxTurns`) for a winner over the
+  plushie turn limit, so the phone can say "win in 7 or fewer for a plushie". Contract updated to match.
+
+NEXT
+- Worker: reward card, TV line, `/staff` page (Round 3 brief).
+- On the day: set real counts and hours in `server/data/rewards.json` (live clone), no restart needed.
+
 ## Round 2: leaderboard, saved games, join URL (2026-12-05, branch `architect/leaderboard`)
 Contract: COORDINATION.md "Leaderboard, saved games and join URL" (incl. the playerId change, commit e983fb9).
 
