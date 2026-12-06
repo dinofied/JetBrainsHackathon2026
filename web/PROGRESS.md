@@ -143,10 +143,10 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - (Round 1; round 2 below supersedes the QR source.) QR encodes `location.origin + "/"`, or `?url=…` override.
   Never hard-coded. Booth: open `/tv` on the TV (`start-booth.cmd` does this), then go fullscreen with the corner
   button, F, or a double-click.
-- Landscape, vh-based sizing: big EDGE CASE logo, yellow tagline "Scan to play. Outrun the bug to step 30!",
+- Landscape, vh-based sizing: big EDGE CASE logo, yellow tagline "Scan to play. Outrun the bug to step 23!",
   3 steps, white QR card on the right. Background = the same Scene (`new Scene(host, { minVw: 1400 })` so the
   characters stay in the clear lower band) running an endless demo chase: Kodee leaps, bug crawls, nervous
-  state when close, celebrate + reset at step 26. Never catches him. Page self-reloads every 30 min.
+  state when close, celebrate + reset at GOAL - 4 (step 19). Never catches him. Page self-reloads every 30 min.
 - Round 2 replaced the static version: see "Round 2 status" above.
 - `Scene(host, opts)`: new `opts.minVw` (default 620 for phones).
 
@@ -194,10 +194,10 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - **Bug:** original art (red shelled beetle with glitch pixels, mandibles, antennae), tripod-gait leg animation,
   mandible snapping idle, lunge+chomp on eat. Tiles the bug crawled over turn "corrupted" pink.
 - **World: Kotlin Island at dusk** (the island the language is named after, Gulf of Finland). Flat stepped sky bands
-  (no gradients), sun, distant sea forts and ships (parallax 0.3x). Track = numbered harbour promenade tiles -5…30.
+  (no gradients), sun, distant sea forts and ships (parallax 0.3x). Track = numbered harbour promenade tiles -5…23 (goal step, was 30).
   Landmarks: -5 Bug Burrow (0xDEAD crater) + warning sign, 0 START gate, 2–4 harbour houses, 5 cannon battery,
   10 harbour crane + containers, 15 domed naval cathedral (halfway), 20 Anchor Square monument, 22–28 promenade lamps,
-  30 lighthouse + FINISH flag. Signposts at 10/15/20/25.
+  23 lighthouse + FINISH flag (both follow GOAL). Signposts at 10/15/20, lamps at 21–22.
 - Camera frames both Kodee and the bug when they fit, else follows Kodee; minimap above the scene always shows both.
 - No framework; classic scripts (work from file:// too). Total JS ≈ 120 KB unminified incl. GSAP.
 
@@ -215,3 +215,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
 - Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
   5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
+
+## Change 2026-12-05: win at step 23 instead of 30 (from thinker/easy-questions, user's request; needs Worker approval)
+- `GOAL = 23` in `scene.js`, `app.js`, `mock.js`. Track, lighthouse, FINISH flag, bollards and scenery follow GOAL;
+  signpost 25 removed, promenade lamps moved to 21–22. Texts in `index.html`, `tv/index.html` and the end screen say 23.
+  TV demo celebrates at GOAL - 4.

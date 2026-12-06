@@ -101,9 +101,12 @@ Milestones sent: 10 reviewed → Coordinator. 50 reviewed → Coordinator (sent)
 - Kotlin at the booth (user decision): batch 26 adds 3 easy questions (Kotlin keyword, Kotlin type, something in
   IntelliJ IDEA) and replaces 3 non-tech ones (sci-body, sci-color, sci-weather). Total stays 200. Generic types like
   `Map<String, Int>` normalize to `mapstring int`, so those forms are aliases written without the comma.
-- Host decision (2026-12-05, PR #11 comment): **the win distance stays at 30**, and the question content is **on hold**
-  ("will be done later"). So on 2026-12-06 the win-at-23 commit was reverted (0859046), `main` (#8, #9, #10, #13, #15)
-  merged in, and PR #11 now only touches `/questions`. Do not merge until the host takes it off hold.
+- Win step: the host first ruled "stays at 30" in a PR #11 comment, and the win-at-23 commit was reverted. On 2026-12-06
+  the user said that refusal was a mistake, so **win at 23 is back** (revert of the revert). Same change as before, now
+  on top of round 2: `COORDINATION.md` result/leaderboard examples capped at 23, `tv.js` demo board uses `GOAL`,
+  `round2.test.js` uses `winStep: 23` (the win test now takes 4 turns), asset versions bumped to v=12 / tv.js v=7
+  (above #14's v=11 / v=6). Needs Architect, Worker and Coordinator approval and the host's confirmation; reset the
+  leaderboard when it goes live.
 - Second review round applied (2026-12-06): `Planet` / `Dwarf planet` added to sci-solarsystem (the question's own
   example scored 0); tech-mascot shortened to 70 chars (keeps "codename", since many answers are Ubuntu/macOS code
   names); `it` dropped from kotlin-keyword (not a keyword). Checked with the real judge; `npm test` 44/44.

@@ -5,7 +5,7 @@
   'use strict';
 
   var api = window.EdgeApi;
-  var GOAL = 30, MIN = -5, NERVOUS_GAP = 4;
+  var GOAL = 23, MIN = -5, NERVOUS_GAP = 4;
   var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name', LS_PLAYER = 'edgecase.playerId';
   var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
@@ -270,7 +270,7 @@
     ui.endTitle.textContent = won ? 'You made it!' : 'Eaten by the bug!';
     ui.endText.textContent = won
       ? 'Kodee reached the lighthouse in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Nice edge cases!'
-      : 'Kodee got to step ' + state.player + ' of 30 in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
+      : 'Kodee got to step ' + state.player + ' of ' + GOAL + ' in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
     showRank(game.id);
     show(ui.sEnd);
     gsap.fromTo('.end-card > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' });
