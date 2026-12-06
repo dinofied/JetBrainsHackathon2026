@@ -8,7 +8,7 @@ If you need a change to anything in "Shared contracts", message the Coordinator 
 JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor scans it, opens the
 **Edge Case** website on their phone, types a name, and plays.
 
-- Player (avatar: **Kodee**, the Kotlin mascot) starts at step **0**. Goal: reach step **30** → win.
+- Player (avatar: **Kodee**, the Kotlin mascot) starts at step **0**. Goal: reach step **23** → win.
 - A big **bug** starts at step **-5** and hunts the player. If the bug reaches the player's step → player is eaten.
 - Each turn: the player gets one **technical question with many valid answers** (answerable by a typical
   tech student, e.g. "Name a programming language with garbage collection").
@@ -28,7 +28,7 @@ JetBrains hackathon booth game. A TV in the booth shows a QR code; a visitor sca
 1. Server issues question, records deadline = now + 30s.
 2. Player submits. A wrong or rejected answer before the deadline is answered with `retry: true` and the turn stays open;
    the player may submit again. A correct answer ends the turn. Deadline passes without one → `timeout`.
-3. Player moves by rarity, +1 for a JetBrains answer (0 on timeout). If player ≥ 30 → **won**, stop.
+3. Player moves by rarity, +1 for a JetBrains answer (0 on timeout). If player ≥ 23 → **won**, stop.
 4. Bug moves by the schedule above. If bug ≥ player → **eaten**, stop.
 5. Next turn. A question is never repeated within one run.
 
@@ -150,8 +150,8 @@ Round 2 work. Briefs: "Round 2" at the end of this file.
 
 **Saved data.** Everything lives in `server/data/` (gitignored) and survives restarts:
 - `results.jsonl` is the current board. The server appends one JSON line when a game ends (won or eaten):
-  `{ "v": 1, "gameId": "…", "playerId": "…", "name": "Ana", "status": "won", "step": 30, "turns": 9, "startedAt": 1764936000000, "finishedAt": 1764936300000 }`.
-  `step` is Kodee's final step, capped at 30. Lines that don't parse (a half-written line after a crash) are skipped.
+  `{ "v": 1, "gameId": "…", "playerId": "…", "name": "Ana", "status": "won", "step": 23, "turns": 9, "startedAt": 1764936000000, "finishedAt": 1764936300000 }`.
+  `step` is Kodee's final step, capped at the win step (23). Lines that don't parse (a half-written line after a crash) are skipped.
   A `gameId` that appears twice counts once.
 - `games.json` holds every game in memory. It is rewritten atomically (temp file + rename) at most 1 s after each
   change and on shutdown, and loaded at startup.
@@ -187,7 +187,7 @@ Old results without a `playerId` count as their own player (use the `gameId`).
     "version": 42,
     "boardStartedAt": 1764936000000,
     "totals": { "games": 57, "wins": 6, "playing": 2 },
-    "entries": [ { "rank": 1, "name": "Ana", "status": "won", "step": 30, "turns": 9, "finishedAt": 1764936300000 } ],
+    "entries": [ { "rank": 1, "name": "Ana", "status": "won", "step": 23, "turns": 9, "finishedAt": 1764936300000 } ],
     "live": [ { "name": "Marko", "player": 18, "bug": 16, "turn": 7 } ]
   }
   ```
@@ -230,7 +230,7 @@ You build the phone-first frontend in `/web` in **JavaScript**. It must:
 - Have screens for name entry, the question with a 30-second countdown and an answer input, the move result
   (verdict, rarity, steps), win, and eaten. Use the HTTP API above, and treat the server as the source of truth for
   positions and deadlines.
-- Show a track from step -5 to 30 that Kodee runs along, with the bug chasing behind.
+- Show a track from step -5 to 23 that Kodee runs along, with the bug chasing behind.
 - Art direction: flat, bold, saturated, in the spirit of Kurzgesagt. Use no gradients that fade colors out, and nothing
   that looks AI-generated. Pick one themed region that the track runs through, such as a circuit-board jungle or a
   server-farm canyon. The background should be detailed and make sense for that world, for example with landmarks at milestones.

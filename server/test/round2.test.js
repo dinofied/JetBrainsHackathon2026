@@ -15,7 +15,7 @@ const { createApp } = require('../src/app');
 const FIXTURE = path.join(__dirname, '..', 'fixtures', 'questions.sample.json');
 const quiet = { info() {}, warn() {}, error() {} };
 const config = {
-  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 30, playerStart: 0, bugStart: -5,
+  answerWindowMs: 30_000, deadlineGraceMs: 1_500, winStep: 23, playerStart: 0, bugStart: -5,
   gameTtlMs: 3600_000, liveIdleMs: 120_000, webDir: path.join(__dirname, 'nowhere'), port: 8080, publicUrl: '',
 };
 const tmpDir = () => fs.mkdtempSync(path.join(os.tmpdir(), 'ec-data-'));
@@ -35,9 +35,9 @@ function manager({ now, storage, leaderboard, judge }) {
 
 test('ranking: winners by fewer turns, then by step, ties by earlier finish', () => {
   const b = new Leaderboard({ startedAt: 0 });
-  b.add(result('Slow winner', 'won', 30, 12, 100));
-  b.add(result('Fast winner', 'won', 30, 8, 300));
-  b.add(result('Tied fast late', 'won', 30, 8, 400));
+  b.add(result('Slow winner', 'won', 23, 12, 100));
+  b.add(result('Fast winner', 'won', 23, 8, 300));
+  b.add(result('Tied fast late', 'won', 23, 8, 400));
   b.add(result('Close', 'eaten', 25, 9, 50));
   b.add(result('Far', 'eaten', 12, 5, 10));
   b.add(result('Close late', 'eaten', 25, 7, 60));
@@ -92,7 +92,7 @@ test('names: name_taken for another player (board or game still playing), not fo
 test('results.jsonl: broken last line skipped, duplicate gameId counts once', () => {
   const dir = tmpDir();
   const storage = new JsonFileStorage(dir, { log: quiet });
-  storage.appendResult(result('Ana', 'won', 30, 9, 100, 'same'));
+  storage.appendResult(result('Ana', 'won', 23, 9, 100, 'same'));
   storage.appendResult(result('Ana', 'eaten', 3, 2, 200, 'same'));
   storage.appendResult(result('Bo', 'eaten', 12, 6, 300));
   fs.appendFileSync(path.join(dir, 'results.jsonl'), '{"v":1,"gameId":"half","na');
@@ -191,7 +191,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, storage, leaderboard });
   const g = games.create('Ana', 'phone-aaaaaaaaaaaaa');
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < 4; i++) {
     await games.answer(g.id, games.question(g.id).questionId, 'x');
     now.t += 1000;
   }
@@ -199,7 +199,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   const lines = storage.loadResults();
   assert.equal(lines.length, 1);
   assert.deepEqual({ ...lines[0], startedAt: 0, finishedAt: 0 },
-    { v: 1, gameId: g.id, playerId: 'phone-aaaaaaaaaaaaa', name: 'Ana', status: 'won', step: 30, turns: 5, startedAt: 0, finishedAt: 0 });
+    { v: 1, gameId: g.id, playerId: 'phone-aaaaaaaaaaaaa', name: 'Ana', status: 'won', step: 23, turns: 4, startedAt: 0, finishedAt: 0 });
   assert.equal(games.rank(g), 1);
 
   // Restored finished game that never reached results.jsonl (crash between writes) is added once.
@@ -213,7 +213,7 @@ test('game end appends one result and updates the board; rank on GET /api/game/:
   assert.equal(storage.loadResults().length, 1);
 });
 
-test('step is capped at 30 and eaten games land on the board', async () => {
+test('step is capped at the win step (23) and eaten games land on the board', async () => {
   const now = { t: 0 };
   const leaderboard = new Leaderboard({ startedAt: 0 });
   const games = manager({ now, leaderboard, judge: async () => ({ verdict: 'incorrect', matched: null, rarity: 0, source: 't' }) });
@@ -229,9 +229,9 @@ test('step is capped at 30 and eaten games land on the board', async () => {
 
   const won = manager({ now, leaderboard, judge: async () => ({ verdict: 'correct', matched: 'X', rarity: 6, source: 't' }) });
   const w = won.create('Cy');
-  w.player = 28;
+  w.player = 21;
   await won.answer(w.id, won.question(w.id).questionId, 'x');
-  assert.equal(leaderboard.entries()[0].step, 30);
+  assert.equal(leaderboard.entries()[0].step, 23);
 });
 
 test('wrong tries are saved (attempts survive a restart); rejected and late rude answers never reach games.json', async () => {
@@ -273,7 +273,7 @@ test('reset archives the board and starts an empty one; nothing is deleted', () 
   const dir = tmpDir();
   const storage = new JsonFileStorage(dir, { log: quiet });
   storage.loadBoardMeta();
-  storage.appendResult(result('Ana', 'won', 30, 9, 100));
+  storage.appendResult(result('Ana', 'won', 23, 9, 100));
   const archived = storage.archiveResults(Date.UTC(2026, 11, 5, 14, 30));
   assert.equal(archived, 'archive/results-2026-12-05T14-30-00-000Z.jsonl');
   assert.match(fs.readFileSync(path.join(dir, archived), 'utf8'), /"Ana"/);

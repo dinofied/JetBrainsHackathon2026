@@ -1,7 +1,7 @@
 # Edge Case
 
 A phone game for the JetBrains hackathon booths. Scan the QR code on the TV, type your name, and help **Kodee** outrun
-a giant bug to step 30 by naming answers to technical questions. The rarer your answer, the further you run.
+a giant bug to step 23 by naming answers to technical questions. The rarer your answer, the further you run.
 
 Built by a team of people and AI agents (Claude Code in JetBrains Air) working in three roles: **Architect** (server),
 **Worker** (frontend and art) and **Thinker** (questions), plus a **Coordinator**.

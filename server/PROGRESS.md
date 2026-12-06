@@ -217,6 +217,9 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
   `[rejected answer hidden]` (review point 3 on PR #7).
 - Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
 
+## Change 2026-12-05: win at step 23 instead of 30 (from thinker/easy-questions, user's request; needs Architect approval)
+- `config.winStep` 30 → 23. Bug schedule and start positions unchanged. Test "full flow" now wins on turn 4 at step 24.
+
 ## Change 2026-12-06: looser typo matching (Thinker PR, needs Architect approval)
 - Goal from the Thinker: an easier game. Answers of 4+ letters now accept up to **2 typos** (before: 0 for ≤4, 1 for 5–8),
   and the typed text only needs **3+ characters** (before: 5+), so `lin` → Linux, `kotl` → Kotlin, `jav` → Java.
