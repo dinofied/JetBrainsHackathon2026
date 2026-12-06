@@ -223,17 +223,22 @@ so anything not handed out early stays available later.
 get the last one. It comes with a 4-character code (alphabet without `0 O 1 I`, unique for the day). Staff mark the code
 **given** when they hand the item over. A reservation not given within `claimMinutes` **expires** and goes back to the
 pool. Stickers have no code; the phone screen is enough.
-Every reservation, hand-over and expiry is appended to `server/data/rewards-ledger.jsonl`; the server rebuilds today's
-counts from it at startup, so rewards survive restarts. A leaderboard reset does not touch rewards.
+Every reservation and hand-over is appended to `server/data/rewards-ledger.jsonl` (expiry follows from `expiresAt`); the
+server rebuilds the counts from it at startup, so rewards survive restarts. A leaderboard reset does not touch rewards.
 
 **HTTP API additions**
 - The game-ending answer response and `GET /api/game/:id` (once the game is over) include `reward`:
   ```json
   "reward": { "tier": "plushie", "code": "K7QF", "status": "reserved", "expiresAt": 1764938100000, "missed": null }
   ```
-  `code`, `status` (`reserved | given | expired`) and `expiresAt` are `null` for stickers. `missed` is the better tier the
-  player qualified for but didn't get, or `null`: `{ "tier": "plushie", "reason": "stock" | "already_got", "nextUnlockAt": 1764937200000 }`
-  (`nextUnlockAt` only for `stock`). The reward is chosen once and never changes, except `status`.
+  `code`, `status` (`reserved | given | expired`) and `expiresAt` are `null` for stickers. `missed` is the best tier the
+  winner didn't get, or `null` (always `null` for an eaten player):
+  - `{ "tier": "plushie", "reason": "too_slow", "maxTurns": 7 }`: won in more turns than the plushie allows.
+  - `{ "tier": "plushie" | "pin", "reason": "already_got" }`: this player already got one today.
+  - `{ "tier": "plushie" | "pin", "reason": "stock", "nextUnlockAt": 1764937200000 }`: none free right now (`nextUnlockAt`
+    is `null` when none are left today).
+
+  The reward is chosen once and never changes, except `status`. It is at the top level of `GET /api/game/:id`, not inside `lastResult`.
 - `GET /api/leaderboard` adds `rewards` (and `version` changes when it changes, including when an item unlocks):
   ```json
   "rewards": {
