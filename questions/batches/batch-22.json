@@ -1241,7 +1241,6 @@
         { "text": "SketchUp", "aliases": [], "rarity": 6 },
         { "text": "Google Street View", "aliases": [], "rarity": 3 },
         { "text": "Nano Banana", "aliases": [], "rarity": 4 },
-        { "text": "Kotlin support", "aliases": [], "rarity": 6 },
         { "text": "Dinosaur game", "aliases": ["chrome dino", "t-rex game"], "rarity": 3 },
         { "text": "I\u0027m Feeling Lucky", "aliases": [], "rarity": 4 }
       ],
@@ -1767,7 +1766,11 @@
         { "text": "Project Natal", "aliases": [], "rarity": 5 },
         { "text": "Microsoft Barney", "aliases": [], "rarity": 6 },
         { "text": "Microsoft Home", "aliases": [], "rarity": 6 },
-        { "text": "Microsoft Hellbender", "aliases": [], "rarity": 6 }
+        { "text": "Microsoft Hellbender", "aliases": [], "rarity": 6 },
+        { "text": "Candy Crush", "aliases": [], "rarity": 5 },
+        { "text": "Mojang", "aliases": [], "rarity": 5 },
+        { "text": "Activision Blizzard", "aliases": [], "rarity": 4 },
+        { "text": "Nuance", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
@@ -2225,7 +2228,10 @@
         { "text": "Xianyu", "aliases": [], "rarity": 6 },
         { "text": "Pinkoi", "aliases": [], "rarity": 6 },
         { "text": "Rakuma", "aliases": [], "rarity": 6 },
-        { "text": "Mercari", "aliases": [], "rarity": 6 }
+        { "text": "Mercari", "aliases": [], "rarity": 6 },
+        { "text": "Amazon Prime", "aliases": [], "rarity": 3 },
+        { "text": "Lidl online", "aliases": [], "rarity": 5 },
+        { "text": "About You", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     }

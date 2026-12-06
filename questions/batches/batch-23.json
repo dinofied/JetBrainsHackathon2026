@@ -432,7 +432,7 @@
         { "text": "Exercism", "aliases": [], "rarity": 2 },
         { "text": "The Odin Project", "aliases": ["odin project"], "rarity": 2 },
         { "text": "CS50", "aliases": ["harvard cs50"], "rarity": 2 },
-        { "text": "MIT OpenCourseWare", "aliases": ["ocw", "opencourseware"], "rarity": 2 },
+        { "text": "MIT OpenCourseWare", "aliases": ["ocw", "opencourseware", "mit ocw"], "rarity": 2 },
         { "text": "Udacity", "aliases": [], "rarity": 2 },
         { "text": "Pluralsight", "aliases": [], "rarity": 2 },
         { "text": "DataCamp", "aliases": [], "rarity": 2 },
@@ -643,7 +643,14 @@
         { "text": "Vedantu", "aliases": [], "rarity": 6 },
         { "text": "Toppr", "aliases": [], "rarity": 6 },
         { "text": "Zuoyebang", "aliases": [], "rarity": 6 },
-        { "text": "Yuanfudao", "aliases": [], "rarity": 6 }
+        { "text": "Yuanfudao", "aliases": [], "rarity": 6 },
+        { "text": "Google", "aliases": [], "rarity": 3 },
+        { "text": "StudySmarter", "aliases": [], "rarity": 5 },
+        { "text": "Lingoda", "aliases": [], "rarity": 5 },
+        { "text": "Seterra", "aliases": [], "rarity": 5 },
+        { "text": "GeoGuessr", "aliases": [], "rarity": 5 },
+        { "text": "BBC Bitesize", "aliases": ["bitesize"], "rarity": 4 },
+        { "text": "Chess.com Lessons", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },
