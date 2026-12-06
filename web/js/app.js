@@ -55,6 +55,8 @@
     ui.toast.textContent = text; ui.toast.hidden = false;
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { ui.toast.hidden = true; }, ms || 3500);
   }
+  function isBusy(e) { return e && (e.status === 429 || (e.status === 503 && code(e) !== 'no_questions')); }
+  api.onBusy = function () { toast('Busy, retrying…', 2500); };
   function code(e) { return (e && e.data && e.data.error) || (e && e.message) || 'error'; }
   function isNetwork(e) { return !e || !e.status; }
 
@@ -110,6 +112,7 @@
       ui.nameErr.textContent = c === 'name_taken' ? name + ' is already on the board. Add an initial, like ' + name + ' P.'
         : c === 'name_rejected' ? 'That name isn’t allowed. Please pick another one.'
         : isNetwork(e) ? 'Can’t reach the game server. Check the Wi-Fi and try again.'
+        : isBusy(e) ? 'The game is busy right now. Please try again in a moment.'
         : c === 'no_questions' ? 'No questions are loaded on the server yet. Ask the booth staff.'
         : 'Something went wrong (' + c + '). Try again.';
       ui.nameErr.hidden = false;
@@ -152,7 +155,8 @@
     var total = 30000;
     var tick = function () {
       var left = game.question.deadline - api.serverNow();
-      var secs = Math.max(0, Math.ceil(left / 1000));
+      // Never more than 30: the clock offset is measured to within ~0.5 s, so a new question may read 30.4 s.
+      var secs = Math.max(0, Math.min(30, Math.ceil(left / 1000)));
       ui.timerText.textContent = secs;
       ui.timerFg.style.strokeDashoffset = (CIRC * (1 - Math.max(0, Math.min(1, left / total)))).toFixed(1);
       ui.timer.classList.toggle('warn', left <= 10000 && left > 5000);
@@ -393,6 +397,7 @@
       if (c === 'stale_question') { if (st) { game.state = st; scene.place(st); updateHud(st, false); } loadQuestion(false); return; }
       if (c === 'no_questions') { msg('No more questions available right now. Ask the booth staff!'); return; }
       if (isNetwork(e)) { msg('Can’t reach the server. Retrying…'); setTimeout(retry, 2000); return; }
+      if (isBusy(e)) { msg('Busy, retrying…'); setTimeout(retry, 3000); return; }
       msg('Something went wrong (' + c + '). Retrying…'); setTimeout(retry, 2500);
     };
   }
@@ -412,8 +417,12 @@
         showResultStatic(res.lastResult);
       } else loadQuestion(false);
     }).catch(function (e) {
-      if (isNetwork(e)) { showName('Can’t reach the game server. Check the Wi-Fi.'); return; }
-      localStorage.removeItem(LS_GAME); showName();
+      // Only a missing game drops the save; anything else (network, 429/503, 5xx) keeps it and retries.
+      if (code(e) === 'game_not_found') { localStorage.removeItem(LS_GAME); showName(); return; }
+      showName(isNetwork(e) ? 'Can’t reach the game server. Retrying…' : 'Busy, retrying…');
+      setTimeout(function () {
+        if (!game.id && !ui.sName.hidden && localStorage.getItem(LS_GAME) === id) boot();
+      }, 3000);
     });
   }
 

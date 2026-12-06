@@ -178,9 +178,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=11` for `mock.js`/`api.js`/`app.js`, `v=10` for the rest (tv files have their own `?v=`:
-   tv.css v=3, tv.js v=5).
-
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=16` (tv files have their own `?v=`:
+   tv.css v=5, tv.js v=8, qrcode.js v=2). Never reuse a number across branches: cached forever.
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
@@ -244,4 +243,12 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - **↻ restart** button in the HUD (`#restart-go`): asks for confirmation, then `POST …/abandon` and creates a new game
   with the same name (`newGame()` in `app.js`, shared with the name form). Late responses from the old game are ignored
   (`game.id`/`game.question` checks, `game.epoch`). Disabled once the run has ended. The mock (`?mock=1`) supports both.
-- Asset version bumped to `?v=14` (after merging main incl. win at 23). Needs a check on a real phone (button sizes, the confirm dialog).
+- Asset version bumped to `?v=14` (after merging main incl. win at 23; now v=16 after #14). Needs a check on a real phone (button sizes, the confirm dialog).
+
+## Change 2026-12-06: rate limits and the countdown after a reload (branch worker/handle-rate-limits, PR #14)
+- **429/503:** `api.js` waits `Retry-After` (default 2 s, max 10 s) and retries up to 3 times, with a
+  "Busy, retrying…" toast. On resume (`boot()`), only `404 game_not_found` drops the saved game; network
+  errors, 429/503 and 5xx keep it and retry after 3 s.
+- **Countdown after a reload (host's bug):** the helper's HTTP `Date`-header clock estimate was dropped when merging
+  main: main (#24–#26) now syncs the offset from `serverNow` on every deadline response, which fixes the same bug
+  exactly. The display cap at 30 s in `app.js` stays.
