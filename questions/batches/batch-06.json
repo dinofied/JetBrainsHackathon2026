@@ -815,7 +815,7 @@
         { "text": "Brave Search", "aliases": ["brave"], "rarity": 3 },
         { "text": "Startpage", "aliases": ["start page"], "rarity": 3 },
         { "text": "Perplexity", "aliases": ["perplexity ai"], "rarity": 3 },
-        { "text": "Ask.com", "aliases": ["ask jeeves", "ask"], "rarity": 3 },
+        { "text": "Ask.com", "aliases": ["ask jeeves", "ask", "jeeves"], "rarity": 3 },
         { "text": "AOL Search", "aliases": ["aol"], "rarity": 3 },
         { "text": "Qwant", "aliases": [], "rarity": 3 },
         { "text": "ChatGPT Search", "aliases": ["chatgpt", "searchgpt"], "rarity": 3 },
@@ -885,7 +885,18 @@
         { "text": "Entireweb", "aliases": [], "rarity": 6 },
         { "text": "Dmoz", "aliases": ["open directory project", "odp"], "rarity": 6 },
         { "text": "Coc Coc", "aliases": [], "rarity": 6 },
-        { "text": "Petal Search", "aliases": ["petal"], "rarity": 6 }
+        { "text": "Petal Search", "aliases": ["petal"], "rarity": 6 },
+        { "text": "Google Images", "aliases": [], "rarity": 3 },
+        { "text": "Google Lens", "aliases": [], "rarity": 3 },
+        { "text": "TinEye", "aliases": [], "rarity": 4 },
+        { "text": "YouTube", "aliases": [], "rarity": 3 },
+        { "text": "Bing Images", "aliases": [], "rarity": 4 },
+        { "text": "Rambler", "aliases": [], "rarity": 5 },
+        { "text": "Mail.ru", "aliases": [], "rarity": 5 },
+        { "text": "Goo", "aliases": [], "rarity": 6 },
+        { "text": "Openverse", "aliases": [], "rarity": 6 },
+        { "text": "Copilot Search", "aliases": ["bing copilot"], "rarity": 4 },
+        { "text": "Google AI Mode", "aliases": ["ai overviews"], "rarity": 4 }
       ],
       "reviewed": true
     },

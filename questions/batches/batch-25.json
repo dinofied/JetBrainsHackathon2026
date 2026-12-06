@@ -569,7 +569,7 @@
         { "text": "Weekend", "aliases": [], "rarity": 2 },
         { "text": "Leap year", "aliases": [], "rarity": 2 },
         { "text": "Quarter", "aliases": ["quarter of an hour", "quarter year"], "rarity": 2 },
-        { "text": "Semester", "aliases": ["term"], "rarity": 2 },
+        { "text": "Semester", "aliases": ["term", "school term"], "rarity": 2 },
         { "text": "Season", "aliases": ["seasons"], "rarity": 2 },
         { "text": "Moment", "aliases": [], "rarity": 2 },
         { "text": "Instant", "aliases": [], "rarity": 2 },
@@ -629,7 +629,17 @@
         { "text": "Blue moon", "aliases": [], "rarity": 4 },
         { "text": "Nanocentury", "aliases": [], "rarity": 4 },
         { "text": "Microcentury", "aliases": [], "rarity": 4 },
-        { "text": "Beat", "aliases": ["swatch internet time"], "rarity": 4 }
+        { "text": "Beat", "aliases": ["swatch internet time"], "rarity": 4 },
+        { "text": "Trimester", "aliases": [], "rarity": 4 },
+        { "text": "Weekday", "aliases": ["business day", "working day"], "rarity": 4 },
+        { "text": "Leap day", "aliases": [], "rarity": 4 },
+        { "text": "School year", "aliases": ["academic year"], "rarity": 4 },
+        { "text": "Fiscal year", "aliases": ["financial year"], "rarity": 5 },
+        { "text": "Sennight", "aliases": [], "rarity": 6 },
+        { "text": "Kilosecond", "aliases": ["megasecond", "gigasecond"], "rarity": 6 },
+        { "text": "Sidereal month", "aliases": [], "rarity": 6 },
+        { "text": "Tropical year", "aliases": ["solar year"], "rarity": 5 },
+        { "text": "Calendar year", "aliases": ["annum"], "rarity": 3 }
       ],
       "reviewed": true
     },
@@ -858,7 +868,7 @@
       "text": "Name a food or drink that is also a tech name (like Java or Cookie).",
       "category": "general",
       "answers": [
-        { "text": "Java", "aliases": ["coffee"], "rarity": 1 },
+        { "text": "Java", "aliases": ["coffee", "coffeescript"], "rarity": 1 },
         { "text": "Cookie", "aliases": ["cookies"], "rarity": 1 },
         { "text": "Apple", "aliases": [], "rarity": 1 },
         { "text": "Raspberry Pi", "aliases": ["raspberry"], "rarity": 1 },
@@ -935,7 +945,20 @@
         { "text": "Juice", "aliases": ["juice jacking"], "rarity": 5 },
         { "text": "Soup", "aliases": ["beautiful soup", "beautifulsoup"], "rarity": 5 },
         { "text": "Curry", "aliases": ["currying"], "rarity": 5 },
-        { "text": "Cereal", "aliases": ["serial"], "rarity": 5 }
+        { "text": "Cereal", "aliases": ["serial"], "rarity": 5 },
+        { "text": "Bun", "aliases": ["bun.js"], "rarity": 3 },
+        { "text": "Espresso", "aliases": [], "rarity": 4 },
+        { "text": "Chai", "aliases": ["chai.js"], "rarity": 4 },
+        { "text": "Jasmine", "aliases": [], "rarity": 4 },
+        { "text": "Gherkin", "aliases": [], "rarity": 4 },
+        { "text": "Cracker", "aliases": ["crackers", "password cracker"], "rarity": 3 },
+        { "text": "Truffle", "aliases": [], "rarity": 5 },
+        { "text": "Ganache", "aliases": [], "rarity": 6 },
+        { "text": "Cappuccino", "aliases": [], "rarity": 5 },
+        { "text": "Pancake", "aliases": ["pancakeswap"], "rarity": 5 },
+        { "text": "Sugar", "aliases": [], "rarity": 5 },
+        { "text": "Biscuit", "aliases": [], "rarity": 4 },
+        { "text": "Cookie jar", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     }
