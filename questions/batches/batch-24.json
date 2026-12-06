@@ -1577,7 +1577,7 @@
         { "text": "Hot plate", "aliases": [], "rarity": 2 },
         { "text": "Tripod", "aliases": [], "rarity": 2 },
         { "text": "Wire gauze", "aliases": [], "rarity": 2 },
-        { "text": "Clamp", "aliases": ["clamp stand", "retort stand", "ring stand"], "rarity": 2 },
+        { "text": "Clamp", "aliases": ["clamp stand", "retort stand", "ring stand", "lab stand"], "rarity": 2 },
         { "text": "Crucible", "aliases": [], "rarity": 2 },
         { "text": "Mortar and pestle", "aliases": ["mortar", "pestle"], "rarity": 2 },
         { "text": "Watch glass", "aliases": [], "rarity": 2 },
@@ -1697,7 +1697,15 @@
         { "text": "Resistor", "aliases": [], "rarity": 5 },
         { "text": "Breadboard", "aliases": [], "rarity": 5 },
         { "text": "Soldering iron", "aliases": [], "rarity": 5 },
-        { "text": "Function generator", "aliases": ["signal generator"], "rarity": 5 }
+        { "text": "Function generator", "aliases": ["signal generator"], "rarity": 5 },
+        { "text": "Bottle", "aliases": [], "rarity": 4 },
+        { "text": "Fridge", "aliases": [], "rarity": 4 },
+        { "text": "Face mask", "aliases": ["mask"], "rarity": 4 },
+        { "text": "Calculator", "aliases": [], "rarity": 4 },
+        { "text": "Light bulb", "aliases": [], "rarity": 5 },
+        { "text": "Wires", "aliases": [], "rarity": 4 },
+        { "text": "Circuit board", "aliases": [], "rarity": 4 },
+        { "text": "Telescope mirror", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     }

@@ -416,7 +416,13 @@
         { "text": "PostScript", "aliases": [], "rarity": 6 },
         { "text": "Ladder Logic", "aliases": ["plc"], "rarity": 6 },
         { "text": "Visual FoxPro", "aliases": ["foxpro"], "rarity": 6 },
-        { "text": "ColdFusion", "aliases": ["cfml"], "rarity": 6 }
+        { "text": "ColdFusion", "aliases": ["cfml"], "rarity": 6 },
+        { "text": "HTML", "aliases": [], "rarity": 2 },
+        { "text": "CSS", "aliases": [], "rarity": 2 },
+        { "text": "Java EE", "aliases": [], "rarity": 6 },
+        { "text": "Kotlin/JS", "aliases": [], "rarity": 6 },
+        { "text": "Bend", "aliases": [], "rarity": 6 },
+        { "text": "Rexx", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

@@ -625,7 +625,19 @@
         { "text": "Compactness theorem", "aliases": [], "rarity": 6 },
         { "text": "Completeness theorem", "aliases": [], "rarity": 6 },
         { "text": "Tarski\u0027s undefinability theorem", "aliases": [], "rarity": 6 },
-        { "text": "Four exponentials conjecture", "aliases": [], "rarity": 6 }
+        { "text": "Four exponentials conjecture", "aliases": [], "rarity": 6 },
+        { "text": "Order of operations", "aliases": ["pemdas", "bodmas", "bidmas"], "rarity": 2 },
+        { "text": "Commutative property", "aliases": ["commutative law"], "rarity": 3 },
+        { "text": "Associative property", "aliases": ["associative law"], "rarity": 3 },
+        { "text": "Distributive property", "aliases": ["distributive law"], "rarity": 3 },
+        { "text": "Pythagoras", "aliases": [], "rarity": 1 },
+        { "text": "Zeno\u0027s paradoxes", "aliases": [], "rarity": 4 },
+        { "text": "Infinite monkey theorem", "aliases": [], "rarity": 4 },
+        { "text": "De Morgan\u0027s laws", "aliases": [], "rarity": 4 },
+        { "text": "Benford\u0027s law", "aliases": [], "rarity": 5 },
+        { "text": "Euler\u0027s characteristic", "aliases": ["euler characteristic"], "rarity": 5 },
+        { "text": "Angle sum of a triangle", "aliases": ["triangle angles add to 180"], "rarity": 3 },
+        { "text": "Menelaus\u0027s theorem", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

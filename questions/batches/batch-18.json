@@ -681,7 +681,20 @@
         { "text": "Multimodal", "aliases": [], "rarity": 5 },
         { "text": "Inference time compute", "aliases": ["test-time compute"], "rarity": 5 },
         { "text": "Speculative decoding", "aliases": [], "rarity": 5 },
-        { "text": "Swarm intelligence", "aliases": [], "rarity": 5 }
+        { "text": "Swarm intelligence", "aliases": [], "rarity": 5 },
+        { "text": "Artificial intelligence", "aliases": ["ai"], "rarity": 1 },
+        { "text": "Data", "aliases": ["big data"], "rarity": 2 },
+        { "text": "Robot", "aliases": ["robotics"], "rarity": 3 },
+        { "text": "Automation", "aliases": [], "rarity": 3 },
+        { "text": "Image recognition", "aliases": [], "rarity": 3 },
+        { "text": "Speech recognition", "aliases": ["voice recognition"], "rarity": 3 },
+        { "text": "Face recognition", "aliases": ["facial recognition"], "rarity": 3 },
+        { "text": "Deepfake", "aliases": [], "rarity": 3 },
+        { "text": "Bias in AI", "aliases": [], "rarity": 4 },
+        { "text": "Vibe coding", "aliases": [], "rarity": 3 },
+        { "text": "Open-weight model", "aliases": ["open source model"], "rarity": 5 },
+        { "text": "Superintelligence", "aliases": [], "rarity": 4 },
+        { "text": "Turing machine", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
