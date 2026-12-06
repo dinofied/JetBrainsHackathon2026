@@ -5,7 +5,7 @@
   'use strict';
 
   var api = window.EdgeApi;
-  var GOAL = 30, MIN = -5, NERVOUS_GAP = 4;
+  var GOAL = 23, MIN = -5, NERVOUS_GAP = 4;
   var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name', LS_PLAYER = 'edgecase.playerId';
   var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
@@ -22,6 +22,7 @@
     timer: $('timer'), timerFg: $('timer-fg'), timerText: $('timer-text'),
     result: $('result'), rVerdict: $('r-verdict'), rAnswer: $('r-answer'), rRarity: $('r-rarity'), rPips: $('r-pips'),
     rRarityLabel: $('r-rarity-label'), rKodee: $('r-kodee'), rBug: $('r-bug'), nextGo: $('next-go'),
+    rBonus: $('r-bonus'), rFact: $('r-fact'), rFactText: $('r-fact-text'),
     panelMsg: $('panel-msg'),
     endImg: $('end-img'), endTitle: $('end-title'), endText: $('end-text'), endRank: $('end-rank'), againGo: $('again-go'), confetti: $('confetti'),
     toast: $('toast')
@@ -194,14 +195,21 @@
   function tryAgain(q, answer, res) {
     game.answering = false;
     if (game.question !== q) return;
+    var reopened = false;
+    if (res.deadline > q.deadline) {
+      // The server restarted mid-turn and gave this turn a new deadline: switch to it and keep the turn open
+      // (instead of re-sending the timeout every 250 ms until the new deadline passes).
+      q.deadline = res.deadline;
+      if (game.timedOut) { game.timedOut = false; reopened = true; ui.aInput.disabled = false; startTimer(); }
+    }
     if (game.timedOut || api.serverNow() >= q.deadline) {
       // The countdown ended while this answer was being judged: ask the server for the timeout result.
       game.timedOut = true;
       setTimeout(function () { if (game.question === q) submit(); }, 250);
       return;
     }
-    ui.aFeedback.textContent = res.verdict === 'rejected'
-      ? 'That answer doesn’t count. Try again!'
+    ui.aFeedback.textContent = reopened && !answer ? 'Back online. You have a few more seconds!'
+      : res.verdict === 'rejected' ? 'That answer doesn’t count. Try again!'
       : '“' + answer + '” is wrong. Try again!';
     ui.aFeedback.hidden = false;
     if (ui.aInput.value.trim() === answer) ui.aInput.value = '';
@@ -226,6 +234,7 @@
     ui.rRarityLabel.textContent = RARITY[r] || '';
     ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
     ui.rKodee.textContent = '+' + res.playerMoved;
+    showExtras(res);
     ui.rBug.textContent = '+' + res.bugMoved;
     ui.nextGo.disabled = true;
     ui.nextGo.textContent = 'Next question';
@@ -274,7 +283,7 @@
     ui.endTitle.textContent = won ? 'You made it!' : 'Eaten by the bug!';
     ui.endText.textContent = won
       ? 'Kodee reached the lighthouse in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Nice edge cases!'
-      : 'Kodee got to step ' + state.player + ' of 30 in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
+      : 'Kodee got to step ' + state.player + ' of ' + GOAL + ' in ' + state.turn + ' question' + (state.turn === 1 ? '' : 's') + '. Rarer answers = bigger leaps.';
     showRank(game.id);
     show(ui.sEnd);
     gsap.fromTo('.end-card > *', { y: 40, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.08, duration: 0.45, ease: 'back.out(1.8)' });
@@ -355,6 +364,13 @@
     });
   }
 
+  // JetBrains answers move one extra step; every finished turn may carry a JetBrains fun fact for its question.
+  function showExtras(res) {
+    ui.rBonus.hidden = !(res.verdict === 'correct' && res.jetbrainsBonus > 0);
+    ui.rFactText.textContent = res.funFact || '';
+    ui.rFact.hidden = !res.funFact;
+  }
+
   function showResultStatic(res) {
     ui.rVerdict.textContent = VERDICT[res.verdict] || res.verdict;
     ui.rVerdict.className = 'r-verdict ' + res.verdict;
@@ -364,6 +380,7 @@
     for (var i = 0; i < ui.rPips.children.length; i++) ui.rPips.children[i].style.background = i < r ? RARITY_COLOR[r] : '';
     ui.rRarityLabel.textContent = RARITY[r] || ''; ui.rRarityLabel.style.color = RARITY_COLOR[r] || '';
     ui.rKodee.textContent = '+' + res.playerMoved; ui.rBug.textContent = '+' + res.bugMoved;
+    showExtras(res);
     ui.nextGo.disabled = false;
     panel('result');
   }

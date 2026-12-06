@@ -35,7 +35,24 @@ to force it globally, set `var LIMBS = false;` in `js/scene.js` and bump `?v=`.
 - qrcode-generator 2.0.4: MIT, (c) Kazuhiko Arase (header in `vendor/qrcode.js`).
 - Bug, Kotlin Island world, UI: original work for this project.
 
-## Current directive (2026-12-05): round 2
+## Timer fix (2026-12-06, branch `worker/timer-sync`)
+"Brief: Worker, timer fix" in `COORDINATION.md` (contract: "Server clock", PR #24; server side: `architect/timer-sync`).
+- **Bug 1, refresh showed extra time:** the clock offset was only guessed from a fresh question ("it has ~30 s"), and
+  a refresh reset it to 0. A phone 30 s behind the server showed 51 s after a refresh (reproduced with the old code).
+  Now `js/api.js` sets `offset = serverNow - midpoint(send, receive)` on **every** response with `serverNow` (top level,
+  or in `question` for `GET /api/game/:id`). The old 30 s guess runs only if no response ever had `serverNow` (older server).
+- **Bug 2, server restart mid-turn:** the phone sat at 0 and re-POSTed every 250 ms. Now `tryAgain` adopts a later
+  `res.deadline`; if the countdown had already ended it clears `timedOut`, re-enables the input, restarts the
+  countdown and says "Back online. You have a few more seconds!" (only when nothing was typed). The ring still uses 30 s.
+- `js/mock.js`: `serverNow` on question, game question and retry; `?skew=30` runs the mock's clock 30 s ahead of the
+  phone; `EdgeMock.restart()` in the console applies the restart rule (passed deadline → now + 10 s); latency is now
+  split before/after the reply like a real round trip. Phone scripts bumped to `?v=11` (`mock.js`, `api.js`, `app.js`).
+- **Tested** (headless Chrome over CDP, `Date.now` faked): mock with `?skew=30` and the Architect's server (5f4c7ac +
+  8cefdb9, scratch `DATA_DIR`, free port, stopped afterwards) with the phone 30 s behind and 30 s ahead: 24 s left →
+  refresh → 21 s. Server stopped at ~21 s, restarted 3 s after the deadline: one answer POST after it came back, the
+  countdown showed 8 s and continued, a wrong answer got "try again", and the turn ended as a timeout at the new deadline.
+
+## Round 2 (2026-12-05, merged in PR #10)
 Implement "Brief: Worker, round 2" in `COORDINATION.md` (contract: "Leaderboard, saved games and join URL").
 The server ships **without Mellum** (fallback judge); no frontend impact.
 
@@ -113,7 +130,7 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `index.html` — all screens (name, game HUD + minimap + scene + question/result panel, end screen). No build step.
 - `css/style.css` — phone-first portrait, flat bold style, 60px touch targets, `100dvh`, safe-area insets.
 - `js/api.js` — client for the HTTP API. Real server by default (same origin); `?mock=1` = mock; `file://` = mock;
-  `?api=http://host:port` = other origin. Server-clock offset estimate from the first deadline of each fresh question.
+  `?api=http://host:port` = other origin. Server-clock offset from `serverNow` on every response that has it (fallback: the ~30 s guess on a fresh question).
 - `js/mock.js` — in-browser mock of the contract **incl. the clarifications** (turn = completed turns, 0 at start;
   matched/rarity null/0 unless correct; bug doesn't move on winning turn; `{error: code}` errors; GET /game returns
   name, lastResult, question). Games persist in localStorage so reload/reconnect can be tested. Typing "badword"
@@ -143,16 +160,16 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - (Round 1; round 2 below supersedes the QR source.) QR encodes `location.origin + "/"`, or `?url=…` override.
   Never hard-coded. Booth: open `/tv` on the TV (`start-booth.cmd` does this), then go fullscreen with the corner
   button, F, or a double-click.
-- Landscape, vh-based sizing: big EDGE CASE logo, yellow tagline "Scan to play. Outrun the bug to step 30!",
+- Landscape, vh-based sizing: big EDGE CASE logo, yellow tagline "Scan to play. Outrun the bug to step 23!",
   3 steps, white QR card on the right. Background = the same Scene (`new Scene(host, { minVw: 1400 })` so the
   characters stay in the clear lower band) running an endless demo chase: Kodee leaps, bug crawls, nervous
-  state when close, celebrate + reset at step 26. Never catches him. Page self-reloads every 30 min.
+  state when close, celebrate + reset at GOAL - 4 (step 19). Never catches him. Page self-reloads every 30 min.
 - Round 2 replaced the static version: see "Round 2 status" above.
 - `Scene(host, opts)`: new `opts.minVw` (default 620 for phones).
 
 ### In progress / next steps
-0. Round 2: branch pushed, waiting for Coordinator review. After review: export the session log if asked
-   (`logs/` is the Coordinator's folder). Backlog: highlight animation for a new top-10 entry.
+0. Timer fix: PR open, waiting for review (depends on #24 and the Architect's `architect/timer-sync`).
+   Backlog: highlight animation for a new top-10 entry.
 1. (done) Win path.
 2. Real phone: the user confirmed the app works on their phone. Detailed feedback, if any, comes via the
    Coordinator; fix only what it requires.
@@ -161,9 +178,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 4. Consider a production `dist/` copy (server prefers `/web/dist/index.html` if present). Not needed: no build step,
    `/web/index.html` is served directly.
 5. **Bump `?v=N`** on asset URLs in `index.html` on every JS/CSS change: the server now serves `?v=` URLs as
-   1-year immutable (index.html itself is no-cache + ETag). Currently `v=11` (tv files have their own `?v=`:
-   tv.css v=4, tv.js v=6, qrcode.js v=2).
-
+   1-year immutable (index.html itself is no-cache + ETag). Currently `v=15` (tv files have their own `?v=`:
+   tv.css v=5, tv.js v=8, qrcode.js v=2). Never reuse a number across branches: cached forever.
 ## How to run / test
 - With the real server: `cd server && npm start` (or `JUDGE=fallback npm start`), open `http://localhost:8080/`.
   Phone on booth Wi-Fi: `http://<LAN-IP>:8080/`.
@@ -194,10 +210,10 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - **Bug:** original art (red shelled beetle with glitch pixels, mandibles, antennae), tripod-gait leg animation,
   mandible snapping idle, lunge+chomp on eat. Tiles the bug crawled over turn "corrupted" pink.
 - **World: Kotlin Island at dusk** (the island the language is named after, Gulf of Finland). Flat stepped sky bands
-  (no gradients), sun, distant sea forts and ships (parallax 0.3x). Track = numbered harbour promenade tiles -5…30.
+  (no gradients), sun, distant sea forts and ships (parallax 0.3x). Track = numbered harbour promenade tiles -5…23 (goal step, was 30).
   Landmarks: -5 Bug Burrow (0xDEAD crater) + warning sign, 0 START gate, 2–4 harbour houses, 5 cannon battery,
   10 harbour crane + containers, 15 domed naval cathedral (halfway), 20 Anchor Square monument, 22–28 promenade lamps,
-  30 lighthouse + FINISH flag. Signposts at 10/15/20/25.
+  23 lighthouse + FINISH flag (both follow GOAL). Signposts at 10/15/20, lamps at 21–22.
 - Camera frames both Kodee and the bug when they fit, else follows Kodee; minimap above the scene always shows both.
 - No framework; classic scripts (work from file:// too). Total JS ≈ 120 KB unminified incl. GSAP.
 
@@ -216,17 +232,15 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
   5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
 
+## Change 2026-12-05: win at step 23 instead of 30 (from thinker/easy-questions, user's request; needs Worker approval)
+- `GOAL = 23` in `scene.js`, `app.js`, `mock.js`. Track, lighthouse, FINISH flag, bollards and scenery follow GOAL;
+  signpost 25 removed, promenade lamps moved to 21–22. Texts in `index.html`, `tv/index.html` and the end screen say 23.
+  TV demo celebrates at GOAL - 4.
+
 ## Change 2026-12-06: rate limits and the countdown after a reload (branch worker/handle-rate-limits, PR #14)
 - **429/503:** `api.js` waits `Retry-After` (default 2 s, max 10 s) and retries up to 3 times, with a
   "Busy, retrying…" toast. On resume (`boot()`), only `404 game_not_found` drops the saved game; network
   errors, 429/503 and 5xx keep it and retry after 3 s.
-- **Countdown after a reload (host's bug):** the deadline was always the server's, but the clock offset was a guess.
-  A "fresh" question was assumed to have ~30 s left, and after a reload the offset reset to 0 (the raw phone clock).
-  A phone 25 s behind the server showed ~50 s (a full ring) after a reload. Now `api.js` measures the offset from the
-  HTTP `Date` header of every response (bounds `[D - t1, D + 1000 - t0]`, intersected over responses). The 30 s guess
-  is only a fallback when there is no `Date` header (cross-origin `?api=`). The displayed seconds are capped at 30.
-  Reload path: `boot()` → `GET /api/game/:id` → `showQuestion(res.question)` → the timer counts down
-  `deadline - api.serverNow()`. If that is already ≤ 0, `timeUp()` POSTs the typed (possibly empty) answer and gets `timeout`.
-- Verified against a local server: the deadline is unchanged across GETs 5 s apart. Loading the real `api.js` in a VM
-  with a skewed `Date.now` (0, -25 s, +40 s) gives about 25 s left after a 5 s "reload" (the old code gave 50 s at -25 s).
-  An empty POST just after the deadline returns `timeout`.
+- **Countdown after a reload (host's bug):** the helper's HTTP `Date`-header clock estimate was dropped when merging
+  main: main (#24–#26) now syncs the offset from `serverNow` on every deadline response, which fixes the same bug
+  exactly. The display cap at 30 s in `app.js` stays.

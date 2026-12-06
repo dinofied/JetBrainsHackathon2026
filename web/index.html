@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#170F3D">
   <title>Edge Case</title>
   <link rel="icon" href="assets/kodee/kodee-regular.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 <body>
 <div id="app">
@@ -26,7 +26,7 @@
       <ul class="rules">
         <li><b>30&nbsp;s</b> per question. Many answers are right.</li>
         <li>Rarer answer → more steps: <b>1</b> for common, up to <b>6</b> for rare.</li>
-        <li>Reach step <b>30</b> before the bug catches you.</li>
+        <li>Reach step <b>23</b> before the bug catches you.</li>
       </ul>
     </form>
   </section>
@@ -42,7 +42,7 @@
       <div class="mm-track"><div class="mm-danger" id="mm-danger"></div></div>
       <div class="mm-dot mm-bug" id="mm-bug"></div>
       <div class="mm-dot mm-kodee" id="mm-kodee"></div>
-      <div class="mm-goal">30</div>
+      <div class="mm-goal">23</div>
     </div>
     <div class="scene" id="scene"></div>
 
@@ -71,10 +71,12 @@
           <div class="pips" id="r-pips"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <span id="r-rarity-label">Design Pattern</span>
         </div>
+        <div class="r-bonus" id="r-bonus" hidden>+1 JetBrains bonus</div>
         <div class="r-moves">
           <div class="r-move r-move-kodee"><b id="r-kodee">+0</b><span>Kodee</span></div>
           <div class="r-move r-move-bug"><b id="r-bug">+0</b><span>Bug</span></div>
         </div>
+        <p class="r-fact" id="r-fact" hidden><b>JetBrains fun fact</b><span id="r-fact-text"></span></p>
         <button id="next-go" class="btn btn-primary" type="button" disabled>Next question</button>
       </div>
 
@@ -97,10 +99,10 @@
   <div id="toast" class="toast" role="status" hidden></div>
 </div>
 
-<script src="vendor/gsap.min.js?v=11"></script>
-<script src="js/mock.js?v=11"></script>
-<script src="js/api.js?v=11"></script>
-<script src="js/scene.js?v=11"></script>
-<script src="js/app.js?v=11"></script>
+<script src="vendor/gsap.min.js?v=15"></script>
+<script src="js/mock.js?v=15"></script>
+<script src="js/api.js?v=15"></script>
+<script src="js/scene.js?v=15"></script>
+<script src="js/app.js?v=15"></script>
 </body>
 </html>
