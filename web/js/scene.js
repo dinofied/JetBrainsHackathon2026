@@ -18,6 +18,7 @@
   var GROUND = 334;       // y of the running surface
   var STEP = 80;          // view units per step
   var MIN_STEP = -5, GOAL = 23;
+  var BUG_REACH = 72;     // how far behind Kodee the bug stops before the bite
   var X0 = 150;           // x of step MIN_STEP
   var WORLD_W = X0 + (GOAL - MIN_STEP) * STEP + 360;
   var KODEE_H = 104;      // drawn height of Kodee (rig is 150 units, feet at y=139)
@@ -41,7 +42,7 @@
     path: '#FFE9C2', path2: '#F6D9A6', pathEdge: '#D9B27A', corrupt: '#FF3D6E', corrupt2: '#C8215A',
     purple: '#7F52FF', pink: '#FE2857', orange: '#FF8A1F', yellow: '#FFC93C', white: '#FFFFFF', ink: '#120B2E',
     cream: '#F7EEDC', gold: '#FFC23D', gold2: '#E89A10', teal: '#18C6B5', blue: '#2F7BFF',
-    bug: '#2A0F3F', bugShell: '#E6264B', bugShell2: '#B3123A', bugSpot: '#2A0F3F', bugGlow: '#B7FF3C'
+    bug: '#2A0F3F', bugShell: '#E6264B', bugShell2: '#B3123A', bugSpot: '#2A0F3F', bugGlow: '#B7FF3C', bugShine: '#FF6A86'
   };
 
   // Deterministic pseudo-random so the island looks the same on every phone.
@@ -69,40 +70,39 @@
     '</g>';
 
   // ---------- Bug (original art for this game) ----------
-  // Local coords: ground at y=0, mandible tips at x=0, body extends to -x. Faces right.
+  // Local coords: ground at y=0, CENTRED on x=0 (like Kodee), so the bug stands on the tile of its step.
+  // Faces right. One dome shell + one round head: a clear silhouette at phone size.
+  // Animated parts keep their classes: b-body, b-head, b-mandU/D, b-antL/R, b-leg (first path starts at the hip), b-pupil.
   function bugSVG() {
-    var legs = '';
-    var legX = [-120, -88, -56];
-    for (var i = 0; i < 3; i++) {
-      legs += '<g class="b-leg b-legB' + i + '"><path d="M' + legX[i] + ',-46 l-14,26 l-10,20" fill="none" stroke="' + C.ink + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>';
-    }
-    var legsF = '';
+    var legX = [-38, -10, 18], legs = '', legsF = '', i;
     for (i = 0; i < 3; i++) {
-      legsF += '<g class="b-leg b-legF' + i + '"><path d="M' + (legX[i] + 8) + ',-44 l16,24 l6,20" fill="none" stroke="' + C.bug + '" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      legs += '<g class="b-leg b-legB' + i + '"><path d="M' + legX[i] + ',-30 l-12,18 l-6,12" fill="none" stroke="' + C.ink + '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>';
+      legsF += '<g class="b-leg b-legF' + i + '"><path d="M' + (legX[i] + 6) + ',-28 l12,16 l4,12" fill="none" stroke="' + C.bug + '" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></g>';
     }
     return '' +
-      '<ellipse cx="-80" cy="2" rx="78" ry="9" fill="' + C.ink + '" opacity="0.35"/>' +
+      '<ellipse cx="4" cy="2" rx="64" ry="7" fill="' + C.ink + '" opacity="0.35"/>' +
       legs +
       '<g class="b-body">' +
-        // abdomen + shell
-        '<path d="M-150,-52 C-150,-112 -40,-122 -30,-62 L-30,-44 C-60,-28 -130,-26 -150,-52z" fill="' + C.bug + '"/>' +
-        '<path d="M-146,-58 C-144,-108 -52,-114 -40,-66 C-70,-56 -112,-50 -146,-58z" fill="' + C.bugShell + '"/>' +
-        '<path d="M-96,-108 C-92,-84 -90,-70 -88,-56" stroke="' + C.bugShell2 + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
-        '<circle cx="-118" cy="-80" r="9" fill="' + C.bugSpot + '"/><circle cx="-70" cy="-90" r="8" fill="' + C.bugSpot + '"/>' +
-        '<circle cx="-62" cy="-66" r="6" fill="' + C.bugSpot + '"/><circle cx="-128" cy="-60" r="5" fill="' + C.bugSpot + '"/>' +
-        // glitch pixels on the shell: it is a software bug
-        '<rect x="-108" y="-100" width="8" height="8" fill="' + C.bugGlow + '"/><rect x="-100" y="-92" width="6" height="6" fill="' + C.bugGlow + '"/>' +
-        '<rect x="-84" y="-72" width="7" height="7" fill="' + C.bugGlow + '"/>' +
+        // dark underside, then the red dome shell
+        '<path d="M-64,-34 C-64,-98 30,-106 34,-40 L34,-26 C10,-14 -50,-14 -64,-34z" fill="' + C.bug + '"/>' +
+        '<path d="M-58,-40 C-56,-94 24,-100 28,-44 C0,-34 -36,-32 -58,-40z" fill="' + C.bugShell + '"/>' +
+        '<path d="M-44,-62 C-40,-80 -26,-88 -12,-89" stroke="' + C.bugShine + '" stroke-width="6" fill="none" stroke-linecap="round"/>' +
+        '<path d="M-14,-95 C-12,-74 -12,-56 -14,-37" stroke="' + C.bugShell2 + '" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+        '<circle cx="-36" cy="-58" r="8" fill="' + C.bugSpot + '"/><circle cx="8" cy="-74" r="7" fill="' + C.bugSpot + '"/>' +
+        '<circle cx="12" cy="-52" r="5" fill="' + C.bugSpot + '"/>' +
+        // glitch pixels: it is a software bug
+        '<rect x="-30" y="-84" width="7" height="7" fill="' + C.bugGlow + '"/><rect x="-23" y="-77" width="5" height="5" fill="' + C.bugGlow + '"/>' +
+        '<rect x="-4" y="-60" width="6" height="6" fill="' + C.bugGlow + '"/>' +
         // head
         '<g class="b-head">' +
-          '<g class="b-antL"><path d="M-30,-76 C-26,-104 -10,-112 2,-118" stroke="' + C.ink + '" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="2" cy="-118" r="6" fill="' + C.bugGlow + '"/></g>' +
-          '<g class="b-antR"><path d="M-40,-80 C-44,-106 -34,-120 -22,-128" stroke="' + C.ink + '" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-22" cy="-128" r="6" fill="' + C.bugGlow + '"/></g>' +
-          '<path d="M-48,-70 C-48,-96 -6,-98 -4,-66 C-4,-42 -48,-38 -48,-70z" fill="' + C.bug + '"/>' +
-          '<g class="b-mandU"><path d="M-10,-62 C4,-66 12,-58 10,-46 C6,-52 0,-54 -10,-54z" fill="' + C.ink + '"/></g>' +
-          '<g class="b-mandD"><path d="M-12,-46 C2,-44 10,-36 6,-26 C2,-34 -4,-38 -14,-38z" fill="' + C.ink + '"/></g>' +
-          '<circle cx="-30" cy="-72" r="11" fill="' + C.white + '"/><circle cx="-14" cy="-74" r="9" fill="' + C.white + '"/>' +
-          '<circle class="b-pupil" cx="-25" cy="-71" r="5" fill="' + C.ink + '"/><circle class="b-pupil" cx="-10" cy="-73" r="4.5" fill="' + C.ink + '"/>' +
-          '<path d="M-42,-86 L-20,-80" stroke="' + C.ink + '" stroke-width="5" stroke-linecap="round"/><path d="M-20,-88 L-4,-82" stroke="' + C.ink + '" stroke-width="4" stroke-linecap="round"/>' +
+          '<g class="b-antL"><path d="M44,-64 C50,-84 60,-92 70,-96" stroke="' + C.ink + '" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="70" cy="-96" r="6" fill="' + C.bugGlow + '"/></g>' +
+          '<g class="b-antR"><path d="M32,-68 C28,-88 36,-102 46,-108" stroke="' + C.ink + '" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="46" cy="-108" r="6" fill="' + C.bugGlow + '"/></g>' +
+          '<g class="b-mandU"><path d="M58,-50 C70,-54 78,-46 76,-35 C71,-41 65,-43 56,-43z" fill="' + C.ink + '"/></g>' +
+          '<g class="b-mandD"><path d="M56,-36 C68,-34 75,-26 71,-17 C67,-25 61,-28 53,-29z" fill="' + C.ink + '"/></g>' +
+          '<circle cx="42" cy="-46" r="25" fill="' + C.bug + '"/>' +
+          '<circle cx="38" cy="-53" r="10" fill="' + C.white + '"/><circle cx="55" cy="-54" r="8" fill="' + C.white + '"/>' +
+          '<circle class="b-pupil" cx="42" cy="-52" r="5" fill="' + C.ink + '"/><circle class="b-pupil" cx="58" cy="-53" r="4" fill="' + C.ink + '"/>' +
+          '<path d="M27,-68 L46,-62" stroke="' + C.ink + '" stroke-width="5" stroke-linecap="round"/><path d="M50,-67 L63,-62" stroke="' + C.ink + '" stroke-width="4" stroke-linecap="round"/>' +
         '</g>' +
       '</g>' +
       legsF;
@@ -425,10 +425,16 @@
     if (!this.moving) this.cam.x = this.camTarget();
   };
 
+  // x of the bug's centre on a step; if it has reached Kodee it waits just behind him (eat() lunges the rest).
+  Scene.prototype.bugX = function (step) {
+    var x = sx(Math.max(MIN_STEP, Math.min(step, GOAL)));
+    return step >= this.k.step ? Math.min(x, this.k.x - BUG_REACH) : x;
+  };
+
   Scene.prototype.camTarget = function () {
     // Keep Kodee ~60% across; pull back to show the bug when it's close.
     // Frame both Kodee and the bug when they fit; otherwise follow Kodee.
-    var left = this.b.x - 125, right = this.k.x + 85;
+    var left = this.b.x - 75, right = this.k.x + 85;
     var anchor = right - left <= this.vw ? (left + right) / 2 - this.vw / 2 : this.k.x - this.vw * 0.62;
     return Math.max(0, Math.min(WORLD_W - this.vw, anchor));
   };
@@ -451,13 +457,13 @@
     }
     e.face.setAttribute('transform', 'translate(' + k.look.toFixed(2) + ',0)');
 
-    e.bug.setAttribute('transform', 'translate(' + (b.x + b.lunge).toFixed(2) + ',' + (GROUND + 4) + ') scale(' + (0.95 * b.scale).toFixed(3) + ')');
+    e.bug.setAttribute('transform', 'translate(' + (b.x + b.lunge).toFixed(2) + ',' + (GROUND + 2) + ') scale(' + (0.9 * b.scale).toFixed(3) + ')');
     e.bugBody.setAttribute('transform', 'translate(0,' + b.bob.toFixed(2) + ')');
-    e.bugHead.setAttribute('transform', 'rotate(' + b.head.toFixed(2) + ' -30 -60)');
-    e.mandU.setAttribute('transform', 'rotate(' + (-b.mouth * 28).toFixed(2) + ' -10 -56)');
-    e.mandD.setAttribute('transform', 'rotate(' + (b.mouth * 28).toFixed(2) + ' -12 -42)');
-    e.antL.setAttribute('transform', 'rotate(' + (b.ant * 8).toFixed(2) + ' -30 -76)');
-    e.antR.setAttribute('transform', 'rotate(' + (-b.ant * 10).toFixed(2) + ' -40 -80)');
+    e.bugHead.setAttribute('transform', 'rotate(' + b.head.toFixed(2) + ' 28 -40)');
+    e.mandU.setAttribute('transform', 'rotate(' + (-b.mouth * 28).toFixed(2) + ' 58 -46)');
+    e.mandD.setAttribute('transform', 'rotate(' + (b.mouth * 28).toFixed(2) + ' 55 -32)');
+    e.antL.setAttribute('transform', 'rotate(' + (b.ant * 8).toFixed(2) + ' 44 -64)');
+    e.antR.setAttribute('transform', 'rotate(' + (-b.ant * 10).toFixed(2) + ' 32 -68)');
     // tripod gait: legs alternate by index parity
     for (var i = 0; i < e.bugLegs.length; i++) {
       var ph = b.legPhase + (i % 2 ? Math.PI : 0) + (i >= 3 ? Math.PI : 0);
@@ -526,7 +532,7 @@
   /** Snap to a state without animation (initial load / reconnect). */
   Scene.prototype.place = function (state) {
     this.k.step = state.player; this.k.x = sx(Math.min(state.player, GOAL));
-    this.b.step = state.bug; this.b.x = sx(Math.max(MIN_STEP, Math.min(state.bug, GOAL)));
+    this.b.step = state.bug; this.b.x = this.bugX(state.bug);
     gsap.killTweensOf([this.k, this.b, this.cam]);
     var k = this.k, b = this.b;
     k.visible = 1; k.scale = 1; k.squash = 1; k.flip = 1; k.look = 0; k.shake = 0; k.y = 0; k.lean = 0;
@@ -590,7 +596,7 @@
     tl.call(function () { self.bugIdle.pause(); })
       .to(b, { head: -6, mouth: 1, duration: 0.15 })
       .addLabel('crawl')
-      .to(b, { x: sx(Math.max(MIN_STEP, Math.min(to, GOAL))), duration: dur, ease: 'power2.inOut',
+      .to(b, { x: function () { return self.bugX(to); }, duration: dur, ease: 'power2.inOut',
         onUpdate: function () { self.cam.x += (self.camTarget() - self.cam.x) * 0.2; } }, 'crawl')
       .to(b, { legPhase: '+=' + (m * 3.2), duration: dur, ease: 'none' }, 'crawl')
       .to(b, { keyframes: { bob: [0, -6, 0, -6, 0] }, duration: dur, ease: 'none' }, 'crawl')
@@ -606,12 +612,12 @@
       .to(k, { flip: -1, look: -6, duration: 0.15 })
       .to(k, { shake: REDUCED ? 0 : 2.5, duration: 0.04, repeat: 9, yoyo: true })
       .to(b, { lunge: -30, mouth: 1, head: -10, duration: 0.25, ease: 'power2.in' })
-      .to(b, { lunge: 40, head: 8, duration: 0.18, ease: 'power3.out' })
+      .to(b, { lunge: BUG_REACH, head: 8, duration: 0.18, ease: 'power3.out' })
       .to(k, { squash: 0.3, y: 0, scale: 0.6, duration: 0.18, ease: 'power2.in' }, '<')
       .to(k, { visible: 0, duration: 0.08 })
       .to(b, { keyframes: { mouth: [0, 1, 0, 1, 0] }, duration: 0.6 })
       .to(b, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1 })
-      .to(b, { lunge: 0, duration: 0.3 });
+      .call(function () { b.x += b.lunge; b.lunge = 0; }); // stays on Kodee's tile
     return tl;
   };
 
