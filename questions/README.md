@@ -48,6 +48,10 @@ Calibration rules:
 - Ids or answers that are not in the current question set are skipped with a note in the build output, so the file
   works on branches that cut or add questions. Check the notes for typos after editing.
 
+## Live demo set (`demo/`)
+A fixed 7-question set and presenter script for a 4-minute live demo. See `demo/CHEATSHEET.md`.
+Rebuild with `node questions/demo/make-demo.js`, run with `questions\demo\run-demo.ps1 -Reset` (port 8081).
+
 ## Aliases
 - All lowercase. Include abbreviations, common alternative names, and common misspellings / typos
   (e.g. `"javascript"` → `"js"`, `"java script"`, `"javascipt"`).
