@@ -63,8 +63,10 @@
   function updateHud(state, questionOpen) {
     ui.hudTurn.textContent = state.turn + (questionOpen ? 1 : 0) || 1;
     var gap = state.player - state.bug;
+    if (ui.hudGap) { // step info now lives in the scene's step bubbles
     ui.hudGap.textContent = state.status === 'playing' ? 'Bug ' + gap + (gap === 1 ? ' step' : ' steps') + ' behind' : 'Step ' + state.player;
     ui.hudGap.classList.toggle('danger', state.status === 'playing' && gap <= NERVOUS_GAP);
+    }
     var pct = function (s) { return (Math.max(MIN, Math.min(GOAL, s)) - MIN) / (GOAL - MIN) * 100; };
     var track = 'calc((100% - 22px) * ';
     ui.mmKodee.style.left = track + pct(state.player) / 100 + ')';

@@ -108,6 +108,15 @@
       legsF;
   }
 
+  // ---------- step bubbles (speech-bubble tag above each character, arrow points down at it) ----------
+  // Anchor offsets from the character's ground point. Bug values depend on the bug drawing: adjust with it.
+  var KODEE_TAG_Y = -100, BUG_TAG_X = -72, BUG_TAG_Y = -140;
+  function stepTag(cls, fill, ink) {
+    return '<g class="' + cls + '"><g transform="scale(1.25)">' +
+      '<path d="M-28,-44 h56 a8,8 0 0 1 8,8 v20 a8,8 0 0 1 -8,8 h-18 l-10,12 l-10,-12 h-18 a8,8 0 0 1 -8,-8 v-20 a8,8 0 0 1 8,-8z" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<text x="0" y="-17" text-anchor="middle" font-size="24" font-weight="900" fill="' + ink + '" font-family="system-ui,-apple-system,Segoe UI,Roboto,sans-serif"></text></g></g>';
+  }
+
   // ---------- world art ----------
   function skySVG() {
     // Stepped bands (flat), not a gradient.
@@ -380,6 +389,7 @@
         '<g class="ground">' + groundSVG() + '</g>' +
         '<g class="bug">' + bugSVG() + '</g>' +
         '<g class="kodee"><g class="k-rig">' + KODEE_RIG + '</g></g>' +
+        stepTag('tag-bug', C.pink, C.white) + stepTag('tag-k', C.white, C.ink) +
       '</g>';
     host.appendChild(svg);
 
@@ -390,6 +400,7 @@
       sweat: q('.k-sweat'), drops: svg.querySelectorAll('.k-drop'),
       bug: q('.bug'), bugBody: q('.b-body'), bugHead: q('.b-head'), mandU: q('.b-mandU'), mandD: q('.b-mandD'),
       antL: q('.b-antL'), antR: q('.b-antR'), bugLegs: svg.querySelectorAll('.b-leg'), pupils: svg.querySelectorAll('.b-pupil'),
+      tagK: q(".tag-k"), tagB: q(".tag-bug"), tagKText: q(".tag-k text"), tagBText: q(".tag-bug text"),
       tiles: svg.querySelectorAll('.tile'), flag: q('.flag'), beam: q('.beam')
     };
 
@@ -442,6 +453,13 @@
     e.kodee.setAttribute('transform', 'translate(' + (k.x + k.shake).toFixed(2) + ',' + (GROUND + 2 + k.y).toFixed(2) + ') scale(' +
       (s * k.flip / Math.sqrt(k.squash)).toFixed(4) + ',' + (s * k.squash).toFixed(4) + ')');
     e.kodee.setAttribute('opacity', k.visible);
+    // Step bubbles follow the characters; the number counts as they pass each tile.
+    var kStep = Math.round((k.x - X0) / STEP + MIN_STEP), bStep = Math.max(MIN_STEP, Math.round((b.x - X0) / STEP + MIN_STEP));
+    e.tagK.setAttribute("transform", "translate(" + (k.x + k.shake).toFixed(1) + "," + (GROUND + KODEE_TAG_Y + k.y) .toFixed(1) + ")");
+    e.tagK.setAttribute("opacity", k.visible);
+    e.tagB.setAttribute("transform", "translate(" + (b.x + b.lunge + BUG_TAG_X).toFixed(1) + "," + (GROUND + BUG_TAG_Y) + ")");
+    if (kStep !== this._kStep) { this._kStep = kStep; e.tagKText.textContent = kStep; }
+    if (bStep !== this._bStep) { this._bStep = bStep; e.tagBText.textContent = bStep; }
     e.rig.setAttribute('transform', 'translate(-75,' + (-139 + k.bob).toFixed(2) + ') rotate(' + k.lean.toFixed(2) + ' 75 139)');
     if (LIMBS) {
     e.legL.setAttribute('transform', 'rotate(' + k.legL.toFixed(2) + ' 64 84)');

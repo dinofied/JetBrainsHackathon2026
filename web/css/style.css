@@ -95,7 +95,9 @@ body {
 .q-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
 .q-text { margin: 0; flex: 1; font-size: 20px; font-weight: 900; line-height: 1.2; }
 .answer-row { display: flex; gap: 10px; }
-.btn-send { width: auto; flex: 0 0 84px; padding: 0; }
+.btn-send { width: auto; flex: 0 0 76px; padding: 0; }
+.btn-skip { background: var(--pink); color: var(--white); }
+.answer-row .input { min-width: 0; }
 .hud-btn { appearance: none; flex: 0 0 auto; width: 34px; height: 34px; padding: 0; border: 3px solid var(--ink); border-radius: 50%;
   background: var(--night2); color: var(--white); font: 900 18px/1 var(--font); cursor: pointer; }
 .hud-btn:active:not(:disabled) { transform: translateY(2px); }
