@@ -1236,7 +1236,7 @@
       "text": "Name a kind of computer (like a laptop or a tablet).",
       "category": "hardware",
       "answers": [
-        { "text": "Laptop", "aliases": ["notebook"], "rarity": 1 },
+        { "text": "Laptop", "aliases": ["notebook", "notebook computer"], "rarity": 1 },
         { "text": "Desktop", "aliases": ["desktop computer", "pc", "personal computer", "tower"], "rarity": 1 },
         { "text": "Tablet", "aliases": ["ipad"], "rarity": 1 },
         { "text": "Smartphone", "aliases": ["phone", "mobile phone"], "rarity": 1 },
@@ -1252,7 +1252,7 @@
         { "text": "Smartwatch", "aliases": ["watch"], "rarity": 2 },
         { "text": "Game console", "aliases": ["console"], "rarity": 2 },
         { "text": "Raspberry Pi", "aliases": ["raspberry"], "rarity": 2 },
-        { "text": "Mac", "aliases": ["macbook", "mac mini", "mac pro"], "rarity": 2 },
+        { "text": "Mac", "aliases": ["macbook", "mac mini", "mac pro", "macbook pro", "macbook air"], "rarity": 2 },
         { "text": "Quantum computer", "aliases": ["quantum"], "rarity": 2 },
         { "text": "Embedded computer", "aliases": ["embedded system", "embedded"], "rarity": 3 },
         { "text": "Microcontroller", "aliases": ["arduino", "mcu"], "rarity": 3 },
@@ -1323,7 +1323,10 @@
         { "text": "Reversible computer", "aliases": [], "rarity": 5 },
         { "text": "Wetware computer", "aliases": [], "rarity": 6 },
         { "text": "Chemical computer", "aliases": [], "rarity": 6 },
-        { "text": "Unconventional computer", "aliases": [], "rarity": 6 }
+        { "text": "Unconventional computer", "aliases": [], "rarity": 6 },
+        { "text": "Portable computer", "aliases": [], "rarity": 4 },
+        { "text": "Luggable", "aliases": [], "rarity": 6 },
+        { "text": "Steam Deck", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },

@@ -484,12 +484,12 @@
       "answers": [
         { "text": "Router", "aliases": ["wifi router", "wireless router"], "rarity": 1 },
         { "text": "Modem", "aliases": [], "rarity": 1 },
-        { "text": "Switch", "aliases": ["network switch"], "rarity": 2 },
-        { "text": "Network cable", "aliases": ["ethernet cable", "cable", "lan cable"], "rarity": 2 },
+        { "text": "Switch", "aliases": ["network switch", "ethernet switch"], "rarity": 2 },
+        { "text": "Network cable", "aliases": ["ethernet cable", "cable", "lan cable", "rj45 cable"], "rarity": 2 },
         { "text": "Access point", "aliases": ["wireless access point", "ap"], "rarity": 2 },
         { "text": "Firewall", "aliases": ["hardware firewall"], "rarity": 2 },
         { "text": "Hub", "aliases": ["network hub"], "rarity": 2 },
-        { "text": "Network card", "aliases": ["nic", "network interface card", "network adapter", "wifi card"], "rarity": 2 },
+        { "text": "Network card", "aliases": ["nic", "network interface card", "network adapter", "wifi card", "wireless card", "wifi adapter", "wireless adapter", "ethernet adapter"], "rarity": 2 },
         { "text": "Server", "aliases": [], "rarity": 2 },
         { "text": "Repeater", "aliases": ["range extender", "wifi extender", "wifi repeater", "extender"], "rarity": 3 },
         { "text": "Mesh router", "aliases": ["mesh wifi", "mesh system"], "rarity": 3 },
@@ -530,7 +530,7 @@
         { "text": "Line filter", "aliases": ["dsl filter"], "rarity": 4 },
         { "text": "Multiplexer", "aliases": ["mux"], "rarity": 4 },
         { "text": "Demultiplexer", "aliases": [], "rarity": 4 },
-        { "text": "Base station", "aliases": ["cell tower"], "rarity": 4 },
+        { "text": "Base station", "aliases": ["cell tower", "mobile tower", "cell site"], "rarity": 4 },
         { "text": "Small cell", "aliases": ["femtocell"], "rarity": 4 },
         { "text": "Microwave link", "aliases": [], "rarity": 4 },
         { "text": "Wireless controller", "aliases": ["wlc"], "rarity": 4 },
@@ -571,7 +571,12 @@
         { "text": "Optical splitter", "aliases": [], "rarity": 6 },
         { "text": "Wavelength division multiplexer", "aliases": ["wdm"], "rarity": 6 },
         { "text": "Amplifier", "aliases": ["signal booster"], "rarity": 6 },
-        { "text": "Lightning arrestor", "aliases": ["surge protector"], "rarity": 6 }
+        { "text": "Lightning arrestor", "aliases": ["surge protector"], "rarity": 6 },
+        { "text": "Starlink", "aliases": ["satellite internet"], "rarity": 4 },
+        { "text": "Dongle", "aliases": [], "rarity": 4 },
+        { "text": "Bluetooth adapter", "aliases": [], "rarity": 4 },
+        { "text": "Wi-Fi", "aliases": [], "rarity": 4 },
+        { "text": "Satellite modem", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },

@@ -163,7 +163,7 @@
       "category": "os",
       "answers": [
         { "text": "NTFS", "aliases": [], "rarity": 1 },
-        { "text": "FAT32", "aliases": ["fat 32", "fat"], "rarity": 1 },
+        { "text": "FAT32", "aliases": ["fat 32", "fat", "file allocation table"], "rarity": 1 },
         { "text": "ext4", "aliases": ["ext 4"], "rarity": 2 },
         { "text": "exFAT", "aliases": ["ex fat"], "rarity": 2 },
         { "text": "APFS", "aliases": ["apple file system"], "rarity": 2 },
@@ -245,7 +245,16 @@
         { "text": "Joliet", "aliases": [], "rarity": 6 },
         { "text": "Rock Ridge", "aliases": [], "rarity": 6 },
         { "text": "CP/M file system", "aliases": [], "rarity": 6 },
-        { "text": "TFAT", "aliases": [], "rarity": 6 }
+        { "text": "TFAT", "aliases": [], "rarity": 6 },
+        { "text": "SSHFS", "aliases": [], "rarity": 5 },
+        { "text": "LittleFS", "aliases": [], "rarity": 6 },
+        { "text": "SPIFFS", "aliases": [], "rarity": 6 },
+        { "text": "WebDAV", "aliases": [], "rarity": 5 },
+        { "text": "AdvFS", "aliases": [], "rarity": 6 },
+        { "text": "QFS", "aliases": [], "rarity": 6 },
+        { "text": "PanFS", "aliases": [], "rarity": 6 },
+        { "text": "NetWare File System", "aliases": ["nwfs", "nss"], "rarity": 6 },
+        { "text": "Amazon S3", "aliases": ["s3"], "rarity": 5 }
       ],
       "reviewed": true
     },

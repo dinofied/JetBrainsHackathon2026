@@ -89,7 +89,22 @@
         { "text": "GN", "aliases": ["gn build", "generate ninja"], "rarity": 6 },
         { "text": "Jam", "aliases": ["boost.jam", "b2", "bjam", "boost build"], "rarity": 6 },
         { "text": "NMake", "aliases": [], "rarity": 6 },
-        { "text": "Flit", "aliases": [], "rarity": 6 }
+        { "text": "Flit", "aliases": [], "rarity": 6 },
+        { "text": "uv", "aliases": [], "rarity": 5 },
+        { "text": "PDM", "aliases": [], "rarity": 6 },
+        { "text": "Maturin", "aliases": [], "rarity": 6 },
+        { "text": "Fastlane", "aliases": [], "rarity": 5 },
+        { "text": "Expo", "aliases": ["eas build"], "rarity": 5 },
+        { "text": "Buildroot", "aliases": [], "rarity": 5 },
+        { "text": "Docker", "aliases": ["docker build", "dockerfile"], "rarity": 4 },
+        { "text": "Packer", "aliases": [], "rarity": 5 },
+        { "text": "Electron Forge", "aliases": [], "rarity": 6 },
+        { "text": "Tauri", "aliases": [], "rarity": 6 },
+        { "text": "Visual Studio", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin Gradle Plugin", "aliases": [], "rarity": 5 },
+        { "text": "Composer", "aliases": [], "rarity": 5 },
+        { "text": "pnpm", "aliases": [], "rarity": 5 },
+        { "text": "Yarn", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
