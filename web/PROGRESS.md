@@ -261,5 +261,8 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
   `Scene.render`). Anchors: `KODEE_TAG_Y`, `BUG_TAG_X`, `BUG_TAG_Y` in `scene.js`; the bug values must match the
   bug drawing. `app.js` tolerates the missing `#hud-gap`.
 - TV: already on the 23-step track via `EdgeScene.GOAL` (finish, landmarks, demo); checked at 1523x784.
-- Assets `?v=17` (index + tv). Checked on a local server (port 8099) at 360 px phone width and TV size.
-- Pending: merge `origin/artist/bug-redesign` (Artist session) and realign the bug bubble.
+- **New bug (Artist, `artist/bug-redesign` 8d43f3d, merged here):** `bugSVG()` redrawn centred on x=0 like Kodee (same
+  class names, so the GSAP rig works), `C.bugShine`, render at GROUND+2 scale 0.9, `Scene.prototype.bugX(step)` with
+  `BUG_REACH = 72` (stands on its tile, waits one bite behind Kodee), `eat()` lunges and stays, camera margin -75.
+  The TV uses it automatically via `new EdgeScene.Scene(host)`. Bug bubble realigned: `BUG_TAG_X = 0`, `BUG_TAG_Y = -112`.
+- Assets `?v=18` (index + tv). Checked on a local server (port 8099) at 360 px phone width and TV size with the new bug.

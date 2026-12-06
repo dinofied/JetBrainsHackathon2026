@@ -110,7 +110,7 @@
 
   // ---------- step bubbles (speech-bubble tag above each character, arrow points down at it) ----------
   // Anchor offsets from the character's ground point. Bug values depend on the bug drawing: adjust with it.
-  var KODEE_TAG_Y = -100, BUG_TAG_X = -72, BUG_TAG_Y = -140;
+  var KODEE_TAG_Y = -100, BUG_TAG_X = 0, BUG_TAG_Y = -112;
   function stepTag(cls, fill, ink) {
     return '<g class="' + cls + '"><g transform="scale(1.25)">' +
       '<path d="M-28,-44 h56 a8,8 0 0 1 8,8 v20 a8,8 0 0 1 -8,8 h-18 l-10,12 l-10,-12 h-18 a8,8 0 0 1 -8,-8 v-20 a8,8 0 0 1 8,-8z" fill="' + fill + '" stroke="' + C.ink + '" stroke-width="4" stroke-linejoin="round"/>' +
