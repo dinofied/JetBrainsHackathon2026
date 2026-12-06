@@ -103,7 +103,7 @@ DONE
 - Thinker agreed (A: exhaustive closed-set lists at rarity 6, B: extra "hunter" reviewer, D: shared dictionaries
   inlined at build time, so no schema change). For C they read `data/unmatched.jsonl` (one
   `{"questionId","normalized","verdict","ts"}` per line; raw answer deliberately omitted per the Coordinator) or the aggregated
-  `data/unmatched.json`, via their `questions/triage.ps1`. Their typo thresholds were adopted (≤4 never, 5–8 → 1, ≥9 → 2),
+  `data/unmatched.json`, via their `questions/triage.ps1`. Their typo thresholds were adopted (≤4 never, 5–8 → 1, ≥9 → 2; replaced 2026-12-06, see below),
   and leading git/aws/amazon/npm/docker/kubectl/the/a/an get dropped.
 
 IN PROGRESS / WAITING
@@ -216,3 +216,12 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
   `[rejected answer hidden]` (review point 3 on PR #7).
 - Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
+
+## Change 2026-12-06: looser typo matching (Thinker PR, needs Architect approval)
+- Goal from the Thinker: an easier game. Answers of 4+ letters now accept up to **2 typos** (before: 0 for ≤4, 1 for 5–8),
+  and the typed text only needs **3+ characters** (before: 5+), so `lin` → Linux, `kotl` → Kotlin, `jav` → Java.
+- Guard on the second typo: the first letter must be right, and the text must be 5+ characters or the start of the answer.
+  Without it, plain 2 typos accepted 5.4% of plausible wrong guesses (`Rust` → Ruby, `iOS` → BIOS); with it, 1.7%
+  (today 0.3%). Measured with answers from other questions in the same category as the wrong guesses.
+- Unchanged: ≤3-letter answers, numbers and `EXACT_ONLY` words are exact; ties between two answers match nothing.
+- Code: `typoBudget()` and `MIN_FUZZY_INPUT` in `src/text.js`, the guard in `src/judge/match.js`. Tests in `server.test.js`.
