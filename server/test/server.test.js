@@ -72,11 +72,13 @@ test('matching rules from the question reviewers (real questions.json)', (t) => 
   assert.equal(m('os-linuxcmd-001', 'mkdir()'), 'mkdir');
   assert.equal(m('tools-gitcmd-001', 'git commit -m x'), 'commit');
   assert.equal(m('tools-gitcmd-001', 'git rebase -i'), m('tools-gitcmd-001', 'rebase'));
-  assert.match(m('web-httpstatus-001', 'found'), /302/);
-  assert.match(m('web-httpstatus-001', 'not found'), /404/);
-  assert.match(m('web-httpstatus-001', '"404."'), /404/);
-  assert.equal(m('web-httpstatus-001', 'fount'), null, 'common words never fuzzy-match');
-  assert.equal(m('web-httpstatus-001', '405') === m('web-httpstatus-001', '404'), false);
+  if (s.get('web-httpstatus-001')) { // removed from the game on 2026-12-06; the fixture test covers the same rules
+    assert.match(m('web-httpstatus-001', 'found'), /302/);
+    assert.match(m('web-httpstatus-001', 'not found'), /404/);
+    assert.match(m('web-httpstatus-001', '"404."'), /404/);
+    assert.equal(m('web-httpstatus-001', 'fount'), null, 'common words never fuzzy-match');
+    assert.equal(m('web-httpstatus-001', '405') === m('web-httpstatus-001', '404'), false);
+  }
   assert.equal(m('lang-gc-001', 'Kotlni'), 'Kotlin');
 });
 
