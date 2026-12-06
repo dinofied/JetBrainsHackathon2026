@@ -82,7 +82,7 @@ All JSON. Base path `/api`.
 - `POST /api/game/:gameId/answer` `{ "questionId", "answer" }` →
   ```json
   {
-    "verdict": "correct | incorrect | rejected | timeout",
+    "verdict": "correct | incorrect | rejected | timeout | skipped",
     "matched": "Kotlin",
     "rarity": 2,
     "playerMoved": 2,
@@ -91,6 +91,12 @@ All JSON. Base path `/api`.
   }
   ```
 - `GET /api/game/:gameId` → `{ "state" }` (for reconnects / refresh)
+- `POST /api/game/:gameId/skip` `{ "questionId" }` → same shape as the answer response, with `verdict: "skipped"`
+  (added 2026-12-06). A skip **costs the turn**: `playerMoved` = 0 and the bug moves as on a timeout. After the
+  deadline it returns `timeout`. A repeated request returns the same result; other errors as for `/answer`.
+- `POST /api/game/:gameId/abandon` → `{ "abandoned": true }` (added 2026-12-06). Restart: the game in progress is
+  deleted with no leaderboard entry, which frees the name. Then the phone creates a new game (new random questions).
+  An unknown or already-finished game returns `{ "abandoned": false }` and is left alone.
 
 `state` always has the shape shown above. Names are filtered for inappropriate content.
 
@@ -101,7 +107,7 @@ All JSON. Base path `/api`.
 - **Retry (2026-12-05):** a wrong (`incorrect`) or `rejected` answer received before `deadline` does not end the turn.
   The response is `{ verdict, matched: null, rarity: 0, playerMoved: 0, bugMoved: 0, retry: true, deadline, state }` with
   `state` unchanged and the same question still open. A wrong answer that arrives after `deadline` (in the grace period)
-  ends the turn as `timeout`. Only `correct` and `timeout` ever end a turn.
+  ends the turn as `timeout`. Only `correct`, `timeout` and `skipped` ever end a turn.
 - On a winning turn the bug does not move (`bugMoved` = 0).
 - Errors: `{ "error": "<code>" }` with a 4xx/5xx status: 400 `name_rejected` (+ `verdict`, `reason`), 404 `game_not_found`,
   409 `game_over` (+ `state`), 409 `stale_question` (+ `state`), 409 `already_answering`, 503 `no_questions`.

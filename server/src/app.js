@@ -70,6 +70,17 @@ function createApp({ games, judge, questions, config, log = console, leaderboard
       if (body.answer != null && typeof body.answer !== 'string') throw new HttpError(400, 'answer_must_be_string');
       return [200, await games.answer(id, body.questionId, (body.answer ?? '').slice(0, 200))];
     }],
+    ['POST', new RegExp(`^/api/game/${ID_RE}/skip/?$`), async (req, [id]) => {
+      limit('answerPerGame', id);
+      limit('answer', clientIp(req));
+      const body = await readJson(req);
+      if (typeof body.questionId !== 'string' || body.questionId.length > 64) throw new HttpError(400, 'questionId_required');
+      return [200, games.skip(id, body.questionId)];
+    }],
+    ['POST', new RegExp(`^/api/game/${ID_RE}/abandon/?$`), async (req, [id]) => {
+      limit('create', clientIp(req));
+      return [200, games.abandon(id)];
+    }],
     ['GET', new RegExp(`^/api/game/${ID_RE}/?$`), async (_req, [id]) => {
       const game = games.get(id);
       const out = { state: games.state(game), name: game.name };

@@ -202,3 +202,11 @@ The startup log prints the LAN URL(s) for the QR code. `GET /api/health` shows j
 - The text of a rejected answer is never logged or kept in turn history: `shownAnswer()` replaces it with
   `[rejected answer hidden]` (review point 3 on PR #7).
 - Tests: `game: wrong answers … try again`, `rejected answers also get another try`, `timeouts get you eaten`, `text of rejected answers never reaches the log`.
+
+## Change 2026-12-06: skip a question, restart a run (PR from feature/skip-and-restart, user's request)
+- `POST /api/game/:id/skip {questionId}` → `GameManager.skip()`: resolves the open turn with verdict `skipped`
+  (source `skip`), Kodee 0, the bug moves as usual. After the deadline it is a `timeout`. Same stale/idempotent handling
+  as `answer()`. Rate-limited like `/answer`.
+- `POST /api/game/:id/abandon` → `GameManager.abandon()`: deletes a game still `playing` (no board entry, name freed,
+  gone from `live()` and games.json). Finished or unknown games: `{ abandoned: false }`. Rate-limited like `POST /api/game`.
+- Tests: `test/skip-restart.test.js`. Contract: "HTTP API" in COORDINATION.md.

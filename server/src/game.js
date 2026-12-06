@@ -275,6 +275,42 @@ class GameManager {
     return publicResult(this.resolve(game, judged, answerText), game, this);
   }
 
+  /**
+   * The player gives up on the open question. It costs a whole turn: Kodee moves 0 and the bug moves as usual
+   * (same as a timeout, but at once and with verdict `skipped`). Idempotent like answer() for a repeated request.
+   */
+  skip(id, questionId) {
+    const game = this.games.get(id);
+    if (!game) throw new HttpError(404, 'game_not_found');
+    if (game.status !== 'playing') throw new HttpError(409, 'game_over', { state: this.state(game) });
+    const cur = game.current;
+    if (!cur || cur.questionId !== questionId) {
+      const last = game.lastResult;
+      if (last && last.questionId === questionId) return publicResult(last, game, this);
+      throw new HttpError(409, 'stale_question', { state: this.state(game) });
+    }
+    if (cur.resolving) throw new HttpError(409, 'already_answering');
+    const late = this.now() > cur.deadline + this.config.deadlineGraceMs;
+    const judged = late
+      ? { verdict: 'timeout', matched: null, rarity: 0, source: 'deadline' }
+      : { verdict: 'skipped', matched: null, rarity: 0, source: 'skip' };
+    return publicResult(this.resolve(game, judged, ''), game, this);
+  }
+
+  /**
+   * The player restarts: the game in progress is dropped without a board entry, which also frees the name for the
+   * new game. A finished game is left alone (its result is already on the board).
+   */
+  abandon(id) {
+    const game = this.games.get(id);
+    if (!game) return { abandoned: false };
+    if (game.status !== 'playing') return { abandoned: false, state: this.state(game) };
+    this.games.delete(id);
+    this.changed();
+    this.log.info?.(`[game] ${id} abandoned at turn ${game.turn}`);
+    return { abandoned: true };
+  }
+
   findQuestionFallback(id) {
     return this.questions.all().find((q) => q.id === id);
   }

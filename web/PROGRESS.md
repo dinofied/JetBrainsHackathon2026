@@ -215,3 +215,11 @@ server on :8080). Flow: name → question (server-deadline countdown) → result
 - `mock.js` follows the same rule. Needs a check on a real iPhone/Android (keyboard stays open after a wrong answer?).
 - Rarity labels (user's choice, 2026-12-05): 1 Hello World, 2 Boilerplate, 3 Design Pattern, 4 Race Condition,
   5 Legacy Code, 6 EDGE CASE! (`RARITY` in `app.js`; colors unchanged).
+
+## Change 2026-12-06: skip and restart buttons (PR from feature/skip-and-restart, user's request)
+- **Skip question** link under the answer field (`#skip-go`): `POST …/skip`; shows the result card with verdict
+  "Skipped" (Kodee +0, the bug moves). Disabled while an answer is being judged.
+- **↻ restart** button in the HUD (`#restart-go`): asks for confirmation, then `POST …/abandon` and creates a new game
+  with the same name (`newGame()` in `app.js`, shared with the name form). Late responses from the old game are ignored
+  (`game.id`/`game.question` checks, `game.epoch`). Disabled once the run has ended. The mock (`?mock=1`) supports both.
+- Asset version bumped to `?v=11`. Needs a check on a real phone (button sizes, the confirm dialog).

@@ -50,6 +50,10 @@
     answer: function (id, questionId, answer) {
       return http('POST', '/api/game/' + encodeURIComponent(id) + '/answer', { questionId: questionId, answer: answer });
     },
+    skip: function (id, questionId) {
+      return http('POST', '/api/game/' + encodeURIComponent(id) + '/skip', { questionId: questionId });
+    },
+    abandon: function (id) { return http('POST', '/api/game/' + encodeURIComponent(id) + '/abandon', {}); },
     /** Call with a freshly received question; returns ms left on the client's clock. */
     syncDeadline: function (deadline, fresh) {
       if (fresh) {

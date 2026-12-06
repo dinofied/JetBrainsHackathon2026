@@ -9,7 +9,7 @@
   var LS_GAME = 'edgecase.gameId', LS_NAME = 'edgecase.name', LS_PLAYER = 'edgecase.playerId';
   var RARITY = ['', 'Hello World', 'Boilerplate', 'Design Pattern', 'Race Condition', 'Legacy Code', 'EDGE CASE!'];
   var RARITY_COLOR = ['', '#9AA3B8', '#2FCB7E', '#2F7BFF', '#A45BFF', '#FF8A1F', '#FE2857'];
-  var VERDICT = { correct: 'Correct!', incorrect: 'Not quite', rejected: 'Rejected', timeout: "Time's up!" };
+  var VERDICT = { correct: 'Correct!', incorrect: 'Not quite', rejected: 'Rejected', timeout: "Time's up!", skipped: 'Skipped' };
 
   var $ = function (id) { return document.getElementById(id); };
   var ui = {
@@ -18,6 +18,7 @@
     hudName: $('hud-name'), hudTurn: $('hud-turn'), hudGap: $('hud-gap'),
     mmKodee: $('mm-kodee'), mmBug: $('mm-bug'), mmDanger: $('mm-danger'),
     sceneHost: $('scene'),
+    restartGo: $('restart-go'), skipGo: $('skip-go'),
     aForm: $('answer-form'), qText: $('q-text'), aInput: $('answer-input'), aGo: $('answer-go'), aFeedback: $('a-feedback'),
     timer: $('timer'), timerFg: $('timer-fg'), timerText: $('timer-text'),
     result: $('result'), rVerdict: $('r-verdict'), rAnswer: $('r-answer'), rRarity: $('r-rarity'), rPips: $('r-pips'),
@@ -27,7 +28,7 @@
     toast: $('toast')
   };
 
-  var game = { id: null, name: '', state: null, question: null, answering: false, timerRaf: 0, timedOut: false };
+  var game = { id: null, name: '', state: null, question: null, answering: false, timerRaf: 0, timedOut: false, tl: null, epoch: 0 };
   var scene = null;
   // A player is this phone: the server issues a playerId with the first game and we send it with every new game,
   // so the name stays ours on the board. If storage fails (private mode), it lasts for this page load.
@@ -82,7 +83,14 @@
     var name = ui.nameInput.value.trim();
     if (!name) { ui.nameInput.focus(); return; }
     ui.nameGo.disabled = true; ui.nameErr.hidden = true;
-    api.createGame(name, playerId).then(function (res) {
+    newGame(name);
+  });
+
+  // Starts a game for `name` (from the name screen or the restart button). Errors go back to the name screen.
+  function newGame(name) {
+    var epoch = ++game.epoch;
+    return api.createGame(name, playerId).then(function (res) {
+      if (epoch !== game.epoch) return;
       if (res.playerId) {
         playerId = res.playerId;
         try { localStorage.setItem(LS_PLAYER, playerId); } catch (e) { /* keep it in memory */ }
@@ -93,6 +101,9 @@
       startGameScreen(res.state);
       loadQuestion(true);
     }).catch(function (e) {
+      if (epoch !== game.epoch) return;
+      if (ui.sName.hidden) showName();
+      ui.nameInput.value = name;
       ui.nameGo.disabled = false;
       var c = code(e);
       ui.nameErr.textContent = c === 'name_taken' ? name + ' is already on the board. Add an initial, like ' + name + ' P.'
@@ -103,10 +114,11 @@
       ui.nameErr.hidden = false;
       if (c === 'name_taken') ui.nameInput.focus();
     });
-  });
+  }
 
   function startGameScreen(state) {
     show(ui.sGame);
+    ui.restartGo.disabled = false;
     ui.hudName.textContent = game.name || 'Player';
     scene.place(state);
     updateHud(state, false);
@@ -115,13 +127,15 @@
   // ---------- question ----------
   function loadQuestion(fresh) {
     msg('Getting your question…');
-    api.getQuestion(game.id).then(function (q) { showQuestion(q, fresh); }).catch(handleError(function () { loadQuestion(fresh); }));
+    var id = game.id;
+    api.getQuestion(id).then(function (q) { if (game.id === id) showQuestion(q, fresh); })
+      .catch(function (e) { if (game.id === id) handleError(function () { loadQuestion(fresh); })(e); });
   }
 
   function showQuestion(q, fresh) {
     game.question = q; game.answering = false; game.timedOut = false;
     ui.qText.textContent = q.text;
-    ui.aInput.value = ''; ui.aInput.disabled = false; ui.aGo.disabled = false;
+    ui.aInput.value = ''; ui.aInput.disabled = false; ui.aGo.disabled = false; ui.skipGo.disabled = false;
     ui.aFeedback.hidden = true; ui.aFeedback.textContent = '';
     panel('question');
     updateHud(game.state, true);
@@ -163,10 +177,11 @@
     if (!answer && !game.timedOut) { ui.aInput.focus({ preventScroll: true }); return; } // nothing typed yet
     game.answering = true;
     // Keep the input enabled while judging: disabling it would close the phone keyboard before a retry.
-    ui.aGo.disabled = true;
+    ui.aGo.disabled = true; ui.skipGo.disabled = true;
     if (game.timedOut) ui.aInput.disabled = true;
     var q = game.question;
     api.answer(game.id, q.questionId, answer).then(function (res) {
+      if (game.question !== q) return; // restarted meanwhile
       if (res.retry) { tryAgain(q, answer, res); return; }
       ui.aInput.disabled = true;
       ui.aInput.blur();
@@ -174,9 +189,11 @@
       game.question = null;
       showResult(res);
     }).catch(function (e) {
+      if (game.question !== q) return;
       var c = code(e);
       if (c === 'already_answering') return; // a duplicate request is in flight; its result will come
       game.answering = false;
+      ui.skipGo.disabled = false;
       if (isNetwork(e)) {
         toast('Connection hiccup, retrying…');
         setTimeout(function () { if (game.question === q) submit(); }, 1200);
@@ -201,20 +218,65 @@
       : '“' + answer + '” is wrong. Try again!';
     ui.aFeedback.hidden = false;
     if (ui.aInput.value.trim() === answer) ui.aInput.value = '';
-    ui.aGo.disabled = false;
+    ui.aGo.disabled = false; ui.skipGo.disabled = false;
     ui.aInput.focus({ preventScroll: true });
     gsap.fromTo(ui.aForm, { x: -8 }, { x: 0, duration: 0.4, ease: 'elastic.out(1,0.3)' });
   }
+
+  // ---------- skip ----------
+  // Gives up on this question: costs the turn (Kodee stays, the bug moves), then the next question as usual.
+  ui.skipGo.addEventListener('click', function () {
+    if (game.answering || !game.question) return;
+    game.answering = true;
+    ui.aGo.disabled = true; ui.skipGo.disabled = true; ui.aInput.disabled = true;
+    var q = game.question;
+    api.skip(game.id, q.questionId).then(function (res) {
+      if (game.question !== q) return;
+      ui.aInput.blur();
+      stopTimer();
+      game.question = null;
+      showResult(res);
+    }).catch(function (e) {
+      if (game.question !== q) return;
+      game.answering = false;
+      if (isNetwork(e)) {
+        toast('Connection hiccup, try again.');
+        ui.aGo.disabled = false; ui.skipGo.disabled = false; ui.aInput.disabled = false;
+        if (api.serverNow() >= q.deadline) timeUp(); // the countdown ended while the skip was failing
+        return;
+      }
+      handleError(function () { loadQuestion(false); })(e);
+    });
+  });
+
+  // ---------- restart ----------
+  // Drops the run in progress (no leaderboard entry) and starts a new one under the same name, new random questions.
+  ui.restartGo.addEventListener('click', function () {
+    if (!window.confirm('Restart with new questions? This run will not count.')) return;
+    var oldId = game.id, name = game.name;
+    stopTimer();
+    if (game.tl) { game.tl.kill(); game.tl = null; }
+    game.id = null; game.question = null; game.answering = false; game.timedOut = false;
+    ui.restartGo.disabled = true;
+    ui.aInput.blur();
+    localStorage.removeItem(LS_GAME);
+    msg('Starting a new run…');
+    var start = function () { newGame(name); };
+    if (oldId) api.abandon(oldId).then(start, start); // even if abandoning fails, the old game just times out
+    else start();
+  });
 
   // ---------- result ----------
   function showResult(res) {
     var prev = game.state;
     game.state = res.state;
+    if (res.state.status !== 'playing') ui.restartGo.disabled = true; // the run is over and on the board
     ui.rVerdict.textContent = VERDICT[res.verdict] || res.verdict;
     ui.rVerdict.className = 'r-verdict ' + res.verdict;
     ui.rAnswer.textContent = res.verdict === 'correct' && res.matched ? '“' + res.matched + '”'
       : res.verdict === 'rejected' ? 'That answer doesn’t count.'
-      : res.verdict === 'timeout' ? 'No answer in 30 seconds.' : 'That one doesn’t fit.';
+      : res.verdict === 'timeout' ? 'No answer in 30 seconds.'
+      : res.verdict === 'skipped' ? 'You skipped this one. The bug kept crawling.' : 'That one doesn’t fit.';
     var r = res.verdict === 'correct' ? res.rarity : 0;
     ui.rRarity.hidden = !r;
     var pips = ui.rPips.children;
@@ -233,7 +295,7 @@
 
   function animateTurn(prev, res) {
     var s = res.state;
-    var tl = gsap.timeline();
+    var tl = game.tl = gsap.timeline();
     // Keep the scene in sync with the server even if a previous animation was cut short.
     scene.place(prev);
     tl.add(scene.runKodee(res.playerMoved));
