@@ -107,7 +107,7 @@ test('results.jsonl: broken last line skipped, duplicate gameId counts once', ()
   assert.deepEqual(storage.loadResults().map((r) => r.name), ['Ana', 'Ana', 'Bo', 'Cy']);
 });
 
-test('restart round trip: a new GameManager on the same data continues the game; the deadline is kept, or now + 10 s if it ran out', async () => {
+test('restart round trip: a new GameManager on the same data continues the game; the deadline is kept, but at least now + 10 s', async () => {
   const dir = tmpDir();
   const now = { t: 1_000_000 };
   const storage = new JsonFileStorage(dir, { log: quiet });
@@ -139,6 +139,12 @@ test('restart round trip: a new GameManager on the same data continues the game;
   const g3 = manager({ now, storage, leaderboard: new Leaderboard({ startedAt: 0 }) });
   g3.restore(storage.loadGames());
   assert.equal(g3.question(game.id).deadline, next.deadline);
+
+  // A restart with 3 s left: at least 10 s after the restart.
+  now.t = next.deadline - 3_000;
+  const g3b = manager({ now, storage, leaderboard: new Leaderboard({ startedAt: 0 }) });
+  g3b.restore(storage.loadGames());
+  assert.equal(g3b.question(game.id).deadline, now.t + 10_000);
 
   // RESTORE_MIN_MS is configurable.
   now.t = next.deadline + 60_000;

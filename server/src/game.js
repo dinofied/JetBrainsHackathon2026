@@ -47,8 +47,9 @@ class GameManager {
   }
 
   /**
-   * Restores saved games after a restart. An open question keeps its deadline; only if that ran out during the downtime
-   * does it get now + `restoreMinMs` (10 s), so nobody loses a turn to downtime but nobody gets a fresh 30 s either.
+   * Restores saved games after a restart. An open question keeps its deadline, but always has at least `restoreMinMs`
+   * (10 s) left after the restart, so an answer that failed during the downtime can still be resent in time. Nobody
+   * gets a fresh 30 s either.
    */
   restore(saved) {
     const t = this.now();
@@ -59,7 +60,7 @@ class GameManager {
         // Not `resolving`: a question that was being judged when the server stopped is open again.
         game.current = {
           questionId: s.current.questionId, text: s.current.text,
-          deadline: s.current.deadline > t ? s.current.deadline : t + (this.config.restoreMinMs ?? 10_000), resolving: false,
+          deadline: Math.max(s.current.deadline, t + (this.config.restoreMinMs ?? 10_000)), resolving: false,
           attempts: s.current.attempts || 0,
         };
       }

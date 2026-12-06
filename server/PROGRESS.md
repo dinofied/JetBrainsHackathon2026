@@ -15,11 +15,12 @@ DONE (45 tests pass)
 - `serverNow` (the GameManager's `now()`) on `GET …/question`, on `question` in `GET /api/game/:id`, and on the retry
   response of `POST …/answer`. Phones set their clock offset from it on every such response, so a page refresh no longer
   shows extra time when the phone's clock is behind (the Worker's half is `worker/timer-sync`).
-- `restore()` keeps an open question's deadline. Only if it already passed does it get now + `restoreMinMs`
-  (`RESTORE_MIN_MS`, default 10 000). It used to be `max(old, now + 30 s)`, a fresh 30 s the phone never heard about,
-  so phones sat at 0 re-POSTing every 250 ms.
-- Tests: restart round trip updated (ran out → +10 s; time left → same deadline; `restoreMinMs` configurable); new HTTP
-  test for `serverNow` on all three responses.
+- `restore()`: deadline = `max(old deadline, now + restoreMinMs)` (`RESTORE_MIN_MS`, default 10 000): the old deadline
+  when plenty of time is left, else at least 10 s after the restart, so an answer that failed during the downtime can
+  still be resent in time (contract e38524b in #24). It used to be `max(old, now + 30 s)`, a fresh 30 s the phone never
+  heard about, so phones sat at 0 re-POSTing every 250 ms.
+- Tests: restart round trip updated (ran out → +10 s; 3 s left → +10 s; ~25 s left → same deadline; `restoreMinMs`
+  configurable); new HTTP test for `serverNow` on all three responses.
 
 ## Round 2: leaderboard, saved games, join URL (2026-12-05, branch `architect/leaderboard`)
 Contract: COORDINATION.md "Leaderboard, saved games and join URL" (incl. the playerId change, commit e983fb9).
@@ -36,8 +37,8 @@ DONE (27 tests pass; checked by hand: hard-kill mid-question → same question, 
   (any of their runs, not only the best one).
 - GameManager: `storage` + `leaderboard` deps (both optional; old tests run without them). `changed()` debounces
   `flush()` (games.json) to ≤ `SAVE_DELAY_MS` (1 s); `flush()` also on SIGINT/SIGTERM/SIGHUP/SIGBREAK.
-  `restore(saved)`: `used` array → Set, open question keeps its deadline (since 2026-12-06; if it ran out
-  during the downtime: now + `RESTORE_MIN_MS`, 10 s) and gets `resolving: false`;
+  `restore(saved)`: `used` array → Set, open question gets `max(old deadline, now + RESTORE_MIN_MS)`
+  (10 s; since 2026-12-06, before that now + 30 s) and `resolving: false`;
   a finished game with `recorded: false` (crash between the two writes) is added to the board once. `record()` on game
   end appends the result line. `live()` and `rank()` for the API. `create(name, playerId)` → 409 `name_taken` if the
   name is on the board or in a game still playing under another playerId.
