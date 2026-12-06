@@ -191,7 +191,10 @@
         { "text": "Sherpa", "aliases": [], "rarity": 5 },
         { "text": "Uber Copter", "aliases": [], "rarity": 6 },
         { "text": "Blade", "aliases": [], "rarity": 6 },
-        { "text": "Voom", "aliases": [], "rarity": 6 }
+        { "text": "Voom", "aliases": [], "rarity": 6 },
+        { "text": "Uber One", "aliases": [], "rarity": 6 },
+        { "text": "Lufthansa app", "aliases": ["airline app"], "rarity": 4 },
+        { "text": "Car rental app", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
@@ -1837,7 +1840,14 @@
         { "text": "Kikaider", "aliases": [], "rarity": 6 },
         { "text": "Ghost in the Shell: Arise", "aliases": [], "rarity": 6 },
         { "text": "Ergo Proxy", "aliases": [], "rarity": 6 },
-        { "text": "Texhnolyze", "aliases": [], "rarity": 6 }
+        { "text": "Texhnolyze", "aliases": [], "rarity": 6 },
+        { "text": "Avatar", "aliases": [], "rarity": 5 },
+        { "text": "Pluribus", "aliases": [], "rarity": 6 },
+        { "text": "The Founder", "aliases": [], "rarity": 6 },
+        { "text": "BlackBerry", "aliases": [], "rarity": 5 },
+        { "text": "Tetris", "aliases": [], "rarity": 5 },
+        { "text": "AlphaGo", "aliases": [], "rarity": 5 },
+        { "text": "Inception", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

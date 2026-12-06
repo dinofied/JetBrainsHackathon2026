@@ -200,7 +200,14 @@
         { "text": "Habbo", "aliases": [], "rarity": 5 },
         { "text": "Neopets", "aliases": [], "rarity": 5 },
         { "text": "Krunker", "aliases": [], "rarity": 5 },
-        { "text": "Tennis for Two", "aliases": [], "rarity": 6 }
+        { "text": "Tennis for Two", "aliases": [], "rarity": 6 },
+        { "text": "Helldivers 2", "aliases": [], "rarity": 4 },
+        { "text": "Black Myth: Wukong", "aliases": ["wukong"], "rarity": 4 },
+        { "text": "Elden Ring Nightreign", "aliases": [], "rarity": 5 },
+        { "text": "Clair Obscur: Expedition 33", "aliases": ["expedition 33"], "rarity": 4 },
+        { "text": "Peak", "aliases": [], "rarity": 5 },
+        { "text": "Schedule I", "aliases": [], "rarity": 5 },
+        { "text": "R.E.P.O.", "aliases": ["repo"], "rarity": 5 }
       ],
       "reviewed": true
     },

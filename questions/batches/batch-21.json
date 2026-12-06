@@ -489,7 +489,11 @@
         { "text": "Lotus", "aliases": [], "rarity": 6 },
         { "text": "Coral", "aliases": [], "rarity": 6 },
         { "text": "Placard", "aliases": [], "rarity": 6 },
-        { "text": "Mirror ball", "aliases": ["disco ball"], "rarity": 6 }
+        { "text": "Mirror ball", "aliases": ["disco ball"], "rarity": 6 },
+        { "text": "Middle finger", "aliases": [], "rarity": 4 },
+        { "text": "Goat", "aliases": [], "rarity": 3 },
+        { "text": "Cap", "aliases": [], "rarity": 4 },
+        { "text": "Flag", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
