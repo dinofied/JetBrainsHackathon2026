@@ -1255,7 +1255,15 @@
         { "text": "ECC", "aliases": [], "rarity": 5 },
         { "text": "SODIMM", "aliases": ["so-dimm"], "rarity": 5 },
         { "text": "DIMM", "aliases": [], "rarity": 5 },
-        { "text": "MHz", "aliases": [], "rarity": 5 }
+        { "text": "MHz", "aliases": [], "rarity": 5 },
+        { "text": "OTP", "aliases": [], "rarity": 4 },
+        { "text": "PWA", "aliases": [], "rarity": 5 },
+        { "text": "KPI", "aliases": [], "rarity": 5 },
+        { "text": "AGI", "aliases": [], "rarity": 4 },
+        { "text": "NLP", "aliases": [], "rarity": 4 },
+        { "text": "GPT", "aliases": [], "rarity": 3 },
+        { "text": "eSIM", "aliases": [], "rarity": 4 },
+        { "text": "USB-C", "aliases": [], "rarity": 3 }
       ],
       "reviewed": true
     },

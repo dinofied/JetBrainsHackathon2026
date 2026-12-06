@@ -304,7 +304,7 @@
         { "text": "Shogi", "aliases": [], "rarity": 3 },
         { "text": "Xiangqi", "aliases": ["chinese chess"], "rarity": 3 },
         { "text": "Chinese checkers", "aliases": [], "rarity": 3 },
-        { "text": "Nine Men\u0027s Morris", "aliases": [], "rarity": 3 },
+        { "text": "Nine Men\u0027s Morris", "aliases": ["mlin"], "rarity": 3 },
         { "text": "Tic-tac-toe", "aliases": ["tic tac toe", "noughts and crosses"], "rarity": 3 },
         { "text": "Dots and Boxes", "aliases": [], "rarity": 3 },
         { "text": "Pachisi", "aliases": [], "rarity": 3 },
@@ -324,7 +324,7 @@
         { "text": "Jass", "aliases": [], "rarity": 3 },
         { "text": "Durak", "aliases": [], "rarity": 3 },
         { "text": "President", "aliases": ["scum"], "rarity": 3 },
-        { "text": "Cheat", "aliases": ["i doubt it"], "rarity": 3 },
+        { "text": "Cheat", "aliases": ["i doubt it", "bluff"], "rarity": 3 },
         { "text": "Spit", "aliases": ["speed"], "rarity": 3 },
         { "text": "Egyptian Ratscrew", "aliases": [], "rarity": 3 },
         { "text": "Slapjack", "aliases": [], "rarity": 3 },
@@ -427,7 +427,12 @@
         { "text": "Zertz", "aliases": [], "rarity": 5 },
         { "text": "Pylos", "aliases": [], "rarity": 5 },
         { "text": "Quarto", "aliases": [], "rarity": 5 },
-        { "text": "Gobblet", "aliases": [], "rarity": 5 }
+        { "text": "Gobblet", "aliases": [], "rarity": 5 },
+        { "text": "Cards", "aliases": ["playing cards", "deck of cards"], "rarity": 2 },
+        { "text": "Tablić", "aliases": [], "rarity": 5 },
+        { "text": "The Resistance", "aliases": ["avalon"], "rarity": 5 },
+        { "text": "Secret Hitler", "aliases": [], "rarity": 4 },
+        { "text": "One Piece TCG", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -924,7 +929,7 @@
         { "text": "Spring docs", "aliases": ["spring.io"], "rarity": 4 },
         { "text": "Oracle Java docs", "aliases": ["javadoc"], "rarity": 4 },
         { "text": "cppreference", "aliases": [], "rarity": 4 },
-        { "text": "Rust docs", "aliases": ["doc.rust-lang.org", "rust book"], "rarity": 4 },
+        { "text": "Rust docs", "aliases": ["doc.rust-lang.org", "rust book", "docs.rs"], "rarity": 4 },
         { "text": "Go by Example", "aliases": [], "rarity": 4 },
         { "text": "Learn X in Y minutes", "aliases": [], "rarity": 5 },
         { "text": "roadmap.sh", "aliases": [], "rarity": 5 },
@@ -1017,7 +1022,14 @@
         { "text": "Bolt.new", "aliases": [], "rarity": 6 },
         { "text": "Lovable", "aliases": [], "rarity": 6 },
         { "text": "Cursor", "aliases": [], "rarity": 6 },
-        { "text": "Windsurf", "aliases": [], "rarity": 6 }
+        { "text": "Windsurf", "aliases": [], "rarity": 6 },
+        { "text": "Google Search", "aliases": [], "rarity": 2 },
+        { "text": "Kotlin docs", "aliases": [], "rarity": 4 },
+        { "text": "Microsoft Learn", "aliases": ["msdn"], "rarity": 4 },
+        { "text": "DigitalOcean tutorials", "aliases": [], "rarity": 5 },
+        { "text": "JSON formatter", "aliases": ["jsonlint"], "rarity": 5 },
+        { "text": "AWS Console", "aliases": [], "rarity": 5 },
+        { "text": "JetBrains Marketplace", "aliases": ["plugins.jetbrains.com"], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -1377,7 +1389,9 @@
         { "text": "William Shockley", "aliases": ["shockley"], "rarity": 6 },
         { "text": "Jack Kilby", "aliases": ["kilby"], "rarity": 6 },
         { "text": "Robert Noyce", "aliases": ["noyce"], "rarity": 6 },
-        { "text": "Gordon Moore", "aliases": ["moore"], "rarity": 6 }
+        { "text": "Gordon Moore", "aliases": ["moore"], "rarity": 6 },
+        { "text": "Al-Biruni", "aliases": [], "rarity": 6 },
+        { "text": "Ruđer Bošković", "aliases": ["boskovic"], "rarity": 5 }
       ],
       "reviewed": true
     },

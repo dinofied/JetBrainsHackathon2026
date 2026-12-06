@@ -875,7 +875,11 @@
         { "text": "Superpoke", "aliases": [], "rarity": 6 },
         { "text": "Top 8", "aliases": ["top friends"], "rarity": 6 },
         { "text": "Wall post", "aliases": [], "rarity": 6 },
-        { "text": "Scrap", "aliases": [], "rarity": 6 }
+        { "text": "Scrap", "aliases": [], "rarity": 6 },
+        { "text": "Live chat", "aliases": [], "rarity": 4 },
+        { "text": "Sponsored post", "aliases": [], "rarity": 4 },
+        { "text": "Nickname", "aliases": [], "rarity": 3 },
+        { "text": "Two-factor login", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -1843,11 +1847,9 @@
         { "text": "Texhnolyze", "aliases": [], "rarity": 6 },
         { "text": "Avatar", "aliases": [], "rarity": 5 },
         { "text": "Pluribus", "aliases": [], "rarity": 6 },
-        { "text": "The Founder", "aliases": [], "rarity": 6 },
         { "text": "BlackBerry", "aliases": [], "rarity": 5 },
         { "text": "Tetris", "aliases": [], "rarity": 5 },
-        { "text": "AlphaGo", "aliases": [], "rarity": 5 },
-        { "text": "Inception", "aliases": [], "rarity": 6 }
+        { "text": "AlphaGo", "aliases": [], "rarity": 5 }
       ],
       "reviewed": true
     },
@@ -2071,7 +2073,9 @@
         { "text": "Silicon Hollow", "aliases": [], "rarity": 5 },
         { "text": "Yaba", "aliases": [], "rarity": 6 },
         { "text": "Konza", "aliases": [], "rarity": 6 },
-        { "text": "Hi-Tech City", "aliases": [], "rarity": 6 }
+        { "text": "Hi-Tech City", "aliases": [], "rarity": 6 },
+        { "text": "Washington", "aliases": [], "rarity": 5 },
+        { "text": "Armonk", "aliases": [], "rarity": 6 }
       ],
       "reviewed": true
     },

@@ -1053,7 +1053,7 @@
         { "text": "Google Keep", "aliases": ["keep"], "rarity": 2 },
         { "text": "Google Cloud", "aliases": ["gcp", "google cloud platform"], "rarity": 2 },
         { "text": "Google Analytics", "aliases": ["analytics"], "rarity": 2 },
-        { "text": "Google Ads", "aliases": ["adwords", "ads"], "rarity": 2 },
+        { "text": "Google Ads", "aliases": ["adwords", "ads", "adsense"], "rarity": 2 },
         { "text": "Street View", "aliases": ["streetview"], "rarity": 2 },
         { "text": "Fitbit", "aliases": [], "rarity": 2 },
         { "text": "YouTube Music", "aliases": [], "rarity": 2 },
@@ -1238,7 +1238,12 @@
         { "text": "Google Code", "aliases": [], "rarity": 6 },
         { "text": "Google Base", "aliases": [], "rarity": 6 },
         { "text": "Google Labs", "aliases": [], "rarity": 6 },
-        { "text": "SketchUp", "aliases": [], "rarity": 6 }
+        { "text": "SketchUp", "aliases": [], "rarity": 6 },
+        { "text": "Google Street View", "aliases": [], "rarity": 3 },
+        { "text": "Nano Banana", "aliases": [], "rarity": 4 },
+        { "text": "Kotlin support", "aliases": [], "rarity": 6 },
+        { "text": "Dinosaur game", "aliases": ["chrome dino", "t-rex game"], "rarity": 3 },
+        { "text": "I\u0027m Feeling Lucky", "aliases": [], "rarity": 4 }
       ],
       "reviewed": true
     },
